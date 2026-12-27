@@ -1,0 +1,415 @@
+# REFORGER 87 "Certain Strike" - III US Corps and NORTHAG vs GSFG, Lower Saxony, 14 Sep 1987.
+# Spec for build_campaign.py (see the skill's references/spec-format.md).
+campaign:
+  id: reforger_87_certain_strike
+  name: "Germany Cold War - REFORGER 87: Certain Strike"
+  theater: GermanyCW
+  authors: retribution-campaign-maker
+  start: 1987-09-14 05:30:00
+  performance: 2
+  budget: {blue: 1400, red: 1600}
+  income: {blue: 1.1, red: 0.9}
+  advanced_iads: false
+  settings:
+    restrict_weapons_by_date: true
+  sources:
+    - https://en.wikipedia.org/wiki/Exercise_Reforger
+    - https://m136.de/portfolio-items/reforger-87-certain-strike/
+    - https://military-database.de/1987-certain-strike-reforger-datenblatt/
+    - https://www.16va.be/3.1_la_chasse.html
+    - https://www.16va.be/3.3_appui_tactique_index_eng.html
+    - https://www.16va.be/4.2_les_mi-24_part2_eng.html
+    - https://www.16va.be/orbat_eng_16VA.html
+    - https://en.wikipedia.org/wiki/16th_Air_Army
+    - https://en.wikipedia.org/wiki/Air_Forces_of_the_National_People%27s_Army
+    - https://en.wikipedia.org/wiki/Northern_Army_Group_(1989)_order_of_battle
+    - https://en.wikipedia.org/wiki/Royal_Air_Force_Germany
+    - https://api.parliament.uk/historic-hansard/written-answers/1987/jan/12/combat-aircraft-germany
+    - "W. Bohm, D. Ruiz Palmer, Reforger 87 Certain Strike (Tankograd 3029)"
+  description: >-
+    <p><b>14 September 1987, 05:30.</b> REFORGER 87 "Certain Strike" was the largest
+    US deployment to Europe since 1945: III US Corps flew 35,000 soldiers from Fort Hood,
+    drew its tanks from the POMCUS depots and fought NORTHAG's first army-group field
+    exercise in 33 years across the Lueneburg Heath, between the Weser, the Aller and the
+    inner-German border (10-25 Sep 1987, 78,000 troops from five nations). This campaign
+    plays the war the exercise rehearsed: the "Orange" enemy is the real Group of Soviet
+    Forces in Germany. 3rd Shock Army and 2nd Guards Tank Army crossed the border on D-Day
+    and now stand on the Ilmenau at Uelzen, at Gifhorn on the Aller and in Braunschweig.
+    III Corps has closed on Hannover and Celle and attacks with I (GE) Corps and
+    1 (BR) Corps to throw them back across the border.</p>
+    <p><b>Blue (NATO):</b> 1st Cavalry Division, 2nd Armored Division (with its Garlstedt
+    brigade), 4th Infantry Division, 6th Cavalry Brigade with the first AH-64A Apaches in
+    Europe, Bundeswehr 1. Panzerdivision, British 7th Armoured Brigade; RAF Germany
+    Tornado GR1 and Phantom FGR.2, Luftwaffe JBG 31/38 Tornado and JG 71/JBG 36 F-4F,
+    USAFE F-15C (Bitburg), F-16C (Hahn), F-4G/E Wild Weasels (Spangdahlem) and A-10A from
+    the Noervenich forward operating location; Hawk, Patriot, Roland and Rapier.
+    <b>Red (GSFG / NVA):</b> 16th Air Army with the regiments and types it really had in
+    September 1987 (MiG-29 only at Wittstock; MiG-23 everywhere else; MiG-27, Su-17, Su-24,
+    Su-25), Mi-24 army helicopter regiments at Stendal, Mahlwinkel and Parchim, NVA Su-22
+    from Laage, SA-6/SA-11 army SAM brigades and the NVA S-75/S-125/S-200 belts.</p>
+    <p><b>Fronts:</b> Lueneburg - Uelzen (the exercise's main battle area: Amelinghausen,
+    Wriedel, Ebstorf), Fassberg - Uelzen, Celle - Gifhorn along the Aller (the exercise's
+    bridging sites at Wienhausen and Flettmar), and Hildesheim - Braunschweig.</p>
+    <p><b>Stand-ins / liberties:</b> the exercise was NATO against NATO; the Soviet
+    enemy, its D+2 positions and the blue air bases' combat use are the hypothetical
+    framing. Harrier GR3, Jaguar, Lynx, Puma and PAH-1 are not in DCS, so 3(F)/4 Sqn RAF and
+    the Heeresflieger anti-tank regiments are missing. Stand-ins are listed in each faction
+    (F-16A for F-16C, F-4E for F-4G, Tornado IDS for GR1, MiG-23ML for MiG-23M, M1A2 for
+    M1). NVA aircraft fly with Soviet markings. Off-map spawns stand for RAF Brueggen,
+    Laarbruch and Wildenrath, Wittmund/Jever, Hopsten and NATO Geilenkirchen.</p>
+
+factions:
+  blue: factions/nato_northag_sep_1987.json
+  red: factions/gsfg_nva_sep_1987.json
+
+airfields:
+  # ================= NATO =================
+  - airport: Celle
+    side: blue
+    ctld: true
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [AH-1W SuperCobra], size: 8, name: "4th Combat Aviation Battalion, 2nd Armored Division"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [UH-60A], size: 8, name: "1st Cavalry Division Aviation Brigade"}
+  - airport: Fassberg
+    side: blue
+    ctld: true
+    squadrons:
+      - {primary: Air Assault, secondary: [Transport], aircraft: [UH-1D Iroquois], size: 8, name: "Heeresfliegerregiment 10"}
+  - airport: Hildesheim
+    side: blue
+    ctld: true
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Gazelle AH.1], size: 6, name: "651 Squadron AAC, 1 Regiment Army Air Corps"}
+      - {primary: Armed Recon, secondary: any, aircraft: [Gazelle AH.1], size: 4, name: "661 Squadron AAC"}
+  - airport: Hannover
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [AH-64A Apache], size: 12, name: "6th Cavalry Brigade (Air Combat)"}
+      - {primary: BAI, secondary: any, aircraft: [AH-64A Apache], size: 8, name: "6th Cavalry Brigade (Air Combat), 2nd Bn"}
+      - {primary: Transport, aircraft: [UH-60A], size: 4, name: "III Corps Aviation"}
+  - airport: Wunstorf
+    side: blue
+    squadrons:
+      - {primary: Transport, aircraft: [C-130], size: 4, name: "Lufttransportgeschwader 62"}
+  - airport: Luneburg
+    side: blue
+  - airport: Gutersloh
+    side: blue
+    squadrons:
+      - {primary: Transport, secondary: [Air Assault], aircraft: [CH-47D], size: 6, name: "No. 18 Squadron RAF"}
+  - airport: Norvenich
+    side: blue
+    squadrons:
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Tornado IDS], size: 16, name: "Jagdbombergeschwader 31 Boelcke"}
+      - {primary: CAS, secondary: air-to-ground, aircraft: [A-10A Thunderbolt II], size: 12, name: "81st TFW Det 4 (FOL Noervenich)"}
+  - airport: Bremen
+    side: blue
+  - airport: Bitburg
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-15C Eagle], size: 18, name: "22nd Tactical Fighter Squadron"}
+      - {primary: Escort, secondary: air-to-air, aircraft: [F-15C Eagle], size: 18, name: "525th Tactical Fighter Squadron"}
+  - airport: Spangdahlem
+    side: blue
+    squadrons:
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 12, name: "23rd Tactical Fighter Squadron (F-4G)"}
+      - {primary: DEAD, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 12, name: "81st Tactical Fighter Squadron"}
+  - airport: Hahn
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [F-16A], size: 18, name: "313th Tactical Fighter Squadron"}
+      - {primary: TARCAP, secondary: any, aircraft: [F-16A], size: 18, name: "496th Tactical Fighter Squadron"}
+
+  # ================= GSFG / NVA =================
+  - airport: Uelzen
+    side: red
+    invert: true
+    ctld: true
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 6, name: "440th Separate Helicopter Regiment (fwd)"}
+  - airport: Braunschweig
+    side: red
+    invert: true
+    ctld: true
+    squadrons:
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 6, name: "439th Separate Helicopter Regiment (fwd)"}
+  - airport: Gardelegen
+    side: red
+    invert: true
+  - airport: Stendal
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Mi-24P Hind-F], size: 12, name: "178th Separate Combat Helicopter Regiment"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 8, name: "440th Separate Helicopter Regiment"}
+  - airport: Mahlwinkel
+    side: red
+    squadrons:
+      - {primary: BAI, secondary: any, aircraft: [Mi-24P Hind-F], size: 12, name: "337th Separate Combat Helicopter Regiment"}
+  - airport: Cochstedt
+    side: red
+    squadrons:
+      - {primary: Transport, aircraft: [Mi-8MTV2 Hip], size: 4, name: "292nd Separate EW Helicopter Squadron"}
+  - airport: Parchim
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 12, name: "172nd Separate Combat Helicopter Regiment"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 8, name: "439th Separate Helicopter Regiment"}
+  - airport: Kothen
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-23MLD Flogger-K], size: 16, name: "73rd Guards Fighter Aviation Regiment"}
+  - airport: Zerbst
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [MiG-23ML Flogger-G], size: 16, name: "35th Fighter Aviation Regiment"}
+  - airport: Wittstock
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-29A Fulcrum-A], size: 16, name: "33rd Fighter Aviation Regiment"}
+      - {primary: Escort, secondary: air-to-air, aircraft: [MiG-29A Fulcrum-A], size: 12, name: "33rd Fighter Aviation Regiment, 2nd Sqn"}
+  - airport: Larz
+    side: red
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [MiG-27K Flogger-J2], size: 16, name: "19th Guards Fighter-Bomber Aviation Regiment"}
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [MiG-27K Flogger-J2], size: 8, name: "19th Guards FBAR, 3rd Sqn"}
+  - airport: Neuruppin
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 16, name: "730th Fighter-Bomber Aviation Regiment"}
+  - airport: Templin
+    side: red
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 16, name: "20th Guards Fighter-Bomber Aviation Regiment"}
+  - airport: Brand
+    side: red
+    squadrons:
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 16, name: "116th Guards Bomber Aviation Regiment"}
+      - {primary: OCA/Runway, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 8, name: "116th Guards BAR, 3rd Sqn"}
+  - airport: Brandis
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 16, name: "357th Separate Assault Aviation Regiment"}
+  - airport: Merseburg
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [MiG-23ML Flogger-G], size: 16, name: "85th Guards Fighter Aviation Regiment"}
+  - airport: Finow
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-25PD Foxbat-E], size: 12, name: "787th Fighter Aviation Regiment"}
+  - airport: Allstedt
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 8, name: "225th Separate Combat Helicopter Regiment"}
+  - airport: Laage
+    side: red
+    squadrons:
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Su-22M4 Fitter-K], size: 16, name: "JBG-77 Bluecher (NVA)"}
+      - {primary: Anti-ship, secondary: air-to-ground, aircraft: [Su-22M4 Fitter-K], size: 8, name: "MFG-28 Paul Wieczorek (NVA)"}
+  - airport: Neubrandenburg
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [MiG-21bis Fishbed-N], size: 16, name: "JG-2 Juri Gagarin (NVA)"}
+
+off_map:
+  - name: RAF Brueggen
+    side: blue
+    at: [51.200, 6.135]
+    squadrons:
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Tornado IDS], size: 12, name: "No. 14 Squadron RAF"}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Tornado IDS], size: 12, name: "No. 9 Squadron RAF"}
+      - {primary: DEAD, secondary: air-to-ground, aircraft: [Tornado IDS], size: 12, name: "No. 17 Squadron RAF"}
+  - name: RAF Laarbruch
+    side: blue
+    at: [51.602, 6.142]
+    squadrons:
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Tornado IDS], size: 12, name: "No. XV Squadron RAF"}
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [Tornado IDS], size: 12, name: "No. 20 Squadron RAF"}
+  - name: RAF Wildenrath
+    side: blue
+    at: [51.115, 6.218]
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [Phantom FGR.2], size: 16, name: "No. 92 Squadron RAF"}
+      - {primary: TARCAP, secondary: air-to-air, aircraft: [Phantom FGR.2], size: 16, name: "No. 19 Squadron RAF"}
+  - name: Wittmund-Jever
+    side: blue
+    at: [53.548, 7.667]
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-4F Phantom II], size: 16, name: "Jagdgeschwader 71 Richthofen"}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Tornado IDS], size: 16, name: "Jagdbombergeschwader 38 Friesland"}
+  - name: Hopsten
+    side: blue
+    at: [52.339, 7.541]
+    squadrons:
+      - {primary: BAI, secondary: any, aircraft: [F-4F Phantom II], size: 16, name: "Jagdbombergeschwader 36 Westfalen"}
+  - name: NAEW Geilenkirchen
+    side: blue
+    at: [50.961, 6.042]
+    squadrons:
+      - {primary: AEW&C, aircraft: [E-3A], size: 2, name: "NATO Airborne Early Warning Force"}
+      - {primary: Refueling, aircraft: [KC-135 Stratotanker], size: 4, name: "100th Air Refueling Wing (Mildenhall det)"}
+
+fobs:
+  # NATO
+  - {name: Bergen-Hohne, side: blue, at: [52.792, 9.950], pads: 4, ctld: true}
+  - {name: Garlstedt, side: blue, at: [53.262, 8.712], pads: 2}
+  # GSFG
+  - {name: Gifhorn, side: red, at: [52.462, 10.600], pads: 4, ctld: true, invert: true}
+  - {name: Wolfsburg, side: red, at: [52.410, 10.705], pads: 2, invert: true}
+  - {name: Salzwedel, side: red, at: [52.850, 11.150], pads: 2}
+  - {name: Helmstedt, side: red, at: [52.225, 11.005], pads: 2}
+  - {name: Magdeburg, side: red, at: [52.150, 11.660], pads: 4,
+     squadrons: [{primary: Transport, aircraft: [Mi-8MTV2 Hip], size: 4, name: "3rd Shock Army HQ Flight"}]}
+
+objectives:
+  # ===================== NATO =====================
+  # --- Celle / Aller line
+  - {type: armor, name: "1st Cav Div 2nd Bde Wienhausen", side: blue, at: [52.580, 10.170]}
+  - {type: armor, name: "2nd AD 1st Bde Eschede", side: blue, at: [52.735, 10.230]}
+  - {type: shorad_west, name: "Gepard FlaRakBtl Celle", side: blue, at: [52.610, 10.105]}
+  - {type: merad_west, name: "US Hawk Bn Celle", side: blue, at: [52.650, 9.960], system: Hawk}
+  - {type: ammo, name: "Celle Waffenlager", side: blue, at: [52.596, 10.041]}
+  - {type: aaa, name: "Celle AAF Vulcan", side: blue, at: [52.585, 10.010]}
+  - {type: motorpool, name: "Celle-Scheuen Staging Area", side: blue, at: [52.697, 10.112]}
+  # --- Bergen-Hohne / Fassberg / Munster
+  - {type: armor, name: "7th Armoured Brigade Bergen-Hohne", side: blue, at: [52.782, 9.927]}
+  - {type: ammo, name: "Bergen-Hohne Depot", side: blue, at: [52.810, 9.890]}
+  - {type: armor, name: "2nd AD 3rd Bde (Fwd) Munster", side: blue, at: [52.985, 10.077]}
+  - {type: armor, name: "PzBrig 3 Unterluess", side: blue, at: [52.870, 10.230]}
+  - {type: factory, name: "Rheinmetall Unterluess", side: blue, at: [52.845, 10.285]}
+  - {type: shorad_west, name: "Roland Fassberg", side: blue, at: [52.905, 10.200]}
+  - {type: merad_west, name: "Hawk Munster-Nord", side: blue, at: [53.040, 10.040], system: Hawk}
+  - {type: ammo, name: "Munster Depot", side: blue, at: [52.970, 10.120]}
+  # --- Lueneburg
+  - {type: armor, name: "PzBrig 8 Lueneburg", side: blue, at: [53.253, 10.462]}
+  - {type: armor, name: "2nd AD Task Force Amelinghausen", side: blue, at: [53.160, 10.260]}
+  - {type: shorad_west, name: "Gepard Lueneburg", side: blue, at: [53.225, 10.390]}
+  - {type: ammo, name: "Lueneburg Wendisch Evern Depot", side: blue, at: [53.200, 10.480]}
+  # --- Hildesheim / Hannover
+  - {type: armor, name: "PzGrenBrig 1 Hildesheim", side: blue, at: [52.170, 10.050]}
+  - {type: armor, name: "4th ID 1st Bde Sehnde", side: blue, at: [52.315, 9.965]}
+  - {type: ammo, name: "Hildesheim Munitionslager", side: blue, at: [52.179, 9.890]}
+  - {type: merad_west, name: "Hawk Hildesheimer Wald", side: blue, at: [52.105, 9.900], system: Hawk}
+  - {type: shorad_west, name: "Roland Hildesheim", side: blue, at: [52.195, 9.985]}
+  - {type: command, name: "1. Panzerdivision HQ Hannover", side: blue, at: [52.370, 9.769]}
+  - {type: factory, name: "Hanomag Hannover-Linden", side: blue, at: [52.357, 9.712]}
+  - {type: lorad_west, name: "Patriot Wunstorf", side: blue, at: [52.430, 9.500], system: Patriot}
+  - {type: shorad_west, name: "Roland Wunstorf", side: blue, at: [52.470, 9.450]}
+  - {type: motorpool, name: "III Corps Assembly Area Lehrte", side: blue, at: [52.375, 9.990]}
+  - {type: strike, name: "Hannover Hauptbahnhof Railhead", side: blue, at: [52.377, 9.741]}
+  # --- rear
+  - {type: ewr, name: "CRC Visselhoevede", side: blue, at: [53.000, 9.580]}
+  - {type: ewr, name: "CRC Auenhausen", side: blue, at: [51.720, 9.250]}
+  - {type: shorad_west, name: "Rapier RAF Guetersloh", side: blue, at: [51.935, 8.320]}
+  - {type: armor, name: "4th Armoured Brigade Muenster", side: blue, at: [51.960, 7.640]}
+  - {type: ammo, name: "POMCUS Garlstedt", side: blue, at: [53.270, 8.707]}
+  - {type: strike, name: "Bremerhaven Port of Entry", side: blue, at: [53.560, 8.555]}
+  - {type: shorad_west, name: "Roland Noervenich", side: blue, at: [50.845, 6.680]}
+  - {type: shorad_west, name: "Rapier Bitburg", side: blue, at: [49.955, 6.580]}
+
+  # ===================== GSFG / NVA =====================
+  # --- Uelzen axis (2nd Guards Tank Army)
+  - {type: armor, name: "21st MRD Uelzen", side: red, at: [52.970, 10.540]}
+  - {type: armor, name: "94th Gds MRD Bad Bevensen", side: red, at: [53.080, 10.570]}
+  - {type: merad, name: "SA-6 Kub Uelzen", side: red, at: [52.940, 10.600], system: SA-6}
+  - {type: shorad, name: "SA-8 Osa Uelzen", side: red, at: [52.995, 10.500]}
+  - {type: aaa, name: "Shilka Uelzen", side: red, at: [52.975, 10.475]}
+  - {type: ammo, name: "Uelzen Forward Ammunition Point", side: red, at: [52.955, 10.555]}
+  # --- Gifhorn / Wolfsburg (3rd Shock Army)
+  - {type: armor, name: "47th Gds Tank Div Gifhorn", side: red, at: [52.505, 10.600]}
+  - {type: armor, name: "12th Gds Tank Div Wolfsburg", side: red, at: [52.430, 10.720]}
+  - {type: merad, name: "SA-11 Buk Wolfsburg", side: red, at: [52.470, 10.865], system: SA-11}
+  - {type: shorad, name: "SA-8 Osa Gifhorn", side: red, at: [52.445, 10.635]}
+  - {type: aaa, name: "Shilka Gifhorn", side: red, at: [52.488, 10.585]}
+  - {type: strike, name: "Volkswagenwerk Wolfsburg", side: red, at: [52.432, 10.770]}
+  - {type: ammo, name: "Gifhorn Ammunition Point", side: red, at: [52.450, 10.615]}
+  - {type: motorpool, name: "3rd Shock Army Staging Vorsfelde", side: red, at: [52.445, 10.835]}
+  # --- Braunschweig / Helmstedt
+  - {type: armor, name: "10th Gds Tank Div Braunschweig", side: red, at: [52.290, 10.480]}
+  - {type: armor, name: "7th Gds Tank Div Helmstedt", side: red, at: [52.230, 10.960]}
+  - {type: merad, name: "SA-6 Kub Braunschweig", side: red, at: [52.270, 10.620], system: SA-6}
+  - {type: shorad, name: "SA-13 Braunschweig", side: red, at: [52.305, 10.530]}
+  - {type: strike, name: "Salzgitter Steelworks", side: red, at: [52.165, 10.400]}
+  - {type: ammo, name: "Helmstedt Ammunition Point", side: red, at: [52.240, 11.030]}
+  - {type: missile, name: "Scud-B 112th Missile Brigade", side: red, at: [52.330, 11.250]}
+  # --- Salzwedel / Gardelegen / Stendal
+  - {type: armor, name: "207th MRD Salzwedel", side: red, at: [52.840, 11.170]}
+  - {type: merad, name: "SA-11 Buk Salzwedel", side: red, at: [52.880, 11.050], system: SA-11}
+  - {type: ammo, name: "Letzlinger Heide Depot", side: red, at: [52.450, 11.450]}
+  - {type: shorad, name: "SA-8 Gardelegen", side: red, at: [52.540, 11.380]}
+  - {type: ewr, name: "EWR Gardelegen", side: red, at: [52.520, 11.300]}
+  - {type: shorad, name: "SA-8 Stendal", side: red, at: [52.615, 11.850]}
+  - {type: ammo, name: "Stendal Depot", side: red, at: [52.600, 11.800]}
+  # --- Magdeburg / Mahlwinkel / Cochstedt
+  - {type: command, name: "3rd Shock Army HQ Magdeburg", side: red, at: [52.145, 11.665]}
+  - {type: factory, name: "SKET Schwermaschinenbau Magdeburg", side: red, at: [52.098, 11.615]}
+  - {type: factory, name: "Traktorenwerk Schoenebeck", side: red, at: [52.020, 11.730]}
+  - {type: merad, name: "S-75 Magdeburg", side: red, at: [52.210, 11.560], system: SA-2/S-75}
+  - {type: shorad, name: "SA-13 Mahlwinkel", side: red, at: [52.375, 11.850]}
+  - {type: armor, name: "3rd Shock Army Reserve Hillersleben", side: red, at: [52.282, 11.490]}
+  - {type: ewr, name: "Brocken Listening Post", side: red, at: [51.799, 10.617]}
+  - {type: merad, name: "S-125 Blankenburg", side: red, at: [51.790, 10.960], system: SA-3/S-125}
+  # --- Koethen / Zerbst / Merseburg / Allstedt
+  - {type: shorad, name: "SA-8 Koethen", side: red, at: [51.735, 11.990]}
+  - {type: shorad, name: "SA-8 Zerbst", side: red, at: [52.010, 12.170]}
+  - {type: strike, name: "Leuna-Werke", side: red, at: [51.315, 12.010]}
+  - {type: strike, name: "Buna-Werke Schkopau", side: red, at: [51.395, 11.955]}
+  - {type: lorad, name: "S-200 FRAG-511 Eckolstaedt", side: red, at: [51.070, 11.600], system: SA-5/S-200}
+  - {type: aaa, name: "S-60 Merseburg", side: red, at: [51.355, 11.930]}
+  # --- 2nd Guards Tank Army rear / Berlin area
+  - {type: command, name: "2nd Gds Tank Army HQ Fuerstenberg", side: red, at: [53.180, 13.140]}
+  - {type: command, name: "GSFG HQ Wuensdorf", side: red, at: [52.170, 13.470]}
+  - {type: lorad, name: "S-200 FRAG-411 Badingen", side: red, at: [52.985, 13.200], system: SA-5/S-200}
+  - {type: merad, name: "S-75 FRA-4132 Fehrbellin", side: red, at: [52.810, 12.760], system: SA-2/S-75}
+  - {type: merad, name: "S-125 FRA-133 Ziegendorf", side: red, at: [53.330, 11.840], system: SA-3/S-125}
+  - {type: ewr, name: "FuTB-43 Parchim", side: red, at: [53.440, 11.830]}
+  - {type: shorad, name: "SA-8 Wittstock", side: red, at: [53.215, 12.540]}
+  - {type: shorad, name: "SA-8 Larz", side: red, at: [53.300, 12.780]}
+  - {type: armor, name: "12th Gds Tank Div rear Neuruppin", side: red, at: [52.930, 12.820]}
+  - {type: ewr, name: "EWR Brand", side: red, at: [52.050, 13.710]}
+  - {type: shorad, name: "SA-8 Brandis", side: red, at: [51.335, 12.680]}
+  - {type: lorad, name: "S-200 FRAG-431 Prangendorf", side: red, at: [54.000, 12.270], system: SA-5/S-200}
+  - {type: merad, name: "S-125 FRA-4322 Barth", side: red, at: [54.330, 12.710], system: SA-3/S-125}
+  - {type: aaa, name: "ZU-23 Laage", side: red, at: [53.930, 12.300]}
+  - {type: shorad, name: "SA-9 Neubrandenburg", side: red, at: [53.610, 13.330]}
+  - {type: ewr, name: "FuTB-23 Pragsdorf", side: red, at: [53.600, 13.230]}
+
+routes:
+  # Fronts
+  - {from: Luneburg, to: Uelzen}
+  - {from: Fassberg, to: Uelzen}
+  - {from: Celle, to: Gifhorn}
+  - {from: Hildesheim, to: Braunschweig, via: [[52.3195, 10.2331]]}   # through Peine, not round by Hannover
+  # NATO rear
+  - {from: Hannover, to: Celle}
+  - {from: Hannover, to: Hildesheim}
+  - {from: Hannover, to: Wunstorf}
+  - {from: Celle, to: Bergen-Hohne}
+  - {from: Bergen-Hohne, to: Fassberg}
+  - {from: Wunstorf, to: Gutersloh}
+  - {from: Garlstedt, to: Bremen}
+  - {from: Bremen, to: Bergen-Hohne}
+  # GSFG rear
+  - {from: Uelzen, to: Salzwedel}
+  - {from: Gifhorn, to: Wolfsburg}
+  - {from: Braunschweig, to: Helmstedt}
+  - {from: Wolfsburg, to: Gardelegen}
+  - {from: Salzwedel, to: Gardelegen}
+  - {from: Gardelegen, to: Stendal}
+  - {from: Helmstedt, to: Magdeburg}
+  - {from: Magdeburg, to: Mahlwinkel}
+  - {from: Magdeburg, to: Cochstedt}
+  - {from: Magdeburg, to: Zerbst}
+  - {from: Zerbst, to: Kothen}
+  - {from: Kothen, to: Merseburg}
+  - {from: Merseburg, to: Allstedt}
+  - {from: Merseburg, to: Brandis}
+  - {from: Stendal, to: Wittstock}
+  - {from: Wittstock, to: Larz}
+  - {from: Wittstock, to: Neuruppin}
+  - {from: Wittstock, to: Parchim}
+  - {from: Neuruppin, to: Templin}
+  - {from: Templin, to: Finow}
+  - {from: Larz, to: Neubrandenburg}
+  - {from: Parchim, to: Laage}
+  - {from: Zerbst, to: Brand}

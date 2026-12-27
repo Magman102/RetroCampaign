@@ -1,0 +1,319 @@
+# Yom Kippur War, Sinai front, 6 October 1973 14:00 (Operation Badr H-hour).
+# SAM/radar positions are approximate belt positions; snap them to the DCS emplacements
+# with the scenery dump (see SAM_EMPLACEMENTS.md).
+campaign:
+  id: yom_kippur_1973
+  name: "Sinai - Yom Kippur War (October 1973)"
+  theater: Sinai
+  authors: retribution-campaign-maker
+  start: 1973-10-06 14:00:00
+  performance: 2
+  budget: {blue: 1400, red: 1800}
+  income: {blue: 1.0, red: 1.0}
+  advanced_iads: false
+  settings:
+    restrict_weapons_by_date: true
+  personality: {red: preemptive}
+  sources:
+    - https://en.wikipedia.org/wiki/Yom_Kippur_War
+    - https://en.wikipedia.org/wiki/Operation_Badr_(1973)
+    - https://en.wikipedia.org/wiki/Egyptian_Air_Defense_Forces
+    - https://www.jewishvirtuallibrary.org/israel-air-force-in-the-yom-kippur-war
+    - https://scientiamilitaria.journals.ac.za/pub/article/download/749/731
+    - https://www.cia.gov/readingroom/node/2015827
+  description: >-
+    <p><b>6 October 1973, 14:00.</b> On Yom Kippur, Egypt opens Operation Badr: 222 aircraft
+    strike Israeli airfields, radars, Hawk batteries and command posts in Sinai while the
+    Second and Third Armies cross the Suez Canal under the umbrella of the densest air
+    defence in the world, 100+ SA-2, SA-3 and SA-6 batteries stacked along the west bank.</p>
+    <p><b>Blue (Israel, player):</b> F-4E Phantoms and A-4E Skyhawks (needs the A-4E-C mod),
+    I-Hawk, Chaparral and Bofors, and a thin screen of armour on the Bar-Lev Line. No Mirage
+    III / Nesher in stock DCS, so the Phantom carries the air-superiority role.
+    <b>Red (Egypt):</b> MiG-21, MiG-19, Su-20 and Tu-16 squadrons, the SAM belt, and two
+    field armies of T-55/T-62/BMP-1.</p>
+    <p>Fronts: Port Said - Budapest, Qantara, Ismailia - Hizayon, Great Bitter Lake
+    (Deversoir - Mifreket) and Suez - Mitzva. Syria, the Golan and the Egyptian deep rear
+    (Aswan) are off this campaign. Unit-to-base assignments are approximate.</p>
+    <p><b>Stand-ins and liberties:</b> see the faction descriptions. SAM positions are belt
+    positions, not surveyed sites.</p>
+
+factions:
+  blue: factions/israel_oct_1973.json
+  red: factions/egypt_oct_1973.json
+
+airfields:
+  # ---- Israel
+  - airport: Melez
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [A-4E Skyhawk], size: 12, name: "Refidim detachment"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 6}
+  - airport: Baluza
+    side: blue
+    squadrons:
+      - {primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 4}
+  - airport: Bir Hasanah
+    side: blue
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [A-4E Skyhawk], size: 8}
+  - airport: El Arish
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [A-4E Skyhawk], size: 8}
+  - airport: Abu Rudeis
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [UH-1H Iroquois], size: 4}
+  - airport: Sharm El Sheikh International Airport
+    side: blue
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [A-4E Skyhawk], size: 6, name: "Ophir detachment"}
+  - airport: Ovda
+    side: blue
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [A-4E Skyhawk], size: 10}
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-4E Phantom II], size: 8}
+  - airport: Ramon Airbase
+    side: blue
+    squadrons:
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 8}
+  - airport: Hatzerim
+    side: blue
+    squadrons:
+      - {primary: Strike, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 12, name: "69 Squadron (Hammers)"}
+      - {primary: CAS, secondary: any, aircraft: [A-4E Skyhawk], size: 12, name: "102 Squadron"}
+  - airport: Nevatim
+    side: blue
+    squadrons:
+      - {primary: Transport, aircraft: [C-130], size: 4, name: "120 Squadron"}
+      - {primary: CAS, secondary: any, aircraft: [A-4E Skyhawk], size: 10}
+  - airport: Hatzor
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-4E Phantom II], size: 12}
+      - {primary: CAS, secondary: any, aircraft: [A-4E Skyhawk], size: 12, name: "116 Squadron"}
+  - airport: Tel Nof
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-4E Phantom II], size: 14, name: "119 Squadron (Bats)"}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 12, name: "107 Squadron"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [CH-53E], size: 6, name: "114 Squadron"}
+  - airport: Ramat David
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-4E Phantom II], size: 12, name: "201 Squadron"}
+      - {primary: CAS, secondary: any, aircraft: [A-4E Skyhawk], size: 12, name: "110 Squadron"}
+  # ---- Egypt
+  - airport: Abu Suwayr
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 16}
+      - {primary: Escort, secondary: air-to-air, aircraft: [MiG-19P Farmer-B], size: 8}
+  - airport: Al Ismailiyah
+    side: red
+    squadrons:
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 8}
+  - airport: Difarsuwar Airfield
+    side: red
+    squadrons:
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 8, name: "Commando helicopter group"}
+  - airport: Fayed
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 14}
+      - {primary: CAS, secondary: any, aircraft: [Su-17M4 Fitter-K], size: 10}
+  - airport: Kibrit Air Base
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [MiG-19P Farmer-B], size: 10}
+  - airport: As Salihiyah
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 12}
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 8}
+  - airport: Bilbeis Air Base
+    side: red
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 12}
+  - airport: Inshas Airbase
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 16}
+      - {primary: TARCAP, secondary: air-to-air, aircraft: [MiG-19P Farmer-B], size: 8}
+  - airport: Cairo West
+    side: red
+    squadrons:
+      - {primary: Strike, secondary: [Anti-ship], aircraft: [Tu-16 Badger], size: 8, name: "Tu-16 Badger regiment"}
+  - airport: Al Mansurah
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [MiG-21bis Fishbed-N], size: 12}
+  - airport: Beni Suef
+    side: red
+    squadrons:
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Tu-16 Badger], size: 8}
+
+fobs:
+  # Israel, east bank (Bar-Lev Line sectors) and passes
+  - {name: Budapest, side: blue, at: [31.150, 32.400], pads: 2, ctld: true}
+  - {name: Qantara East, side: blue, at: [30.850, 32.380], pads: 2, ctld: true}
+  - {name: Hizayon, side: blue, at: [30.625, 32.375], pads: 2, ctld: true,
+     squadrons: [{primary: Air Assault, aircraft: [UH-1H Iroquois], size: 4}]}
+  - {name: Mifreket, side: blue, at: [30.470, 32.430], pads: 2, ctld: true}
+  - {name: Mitzva, side: blue, at: [29.875, 32.680], pads: 2}
+  - {name: Mitla Pass, side: blue, at: [30.010, 32.900], pads: 2, ctld: true}
+  # Egypt, west bank
+  - {name: Port Said, side: red, at: [31.250, 32.300], pads: 2}
+  - {name: Qantara West, side: red, at: [30.855, 32.300], pads: 2, ctld: true,
+     squadrons: [{primary: Air Assault, aircraft: [Mi-8MTV2 Hip], size: 6}]}
+  - {name: Suez, side: red, at: [29.935, 32.515], pads: 2, ctld: true}
+
+objectives:
+  # ================= EGYPT: SAM belt, west bank ====================
+  - {type: merad, name: "EGY SA-3 Port Said", side: red, at: [31.27466, 32.24605], system: SA-3/S-125}
+  - {type: merad, name: "EGY SA-2 Qantara", side: red, at: [30.950, 32.150], system: SA-2/S-75}
+  - {type: merad, name: "EGY SA-6 Qantara", side: red, at: [30.83971, 32.26992], system: SA-6}
+  - {type: merad, name: "EGY SA-6 Ismailia North", side: red, at: [30.71724, 32.13260], system: SA-6}
+  - {type: merad, name: "EGY SA-3 Ismailia", side: red, at: [30.62898, 32.12171], system: SA-3/S-125}
+  - {type: merad, name: "EGY SA-2 Abu Suwayr", side: red, at: [30.57813, 32.05536], system: SA-2/S-75}
+  - {type: merad, name: "EGY SA-6 Deversoir", side: red, at: [30.43449, 32.27320], system: SA-6}
+  - {type: merad, name: "EGY SA-2 Fayed", side: red, at: [30.35164, 32.22494], system: SA-2/S-75}
+  - {type: merad, name: "EGY SA-3 Kabrit", side: red, at: [30.16049, 32.44796], system: SA-3/S-125}
+  - {type: merad, name: "EGY SA-6 Suez", side: red, at: [30.05179, 32.43749], system: SA-6}
+  - {type: merad, name: "EGY SA-2 Ataka", side: red, at: [30.01654, 32.49714], system: SA-2/S-75}
+  - {type: merad, name: "EGY SA-2 Cairo East", side: red, at: [30.15018, 31.56579], system: SA-2/S-75}
+  - {type: merad, name: "EGY SA-3 Inshas", side: red, at: [30.30308, 31.50195], system: SA-3/S-125}
+  - {type: merad, name: "EGY SA-2 Cairo West", side: red, at: [30.15789, 31.13147], system: SA-2/S-75}
+  - {type: merad, name: "EGY SA-2 Helwan", side: red, at: [29.92312, 31.38250], system: SA-2/S-75}
+  - {type: merad, name: "EGY SA-3 Mansoura", side: red, at: [31.00690, 31.42207], system: SA-3/S-125}
+  - {type: merad, name: "EGY SA-2 Beni Suef", side: red, at: [29.19421, 31.01471], system: SA-2/S-75}
+  - {type: shorad, name: "EGY ZSU-23 Ismailia", side: red, at: [30.585, 32.250]}
+  - {type: shorad, name: "EGY ZSU-23 Fayed", side: red, at: [30.340, 32.240]}
+  - {type: shorad, name: "EGY ZSU-23 Qantara West", side: red, at: [30.870, 32.280]}
+  - {type: shorad, name: "EGY ZSU-23 Suez", side: red, at: [29.970, 32.430]}
+  - {type: shorad, name: "EGY ZSU-23 Inshas", side: red, at: [30.340, 31.470]}
+  - {type: shorad, name: "EGY ZSU-23 Bilbeis", side: red, at: [30.400, 31.630]}
+  - {type: shorad, name: "EGY ZSU-23 Cairo West", side: red, at: [30.120, 30.930]}
+  - {type: aaa, name: "EGY S-60 Abu Suwayr", side: red, at: [30.590, 32.130]}
+  - {type: aaa, name: "EGY KS-19 Port Said", side: red, at: [31.240, 32.260]}
+  - {type: aaa, name: "EGY S-60 Mansoura", side: red, at: [30.950, 31.420]}
+  - {type: aaa, name: "EGY S-60 Kibrit", side: red, at: [30.250, 32.440]}
+  - {type: ewr, name: "EGY EWR Ataka", side: red, at: [29.940, 32.480]}
+  - {type: ewr, name: "EGY EWR Port Said", side: red, at: [31.200, 32.250]}
+  - {type: ewr, name: "EGY EWR Ismailia", side: red, at: [30.550, 32.190]}
+  - {type: ewr, name: "EGY EWR Cairo", side: red, at: [30.14140, 31.53756]}
+  - {type: armor, name: "EGY 18th Infantry Division", side: red, at: [30.870, 32.250]}
+  - {type: armor, name: "EGY 2nd Infantry Division", side: red, at: [30.580, 32.290]}
+  - {type: armor, name: "EGY 16th Infantry Division", side: red, at: [30.625, 32.260]}
+  - {type: armor, name: "EGY 7th Infantry Division", side: red, at: [29.980, 32.470]}
+  - {type: armor, name: "EGY 19th Infantry Division", side: red, at: [30.400, 32.320]}
+  - {type: armor, name: "EGY 21st Armoured Division", side: red, at: [30.100, 31.700]}
+  - {type: armor, name: "EGY 4th Armoured Division", side: red, at: [30.050, 31.560]}
+  - {type: factory, name: "EGY Helwan Iron and Steel", side: red, at: [29.850, 31.330]}
+  - {type: factory, name: "EGY Abu Zaabal Engineering", side: red, at: [30.270, 31.350]}
+  - {type: ammo, name: "EGY Ismailia Depot", side: red, at: [30.610, 32.200]}
+  - {type: ammo, name: "EGY Abu Suwayr Depot", side: red, at: [30.560, 32.080]}
+  - {type: ammo, name: "EGY Bilbeis Depot", side: red, at: [30.390, 31.590]}
+  - {type: ammo, name: "EGY Beni Suef Depot", side: red, at: [29.190, 31.040]}
+  - {type: motorpool, name: "EGY Qantara Staging Area", side: red, at: {near: Qantara West, bearing: 270, km: 4.0}}
+  - {type: motorpool, name: "EGY Suez Staging Area", side: red, at: {near: Suez, bearing: 270, km: 4.0}}
+  - {type: motorpool, name: "EGY Port Said Staging Area", side: red, at: {near: Port Said, bearing: 250, km: 4.5}}
+  - {type: strike, name: "EGY Port Said Harbour", side: red, at: [31.265, 32.310]}
+  - {type: strike, name: "EGY Suez Refinery", side: red, at: [29.950, 32.510]}
+  - {type: command, name: "EGY Second Army HQ", side: red, at: [30.598, 32.270]}
+  - {type: command, name: "EGY Central Command Cairo", side: red, at: [30.070, 31.350]}
+  - {type: comms, name: "EGY Cairo Tower", side: red, at: [30.046, 31.224]}
+  - {type: power, name: "EGY Cairo North Power Station", side: red, at: [30.130, 31.300]}
+  # ================= ISRAEL ====================
+  - {type: merad, name: "IDF Hawk Refidim", side: blue, at: [30.450, 33.100], system: Hawk}
+  - {type: merad, name: "IDF Hawk Baluza", side: blue, at: [31.000, 32.620], system: Hawk}
+  - {type: merad, name: "IDF Hawk Bir Hasanah", side: blue, at: [30.200, 33.350], system: Hawk}
+  - {type: merad, name: "IDF Hawk Abu Rudeis", side: blue, at: [28.920, 33.180], system: Hawk}
+  - {type: merad, name: "IDF Hawk Sharm", side: blue, at: [27.990, 34.370], system: Hawk}
+  - {type: merad, name: "IDF Hawk Hatzerim", side: blue, at: [31.260, 34.690], system: Hawk}
+  - {type: merad, name: "IDF Hawk Tel Nof", side: blue, at: [31.860, 34.800], system: Hawk}
+  - {type: merad, name: "IDF Hawk Hatzor", side: blue, at: [31.780, 34.700], system: Hawk}
+  - {type: merad, name: "IDF Hawk Ramat David", side: blue, at: [32.680, 35.160], system: Hawk}
+  - {type: merad, name: "IDF Hawk Dimona", side: blue, at: [31.040, 35.130], system: Hawk}
+  - {type: shorad, name: "IDF Chaparral Refidim", side: blue, at: [30.400, 33.120]}
+  - {type: shorad, name: "IDF Chaparral Baluza", side: blue, at: [31.020, 32.570]}
+  - {type: shorad, name: "IDF Chaparral El Arish", side: blue, at: [31.050, 33.790]}
+  - {type: shorad, name: "IDF Chaparral Hatzor", side: blue, at: [31.740, 34.700]}
+  - {type: shorad, name: "IDF Chaparral Tel Nof", side: blue, at: [31.820, 34.790]}
+  - {type: shorad, name: "IDF Chaparral Hatzerim", side: blue, at: [31.220, 34.640]}
+  - {type: shorad, name: "IDF Chaparral Ovda", side: blue, at: [29.950, 34.900]}
+  - {type: aaa, name: "IDF Bofors Mitla", side: blue, at: [30.020, 32.920]}
+  - {type: aaa, name: "IDF Bofors Hizayon", side: blue, at: [30.600, 32.430]}
+  - {type: aaa, name: "IDF Bofors Ramat David", side: blue, at: [32.640, 35.200]}
+  - {type: ewr, name: "IDF Radar Refidim", side: blue, at: [30.45771, 33.06868]}
+  - {type: ewr, name: "IDF Radar Ras Sudr", side: blue, at: [29.750, 32.850]}
+  - {type: ewr, name: "IDF Radar Baluza", side: blue, at: [31.000, 32.600]}
+  - {type: ewr, name: "IDF Radar Ramon", side: blue, at: [30.65233, 34.78139]}
+  - {type: ewr, name: "IDF Radar Hatzor", side: blue, at: [31.720, 34.690]}
+  - {type: armor, name: "IDF 14th Armored Brigade", side: blue, at: [30.600, 32.560]}
+  - {type: armor, name: "IDF 401st Armored Brigade", side: blue, at: [30.470, 32.520]}
+  - {type: armor, name: "IDF 460th Armored Brigade", side: blue, at: [29.950, 32.720]}
+  - {type: armor, name: "IDF Sinai Division Reserve", side: blue, at: [30.400, 33.050]}
+  - {type: armor, name: "IDF Budapest Strongpoint", side: blue, at: [31.140, 32.420]}
+  - {type: armor, name: "IDF Qantara Strongpoint", side: blue, at: [30.840, 32.420]}
+  - {type: factory, name: "IDF Ramat Hasharon Works", side: blue, at: [32.150, 34.840]}
+  - {type: factory, name: "IDF Beersheba Vehicle Works", side: blue, at: [31.240, 34.800]}
+  - {type: ammo, name: "IDF Refidim Depot", side: blue, at: [30.390, 33.180]}
+  - {type: ammo, name: "IDF Baluza Depot", side: blue, at: [30.980, 32.540]}
+  - {type: ammo, name: "IDF Tel Nof Depot", side: blue, at: [31.800, 34.780]}
+  - {type: ammo, name: "IDF Hatzerim Depot", side: blue, at: [31.270, 34.610]}
+  - {type: motorpool, name: "IDF Refidim Motor Pool", side: blue, at: {near: Melez, bearing: 320, km: 4.5}}
+  - {type: motorpool, name: "IDF Hizayon Motor Pool", side: blue, at: {near: Hizayon, bearing: 90, km: 4.5}}
+  - {type: motorpool, name: "IDF Mitla Motor Pool", side: blue, at: {near: Mitla Pass, bearing: 90, km: 4.5}}
+  - {type: strike, name: "IDF Abu Rudeis Oil Terminal", side: blue, at: [28.940, 33.190]}
+  - {type: strike, name: "IDF Eilat Port", side: blue, at: [29.550, 34.950]}
+  - {type: command, name: "IDF Southern Command Beersheba", side: blue, at: [31.250, 34.790]}
+  - {type: command, name: "IDF Refidim HQ", side: blue, at: [30.420, 33.170]}
+  - {type: comms, name: "IDF Refidim Comms", side: blue, at: [30.440, 33.200]}
+  - {type: power, name: "IDF Beersheba Power", side: blue, at: [31.200, 34.820]}
+  - {type: ship, name: "IDF Saar Flotilla", side: blue, at: [31.550, 33.200]}
+
+routes:
+  # fronts
+  - [Budapest, Port Said]
+  - [Qantara East, Qantara West]
+  - [Hizayon, Al Ismailiyah]
+  - [Mifreket, Difarsuwar Airfield]
+  - {from: Mitzva, to: Suez, road: false}
+  # Israel rear
+  - [Baluza, Budapest]
+  - [Baluza, Qantara East]
+  - [Melez, Hizayon]
+  - [Melez, Mifreket]
+  - [Melez, Baluza]
+  - [Melez, Bir Hasanah]
+  - [Bir Hasanah, Mitla Pass]
+  - [Mitla Pass, Mitzva]
+  - [Mitla Pass, Abu Rudeis]
+  - [Melez, El Arish]
+  - [El Arish, Hatzerim]
+  - [Hatzerim, Ramon Airbase]
+  - [Ramon Airbase, Ovda]
+  - [Hatzerim, Nevatim]
+  - [Hatzerim, Tel Nof]
+  - [Tel Nof, Hatzor]
+  - [Hatzor, Ramat David]
+  - [Abu Rudeis, Sharm El Sheikh International Airport]
+  # Egypt rear
+  - [Port Said, Qantara West]
+  - [Qantara West, Al Ismailiyah]
+  - [Al Ismailiyah, Abu Suwayr]
+  - [Al Ismailiyah, Difarsuwar Airfield]
+  - [Difarsuwar Airfield, Fayed]
+  - [Fayed, Kibrit Air Base]
+  - [Kibrit Air Base, Suez]
+  - [Qantara West, As Salihiyah]
+  - [As Salihiyah, Abu Suwayr]
+  - [Abu Suwayr, Bilbeis Air Base]
+  - [Bilbeis Air Base, Inshas Airbase]
+  - [Bilbeis Air Base, Al Mansurah]
+  - [Inshas Airbase, Cairo West]
+  - [Cairo West, Beni Suef]
+  - [Inshas Airbase, Suez]
+
+shipping_lanes: []

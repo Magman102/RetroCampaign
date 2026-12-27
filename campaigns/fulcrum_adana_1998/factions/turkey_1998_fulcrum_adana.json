@@ -1,0 +1,63 @@
+{
+  "country": "Turkey",
+  "name": "Turkey 1998 (Fulcrum Adana)",
+  "authors": "Magman102 (Fulcrum pack)",
+  "description": "<p>The Turkish Air Force and Army in July 1998: F-16C Block 40/50 squadrons at Incirlik and Gaziantep, F-4E Phantoms, Hawk and Rapier air defence, M60A3 and Leopard 1 brigades on the border. Stand-ins: F-16CM Block 50 for the Block 40.</p>",
+  "locales": [
+    "tr_TR"
+  ],
+  "doctrine": "modern",
+  "aircrafts": [
+    "F-16CM Fighting Falcon (Block 50)",
+    "F-4E Phantom II",
+    "F-4E-45MC Phantom II",
+    "AH-1W SuperCobra",
+    "UH-1H Iroquois",
+    "UH-60A",
+    "CH-47D",
+    "C-130"
+  ],
+  "awacs": [],
+  "tankers": [
+    "KC-135 Stratotanker"
+  ],
+  "frontline_units": [
+    "Leopard 1A3",
+    "M60A3 \"Patton\"",
+    "M113",
+    "BTR-80",
+    "M1097 Heavy HMMWV Avenger"
+  ],
+  "artillery_units": [
+    "M109A6 Paladin",
+    "M270 Multiple Launch Rocket System"
+  ],
+  "logistics_units": [
+    "Truck M818 6x6"
+  ],
+  "infantry_units": [
+    "Infantry M249",
+    "Infantry M4",
+    "MANPADS SA-18 Igla-S \"Grouse\""
+  ],
+  "missiles": [],
+  "preset_groups": [
+    "Hawk",
+    "Rapier"
+  ],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "M1097 Heavy HMMWV Avenger",
+    "ZSU-23-4 Shilka"
+  ],
+  "naval_units": [],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "MQ-9 Reaper",
+  "weapons_introduction_year_overrides": {
+    "AIM-120B": 2001,
+    "AIM-120C": 2004
+  }
+}

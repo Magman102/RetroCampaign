@@ -1,0 +1,239 @@
+{
+ "Beatty": {
+  "ourairports": {
+   "airport": "Beatty Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "KBTY",
+   "length_m": 1711,
+   "match_km": 0.1,
+   "ref": "17/35",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 18
+  }
+ },
+ "Boulder City": {
+  "ourairports": {
+   "airport": "Boulder City Municipal Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "K61B",
+   "length_m": 1555,
+   "match_km": 0.2,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 23
+  }
+ },
+ "Creech": {
+  "ourairports": {
+   "airport": "Creech Air Force Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "KINS",
+   "length_m": 2744,
+   "match_km": 0.5,
+   "ref": "08/26",
+   "surface": "concrete",
+   "surface_raw": "PEM",
+   "width_m": 46
+  }
+ },
+ "Echo Bay": {
+  "ourairports": {
+   "airport": "Echo Bay Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "K0L9",
+   "length_m": 1036,
+   "match_km": 0.0,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASPH-G",
+   "width_m": 15
+  }
+ },
+ "Groom Lake": {
+  "ourairports": {
+   "airport": "Homey (Area 51) Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "KXTA",
+   "length_m": 3658,
+   "match_km": 1.7,
+   "ref": "14/32",
+   "surface": "",
+   "surface_raw": "UNK"
+  }
+ },
+ "Henderson Executive": {
+  "ourairports": {
+   "airport": "Henderson Executive Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "KHND",
+   "length_m": 1982,
+   "match_km": 0.2,
+   "ref": "17R/35L",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Jean": {
+  "ourairports": {
+   "airport": "Jean Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "K0L7",
+   "length_m": 1402,
+   "match_km": 0.1,
+   "ref": "02L/20R",
+   "surface": "asphalt",
+   "surface_raw": "ASPH-E",
+   "width_m": 23
+  }
+ },
+ "Laughlin": {
+  "ourairports": {
+   "airport": "Laughlin Bullhead International Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "KIFP",
+   "length_m": 2591,
+   "match_km": 0.2,
+   "ref": "16/34",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Lincoln County": {
+  "ourairports": {
+   "airport": "Lincoln County Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "K1L1",
+   "length_m": 1404,
+   "match_km": 0.0,
+   "ref": "17/35",
+   "surface": "asphalt",
+   "surface_raw": "ASPH-F",
+   "width_m": 18
+  }
+ },
+ "McCarran International": {
+  "ourairports": {
+   "airport": "Harry Reid International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "KLAS",
+   "length_m": 4522,
+   "match_km": 1.0,
+   "ref": "08L/26R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Mesquite": {
+  "ourairports": {
+   "airport": "Mesquite Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "K67L",
+   "length_m": 1554,
+   "match_km": 0.0,
+   "ref": "02/20",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 23
+  }
+ },
+ "Mina": {
+  "ourairports": {
+   "airport": "Mina Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "3Q0",
+   "length_m": 1402,
+   "match_km": 0.5,
+   "ref": "13/31",
+   "surface": "dirt",
+   "surface_raw": "DIRT-G",
+   "width_m": 50
+  }
+ },
+ "Nellis": {
+  "ourairports": {
+   "airport": "Nellis Air Force Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "KLSV",
+   "length_m": 3085,
+   "match_km": 0.1,
+   "ref": "03L/21R",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 61
+  }
+ },
+ "North Las Vegas": {
+  "ourairports": {
+   "airport": "North Las Vegas Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "KVGT",
+   "length_m": 1526,
+   "match_km": 0.2,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 23
+  }
+ },
+ "Pahute Mesa": {
+  "ourairports": {
+   "airport": "Pahute Mesa Airstrip",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "KL23",
+   "length_m": 1741,
+   "match_km": 0.0,
+   "ref": "18/36",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Tonopah": {
+  "ourairports": {
+   "airport": "Tonopah Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "KTPH",
+   "length_m": 2182,
+   "match_km": 0.4,
+   "ref": "15/33",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 23
+  }
+ },
+ "Tonopah Test Range": {
+  "ourairports": {
+   "airport": "Tonopah Test Range Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "KTNX",
+   "length_m": 3658,
+   "match_km": 0.0,
+   "ref": "15/33",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 46
+  }
+ }
+}

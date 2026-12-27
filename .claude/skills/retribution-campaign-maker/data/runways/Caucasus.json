@@ -1,0 +1,226 @@
+{
+ "Anapa-Vityazevo": {
+  "ourairports": {
+   "airport": "Anapa Vityazevo Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "URKA",
+   "length_m": 2500,
+   "match_km": 0.3,
+   "ref": "04/22",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 42
+  }
+ },
+ "Batumi": {
+  "ourairports": {
+   "airport": "Alexander Kartveli Batumi International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "UGSB",
+   "length_m": 2500,
+   "match_km": 0.0,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Beslan": {
+  "ourairports": {
+   "airport": "Vladikavkaz Beslan International Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "URMO",
+   "length_m": 3000,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Gelendzhik": {
+  "ourairports": {
+   "airport": "Gelendzhik Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "URKG",
+   "length_m": 3100,
+   "match_km": 0.6,
+   "ref": "01/19",
+   "surface": "concrete",
+   "surface_raw": "CONC",
+   "width_m": 45
+  }
+ },
+ "Gudauta": {
+  "ourairports": {
+   "airport": "Gudauta Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "UG0U",
+   "length_m": 2988,
+   "match_km": 0.2,
+   "ref": "15/33",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 50
+  }
+ },
+ "Krasnodar-Pashkovsky": {
+  "ourairports": {
+   "airport": "Krasnodar Pashkovsky International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "URKK",
+   "length_m": 2998,
+   "match_km": 1.2,
+   "ref": "05R/23L",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 44
+  }
+ },
+ "Krymsk": {
+  "ourairports": {
+   "airport": "Krymsk Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "RU-0089",
+   "length_m": 3000,
+   "match_km": 0.6,
+   "ref": "04/22",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 60
+  }
+ },
+ "Kutaisi": {
+  "ourairports": {
+   "airport": "David the Builder Kutaisi International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "UGKO",
+   "length_m": 2500,
+   "match_km": 0.3,
+   "ref": "07/25",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 44
+  }
+ },
+ "Maykop-Khanskaya": {
+  "ourairports": {
+   "airport": "Khanskaya Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "RU-10062",
+   "length_m": 2500,
+   "match_km": 0.2,
+   "ref": "05/23",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 48
+  }
+ },
+ "Mineralnye Vody": {
+  "ourairports": {
+   "airport": "Mineralnye Vody Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "URMM",
+   "length_m": 3900,
+   "match_km": 0.3,
+   "ref": "11/29",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 60
+  }
+ },
+ "Nalchik": {
+  "ourairports": {
+   "airport": "Nalchik Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "URMN",
+   "length_m": 2200,
+   "match_km": 0.1,
+   "ref": "06/24",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 42
+  }
+ },
+ "Sochi-Adler": {
+  "ourairports": {
+   "airport": "Sochi International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "URSS",
+   "length_m": 2895,
+   "match_km": 1.0,
+   "ref": "06/24",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Soganlug": {
+  "ourairports": {
+   "airport": "Tbilisi Soganlug Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "UG24",
+   "length_m": 1996,
+   "match_km": 0.2,
+   "ref": "14/32",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 78
+  }
+ },
+ "Sukhumi-Babushara": {
+  "ourairports": {
+   "airport": "Vladislav Ardzinba Sukhum International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "UGSS",
+   "length_m": 3661,
+   "match_km": 0.4,
+   "ref": "12/30",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 52
+  }
+ },
+ "Tbilisi-Lochini": {
+  "ourairports": {
+   "airport": "Tbilisi International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "UGTB",
+   "length_m": 3000,
+   "match_km": 0.3,
+   "ref": "13R/31L",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Vaziani": {
+  "ourairports": {
+   "airport": "Vaziani Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "UG27",
+   "length_m": 2501,
+   "match_km": 0.3,
+   "ref": "14/32",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 53
+  }
+ }
+}

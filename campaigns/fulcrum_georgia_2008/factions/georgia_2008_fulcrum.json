@@ -1,0 +1,69 @@
+{
+  "country": "Georgia",
+  "name": "Georgia 2008 (Fulcrum what-if)",
+  "authors": "Magman102 (Fulcrum pack)",
+  "description": "<p>Alternative-history Georgian Armed Forces, 8 August 2008, with a regiment of second-hand MiG-29A 'Fulcrum' (jets Georgia never actually had) beside the Su-25, L-39 and Mi-24 fleet and the Buk-M1, Osa and S-125 air defence. Stand-ins: L-39ZA for the L-39C.</p>",
+  "locales": [
+    "ka_GE"
+  ],
+  "aircrafts": [
+    "MIG-29-FULCRUM",
+    "MiG-29A Fulcrum-A",
+    "Su-25 Frogfoot",
+    "L-39ZA Albatros",
+    "Mi-24V Hind-E",
+    "Mi-24P Hind-F",
+    "Mi-8MTV2 Hip",
+    "UH-1H Iroquois"
+  ],
+  "awacs": [],
+  "tankers": [],
+  "frontline_units": [
+    "T-72B with Kontakt-1 ERA",
+    "T-55A",
+    "BMP-1",
+    "BMP-2",
+    "BTR-80",
+    "APC BTR-70",
+    "MT-LB",
+    "Cobra",
+    "SA-13 Gopher (9K35 Strela-10M3)"
+  ],
+  "artillery_units": [
+    "SpGH DANA",
+    "2S1 Gvozdika",
+    "2S3 Akatsiya",
+    "BM-21 Grad"
+  ],
+  "logistics_units": [
+    "LUV UAZ-469 Jeep",
+    "Truck Ural-375",
+    "Truck KAMAZ 43101"
+  ],
+  "infantry_units": [
+    "Infantry M4 Georgia",
+    "Infantry RPG",
+    "MANPADS SA-18 Igla-S \"Grouse\""
+  ],
+  "preset_groups": [
+    "SA-11",
+    "SA-3/S-125"
+  ],
+  "air_defense_units": [
+    "EWR 1L13",
+    "SAM SA-8 Osa \"Gecko\" TEL",
+    "SA-13 Gopher (9K35 Strela-10M3)",
+    "AAA ZU-23 Closed Emplacement",
+    "ZU-23 on Ural-375"
+  ],
+  "naval_units": [
+    "FAC La Combattante IIa"
+  ],
+  "missiles": [],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "MQ-9 Reaper",
+  "doctrine": "modern"
+}

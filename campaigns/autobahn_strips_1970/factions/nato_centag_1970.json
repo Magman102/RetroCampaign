@@ -1,0 +1,53 @@
+{
+  "country": "USA",
+  "name": "NATO CENTAG 1970",
+  "authors": "Magman102",
+  "description": "<p>NATO's Central Army Group in West Germany, summer 1970: USAFE F-4E and F-100D wings, Luftwaffe F-104G Starfighters, US Army and Bundeswehr armour, the Hawk belt and Chaparral.</p><p>Stand-ins: F-4E-45MC for the F-4E of 1970, M60A3 for the M60A1, Leopard 1A3 for the Leopard 1 (1965), M109A6 for the M109, M163 Vulcan for the 1970 Vulcan trials guns, KC-135 Stratotanker as in service, the Hawk model (Improved Hawk) for the 1970 basic Hawk.</p>",
+  "locales": [
+    "en_US"
+  ],
+  "doctrine": "coldwar",
+  "aircrafts": [
+    "F-4E-45MC Phantom II",
+    "F-100D Super Sabre",
+    "F-104G Starfighter",
+    "UH-1H Iroquois",
+    "C-130",
+    "KC-135 Stratotanker"
+  ],
+  "awacs": [],
+  "tankers": [
+    "KC-135 Stratotanker"
+  ],
+  "frontline_units": [
+    "M60A3 \"Patton\"",
+    "Leopard 1A3",
+    "M113",
+    "M163 Vulcan Air Defense System"
+  ],
+  "artillery_units": [
+    "M109A6 Paladin"
+  ],
+  "logistics_units": [
+    "Truck M818 6x6"
+  ],
+  "infantry_units": [
+    "Infantry M4",
+    "Infantry M249"
+  ],
+  "missiles": [],
+  "preset_groups": [
+    "Hawk"
+  ],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "M48 Chaparral",
+    "M163 Vulcan Air Defense System"
+  ],
+  "naval_units": [],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "UH-1H Iroquois"
+}

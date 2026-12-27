@@ -1,0 +1,278 @@
+---
+# Syria - Fulcrum Bekaa (1989)
+# Built by the retribution-campaign-maker skill from fulcrum_bekaa_1989.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/Syrian_Air_Force
+# Source: https://en.wikipedia.org/wiki/Mikoyan_MiG-29
+# Source: https://en.wikipedia.org/wiki/Israeli_Air_Force
+name: Syria - Fulcrum Bekaa (1989)
+theater: Syria
+authors: Magman102 (Fulcrum pack)
+recommended_player_faction:
+  country: Syria
+  name: Syria 1989 (Fulcrum Bekaa)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>The Syrian Arab Air Force and Air Defence Command in summer 1989: the first MiG-29A
+    regiments (delivered from 1987) alongside MiG-23MLD, MiG-21bis, MiG-25PD and Su-22M4, backed by SA-2,
+    SA-3, SA-6 and SA-5 belts and SA-8/SA-9 point defence. T-72 and T-55 tanks; no AEW aircraft (the Syrians
+    relied on ground radar and GCI).</p>'
+  locales:
+  - ar_SA
+  doctrine: coldwar
+  aircrafts:
+  - MIG-29-FULCRUM
+  - MiG-29A Fulcrum-A
+  - MiG-23MLD Flogger-K
+  - MiG-21bis Fishbed-N
+  - MiG-25PD Foxbat-E
+  - Su-22M4 Fitter-K
+  - Mi-24V Hind-E
+  - Mi-8MTV2 Hip
+  awacs: []
+  tankers: []
+  frontline_units:
+  - T-72B with Kontakt-1 ERA
+  - T-55A
+  - BMP-1
+  - BMP-2
+  - MT-LB
+  - BTR-80
+  - ZSU-23-4 Shilka
+  - ZSU-57-2 'Sparka'
+  - SA-13 Gopher (9K35 Strela-10M3)
+  artillery_units:
+  - BM-21 Grad
+  - 2S1 Gvozdika
+  logistics_units:
+  - LUV UAZ-469 Jeep
+  - Truck Ural-375
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Paratrooper AKS
+  - Paratrooper RPG-16
+  - MANPADS SA-18 Igla "Grouse"
+  missiles:
+  - SSM SS-1C Scud-B
+  preset_groups:
+  - SA-2/S-75
+  - SA-3/S-125
+  - SA-6
+  - SA-5/S-200
+  air_defense_units:
+  - EWR 1L13
+  - SAM SA-8 Osa "Gecko" TEL
+  - SA-9 Strela
+  - SA-13 Gopher (9K35 Strela-10M3)
+  - ZSU-23-4 Shilka
+  - AAA ZU-23 Closed Emplacement
+  - ZU-23 on Ural-375
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: Mi-8MTV2 Hip
+recommended_enemy_faction:
+  country: Israel
+  name: Israel 1989 (Fulcrum Bekaa)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>The Israeli Air Force and Army, summer 1989: F-15C ''Baz'' and F-16A/C ''Netz'', F-4E
+    ''Kurnass'', E-2C Hawkeye and KC-135 (707 stand-in), Hawk and Chaparral air defence, M60A3 and M113
+    on the northern border. No AIM-120 (restricted by date): AIM-7M and AIM-9L/M. Stand-ins: F-16CM Block
+    50 for the F-16C Block 30, AH-1W for the AH-1S.</p>'
+  locales:
+  - he_IL
+  doctrine: modern
+  aircrafts:
+  - F-15C Eagle
+  - F-16A
+  - F-16CM Fighting Falcon (Block 50)
+  - F-4E Phantom II
+  - AH-1W SuperCobra
+  - UH-1H Iroquois
+  - C-130
+  awacs:
+  - E-2C Hawkeye
+  tankers:
+  - KC-135 Stratotanker
+  frontline_units:
+  - M113
+  - M60A3 "Patton"
+  - M163 Vulcan Air Defense System
+  artillery_units:
+  - M109A6 Paladin
+  - M270 Multiple Launch Rocket System
+  logistics_units:
+  - Truck M818 6x6
+  infantry_units:
+  - Infantry M249
+  - Infantry M4
+  missiles: []
+  preset_groups:
+  - Hawk
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - M163 Vulcan Air Defense System
+  - M48 Chaparral
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: MQ-9 Reaper
+description: '<p><b>Fulcrum Bekaa - a lightweight MiG-29A campaign.</b> Alternative history, <b>14 June
+  1989, 11:15.</b> Syria''s brand-new MiG-29A regiment (delivered from 1987) is told to contest the Bekaa
+  Valley, where the Israeli Air Force has owned the sky since 1982. You fly the <b>MiG-29A</b> from <b>Al-Dumayr</b>
+  or the forward strip at <b>Rayak</b>: first-generation look-down radar, R-27R and R-73 against F-15C
+  ''Baz'' and F-16 ''Netz''.</p><p><b>Blue (Syria):</b> MiG-29A and MiG-25PD at Al-Dumayr, MiG-23 and
+  Su-22 at Sayqal, SA-5, SA-6 and SA-3 belts. <b>Red (Israel):</b> F-15C, F-16 and E-2C at Ramat David,
+  F-4E at Rosh Pina, AH-1 at Kiryat Shmona, Hawk and Chaparral. No AIM-120 and no Python-5: both sides
+  fight with AIM-7M/R-27R and AIM-9/R-73. Front: Joub Jannine - Khiam, over the Litani and the Lebanon
+  border. Liberties: the 1989 setting and a Fulcrum duel are hypothetical.</p>'
+miz: fulcrum_bekaa_1989.miz
+performance: 0
+version: '10.9'
+recommended_start_date: 1989-06-14 11:15:00
+recommended_player_money: 2400
+recommended_enemy_money: 1800
+recommended_player_income_multiplier: 1.25
+recommended_enemy_income_multiplier: 0.9
+advanced_iads: false
+settings:
+  restrict_weapons_by_date: true
+retrocampaign_personality:
+  blue: umbrella
+  red: air_offensive
+ground_forces:
+  SYR SAM Al-Dumayr: SA-6
+  SYR SAM-L Al-Dumayr: SA-5/S-200
+  SYR SAM Rayak: SA-6
+  IAF SAM Ramat David: Hawk
+  IAF SAM Rosh Pina: Hawk
+squadrons:
+  9:  # Al-Dumayr
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: MiG-29A Squadron 1st Squadron
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: MiG-29A Squadron 2nd Squadron
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: MiG-29A Squadron 3rd Squadron
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 8
+    name: MiG-29A Squadron Strike Flight
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-25PD Foxbat-E
+    size: 6
+    name: MiG-25PD Interceptors
+  35:  # Sayqal
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-23MLD Flogger-K
+    size: 10
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-22M4 Fitter-K
+    size: 10
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 6
+  32:  # Rayak
+  - primary: TARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 8
+    name: Rayak Forward Detachment
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+  30:  # Ramat David
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 12
+    name: Baz F-15C Squadron
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 8
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 12
+    name: Netz F-16 Squadron
+  - primary: AEW&C
+    aircraft:
+    - E-2C Hawkeye
+    size: 2
+  34:  # Rosh Pina
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 10
+    name: Kurnass F-4E Squadron
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-16A
+    size: 6
+  20:  # Kiryat Shmona
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-1W SuperCobra
+    size: 8
+  24:  # Megiddo
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - F-16A
+    size: 10
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker
+    size: 2
+  Joub Jannine:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 6
+  Khiam:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 4

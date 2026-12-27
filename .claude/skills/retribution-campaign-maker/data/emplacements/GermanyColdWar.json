@@ -1,0 +1,663 @@
+{
+ "theater": "GermanyCW",
+ "source": "%USERPROFILE%\\Saved Games\\DCS\\Logs\\dcs.log",
+ "sites": [
+  {
+   "lat": 49.938329,
+   "lon": 6.554817,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_1",
+   "count": 1,
+   "types": {
+    "BROCKEN_RADAR_1": 1
+   },
+   "launchers": [],
+   "other": [
+    [
+     49.938329,
+     6.554817,
+     "BROCKEN_RADAR_1"
+    ]
+   ],
+   "parts": [
+    [
+     49.938329,
+     6.554817,
+     "BROCKEN_RADAR_1"
+    ]
+   ]
+  },
+  {
+   "lat": 49.954871,
+   "lon": 6.573044,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_1",
+   "count": 1,
+   "types": {
+    "BROCKEN_RADAR_1": 1
+   },
+   "launchers": [],
+   "other": [
+    [
+     49.954871,
+     6.573044,
+     "BROCKEN_RADAR_1"
+    ]
+   ],
+   "parts": [
+    [
+     49.954871,
+     6.573044,
+     "BROCKEN_RADAR_1"
+    ]
+   ]
+  },
+  {
+   "lat": 50.573485,
+   "lon": 10.084291,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_1": 1,
+    "BROCKEN_RADAR_2": 2
+   },
+   "launchers": [],
+   "other": [
+    [
+     50.573567,
+     10.084423,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     50.573491,
+     10.084247,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     50.573396,
+     10.084203,
+     "BROCKEN_RADAR_2"
+    ]
+   ],
+   "parts": [
+    [
+     50.573567,
+     10.084423,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     50.573491,
+     10.084247,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     50.573396,
+     10.084203,
+     "BROCKEN_RADAR_2"
+    ]
+   ]
+  },
+  {
+   "lat": 51.108657,
+   "lon": 10.191107,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_2": 2,
+    "BROCKEN_RADAR_1": 1
+   },
+   "launchers": [],
+   "other": [
+    [
+     51.108554,
+     10.19114,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.108643,
+     10.191067,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.108775,
+     10.191113,
+     "BROCKEN_RADAR_1"
+    ]
+   ],
+   "parts": [
+    [
+     51.108554,
+     10.19114,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.108643,
+     10.191067,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.108775,
+     10.191113,
+     "BROCKEN_RADAR_1"
+    ]
+   ]
+  },
+  {
+   "lat": 51.625069,
+   "lon": 10.72185,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_1": 1,
+    "BROCKEN_RADAR_2": 2
+   },
+   "launchers": [],
+   "other": [
+    [
+     51.625185,
+     10.721882,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     51.625058,
+     10.721807,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.624964,
+     10.721861,
+     "BROCKEN_RADAR_2"
+    ]
+   ],
+   "parts": [
+    [
+     51.625185,
+     10.721882,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     51.625058,
+     10.721807,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.624964,
+     10.721861,
+     "BROCKEN_RADAR_2"
+    ]
+   ]
+  },
+  {
+   "lat": 51.79947,
+   "lon": 10.614063,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 6,
+   "types": {
+    "BROCKEN_RADAR_2": 4,
+    "BROCKEN_RADAR_1": 2
+   },
+   "launchers": [],
+   "other": [
+    [
+     51.80049,
+     10.613751,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.79978,
+     10.614014,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.799742,
+     10.613879,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.799752,
+     10.613744,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.798594,
+     10.61435,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     51.798463,
+     10.614638,
+     "BROCKEN_RADAR_1"
+    ]
+   ],
+   "parts": [
+    [
+     51.80049,
+     10.613751,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.79978,
+     10.614014,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.799742,
+     10.613879,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.799752,
+     10.613744,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     51.798594,
+     10.61435,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     51.798463,
+     10.614638,
+     "BROCKEN_RADAR_1"
+    ]
+   ]
+  },
+  {
+   "lat": 52.007618,
+   "lon": 10.721322,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_1": 1,
+    "BROCKEN_RADAR_2": 2
+   },
+   "launchers": [],
+   "other": [
+    [
+     52.007731,
+     10.721379,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     52.007513,
+     10.72131,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     52.007611,
+     10.721277,
+     "BROCKEN_RADAR_2"
+    ]
+   ],
+   "parts": [
+    [
+     52.007731,
+     10.721379,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     52.007513,
+     10.72131,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     52.007611,
+     10.721277,
+     "BROCKEN_RADAR_2"
+    ]
+   ]
+  },
+  {
+   "lat": 52.326441,
+   "lon": 11.453197,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_2": 2,
+    "BROCKEN_RADAR_1": 1
+   },
+   "launchers": [],
+   "other": [
+    [
+     52.326336,
+     11.453205,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     52.326557,
+     11.453233,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     52.326431,
+     11.453153,
+     "BROCKEN_RADAR_2"
+    ]
+   ],
+   "parts": [
+    [
+     52.326336,
+     11.453205,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     52.326557,
+     11.453233,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     52.326431,
+     11.453153,
+     "BROCKEN_RADAR_2"
+    ]
+   ]
+  },
+  {
+   "lat": 52.482661,
+   "lon": 13.39971,
+   "centre_pad": false,
+   "type": "TEMPELHOF_AIROPORT_RADAR",
+   "count": 1,
+   "types": {
+    "TEMPELHOF_AIROPORT_RADAR": 1
+   },
+   "launchers": [],
+   "other": [
+    [
+     52.482661,
+     13.39971,
+     "TEMPELHOF_AIROPORT_RADAR"
+    ]
+   ],
+   "parts": [
+    [
+     52.482661,
+     13.39971,
+     "TEMPELHOF_AIROPORT_RADAR"
+    ]
+   ]
+  },
+  {
+   "lat": 52.495022,
+   "lon": 14.086164,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_2": 2,
+    "BROCKEN_RADAR_1": 1
+   },
+   "launchers": [],
+   "other": [
+    [
+     52.494917,
+     14.086175,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     52.495011,
+     14.086121,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     52.495139,
+     14.086197,
+     "BROCKEN_RADAR_1"
+    ]
+   ],
+   "parts": [
+    [
+     52.494917,
+     14.086175,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     52.495011,
+     14.086121,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     52.495139,
+     14.086197,
+     "BROCKEN_RADAR_1"
+    ]
+   ]
+  },
+  {
+   "lat": 52.792687,
+   "lon": 10.808652,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_1": 1,
+    "BROCKEN_RADAR_2": 2
+   },
+   "launchers": [],
+   "other": [
+    [
+     52.792805,
+     10.808654,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     52.792672,
+     10.808611,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     52.792584,
+     10.80869,
+     "BROCKEN_RADAR_2"
+    ]
+   ],
+   "parts": [
+    [
+     52.792805,
+     10.808654,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     52.792672,
+     10.808611,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     52.792584,
+     10.80869,
+     "BROCKEN_RADAR_2"
+    ]
+   ]
+  },
+  {
+   "lat": 53.28183,
+   "lon": 11.079918,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_2": 2,
+    "BROCKEN_RADAR_1": 1
+   },
+   "launchers": [],
+   "other": [
+    [
+     53.281835,
+     11.079871,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.281737,
+     11.079835,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.281919,
+     11.080048,
+     "BROCKEN_RADAR_1"
+    ]
+   ],
+   "parts": [
+    [
+     53.281835,
+     11.079871,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.281737,
+     11.079835,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.281919,
+     11.080048,
+     "BROCKEN_RADAR_1"
+    ]
+   ]
+  },
+  {
+   "lat": 53.957571,
+   "lon": 15.294872,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_2": 2,
+    "BROCKEN_RADAR_1": 1
+   },
+   "launchers": [],
+   "other": [
+    [
+     53.957466,
+     15.294853,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.957565,
+     15.294824,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.957683,
+     15.294938,
+     "BROCKEN_RADAR_1"
+    ]
+   ],
+   "parts": [
+    [
+     53.957466,
+     15.294853,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.957565,
+     15.294824,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.957683,
+     15.294938,
+     "BROCKEN_RADAR_1"
+    ]
+   ]
+  },
+  {
+   "lat": 53.964913,
+   "lon": 14.659094,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_2": 2,
+    "BROCKEN_RADAR_1": 1
+   },
+   "launchers": [],
+   "other": [
+    [
+     53.964813,
+     14.659035,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.964913,
+     14.659045,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.965012,
+     14.659201,
+     "BROCKEN_RADAR_1"
+    ]
+   ],
+   "parts": [
+    [
+     53.964813,
+     14.659035,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.964913,
+     14.659045,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     53.965012,
+     14.659201,
+     "BROCKEN_RADAR_1"
+    ]
+   ]
+  },
+  {
+   "lat": 54.116347,
+   "lon": 15.514972,
+   "centre_pad": false,
+   "type": "BROCKEN_RADAR_2",
+   "count": 3,
+   "types": {
+    "BROCKEN_RADAR_1": 1,
+    "BROCKEN_RADAR_2": 2
+   },
+   "launchers": [],
+   "other": [
+    [
+     54.116461,
+     15.514917,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     54.116255,
+     15.51506,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     54.116326,
+     15.514939,
+     "BROCKEN_RADAR_2"
+    ]
+   ],
+   "parts": [
+    [
+     54.116461,
+     15.514917,
+     "BROCKEN_RADAR_1"
+    ],
+    [
+     54.116255,
+     15.51506,
+     "BROCKEN_RADAR_2"
+    ],
+    [
+     54.116326,
+     15.514939,
+     "BROCKEN_RADAR_2"
+    ]
+   ]
+  }
+ ]
+}

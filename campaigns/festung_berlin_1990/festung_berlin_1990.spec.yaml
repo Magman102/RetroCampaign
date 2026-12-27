@@ -1,0 +1,308 @@
+# Festung Berlin - October 1990 (alternative history, sibling of herbststurm_1990).
+# Player = BLUE = Warsaw Pact, DEFENDING Berlin. Every Berlin airfield is Pact-held; NATO's
+# counter-offensive has retaken the Altmark and now pushes on Berlin along the A2 / B188 axes.
+campaign:
+  id: festung_berlin_1990
+  name: "Germany CW - Festung Berlin (October 1990)"
+  theater: GermanyCW
+  authors: Magman102
+  start: 1990-10-12 06:00:00
+  performance: 1
+  budget: {blue: 2000, red: 2400}
+  income: {blue: 1.0, red: 1.1}
+  advanced_iads: false
+  personality: {blue: deep_battle, red: airland}
+  settings:
+    restrict_weapons_by_date: true
+    max_frontline_width: 40
+  sources:
+    - https://www.scramble.nl/orbats/east-germany/airforce
+    - https://en.wikipedia.org/wiki/Western_Group_of_Forces
+    - https://en.wikipedia.org/wiki/3rd_Shock_Army
+    - https://en.wikipedia.org/wiki/Air_Forces_of_the_National_People%27s_Army
+    - https://en.wikipedia.org/wiki/Berlin_Brigade
+  description: >-
+    <p><b>Play as the Warsaw Pact. An alternative history.</b> On 3 October 1990 the
+    Pact struck west. Berlin fell in the first days: Soviet and NVA troops took West
+    Berlin's airfields at Tegel, Tempelhof and Gatow, and the Berlin Brigade is gone.
+    Now it is <b>12 October</b>. NATO has stabilised the Fulda and Hamburg axes,
+    thrown the 3rd Shock Army back across the Elbe and retaken the Altmark. Its
+    corps now press towards the capital from Gardelegen, Mahlwinkel and Schoenebeck.</p>
+    <p><b>Your job: hold Berlin.</b> The city is the Pact's prize and its air hub:
+    JG-3 MiG-29s at Brand, PVO interceptors at Werneuchen, Su-24s at Wittstock and
+    the transports of Sperenberg all depend on the ring around it. Keep NATO's
+    Tornados, F-4G Weasels and A-10s off your SAM belts, stop the armoured wedge
+    on the A2, and keep the Berlin airfields open.</p>
+    <p>Fronts: Gardelegen-Stendal, Mahlwinkel-Genthin, Schoenebeck-Zerbst. NATO
+    commander: AirLand Battle. Pact commander: Deep Battle. No AIM-120 (weapons
+    restricted by date).</p>
+    <p>Stand-ins: F-4E for the F-4G, AV-8B for the Harrier GR5, M1A2 for the M1A1,
+    F-16CM Block 50 for the Block 25/30, C-130 for the C-160. Hannover hosts the
+    NATO AWACS and tankers, and the B-52H/B-1B bombers fly from Wunstorf (E-3A normally flew from Geilenkirchen, off the map).</p>
+
+factions:
+  blue: factions/warsaw_pact_1990_gsfg_nva.json
+  red: factions/nato_central_front_1990.json
+
+airfields:
+  # ================= WARSAW PACT (blue = player)
+  - airport: Brand
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: "JG-3 Wladimir Komarow"}
+      - {primary: Escort, secondary: air-to-air, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: "JG-3 2. Staffel"}
+  - airport: Werneuchen
+    side: blue
+    squadrons:
+      - {primary: AEW&C, aircraft: [A-50], size: 2}
+      - {primary: Refueling, aircraft: [IL-78M], size: 2}
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-25PD Foxbat-E], size: 8, name: "PVO Bomber Interceptors"}
+  - airport: Finow
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-29S Fulcrum-C], size: 16, name: "787th Fighter Aviation Regiment"}
+  - airport: Wittstock
+    side: blue
+    squadrons:
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 12}
+      - {primary: OCA/Runway, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 8}
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [Su-27 Flanker-B], size: 12, name: "PVO Flanker Reinforcement Regiment"}
+      # Long-range aviation normally flew from the USSR (off the map): rear field instead
+      - {primary: Strike, secondary: [Anti-ship], aircraft: [Tu-22M3 Backfire-C], size: 8, name: "Long-Range Aviation Tu-22M3 Regiment"}
+  - airport: Sperenberg
+    side: blue
+    squadrons:
+      - {primary: Transport, aircraft: [IL-76MD], size: 4, name: "Sperenberg Transport Regiment"}
+      - {primary: Transport, aircraft: [An-26B], size: 4}
+  - airport: Schonefeld
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-23ML Flogger-G, MiG-23MLD Flogger-K], size: 12, name: "JG-8 Hermann Matern"}
+      - {primary: BARCAP, secondary: any, aircraft: [MiG-21bis Fishbed-N], size: 12}
+  - airport: Tegel
+    side: blue
+    ctld: true
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 12, name: "Berlin Assault Aviation Group"}
+  - airport: Tempelhof
+    side: blue
+    ctld: true
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 8}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 6}
+  - airport: Gatow
+    side: blue
+    ctld: true
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Mi-24P Hind-F], size: 6}
+  - airport: Briest
+    side: blue
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [MiG-27K Flogger-J2], size: 12}
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [Su-22M4 Fitter-K, Su-17M4 Fitter-K], size: 8, name: "JBG-77 (relocated)"}
+  - airport: Stendal
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 12}
+      - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 6}
+  - airport: Zerbst
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-23MLD Flogger-K], size: 12}
+
+  # ================= NATO (red = enemy)
+  - airport: Gardelegen
+    side: red
+    ctld: true
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [AH-64A Apache], size: 8, name: "V Corps Aviation Brigade"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 6}
+  - airport: Mahlwinkel
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [AV-8B Harrier II Night Attack], size: 8, name: "RAF Harrier Force (GR5 stand-in)"}
+  - airport: Braunschweig
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 12, name: "50th TFW"}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Tornado IDS], size: 12, name: "JBG-31 Boelcke"}
+  - airport: Fassberg
+    side: red
+    squadrons:
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 12, name: "52nd TFW Wild Weasels (F-4G stand-in)"}
+      - {primary: Escort, secondary: air-to-air, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 12}
+  - airport: Celle
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [A-10A Thunderbolt II], size: 16, name: "81st TFW"}
+      - {primary: Transport, aircraft: [CH-47D], size: 4}
+  - airport: Wunstorf
+    side: red
+    squadrons:
+      - {primary: DEAD, secondary: air-to-ground, aircraft: [Tornado IDS], size: 12, name: "JBG-38 Friesland"}
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-4F Phantom II], size: 12, name: "JG-71 Richthofen"}
+      # SAC bombers normally flew from the UK/US (off the map): Wunstorf is the big rear field
+      - {primary: Strike, secondary: air-to-ground, aircraft: [B-52H Stratofortress], size: 8, name: "2nd Bomb Wing (B-52G stand-in)"}
+      - {primary: OCA/Runway, secondary: air-to-ground, aircraft: [B-1B Lancer], size: 6, name: "28th Bomb Wing"}
+  - airport: Hannover
+    side: red
+    squadrons:
+      - {primary: AEW&C, aircraft: [E-3A], size: 2, name: "NATO AEW Force"}
+      - {primary: Refueling, aircraft: [KC-135 Stratotanker], size: 2}
+      - {primary: Transport, aircraft: [C-130], size: 4}
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-15C Eagle], size: 12, name: "36th TFW (forward)"}
+  - airport: Gutersloh
+    side: red
+    squadrons:
+      - {primary: Escort, secondary: air-to-air, aircraft: [F-15C Eagle], size: 12, name: "1st TFW (forward)"}
+
+fobs:
+  # Pact
+  - {name: FOB Spandau, side: blue, at: [52.545, 13.185], pads: 4, pad_bearing: 270, ctld: true,
+     squadrons: [{primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 6}]}
+  - {name: FOB Karlshorst, side: blue, at: [52.485, 13.560], pads: 4, pad_bearing: 90, ctld: true}
+  - {name: FOB Potsdam, side: blue, at: [52.375, 13.070], pads: 4, pad_bearing: 200, ctld: true,
+     squadrons: [{primary: CAS, secondary: any, aircraft: [Mi-24P Hind-F], size: 6}]}
+  - {name: FOB Genthin, side: blue, at: [52.405, 12.170], pads: 4, pad_bearing: 90, ctld: true}
+  # NATO
+  - {name: FOB Helmstedt, side: red, at: [52.228, 11.010], pads: 4, pad_bearing: 270, ctld: true,
+     squadrons: [{primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 4}]}
+  - {name: FOB Schoenebeck, side: red, at: [52.010, 11.730], pads: 4, pad_bearing: 270, ctld: true}
+
+objectives:
+  # ===================================================== NATO (red)
+  - {type: lorad_west, name: "SAM-LR-Patriot-Braunschweig", side: red, at: [52.230, 10.450], system: Patriot}
+  - {type: lorad_west, name: "SAM-LR-Patriot-Hannover", side: red, at: [52.400, 10.000], system: Patriot}
+  - {type: merad_west, name: "SAM-MR-Hawk-Wolfsburg", side: red, at: [52.420, 10.720], system: Hawk}
+  - {type: merad_west, name: "SAM-MR-Hawk-Oebisfelde", side: red, at: [52.440, 11.120], system: Hawk}
+  - {type: merad_west, name: "SAM-MR-Hawk-Gardelegen-West", side: red, at: [52.530, 11.150], system: Hawk}
+  - {type: merad_west, name: "SAM-MR-Hawk-Helmstedt", side: red, at: [52.200, 11.100], system: Hawk}
+  - {type: merad_west, name: "SAM-MR-Hawk-Mahlwinkel-West", side: red, at: [52.400, 11.600], system: Hawk}
+  - {type: merad_west, name: "SAM-MR-Hawk-Fassberg", side: red, at: [52.900, 10.350], system: Hawk}
+  - {type: shorad_west, name: "SAM-SR-Roland-Gardelegen", side: red, at: {near: Gardelegen, bearing: 270, km: 2.5}, system: Roland}
+  - {type: shorad_west, name: "SAM-SR-Roland-Mahlwinkel", side: red, at: {near: Mahlwinkel, bearing: 270, km: 2.5}, system: Roland}
+  - {type: shorad_west, name: "SAM-SR-Rapier-Braunschweig", side: red, at: {near: Braunschweig, bearing: 270, km: 2.5}, system: Rapier}
+  - {type: shorad_west, name: "SAM-SR-Roland-Fassberg", side: red, at: {near: Fassberg, bearing: 270, km: 2.5}, system: Roland}
+  - {type: shorad_west, name: "SAM-SR-Roland-Celle", side: red, at: {near: Celle, bearing: 270, km: 2.5}, system: Roland}
+  - {type: shorad_west, name: "SAM-SR-Roland-Wunstorf", side: red, at: {near: Wunstorf, bearing: 270, km: 2.5}, system: Roland}
+  - {type: shorad_west, name: "SAM-SR-Roland-Hannover", side: red, at: {near: Hannover, bearing: 270, km: 2.5}, system: Roland}
+  - {type: aaa, name: "AAA-Gepard-Helmstedt", side: red, at: {near: FOB Helmstedt, bearing: 270, km: 2}}
+  - {type: aaa, name: "AAA-Gepard-Schoenebeck", side: red, at: {near: FOB Schoenebeck, bearing: 270, km: 2}}
+  - {type: aaa, name: "AAA-Vulcan-Gardelegen", side: red, at: {near: Gardelegen, bearing: 200, km: 1.5}}
+  - {type: ewr, name: "EWR-NATO-Wolfsburg", side: red, at: [52.350, 10.900]}
+  - {type: ewr, name: "EWR-NATO-Ohre", side: red, at: [52.600, 10.900]}
+  - {type: ewr, name: "EWR-NATO-Luechow", side: red, at: [52.950, 11.050]}
+  - {type: armor, name: "ARM-V-Corps-3AD-Gardelegen", side: red, at: {near: Gardelegen, bearing: 80, km: 5}}
+  - {type: armor, name: "ARM-1AD-Mahlwinkel", side: red, at: {near: Mahlwinkel, bearing: 270, km: 6}}
+  - {type: armor, name: "ARM-8ID-Helmstedt", side: red, at: {near: FOB Helmstedt, bearing: 70, km: 5}}
+  - {type: armor, name: "ARM-1UK-Armoured-Div-Schoenebeck", side: red, at: {near: FOB Schoenebeck, bearing: 270, km: 5}}
+  - {type: armor, name: "ARM-PzBrig-Fassberg", side: red, at: {near: Fassberg, bearing: 90, km: 6}}
+  - {type: factory, name: "Volkswagen Wolfsburg (NATO Repair Depot)", side: red, at: [52.430, 10.790]}
+  - {type: factory, name: "Salzgitter Steelworks", side: red, at: [52.170, 10.370]}
+  - {type: ammo, name: "AMMO-Gardelegen", side: red, at: {near: Gardelegen, bearing: 300, km: 3}}
+  - {type: ammo, name: "AMMO-Helmstedt", side: red, at: {near: FOB Helmstedt, bearing: 260, km: 3}}
+  - {type: ammo, name: "AMMO-Schoenebeck", side: red, at: {near: FOB Schoenebeck, bearing: 260, km: 3}}
+  - {type: ammo, name: "AMMO-Braunschweig", side: red, at: {near: Braunschweig, bearing: 300, km: 3}}
+  - {type: ammo, name: "AMMO-Celle", side: red, at: {near: Celle, bearing: 300, km: 3}}
+  - {type: motorpool, name: "MP-Gardelegen", side: red, at: {near: Gardelegen, bearing: 250, km: 5}}
+  - {type: motorpool, name: "MP-Mahlwinkel", side: red, at: {near: Mahlwinkel, bearing: 300, km: 5}}
+  - {type: motorpool, name: "MP-Braunschweig", side: red, at: {near: Braunschweig, bearing: 0, km: 5}}
+  - {type: strike, name: "Helmstedt Autobahn Staging", side: red, at: [52.232, 11.050]}
+  - {type: strike, name: "Wolfsburg Rail Yard", side: red, at: [52.425, 10.810]}
+  - {type: strike, name: "Fassberg POL Depot", side: red, at: {near: Fassberg, bearing: 30, km: 2.5}}
+  - {type: strike, name: "Braunschweig POL Depot", side: red, at: {near: Braunschweig, bearing: 30, km: 2.5}}
+
+  # ===================================================== WARSAW PACT (blue)
+  - {type: lorad, name: "SAM-LR-S-300-Karow", side: blue, at: [52.640, 13.480], system: SA-10/S-300PS}
+  - {type: lorad, name: "SAM-LR-S-200-Doeberitz", side: blue, at: [52.520, 13.030], system: SA-5/S-200}
+  - {type: merad, name: "SAM-MR-Buk-Teltow", side: blue, at: [52.390, 13.250], system: SA-11}
+  - {type: merad, name: "SAM-MR-Buk-Hennigsdorf", side: blue, at: [52.650, 13.180], system: SA-11}
+  - {type: merad, name: "SAM-MR-S-125-Kladow", side: blue, at: [52.440, 13.110], system: SA-3/S-125}
+  - {type: merad, name: "SAM-MR-Kub-Mahlow", side: blue, at: [52.340, 13.420], system: SA-6}
+  - {type: merad, name: "SAM-MR-S-75-Brandenburg", side: blue, at: [52.380, 12.600], system: SA-2/S-75}
+  - {type: merad, name: "SAM-MR-Buk-Genthin-Ost", side: blue, at: [52.390, 12.350], system: SA-11}
+  - {type: merad, name: "SAM-MR-Buk-Stendal-Ost", side: blue, at: [52.640, 12.000], system: SA-11}
+  - {type: merad, name: "SAM-MR-Kub-Tangermuende", side: blue, at: [52.560, 11.980], system: SA-6}
+  - {type: merad, name: "SAM-MR-Kub-Zerbst-Ost", side: blue, at: [52.000, 12.300], system: SA-6}
+  - {type: merad, name: "SAM-MR-S-125-Rathenow", side: blue, at: [52.600, 12.340], system: SA-3/S-125}
+  - {type: shorad, name: "SAM-SR-Osa-Tegel", side: blue, at: {near: Tegel, bearing: 330, km: 2}}
+  - {type: shorad, name: "SAM-SR-Osa-Tempelhof", side: blue, at: {near: Tempelhof, bearing: 270, km: 1.5}}
+  - {type: shorad, name: "SAM-SR-Osa-Gatow", side: blue, at: {near: Gatow, bearing: 270, km: 1.5}}
+  - {type: shorad, name: "SAM-SR-Osa-Schonefeld", side: blue, at: {near: Schonefeld, bearing: 90, km: 2}}
+  - {type: shorad, name: "SAM-SR-Strela-Briest", side: blue, at: {near: Briest, bearing: 90, km: 2.5}}
+  - {type: shorad, name: "SAM-SR-Strela-Stendal", side: blue, at: {near: Stendal, bearing: 90, km: 2.5}}
+  - {type: shorad, name: "SAM-SR-Strela-Zerbst", side: blue, at: {near: Zerbst, bearing: 90, km: 2.5}}
+  - {type: shorad, name: "SAM-SR-Osa-Brand", side: blue, at: {near: Brand, bearing: 90, km: 2.5}}
+  - {type: shorad, name: "SAM-SR-Osa-Werneuchen", side: blue, at: {near: Werneuchen, bearing: 90, km: 2.5}}
+  - {type: shorad, name: "SAM-SR-Osa-Sperenberg", side: blue, at: {near: Sperenberg, bearing: 90, km: 2.5}}
+  - {type: shorad, name: "SAM-SR-Strela-Wittstock", side: blue, at: {near: Wittstock, bearing: 90, km: 2.5}}
+  - {type: shorad, name: "SAM-SR-Strela-Finow", side: blue, at: {near: Finow, bearing: 90, km: 2.5}}
+  - {type: aaa, name: "AAA-Shilka-Spandau", side: blue, at: {near: FOB Spandau, bearing: 270, km: 2}}
+  - {type: aaa, name: "AAA-Shilka-Karlshorst", side: blue, at: {near: FOB Karlshorst, bearing: 90, km: 2}}
+  - {type: aaa, name: "AAA-Shilka-Potsdam", side: blue, at: {near: FOB Potsdam, bearing: 270, km: 2}}
+  - {type: aaa, name: "AAA-Shilka-Genthin", side: blue, at: {near: FOB Genthin, bearing: 90, km: 2}}
+  - {type: aaa, name: "AAA-Shilka-Tegel", side: blue, at: {near: Tegel, bearing: 200, km: 1.5}}
+  - {type: ewr, name: "EWR-Pact-Teufelsberg", side: blue, at: [52.497, 13.241]}
+  - {type: ewr, name: "EWR-Pact-Mueggelberge", side: blue, at: [52.418, 13.625]}
+  - {type: ewr, name: "EWR-Pact-Rathenow", side: blue, at: [52.640, 12.300]}
+  - {type: ewr, name: "EWR-Pact-Flaeming", side: blue, at: [52.050, 12.700]}
+  - {type: command, name: "Karlshorst GSFG Berlin HQ", side: blue, at: [52.482, 13.540]}
+  - {type: strike, name: "GSFG HQ Wuensdorf", side: blue, at: [52.175, 13.465]}
+  - {type: factory, name: "Henningsdorf Steelworks", side: blue, at: [52.640, 13.210]}
+  - {type: factory, name: "Ludwigsfelde Truck Plant", side: blue, at: [52.300, 13.260]}
+  - {type: missile, name: "GSFG Scud Brigade Luckenwalde", side: blue, at: [52.090, 13.180]}
+  - {type: strike, name: "Spandau Rail Yard", side: blue, at: [52.535, 13.195]}
+  - {type: strike, name: "Havel Bridge Brandenburg", side: blue, at: [52.412, 12.560]}
+  - {type: strike, name: "Berlin Ostbahnhof Rail Hub", side: blue, at: [52.510, 13.435]}
+  - {type: strike, name: "Schwarze Pumpe POL Depot", side: blue, at: {near: Werneuchen, bearing: 30, km: 2.5}}
+  - {type: ammo, name: "AMMO-Spandau", side: blue, at: {near: FOB Spandau, bearing: 280, km: 3}}
+  - {type: ammo, name: "AMMO-Karlshorst", side: blue, at: {near: FOB Karlshorst, bearing: 90, km: 3}}
+  - {type: ammo, name: "AMMO-Potsdam", side: blue, at: {near: FOB Potsdam, bearing: 250, km: 3}}
+  - {type: ammo, name: "AMMO-Genthin", side: blue, at: {near: FOB Genthin, bearing: 90, km: 3}}
+  - {type: ammo, name: "AMMO-Stendal", side: blue, at: {near: Stendal, bearing: 120, km: 3}}
+  - {type: ammo, name: "AMMO-Brand", side: blue, at: {near: Brand, bearing: 200, km: 3}}
+  - {type: motorpool, name: "MP-Genthin-Staging", side: blue, at: {near: FOB Genthin, bearing: 80, km: 5}}
+  - {type: motorpool, name: "MP-Stendal-Staging", side: blue, at: {near: Stendal, bearing: 90, km: 5}}
+  - {type: motorpool, name: "MP-Sperenberg-Staging", side: blue, at: {near: Sperenberg, bearing: 90, km: 5}}
+  - {type: armor, name: "ARM-3rd-Shock-Army-Genthin", side: blue, at: {near: FOB Genthin, bearing: 100, km: 6}}
+  - {type: armor, name: "ARM-3rd-Shock-Army-Stendal", side: blue, at: {near: Stendal, bearing: 130, km: 6}}
+  - {type: armor, name: "ARM-8th-Guards-Army-Zerbst", side: blue, at: {near: Zerbst, bearing: 80, km: 6}}
+  - {type: armor, name: "ARM-6th-Guards-MRB-Karlshorst", side: blue, at: {near: FOB Karlshorst, bearing: 110, km: 5}}
+  - {type: armor, name: "ARM-NVA-Dzerzhinsky-Regiment-Berlin", side: blue, at: [52.570, 13.500]}
+  - {type: armor, name: "ARM-2nd-Guards-Tank-Army-Potsdam", side: blue, at: {near: FOB Potsdam, bearing: 220, km: 6}}
+  - {type: armor, name: "ARM-20th-Guards-Army-Briest", side: blue, at: {near: Briest, bearing: 120, km: 6}}
+
+routes:
+  # ---- fronts
+  - [Gardelegen, Stendal]
+  - [Mahlwinkel, FOB Genthin]
+  - [FOB Schoenebeck, Zerbst]
+  # ---- NATO
+  - [Braunschweig, FOB Helmstedt]
+  - [FOB Helmstedt, Mahlwinkel]
+  - [Braunschweig, Gardelegen]
+  - [FOB Schoenebeck, Mahlwinkel]
+  - [Celle, Braunschweig]
+  - [Celle, Fassberg]
+  - [Fassberg, Gardelegen]
+  - [Celle, Hannover]
+  - [Hannover, Wunstorf]
+  - [Wunstorf, Gutersloh]
+  # ---- Pact
+  - [Stendal, FOB Genthin]
+  - [FOB Genthin, Briest]
+  - [Zerbst, FOB Genthin]
+  - [Briest, FOB Potsdam]
+  - [FOB Potsdam, Gatow]
+  - [Gatow, FOB Spandau]
+  - [FOB Spandau, Tegel]
+  - [Tegel, Tempelhof]
+  - [Tempelhof, FOB Karlshorst]
+  - [FOB Karlshorst, Schonefeld]
+  - [FOB Potsdam, Sperenberg]
+  - [Schonefeld, Sperenberg]
+  - [Schonefeld, Brand]
+  - [FOB Karlshorst, Werneuchen]
+  - [Werneuchen, Finow]
+  - [Tegel, Finow]
+  - [Tegel, Wittstock]

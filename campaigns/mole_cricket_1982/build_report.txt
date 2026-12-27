@@ -1,0 +1,352 @@
+CHECKS    placement: DCS map export (100 m land cover, terrain-geodata; no DCS install) + Retribution landmap; routes: F10 map roads from the DCS map export (main roads only)
+AIRFIELD Ramat David (id 30) blue
+AIRFIELD Tel Nof (id 220) blue
+AIRFIELD Hatzor (id 222) blue
+AIRFIELD Hatzerim (id 81) blue
+AIRFIELD Rosh Pina (id 34) blue
+AIRFIELD Kiryat Shmona (id 20) blue
+AIRFIELD Rayak (id 32) red
+AIRFIELD Mezzeh (id 25) red
+AIRFIELD Khalkhalah (id 18) red
+AIRFIELD Al-Dumayr (id 9) red
+AIRFIELD An Nasiriyah (id 4) red
+AIRFIELD Sayqal (id 35) red
+AIRFIELD Marj Ruhayyil (id 23) red
+CLEAR     FOB Marjayoun compound (DCS map export 100 m (terrain-geodata; no DCS install) + landmap)
+FOB Marjayoun blue pads=4
+PADS Marjayoun: centre 33.361573, 35.605382 (250 m at 90 deg, search), clear of towns/woods/water (DCS map export 100 m (terrain-geodata; no DCS install)), 100% open ground, landmap clear
+CLEAR     FOB Hasbaya compound (DCS map export 100 m (terrain-geodata; no DCS install) + landmap)
+FOB Hasbaya blue pads=4
+PADS Hasbaya: centre 33.419047, 35.680259 (261 m at 73 deg, search), clear of towns/woods/water (DCS map export 100 m (terrain-geodata; no DCS install)), 100% open ground, landmap clear
+FOB Jezzine blue pads=4
+PADS Jezzine: centre 33.545074, 35.592688 (250 m at 90 deg, search), clear of towns/woods/water (DCS map export 100 m (terrain-geodata; no DCS install)), 100% open ground, landmap exclusion zone: converter moves them
+FOB Ein Zhalta blue pads=4
+PADS Ein Zhalta: centre 33.737062, 35.706270 (257 m at 29 deg, search), clear of towns/woods/water (DCS map export 100 m (terrain-geodata; no DCS install)), 100% open ground, landmap exclusion zone: converter moves them
+CLEAR     FOB Joub Jannine compound (DCS map export 100 m (terrain-geodata; no DCS install) + landmap)
+FOB Joub Jannine red pads=4
+PADS Joub Jannine: centre 33.625070, 35.797691 (250 m at 90 deg, search), clear of towns/woods/water (DCS map export 100 m (terrain-geodata; no DCS install)), 100% open ground, landmap clear
+FOB Ain Dara red pads=4
+PADS Ain Dara: centre 33.809773, 35.743924 (261 m at 17 deg, search), clear of towns/woods/water (DCS map export 100 m (terrain-geodata; no DCS install)), 100% open ground, landmap clear
+CLEAR     FOB Chtaura compound (DCS map export 100 m (terrain-geodata; no DCS install) + landmap)
+FOB Chtaura red pads=4
+PADS Chtaura: centre 33.818269, 35.862597 (250 m at 90 deg, search), clear of towns/woods/water (DCS map export 100 m (terrain-geodata; no DCS install)), 100% open ground, landmap clear
+FOB Masnaa red pads=4
+PADS Masnaa: centre 33.695066, 35.987694 (250 m at 90 deg, search), clear of towns/woods/water (DCS map export 100 m (terrain-geodata; no DCS install)), 100% open ground, landmap exclusion zone: converter moves them
+MOVED     SYR Bekaa Air Defence HQ: 600 m to [33.82744, 35.85071] (Retribution landmap town/forest/water)
+COMMAND   'SYR Bekaa Air Defence HQ' -> Chtaura (red, 1.3 km)
+COMMS     'SYR Comms Jebel Kneisseh' -> Chtaura (red, 5.9 km)
+POWER     'SYR Power Qabb Elias' -> Chtaura (red, 3.3 km)
+MERAD     'SYR SA-6 Kefraya' -> Joub Jannine (red, 5.0 km) system=SA-6
+MERAD     'SYR SA-6 Kamed el Lawz' -> Joub Jannine (red, 4.7 km) system=SA-6
+MERAD     'SYR SA-6 Ghazze' -> Joub Jannine (red, 9.6 km) system=SA-6
+MERAD     'SYR SA-6 Qabb Elias' -> Chtaura (red, 5.5 km) system=SA-6
+MERAD     'SYR SA-6 Bar Elias' -> Chtaura (red, 7.4 km) system=SA-6
+MERAD     'SYR SA-3 Mansoura' -> Masnaa (red, 10.4 km) system=SA-3/S-125
+EWR       'SYR EWR Jebel Kneisseh' -> Ain Dara (red, 5.7 km)
+MOVED     SYR SAM Brigade CP Rayak: 400 m to [33.87255, 36.01195] (DCS map export: town in the footprint)
+COMMAND   'SYR SAM Brigade CP Rayak' -> Rayak (red, 3.3 km)
+COMMS     'SYR Comms Masnaa' -> Masnaa (red, 2.9 km)
+POWER     'SYR Power Rayak' -> Rayak (red, 4.9 km)
+MERAD     'SYR SA-6 Saadnayel' -> Chtaura (red, 3.3 km) system=SA-6
+MERAD     'SYR SA-6 Ablah' -> Rayak (red, 4.0 km) system=SA-6
+MERAD     'SYR SA-6 Rayak South' -> Rayak (red, 4.0 km) system=SA-6
+MERAD     'SYR SA-6 Anjar' -> Masnaa (red, 4.3 km) system=SA-6
+MERAD     'SYR SA-6 Hawsh Moussa' -> Masnaa (red, 6.1 km) system=SA-6
+MERAD     'SYR SA-2 Rayak' -> Rayak (red, 8.5 km) system=SA-2/S-75
+MERAD     'SYR SA-2 Kfar Zabad' -> Rayak (red, 8.6 km) system=SA-2/S-75
+MERAD     'SYR SA-3 Zahle' -> Rayak (red, 7.0 km) system=SA-3/S-125
+EWR       'SYR EWR Anti-Lebanon' -> Masnaa (red, 8.0 km)
+EWR       'SYR EWR Baalbek' -> Rayak (red, 19.7 km)
+SHORAD    'SYR SA-9 Joub Jannine' -> Joub Jannine (red, 2.5 km) system=SA-9 SHORAD
+SHORAD    'SYR SA-9 Chtaura' -> Chtaura (red, 2.5 km) system=SA-9 SHORAD
+SHORAD    'SYR SA-9 Ain Dara' -> Ain Dara (red, 2.5 km) system=SA-9 SHORAD
+AAA       'SYR ZSU-23-4 Sultan Yacoub' -> Joub Jannine (red, 6.0 km) system=ZSU-23-4 AAA
+AAA       'SYR ZSU-23-4 Masnaa' -> Masnaa (red, 2.0 km) system=ZSU-23-4 AAA
+AAA       'SYR AAA Rayak' -> Rayak (red, 1.8 km)
+MOVED     SYR AAA Kefraya: 50 m to [33.67045, 35.81498] (DCS map export: water in the footprint)
+AAA       'SYR AAA Kefraya' -> Joub Jannine (red, 5.4 km)
+COMMAND   'SYR Air Defence Command Damascus' -> Mezzeh (red, 6.0 km)
+POWER     'SYR Power Damascus' -> Mezzeh (red, 7.0 km)
+MOVED     SYR SA-2 Damascus West: 650 m to [33.50631, 36.10008] (DCS map export: town in the footprint)
+MERAD     'SYR SA-2 Damascus West' -> Mezzeh (red, 12.0 km) system=SA-2/S-75
+MOVED     SYR SA-3 Damascus South: 350 m to [33.36234, 36.20737] (DCS map export: town in the footprint)
+MERAD     'SYR SA-3 Damascus South' -> Mezzeh (red, 12.9 km) system=SA-3/S-125
+MERAD     'SYR SA-2 Dumayr' -> Al-Dumayr (red, 12.0 km) system=SA-2/S-75
+MERAD     'SYR SA-3 Damascus North' -> Mezzeh (red, 14.0 km) system=SA-3/S-125
+MERAD     'SYR SA-6 Khalkhalah' -> Khalkhalah (red, 12.0 km) system=SA-6
+MOVED     SYR EWR Damascus: 200 m to [33.42952, 36.13430] (DCS map export: town in the footprint)
+EWR       'SYR EWR Damascus' -> Mezzeh (red, 9.9 km)
+EWR       'SYR EWR Khalkhalah' -> Khalkhalah (red, 15.0 km)
+ARMOR     'SYR 1st Armoured Div Sultan Yacoub' -> Joub Jannine (red, 3.9 km)
+ARMOR     'SYR 1st Armoured Div Kamed el Lawz' -> Joub Jannine (red, 2.2 km)
+ARMOR     'SYR 47th Armoured Bde Baalbek' -> Rayak (red, 28.7 km)
+ARMOR     'SYR 58th Mech Bde Ain Dara' -> Ain Dara (red, 3.0 km)
+MOTORPOOL 'SYR 47th Armoured Bde Park' -> Rayak (red, 24.6 km)
+AMMO      'SYR Ammo Depot Chtaura' -> Chtaura (red, 3.5 km)
+AMMO      'SYR Ammo Depot Masnaa' -> Masnaa (red, 3.5 km)
+MOVED     SYR Fuel Depot Rayak: 400 m to [33.86019, 36.01893] (DCS map export: town in the footprint)
+STRIKE    'SYR Fuel Depot Rayak' -> Rayak (red, 3.1 km)
+FACTORY   'SYR Military Workshops Damascus' -> Mezzeh (red, 6.0 km)
+MOVED     SYR Motor Pool Mezzeh: 1000 m to [33.44011, 36.23445] (DCS map export: town in the footprint)
+MOTORPOOL 'SYR Motor Pool Mezzeh' -> Mezzeh (red, 4.3 km)
+MOVED     IDF Northern Command HQ: 150 m to [33.01796, 35.58504] (DCS map export: water in the footprint)
+COMMAND   'IDF Northern Command HQ' -> Rosh Pina (blue, 4.1 km)
+COMMS     'IAF Comms Mount Meron' -> Rosh Pina (blue, 15.5 km)
+EWR       'IAF EWR Mount Meron' -> Rosh Pina (blue, 14.2 km)
+EWR       'IDF EWR Mount Hermon' -> Hasbaya (blue, 15.2 km)
+MERAD_WEST 'IAF I-Hawk Rosh Pina' -> Rosh Pina (blue, 6.0 km) system=Hawk
+MERAD_WEST 'IAF I-Hawk Kiryat Shmona' -> Kiryat Shmona (blue, 7.0 km) system=Hawk
+MERAD_WEST 'IAF I-Hawk Ramat David' -> Ramat David (blue, 8.0 km) system=Hawk
+ARMOR     'IDF 252nd Division Hasbaya' -> Hasbaya (blue, 3.0 km)
+ARMOR     'IDF 90th Division Kawkaba' -> Hasbaya (blue, 5.0 km)
+ARMOR     'IDF 162nd Division Ein Zhalta' -> Ein Zhalta (blue, 3.0 km)
+ARMOR     'IDF Bekaa Forces Jezzine' -> Jezzine (blue, 3.0 km)
+MOVED     IDF Ammo Depot Marjayoun: 150 m to [33.33289, 35.59096] (DCS map export: water in the footprint)
+AMMO      'IDF Ammo Depot Marjayoun' -> Marjayoun (blue, 3.4 km)
+AMMO      'IDF Ammo Depot Kiryat Shmona' -> Kiryat Shmona (blue, 4.0 km)
+FACTORY   'IDF Northern Workshops' -> Rosh Pina (blue, 6.0 km)
+MOTORPOOL 'IDF Motor Pool Rosh Pina' -> Rosh Pina (blue, 5.0 km)
+ARMOR     'IDF Armour Hasbaya-Joub Jannine' -> Hasbaya (blue, 2.2 km)
+ARMOR     'IDF Armour Marjayoun-Jezzine' -> Marjayoun (blue, 3.1 km)
+ARMOR     'IDF Armour Jezzine-Marjayoun' -> Jezzine (blue, 8.1 km)
+ARMOR     'IDF Armour Rosh Pina-Kiryat Shmona' -> Rosh Pina (blue, 4.0 km)
+ARMOR     'IDF Armour Kiryat Shmona-Rosh Pina' -> Kiryat Shmona (blue, 3.9 km)
+ARMOR     'IDF Armour Kiryat Shmona-Marjayoun' -> Kiryat Shmona (blue, 4.6 km)
+ARMOR     'IDF Armour Marjayoun-Kiryat Shmona' -> Marjayoun (blue, 4.7 km)
+ARMOR     'IDF Armour Hasbaya-Marjayoun' -> Hasbaya (blue, 2.8 km)
+ARMOR     'IDF Armour Marjayoun-Hasbaya' -> Marjayoun (blue, 3.0 km)
+ARMOR     'IDF Armour Hasbaya-Joub Jannine 2' -> Hasbaya (blue, 8.0 km)
+ARMOR     'IDF Armour Hasbaya-Joub Jannine 3' -> Hasbaya (blue, 3.0 km)
+ARMOR     'IDF Armour Hasbaya-Joub Jannine 4' -> Hasbaya (blue, 9.5 km)
+ARMOR     'IDF Armour Hasbaya-Joub Jannine 5' -> Hasbaya (blue, 3.7 km)
+ARMOR     'IDF Armour Marjayoun-Jezzine 2' -> Marjayoun (blue, 4.2 km)
+ARMOR     'SYR Armour Joub Jannine-Hasbaya' -> Joub Jannine (red, 3.7 km)
+ARMOR     'SYR Armour Mezzeh-Masnaa' -> Mezzeh (red, 5.0 km)
+ARMOR     'SYR Armour Joub Jannine-Chtaura' -> Joub Jannine (red, 4.7 km)
+ARMOR     'SYR Armour Chtaura-Joub Jannine' -> Chtaura (red, 4.1 km)
+ARMOR     'SYR Armour Masnaa-Chtaura' -> Masnaa (red, 6.1 km)
+ARMOR     'SYR Armour Chtaura-Masnaa' -> Chtaura (red, 4.9 km)
+ARMOR     'SYR Armour Ain Dara-Chtaura' -> Ain Dara (red, 0.0 km)
+ARMOR     'SYR Armour Chtaura-Rayak' -> Chtaura (red, 4.8 km)
+ARMOR     'SYR Armour Rayak-Chtaura' -> Rayak (red, 3.4 km)
+ARMOR     'SYR Armour Joub Jannine-Hasbaya 2' -> Joub Jannine (red, 7.2 km)
+ARMOR     'SYR Armour Joub Jannine-Hasbaya 3' -> Joub Jannine (red, 4.4 km)
+ARMOR     'SYR Armour Joub Jannine-Hasbaya 4' -> Joub Jannine (red, 7.9 km)
+ARMOR     'SYR Armour Joub Jannine-Hasbaya 5' -> Joub Jannine (red, 5.2 km)
+ARMOR     'SYR Armour Mezzeh-Masnaa 2' -> Mezzeh (red, 5.7 km)
+MERAD_WEST 'IDF Hawk Hasbaya-Joub Jannine' -> Hasbaya (blue, 5.1 km) system=Hawk
+SHORAD_WEST 'IDF SHORAD Hasbaya-Joub Jannine' -> Hasbaya (blue, 8.5 km)
+SHORAD_WEST 'IDF SHORAD Ein Zhalta-Ain Dara' -> Ein Zhalta (blue, 7.3 km)
+SHORAD_WEST 'IDF SHORAD Ein Zhalta-Ain Dara 2' -> Ein Zhalta (blue, 7.3 km)
+SHORAD    'SYR SA-9 SHORAD Joub Jannine-Hasbaya' -> Joub Jannine (red, 10.0 km) system=SA-9 SHORAD
+SHORAD    'SYR SA-9 SHORAD Joub Jannine-Hasbaya 2' -> Joub Jannine (red, 9.0 km) system=SA-9 SHORAD
+AAA       'SYR AAA Joub Jannine-Hasbaya' -> Joub Jannine (red, 5.6 km)
+SHORAD    'SYR SA-9 SHORAD Ain Dara-Ein Zhalta' -> Ain Dara (red, 7.8 km) system=SA-9 SHORAD
+AAA       'SYR AAA Ain Dara-Ein Zhalta' -> Ain Dara (red, 4.7 km)
+MERAD_WEST 'IDF Hawk Ramat David' -> Ramat David (blue, 18.1 km) system=Hawk
+EWR       'IDF EWR Ramat David' -> Ramat David (blue, 40.2 km)
+ARMOR     'IDF Armour Garrison Ramat David' -> Ramat David (blue, 7.0 km)
+AMMO      'IDF Ammo Depot Garrison Ramat David' -> Ramat David (blue, 7.4 km)
+MERAD_WEST 'IDF Hawk Tel Nof' -> Hatzor (blue, 4.5 km) system=Hawk
+EWR       'IDF EWR Tel Nof' -> Tel Nof (blue, 40.1 km)
+AMMO      'IDF Ammo Depot Garrison Tel Nof' -> Tel Nof (blue, 5.4 km)
+MERAD_WEST 'IDF Hawk Hatzor' -> Hatzor (blue, 18.1 km) system=Hawk
+EWR       'IDF EWR Hatzor' -> Hatzerim (blue, 21.0 km)
+AMMO      'IDF Ammo Depot Garrison Hatzor' -> Tel Nof (blue, 5.8 km)
+MERAD_WEST 'IDF Hawk Hatzerim' -> Hatzerim (blue, 18.1 km) system=Hawk
+EWR       'IDF EWR Hatzerim' -> Hatzerim (blue, 40.2 km)
+MERAD_WEST 'IDF Hawk Rosh Pina' -> Rosh Pina (blue, 18.1 km) system=Hawk
+EWR       'IDF EWR Rosh Pina' -> Rosh Pina (blue, 30.1 km)
+MOVED     IDF Ammo Depot Garrison Rosh Pina: 50 m to [32.91218, 35.52635] (DCS map export: town in the footprint)
+AMMO      'IDF Ammo Depot Garrison Rosh Pina' -> Rosh Pina (blue, 8.9 km)
+EWR       'IDF EWR Kiryat Shmona' -> Marjayoun (blue, 19.8 km)
+ARMOR     'IDF Armour Garrison Kiryat Shmona' -> Kiryat Shmona (blue, 5.9 km)
+AMMO      'IDF Ammo Depot Garrison Kiryat Shmona' -> Kiryat Shmona (blue, 5.5 km)
+EWR       'SYR EWR Rayak' -> Al-Dumayr (red, 38.7 km)
+MERAD     'SYR SA-2 Mezzeh' -> Mezzeh (red, 18.0 km) system=SA-2/S-75
+EWR       'SYR EWR Mezzeh' -> Marj Ruhayyil (red, 20.3 km)
+AMMO      'SYR Ammo Depot Garrison Khalkhalah' -> Khalkhalah (red, 4.8 km)
+EWR       'SYR EWR Al-Dumayr' -> An Nasiriyah (red, 15.7 km)
+ARMOR     'SYR Armour Garrison Al-Dumayr' -> Al-Dumayr (red, 6.6 km)
+AMMO      'SYR Ammo Depot Garrison Al-Dumayr' -> Al-Dumayr (red, 6.7 km)
+EWR       'SYR EWR An Nasiriyah' -> An Nasiriyah (red, 40.1 km)
+ARMOR     'SYR Armour Garrison An Nasiriyah' -> An Nasiriyah (red, 6.1 km)
+AMMO      'SYR Ammo Depot Garrison An Nasiriyah' -> An Nasiriyah (red, 6.3 km)
+ARMOR     'SYR Armour Garrison Sayqal' -> Sayqal (red, 16.2 km)
+AMMO      'SYR Ammo Depot Garrison Sayqal' -> Sayqal (red, 15.6 km)
+EWR       'SYR EWR Marj Ruhayyil' -> Khalkhalah (red, 17.9 km)
+ARMOR     'SYR Armour Garrison Marj Ruhayyil' -> Marj Ruhayyil (red, 5.7 km)
+AMMO      'SYR Ammo Depot Garrison Marj Ruhayyil' -> Marj Ruhayyil (red, 5.1 km)
+ARMOR     'IDF Armour Garrison E of Hatzerim' -> Hatzerim (blue, 37.2 km)
+SCENERY   'IDF Garrison HQ E of Hatzerim': no buildings - no commandcenter building within 455 m (scenery.py find ... to look)
+SCENERY   'IDF Garrison HQ E of Hatzerim': no buildings yet, placeholder 'command' instead
+MOVED     IDF Garrison HQ E of Hatzerim: 150 m to [31.17945, 35.04098] (DCS map export: town in the footprint)
+COMMAND   'IDF Garrison HQ E of Hatzerim' -> Hatzerim (blue, 37.2 km)
+ARMOR     'IDF Armour Garrison NE of Rosh Pina' -> Rosh Pina (blue, 17.2 km)
+SCENERY   'IDF Garrison HQ NE of Rosh Pina': no buildings - no commandcenter building within 340 m (scenery.py find ... to look)
+SCENERY   'IDF Garrison HQ NE of Rosh Pina': no buildings yet, placeholder 'command' instead
+MOVED     IDF Garrison HQ NE of Rosh Pina: 200 m to [33.05448, 35.73331] (DCS map export: town in the footprint)
+COMMAND   'IDF Garrison HQ NE of Rosh Pina' -> Rosh Pina (blue, 17.2 km)
+ARMOR     'IDF Armour Garrison E of Tel Nof' -> Tel Nof (blue, 39.7 km)
+SCENERY   'IDF Garrison HQ E of Tel Nof': no buildings - no commandcenter building within 200 m (scenery.py find ... to look)
+SCENERY   'IDF Garrison HQ E of Tel Nof': no buildings yet, placeholder 'command' instead
+MOVED     IDF Garrison HQ E of Tel Nof: 250 m to [31.79331, 35.24798] (DCS map export: town in the footprint)
+COMMAND   'IDF Garrison HQ E of Tel Nof' -> Tel Nof (blue, 39.7 km)
+ARMOR     'SYR Armour Garrison W of Al-Dumayr' -> Al-Dumayr (red, 31.4 km)
+SCENERY   'SYR Garrison HQ W of Al-Dumayr': no buildings - no commandcenter building within 344 m (scenery.py find ... to look)
+SCENERY   'SYR Garrison HQ W of Al-Dumayr': no buildings yet, placeholder 'command' instead
+MOVED     SYR Garrison HQ W of Al-Dumayr: 200 m to [33.71377, 36.43872] (DCS map export: town in the footprint)
+COMMAND   'SYR Garrison HQ W of Al-Dumayr' -> Al-Dumayr (red, 31.0 km)
+MOVED     SYR Armour Garrison W of Marj Ruhayyil: 50 m to [33.32090, 36.29579] (DCS map export: town in the footprint)
+ARMOR     'SYR Armour Garrison W of Marj Ruhayyil' -> Marj Ruhayyil (red, 15.3 km)
+SCENERY   'SYR Garrison HQ W of Marj Ruhayyil': no buildings - no commandcenter building within 343 m (scenery.py find ... to look)
+SCENERY   'SYR Garrison HQ W of Marj Ruhayyil': no buildings yet, placeholder 'command' instead
+MOVED     SYR Garrison HQ W of Marj Ruhayyil: 150 m to [33.32474, 36.29635] (DCS map export: town in the footprint)
+COMMAND   'SYR Garrison HQ W of Marj Ruhayyil' -> Marj Ruhayyil (red, 15.3 km)
+ARMOR     'SYR Armour Garrison SW of Khalkhalah' -> Khalkhalah (red, 34.2 km)
+SCENERY   'SYR Garrison HQ SW of Khalkhalah': no buildings - no commandcenter building within 273 m (scenery.py find ... to look)
+SCENERY   'SYR Garrison HQ SW of Khalkhalah': no buildings yet, placeholder 'command' instead
+COMMAND   'SYR Garrison HQ SW of Khalkhalah' -> Khalkhalah (red, 34.2 km)
+AIRFIELD TARGETS 3 at 3 of 13 airfields (auto; scenery.py airfield lists what each could have)
+SCENERY   'IDF Power Ramat David' (power, 1 buildings: POWER_PLANT_01) -> Ramat David (blue, 17.5 km)
+SCENERY   'IDF Fuel Ramat David' (fuel, 4 buildings: AIRBASE_TBILISI_TANK_02) -> Ramat David (blue, 0.5 km)
+SCENERY   'IDF HQ Ramat David' (commandcenter, 1 buildings: KDP) -> Ramat David (blue, 0.5 km)
+SCENERY   'IDF Power Tel Nof' (power, 1 buildings: BENGAL_POWER_HUB) -> Tel Nof (blue, 0.9 km)
+SCENERY   'IDF Fuel Tel Nof' (fuel, 4 buildings: AIRBASE_TBILISI_TANK_01) -> Tel Nof (blue, 1.6 km)
+SCENERY   'IDF HQ Tel Nof' (commandcenter, 1 buildings: CG_BUILDING07) -> Tel Nof (blue, 1.2 km)
+SCENERY   'IDF Power Hatzor' (power, 8 buildings: BENGAL_POWER_HUB) -> Hatzor (blue, 0.7 km)
+SCENERY   'IDF Fuel Hatzor' (fuel, 2 buildings: AIRBASE_TBILISI_TANK_01) -> Hatzor (blue, 0.8 km)
+SCENERY   'IDF HQ Hatzor' (commandcenter, 1 buildings: KDP) -> Hatzor (blue, 0.3 km)
+SCENERY   'IDF Power Hatzerim' (power, 4 buildings: BENGAL_POWER_HUB) -> Hatzerim (blue, 2.5 km)
+SCENERY   'IDF Fuel Hatzerim' (fuel, 3 buildings: AIRBASE_TBILISI_TANK_02) -> Hatzerim (blue, 1.2 km)
+SCENERY   'IDF HQ Hatzerim' (commandcenter, 1 buildings: KDP) -> Hatzerim (blue, 0.3 km)
+SCENERY   'IDF Power Rosh Pina' (power, 1 buildings: BENGAL_POWER_HUB) -> Rosh Pina (blue, 3.2 km)
+SCENERY   'IDF Fuel Rosh Pina' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01, AIRBASE_TBILISI_TANK_02, FUEL_STORAGE_TANKS, LIQ_TANK) -> Rosh Pina (blue, 1.2 km)
+SCENERY   'IDF HQ Rosh Pina' (commandcenter, 1 buildings: KDP) -> Rosh Pina (blue, 0.5 km)
+SCENERY   'IDF Power Kiryat Shmona' (power, 2 buildings: BENGAL_POWER_HUB) -> Kiryat Shmona (blue, 1.0 km)
+SCENERY   'IDF Fuel Kiryat Shmona' (fuel, 2 buildings: AIRBASE_TBILISI_TANK_01) -> Kiryat Shmona (blue, 0.6 km)
+SCENERY   'IDF HQ Kiryat Shmona' (commandcenter, 1 buildings: KDP_SMALL) -> Kiryat Shmona (blue, 0.4 km)
+SCENERY   'SYR Fuel Rayak' (fuel, 3 buildings: AIRBASE_TBILISI_TANK_01) -> Rayak (red, 1.1 km)
+SCENERY   'SYR HQ Rayak' (commandcenter, 1 buildings: KDP) -> Rayak (red, 1.3 km)
+SCENERY   'SYR Power Mezzeh' (power, 1 buildings: POWER_PLANT_01) -> Mezzeh (red, 5.4 km)
+SCENERY   'SYR Fuel Mezzeh' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01, AIRBASE_TBILISI_TANK_02) -> Mezzeh (red, 0.7 km)
+SCENERY   'SYR HQ Mezzeh' (commandcenter, 1 buildings: KDP) -> Mezzeh (red, 0.6 km)
+SCENERY   'SYR Power Khalkhalah' (power, 1 buildings: BENGAL_POWER_HUB) -> Khalkhalah (red, 1.4 km)
+SCENERY   'SYR Fuel Khalkhalah' (fuel, 3 buildings: AIRBASE_TBILISI_TANK_01) -> Khalkhalah (red, 1.0 km)
+SCENERY   'SYR HQ Khalkhalah' (commandcenter, 1 buildings: CG_BUILDING07) -> Khalkhalah (red, 11.4 km)
+SCENERY   'SYR Power Al-Dumayr' (power, 1 buildings: BENGAL_POWER_HUB) -> Al-Dumayr (red, 0.6 km)
+SCENERY   'SYR Fuel Al-Dumayr' (fuel, 4 buildings: AIRBASE_TBILISI_TANK_01) -> Al-Dumayr (red, 1.5 km)
+SCENERY   'SYR HQ Al-Dumayr' (commandcenter, 1 buildings: CG_BUILDING07) -> Al-Dumayr (red, 0.7 km)
+SCENERY   'SYR Power An Nasiriyah' (power, 1 buildings: BENGAL_POWER_HUB) -> An Nasiriyah (red, 6.8 km)
+SCENERY   'SYR Fuel An Nasiriyah' (fuel, 2 buildings: AIRBASE_TBILISI_TANK_01) -> An Nasiriyah (red, 2.4 km)
+SCENERY   'SYR HQ An Nasiriyah' (commandcenter, 1 buildings: CG_BUILDING07) -> An Nasiriyah (red, 8.0 km)
+SCENERY   'SYR Power Sayqal' (power, 1 buildings: POWER_PLANT_01) -> Sayqal (red, 16.5 km)
+SCENERY   'SYR Fuel Sayqal' (fuel, 2 buildings: AIRBASE_TBILISI_TANK_02, US_AFB_LIQ_TANK_02) -> Sayqal (red, 2.0 km)
+SCENERY   'SYR HQ Sayqal' (commandcenter, 1 buildings: KDP_SMALL) -> Sayqal (red, 0.6 km)
+SCENERY   'SYR Power Marj Ruhayyil' (power, 1 buildings: BENGAL_POWER_HUB) -> Marj Ruhayyil (red, 2.3 km)
+SCENERY   'SYR Fuel Marj Ruhayyil' (fuel, 4 buildings: AIRBASE_TBILISI_TANK_01) -> Marj Ruhayyil (red, 1.4 km)
+SCENERY   'SYR HQ Marj Ruhayyil' (commandcenter, 1 buildings: KDP) -> Marj Ruhayyil (red, 0.4 km)
+SCENERY   'IDF Power N of Tel Nof' (power, 8 buildings: BENGAL_POWER_HUB) -> Tel Nof (blue, 20.1 km)
+SCENERY   'IDF Fuel Depot N of Tel Nof' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01, AIRBASE_TBILISI_TANK_02, US_AFB_LIQ_TANK_02) -> Tel Nof (blue, 28.8 km)
+SCENERY   'IDF HQ/Barracks SE of Hatzerim' (commandcenter, 2 buildings: CG_BUILDING07) -> Hatzerim (blue, 17.4 km)
+SCENERY   'IDF Comms SW of Ramat David' (comms, 3 buildings: AIRBASE_ANTENNA_01, NDB_HIGH_TOWER) -> Ramat David (blue, 26.5 km)
+SCENERY   'IDF Ammo Bunkers NE of Ramat David' (ammo, 8 buildings: BUNKERHILL) -> Ramat David (blue, 15.4 km)
+SCENERY   'IDF Depot SW of Hatzor' (ware, 8 buildings: HUNGAR_023, HUNGAR_041, HUNGAR_042) -> Hatzor (blue, 21.3 km)
+SCENERY   'IDF Industry SE of Ramat David' (factory, 8 buildings: BENGAL_INDUSTRIAL_OBJECT_06, BENGAL_INDUSTRIAL_OBJECT_07, BENGAL_INDUSTRIAL_OBJECT_08, INDUSTRIAL_HANGAR_02) -> Ramat David (blue, 19.9 km)
+SCENERY   'IDF Power NW of Tel Nof' (power, 2 buildings: BENGAL_POWER_HUB) -> Tel Nof (blue, 15.3 km)
+SCENERY   'IDF Fuel Depot SW of Ramat David' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01, FUEL_STORAGE_TANKS, LIQ_TANK) -> Ramat David (blue, 39.8 km)
+SCENERY   'IDF HQ/Barracks NW of Ramat David' (commandcenter, 2 buildings: CG_BUILDING07) -> Ramat David (blue, 19.2 km)
+SCENERY   'IDF Ammo Bunkers E of Ramat David' (ammo, 5 buildings: BUNKERHILL) -> Ramat David (blue, 22.5 km)
+SCENERY   'IDF Depot W of Rosh Pina' (ware, 8 buildings: HUNGAR_023, HUNGAR_041, HUNGAR_042) -> Rosh Pina (blue, 24.6 km)
+SCENERY   'IDF Industry SE of Hatzor' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, CONCORD_FACIL_02, INDUSTRIAL_HANGAR_02, NEVAD_VEGAS_INDUSTRIAL_03) -> Hatzor (blue, 16.1 km)
+SCENERY   'IDF Power SE of Rosh Pina' (power, 1 buildings: BENGAL_POWER_HUB) -> Rosh Pina (blue, 17.7 km)
+SCENERY   'IDF Fuel Depot E of Tel Nof' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01, AIRBASE_TBILISI_TANK_02, US_AFB_LIQ_TANK_02) -> Tel Nof (blue, 33.5 km)
+SCENERY   'IDF Ammo Bunkers SE of Rosh Pina' (ammo, 5 buildings: BUNKERHILL) -> Rosh Pina (blue, 43.4 km)
+SCENERY   'SYR Power W of Al-Dumayr' (power, 8 buildings: POWER_TRANS_STATION) -> Al-Dumayr (red, 18.7 km)
+SCENERY   'SYR Fuel Depot W of Sayqal' (fuel, 8 buildings: OILGAS_REFINERY_01, OILGAS_REFINERY_02, OILGAS_REFINERY_03, US_AFB_LIQ_TANK_02) -> Sayqal (red, 19.6 km)
+SCENERY   'SYR HQ/Barracks NE of Mezzeh' (commandcenter, 2 buildings: CG_BUILDING07) -> Mezzeh (red, 15.9 km)
+SCENERY   'SYR Comms E of Mezzeh' (comms, 1 buildings: AIRBASE_ANTENNA_01) -> Mezzeh (red, 22.1 km)
+SCENERY   'SYR Ammo Bunkers S of Khalkhalah' (ammo, 6 buildings: BUNKERHILL) -> Khalkhalah (red, 52.7 km)
+SCENERY   'SYR Depot N of An Nasiriyah' (ware, 8 buildings: HUNGAR_023, HUNGAR_036, HUNGAR_041, HUNGAR_042) -> An Nasiriyah (red, 49.2 km)
+SCENERY   'SYR Industry NW of Al-Dumayr' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_05, BENGAL_INDUSTRIAL_OBJECT_08, INDUSTRIAL_HANGAR_02, NEVAD_VEGAS_INDUSTRIAL_03) -> Al-Dumayr (red, 22.0 km)
+SCENERY   'SYR Power SW of Mezzeh' (power, 3 buildings: BENGAL_POWER_HUB) -> Mezzeh (red, 25.2 km)
+SCENERY   'SYR Fuel Depot S of Al-Dumayr' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_02, FUEL_STORAGE_TANKS, LIQ_TANK, US_AFB_LIQ_TANK_02) -> Al-Dumayr (red, 22.2 km)
+SCENERY   'SYR Comms SW of Marj Ruhayyil' (comms, 2 buildings: NDB_HIGH_TOWER) -> Marj Ruhayyil (red, 24.5 km)
+SCENERY   'SYR Ammo Bunkers SW of Khalkhalah' (ammo, 6 buildings: BUNKERHILL) -> Khalkhalah (red, 59.4 km)
+SCENERY   'SYR Depot W of Mezzeh' (ware, 8 buildings: WAREHOUSE) -> Mezzeh (red, 15.3 km)
+SCENERY   'SYR Industry SW of An Nasiriyah' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_05, BENGAL_INDUSTRIAL_OBJECT_07, BENGAL_INDUSTRIAL_OBJECT_08, CONCORD_FACIL_02, INDUSTRIAL_HANGAR_02) -> An Nasiriyah (red, 21.3 km)
+SCENERY   'SYR Power NE of Marj Ruhayyil' (power, 3 buildings: BENGAL_POWER_HUB) -> Marj Ruhayyil (red, 15.4 km)
+SCENERY   'SYR Fuel Depot SE of Mezzeh' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_02, FUEL_STORAGE_TANKS, LIQ_TANK) -> Mezzeh (red, 15.3 km)
+SCENERY   'SYR Comms E of Sayqal' (comms, 2 buildings: VOR_DME) -> Sayqal (red, 31.4 km)
+SCENERY   'SYR Ammo Bunkers SW of Khalkhalah 2' (ammo, 6 buildings: BUNKERHILL) -> Khalkhalah (red, 20.6 km)
+SCENERY   'SYR Depot N of Al-Dumayr' (ware, 8 buildings: WAREHOUSE) -> Al-Dumayr (red, 16.1 km)
+SCENERY   'SYR Industry W of Khalkhalah' (factory, 8 buildings: CONCORD_FACIL_02, INDUSTRIAL_HANGAR_02, NEVAD_VEGAS_INDUSTRIAL_03) -> Khalkhalah (red, 38.8 km)
+SCENERY   'SYR Power S of Khalkhalah' (power, 1 buildings: BENGAL_POWER_HUB) -> Khalkhalah (red, 42.6 km)
+SCENERY   'SYR Fuel Depot SE of Sayqal' (fuel, 6 buildings: AIRBASE_TBILISI_TANK_02) -> Sayqal (red, 58.5 km)
+SCENERY   'SYR Depot E of Rayak' (ware, 6 buildings: WAREHOUSE) -> Rayak (red, 16.0 km)
+SCENERY   'SYR Industry SW of Marj Ruhayyil' (factory, 8 buildings: CONCORD_FACIL_02, INDUSTRIAL_HANGAR_02, NEVAD_VEGAS_INDUSTRIAL_03) -> Marj Ruhayyil (red, 36.6 km)
+SCENERY   AIRFIELD 'Ramat David Fuel' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_02, FUEL_STORAGE_TANKS, LIQ_TANK, US_AFB_LIQ_TANK_02) -> Ramat David (blue, 2.1 km)
+SCENERY   AIRFIELD 'An Nasiriyah Fuel' (fuel, 5 buildings: AIRBASE_TBILISI_TANK_01, AIRBASE_TBILISI_TANK_02) -> An Nasiriyah (red, 2.6 km)
+SCENERY   AIRFIELD 'Sayqal Fuel' (fuel, 4 buildings: AIRBASE_TBILISI_TANK_01) -> Sayqal (red, 2.4 km)
+MODULE    Ramat David BARCAP: F-16A: no full-fidelity version before 1991 (F-16CM Fighting Falcon (Block 50) is 1991); kept
+RUNWAY    Ramat David: 2606 m, asphalt (ourairports; DCS no runway mesh)
+RUNWAY    Tel Nof: 2402 m, asphalt (ourairports; DCS no runway mesh)
+RUNWAY    Hatzor: 2451 m, asphalt (ourairports; DCS no runway mesh)
+RUNWAY    Hatzerim: 2943 m, asphalt (ourairports; DCS no runway mesh)
+RUNWAY    Rosh Pina: 1105 m, asphalt (ourairports; DCS no runway mesh)
+RUNWAY    Kiryat Shmona: 1348 m, concrete (ourairports; DCS no runway mesh)
+RUNWAY    Rayak: 2969 m, concrete (ourairports; DCS no runway mesh)
+RUNWAY    Mezzeh: 2780 m, asphalt (ourairports; DCS no runway mesh)
+RUNWAY    Khalkhalah: 3046 m, asphalt (ourairports; DCS no runway mesh)
+RUNWAY    Al-Dumayr: 3150 m, concrete (ourairports; DCS no runway mesh)
+RUNWAY    An Nasiriyah: 3000 m, asphalt (ourairports; DCS no runway mesh)
+RUNWAY    Sayqal: 2993 m, asphalt (ourairports; DCS no runway mesh)
+RUNWAY    Marj Ruhayyil: 2993 m, asphalt (ourairports; DCS no runway mesh)
+ROUTE Rosh Pina - Kiryat Shmona (21 km, 8 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Kiryat Shmona - Marjayoun (11 km, 4 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)
+ROUTE Marjayoun - Hasbaya (4 km, 4 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Marjayoun - Jezzine (16 km, 8 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)
+ROUTE Jezzine - Ein Zhalta (30 km, 14 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)
+ROUTE Hasbaya - Joub Jannine (30 km, 21 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Ein Zhalta - Ain Dara (3 km, 3 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Joub Jannine - Chtaura (16 km, 4 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Ain Dara - Chtaura (5 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Chtaura - Rayak (6 km, 2 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Chtaura - Masnaa (13 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Masnaa - Mezzeh (31 km, 13 waypoints, OSM roads, 2 convoy spawns)
+CTLD ZONE Marjayoun CTLD
+CTLD ZONE Hasbaya CTLD
+CTLD ZONE Jezzine CTLD
+CTLD ZONE Ein Zhalta CTLD
+CTLD ZONE Joub Jannine CTLD
+CTLD ZONE Ain Dara CTLD
+CTLD ZONE Chtaura CTLD
+CTLD ZONE Masnaa CTLD
+
+WARNING: FOB Jezzine: its compound (barracks, command centre, warehouse) would stand in DCS map export: town in the footprint; no clear ground within 1.5 km: move it to the town edge
+WARNING: Jezzine pads: no site clear of towns/woods/water AND outside the landmap's exclusion zones within 2000 m: the converter will move these pads up to 300 m, check the converted mission or set pad_at
+WARNING: FOB Ein Zhalta: its compound (barracks, command centre, warehouse) would stand in Retribution landmap town/forest/water; no clear ground within 1.5 km: move it to the town edge
+WARNING: Ein Zhalta pads: no site clear of towns/woods/water AND outside the landmap's exclusion zones within 2000 m: the converter will move these pads up to 300 m, check the converted mission or set pad_at
+WARNING: FOB Ain Dara: its compound (barracks, command centre, warehouse) would stand in Retribution landmap town/forest/water; clear ground 50 m away at at: [33.80795, 35.74318] (town edge by the road), then rerun roads.py
+WARNING: FOB Masnaa: its compound (barracks, command centre, warehouse) would stand in Retribution landmap town/forest/water; no clear ground within 1.5 km: move it to the town edge
+WARNING: Masnaa pads: no site clear of towns/woods/water AND outside the landmap's exclusion zones within 2000 m: the converter will move these pads up to 300 m, check the converted mission or set pad_at
+WARNING: SYR Comms Jebel Kneisseh: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: SYR EWR Jebel Kneisseh: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: SYR Comms Masnaa: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: SYR EWR Anti-Lebanon: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: SYR SA-9 Ain Dara: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: SYR ZSU-23-4 Masnaa: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: SYR Air Defence Command Damascus: no clear ground within 1500 m (DCS map export: town/water in the footprint): units will stand in buildings/woods; move it in the spec
+WARNING: SYR Power Damascus: no clear ground within 1500 m (DCS map export: town in the footprint): units will stand in buildings/woods; move it in the spec
+WARNING: SYR 58th Mech Bde Ain Dara: no clear ground within 600 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: SYR Ammo Depot Masnaa: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: IAF Comms Mount Meron: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: IAF EWR Mount Meron: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: IDF EWR Mount Hermon: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: IAF I-Hawk Rosh Pina: no clear ground within 1500 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: IDF 162nd Division Ein Zhalta: no clear ground within 600 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: IDF Bekaa Forces Jezzine: no clear ground within 600 m (Retribution landmap town/forest/water): units will stand in buildings/woods; move it in the spec
+WARNING: IDF Garrison HQ E of Hatzerim stands within 150 m of IDF Armour Garrison E of Hatzerim: stacked objectives; move one in the spec
+WARNING: IDF Garrison HQ NE of Rosh Pina stands within 150 m of IDF Armour Garrison NE of Rosh Pina: stacked objectives; move one in the spec
+WARNING: IDF Garrison HQ E of Tel Nof stands within 150 m of IDF Armour Garrison E of Tel Nof: stacked objectives; move one in the spec
+WARNING: SYR Garrison HQ SW of Khalkhalah stands within 150 m of SYR Armour Garrison SW of Khalkhalah: stacked objectives; move one in the spec

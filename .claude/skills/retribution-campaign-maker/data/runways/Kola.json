@@ -1,0 +1,436 @@
+{
+ "Afrikanda": {
+  "ourairports": {
+   "airport": "Afrikanda Air Base",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "RU-0002",
+   "length_m": 2500,
+   "match_km": 0.1,
+   "ref": "10/28",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Alakurtti": {
+  "ourairports": {
+   "airport": "Alakurtti Naval Air Base",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "RU-0059",
+   "length_m": 2200,
+   "match_km": 0.2,
+   "ref": "12/30",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 42
+  }
+ },
+ "Alta": {
+  "ourairports": {
+   "airport": "Alta Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ENAT",
+   "length_m": 2184,
+   "match_km": 0.3,
+   "ref": "11/29",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Andoya": {
+  "ourairports": {
+   "airport": "And\u00f8ya Airport, Andenes",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ENAN",
+   "length_m": 2468,
+   "match_km": 0.3,
+   "ref": "14/32",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Arvidsjaur": {
+  "ourairports": {
+   "airport": "Arvidsjaur Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ESNX",
+   "length_m": 2500,
+   "match_km": 0.2,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Banak": {
+  "ourairports": {
+   "airport": "Lakselv Airport, Banak",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ENNA",
+   "length_m": 2788,
+   "match_km": 0.0,
+   "ref": "16/34",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Bardufoss": {
+  "ourairports": {
+   "airport": "Bardufoss Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ENDU",
+   "length_m": 2443,
+   "match_km": 0.1,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Bodo": {
+  "ourairports": {
+   "airport": "Bod\u00f8 Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ENBO",
+   "length_m": 2794,
+   "match_km": 0.0,
+   "ref": "07/25",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Enontekio": {
+  "ourairports": {
+   "airport": "Enontekio Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EFET",
+   "length_m": 2001,
+   "match_km": 0.0,
+   "ref": "03/21",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Evenes": {
+  "ourairports": {
+   "airport": "Harstad/Narvik Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ENEV",
+   "length_m": 2815,
+   "match_km": 0.0,
+   "ref": "17/35",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Hemavan": {
+  "ourairports": {
+   "airport": "Hemavan Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "ESUT",
+   "length_m": 1601,
+   "match_km": 0.1,
+   "ref": "15/33",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Ivalo": {
+  "ourairports": {
+   "airport": "Ivalo Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EFIV",
+   "length_m": 2499,
+   "match_km": 0.0,
+   "ref": "04/22",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Jokkmokk": {
+  "ourairports": {
+   "airport": "Jokkmokk Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "ESNJ",
+   "length_m": 2000,
+   "match_km": 0.0,
+   "ref": "14/32",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 25
+  }
+ },
+ "Kalevala": {
+  "ourairports": {
+   "airport": "Kalevala Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "ULPK",
+   "length_m": 650,
+   "match_km": 0.1,
+   "ref": "02/20",
+   "surface": "asphalt;concrete",
+   "surface_raw": "Asphalt concrete",
+   "width_m": 30
+  }
+ },
+ "Kalixfors": {
+  "ourairports": {
+   "airport": "Kalixfors Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "ESUK",
+   "length_m": 1204,
+   "match_km": 0.3,
+   "ref": "17/35",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 40
+  }
+ },
+ "Kallax": {
+  "ourairports": {
+   "airport": "Lule\u00e5 Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ESPA",
+   "length_m": 3350,
+   "match_km": 0.0,
+   "ref": "14/32",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Kemi Tornio": {
+  "ourairports": {
+   "airport": "Kemi-Tornio Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EFKE",
+   "length_m": 2503,
+   "match_km": 0.3,
+   "ref": "18/36",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 48
+  }
+ },
+ "Kilpyavr": {
+  "ourairports": {
+   "airport": "Kilpyavr Air Base",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "RU-5276",
+   "length_m": 2500,
+   "match_km": 0.0,
+   "ref": "03/21",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 42
+  }
+ },
+ "Kirkenes": {
+  "ourairports": {
+   "airport": "Kirkenes Airport, H\u00f8ybuktmoen",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ENKR",
+   "length_m": 2115,
+   "match_km": 0.1,
+   "ref": "05/23",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Kiruna": {
+  "ourairports": {
+   "airport": "Kiruna Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ESNQ",
+   "length_m": 2502,
+   "match_km": 0.0,
+   "ref": "03/21",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Kittila": {
+  "ourairports": {
+   "airport": "Kittil\u00e4 International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EFKT",
+   "length_m": 2500,
+   "match_km": 0.0,
+   "ref": "16/34",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Kuusamo": {
+  "ourairports": {
+   "airport": "Kuusamo Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EFKS",
+   "length_m": 2500,
+   "match_km": 0.0,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Monchegorsk": {
+  "ourairports": {
+   "airport": "Monchegorsk Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "RU-1110",
+   "length_m": 2400,
+   "match_km": 0.3,
+   "ref": "01/19",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 40
+  }
+ },
+ "Murmansk International": {
+  "ourairports": {
+   "airport": "Emperor Nicholas II Murmansk Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ULMM",
+   "length_m": 2500,
+   "match_km": 0.0,
+   "ref": "13/31",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 42
+  }
+ },
+ "Olenya": {
+  "ourairports": {
+   "airport": "Olenya Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "RU-4464",
+   "length_m": 3500,
+   "match_km": 0.0,
+   "ref": "01/19",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 80
+  }
+ },
+ "Rovaniemi": {
+  "ourairports": {
+   "airport": "Rovaniemi Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EFRO",
+   "length_m": 3002,
+   "match_km": 0.2,
+   "ref": "03/21",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 60
+  }
+ },
+ "Severomorsk-1": {
+  "ourairports": {
+   "airport": "Severomorsk-1 Naval Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "RU-10057",
+   "length_m": 3500,
+   "match_km": 0.2,
+   "ref": "14/32",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 60
+  }
+ },
+ "Severomorsk-3": {
+  "ourairports": {
+   "airport": "Severomorsk-3 Naval Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "RU-10058",
+   "length_m": 2500,
+   "match_km": 0.1,
+   "ref": "17/35",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 60
+  }
+ },
+ "Sodankyla": {
+  "ourairports": {
+   "airport": "Sodankyla Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EFSO",
+   "length_m": 1500,
+   "match_km": 0.0,
+   "ref": "16/34",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Tromso": {
+  "ourairports": {
+   "airport": "Troms\u00f8 Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ENTC",
+   "length_m": 2451,
+   "match_km": 0.2,
+   "ref": "18/36",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Vidsel": {
+  "ourairports": {
+   "airport": "Vidsel Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "ESPE",
+   "length_m": 2230,
+   "match_km": 0.0,
+   "ref": "11/29",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 35
+  }
+ }
+}

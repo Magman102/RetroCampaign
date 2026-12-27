@@ -1,0 +1,227 @@
+{
+ "source": "https://github.com/dharmab/dcs-docs (tools/terrain-geodata, MIT licence, Copyright (c) 2026 Dharma Bellamkonda)",
+ "commit": "bc07283dddbd217972e455ca4cf48df175390444",
+ "path": "docs/data/terrains",
+ "maps": {
+  "Afghanistan": {
+   "terrain.json": {
+    "size": 1779,
+    "sha256": "38a68e2057ba411bfb029834fd7cbdd58d94c3ae975bda3dbdf0ee4ffab6d6b2"
+   },
+   "places.csv": {
+    "size": 60097,
+    "sha256": "6ba924c3916ab75e50b0691a07a77e196a87bc7c0a4fb5690231913db8560efd"
+   },
+   "features.gpkg": {
+    "size": 1806336,
+    "sha256": "665d3e7679e120d9a8ec46592264d452b5a38d0cfbc3bca89838e868e3ed627d"
+   },
+   "landcover.tif": {
+    "size": 2183573,
+    "sha256": "eebf7ae71dae0fc5d7675c78c59f1cccdb69c7c9343aa0120f40efcb1f5c6224"
+   },
+   "elevation.tif": {
+    "size": 3057379,
+    "sha256": "46145fe16b7e855b1544be41feca53d9724d6f9644a627cf6ab7a70fffd8bb2a"
+   }
+  },
+  "Caucasus": {
+   "terrain.json": {
+    "size": 1706,
+    "sha256": "3250aa89832c71b7194c0555f6414d71ac2a6109c834567ca1361d2aeaea6612"
+   },
+   "places.csv": {
+    "size": 85954,
+    "sha256": "d0bb7a291f37c92db5d54cd2a3b9d22cd868534c672830efb39cd819291a6ab2"
+   },
+   "features.gpkg": {
+    "size": 7282688,
+    "sha256": "239a2ae8041f5f03c04e1225422e7dca6cbfce7ff7b6bef3163d9aa46a96cafa"
+   },
+   "landcover.tif": {
+    "size": 2077633,
+    "sha256": "142011d43357dffb0a7a1b1660e0e68565406ebc183b59077154ed97429d1edd"
+   },
+   "elevation.tif": {
+    "size": 567803,
+    "sha256": "3e0c007005ae5f344109b6b53f728f627a4de0e17d9bd6903452bdd5d54bb989"
+   }
+  },
+  "GermanyCW": {
+   "terrain.json": {
+    "size": 1690,
+    "sha256": "3855454c2025ae95da61730da8fcd6cfd9890b1b51051c553216142f63242058"
+   },
+   "places.csv": {
+    "size": 10551,
+    "sha256": "fa8a357f9b42fa39b0e4c066260fedad392d369c029096c8a763d162f2317c8a"
+   },
+   "features.gpkg": {
+    "size": 1748992,
+    "sha256": "d8a85538d159f0f758dbdefbc89886bf97a9a814c0cb0b570ee12e38b7b22594"
+   },
+   "landcover.tif": {
+    "size": 5324613,
+    "sha256": "dbb082f98334ba37dc95bfa80fbbecc00e078bd7248f00bf893af78dc2331429"
+   },
+   "elevation.tif": {
+    "size": 1065919,
+    "sha256": "9ad87bbff8d47908082358136b52af30d8e3b16894b3aa733ebe5f1c8cd4cdac"
+   }
+  },
+  "Kola": {
+   "terrain.json": {
+    "size": 1505,
+    "sha256": "a0c951b583c1f16a0931328c808d2cdb478bcf24fa5f26bd98710785ca8b83af"
+   },
+   "places.csv": {
+    "size": 37592,
+    "sha256": "f0008ff253756e3e16ef99d99c84c22c2b0b00d69391af2495108b77e48d153a"
+   },
+   "features.gpkg": {
+    "size": 12234752,
+    "sha256": "c8332cd64d0bd07fb9c8cf9ff2f08d406cb9fd2e35e2f2fd7b8034a2cf1a75ba"
+   },
+   "landcover.tif": {
+    "size": 7768680,
+    "sha256": "4448033d91d9878bcb98bec856e1b6e394f680e8f40db52bc63474c12d65e2cd"
+   },
+   "elevation.tif": {
+    "size": 1027226,
+    "sha256": "c2b3a1a06bc36db77f4475f58030e080790ac94cf71bc634e25b681cef3d1683"
+   }
+  },
+  "MarianaIslands": {
+   "terrain.json": {
+    "size": 1308,
+    "sha256": "73495172c9fd7c2f71114ea57f5a137af33fbf98683bf424e52162378fe6e396"
+   },
+   "places.csv": {
+    "size": 3641,
+    "sha256": "600f461236c6b5872683280ef673ce701b29ef694c8e52ee7ec9f003613a8870"
+   },
+   "features.gpkg": {
+    "size": 106496,
+    "sha256": "f8f8a4aad3cea633ec0b69776b3933bfaa6b5feb4e9b2d551b241279047c4a3f"
+   },
+   "landcover.tif": {
+    "size": 815044,
+    "sha256": "be8bdaf5bf66e0c8c9662b02d0be55803671b1bd28f589dde471ae6c8328b96d"
+   },
+   "elevation.tif": {
+    "size": 38896,
+    "sha256": "0b2663206c81a018b2406203b3a14f4633da62fa3f19dba443718f140b9457e3"
+   }
+  },
+  "Nevada": {
+   "terrain.json": {
+    "size": 1478,
+    "sha256": "b957705e9130703fd2143455e268fd7eeabdf7e32a0d90e97261fcbb3970c514"
+   },
+   "places.csv": {
+    "size": 11496,
+    "sha256": "71b94ef94d961bdb3a5ae12798ebe1c8234c85253026b55e84cf97258553887e"
+   },
+   "features.gpkg": {
+    "size": 536576,
+    "sha256": "d882a02c6db2481ddf1ed08b207987a6cd130abfec225751d15b3fe4e9addaec"
+   },
+   "landcover.tif": {
+    "size": 230044,
+    "sha256": "cd5850ac8ee0ba0f89c3d3c5f7b114b7b7dccca9b2784117daaac55d0907cd1f"
+   },
+   "elevation.tif": {
+    "size": 1038035,
+    "sha256": "2d4dd141c48b9af8b952c5d9a519814445541491f50572aceb15a9029d33f7af"
+   }
+  },
+  "Normandy": {
+   "terrain.json": {
+    "size": 1555,
+    "sha256": "4a9cf7fcb2812fb2e6632fde213acc4ce8bad3bf6e59e41bb172fe62f3968417"
+   },
+   "places.csv": {
+    "size": 63232,
+    "sha256": "8b6a167fb3fd13f38d50ed698032017535ae09c0f2a7ebd9f37c8cc313c05cb7"
+   },
+   "features.gpkg": {
+    "size": 1556480,
+    "sha256": "c152784d201c294902e134f905fccc09df288449bcbbb5e745c29decea4e61ea"
+   },
+   "landcover.tif": {
+    "size": 1248891,
+    "sha256": "1e32ba64b649baf11e4b4e8c2c82091cdb88fb32577bfec166a8d59e8b8017c2"
+   },
+   "elevation.tif": {
+    "size": 305052,
+    "sha256": "6c97af875d314610ca35f539bd2997472a170ca0216f3ab03d44a9692e897335"
+   }
+  },
+  "PersianGulf": {
+   "terrain.json": {
+    "size": 1651,
+    "sha256": "6482b4bce756ab4f23bbad756d8c8f02a0e670456cb539f65303d26e023057dd"
+   },
+   "places.csv": {
+    "size": 18542,
+    "sha256": "4b0d1c93792ab8e2debe62ed7fca116733bd2d1b0d58b07e6c593ac4a4c632f4"
+   },
+   "features.gpkg": {
+    "size": 2789376,
+    "sha256": "11aee502cb3a318f2827dfdc39a6335ac5a39c6b169adc1e8f78f464dcd9dcff"
+   },
+   "landcover.tif": {
+    "size": 1131894,
+    "sha256": "9a60fa9154d7a51507ad9ceed143d2bf96c045a5026554125fbf97c39a66b978"
+   },
+   "elevation.tif": {
+    "size": 2602442,
+    "sha256": "774bcbedccf9b5daa7d5ef73532317dd173f1015b78f2272a264193c9a4aed55"
+   }
+  },
+  "SinaiMap": {
+   "terrain.json": {
+    "size": 1897,
+    "sha256": "3e6a4d0087fb255863e89832a61c854734f77ce3eb545cc32cb69d4f1d9f54bc"
+   },
+   "places.csv": {
+    "size": 35105,
+    "sha256": "4bb33907914013954d32bfcba82eb6736b4aa8d73bd8c0ba9e2b6bd9dc342752"
+   },
+   "features.gpkg": {
+    "size": 1265664,
+    "sha256": "41bf3ab98379ba23adcae19d20d5f05666168bf416333891d163bfd2a58ca8b5"
+   },
+   "landcover.tif": {
+    "size": 1827633,
+    "sha256": "e216bfe627503d3094783940ed98b62bcbf01607ed00c303b4c583d57791d650"
+   },
+   "elevation.tif": {
+    "size": 1642236,
+    "sha256": "6c15d7275e9eb6fe52d77cf49739f3d3623350b588115c471493df66008fb44c"
+   }
+  },
+  "Syria": {
+   "terrain.json": {
+    "size": 1743,
+    "sha256": "c8e17693ab38b1462fc71f99ac46c9a9959c28914790235a03519230fdb472b5"
+   },
+   "places.csv": {
+    "size": 57002,
+    "sha256": "e7e8cb98dffbdc7cce4d5f583d3039cb80b0e59c2dddbad111f9dcbedf4a8bdc"
+   },
+   "features.gpkg": {
+    "size": 5447680,
+    "sha256": "59fa6935ff6e112b7d82f5a6d436c99070d053b401742fbcbb1cb6d00edb24c7"
+   },
+   "landcover.tif": {
+    "size": 2043730,
+    "sha256": "03a08b2eefa1cc0722cb114447bf414cfdc0c1dab0094cd010aaad033a66b908"
+   },
+   "elevation.tif": {
+    "size": 1386905,
+    "sha256": "79e74956b8d3bcd92f13317710b642ed1cf4acf8dc9030297fd84d494b8f3f81"
+   }
+  }
+ }
+}

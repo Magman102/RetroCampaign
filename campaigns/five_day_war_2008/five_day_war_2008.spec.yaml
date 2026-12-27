@@ -1,0 +1,189 @@
+# Example spec for build_campaign.py: the Russo-Georgian (Five-Day) War, 8 August 2008.
+# Positions are real places, rounded to ~1 km; check them in the mission editor before
+# release (see references/spec-format.md for every field).
+campaign:
+  id: five_day_war_2008
+  name: "Caucasus - Five-Day War (August 2008)"
+  theater: Caucasus
+  authors: retribution-campaign-maker
+  start: 2008-08-08 06:00:00
+  performance: 1
+  budget: {blue: 1200, red: 2600}
+  income: {blue: 1.0, red: 1.3}
+  advanced_iads: false
+  settings:
+    restrict_weapons_by_date: true
+  sources:
+    - https://en.wikipedia.org/wiki/Russo-Georgian_War
+    - https://en.wikipedia.org/wiki/Order_of_battle_of_the_Russo-Georgian_War
+    - "CAST, The Tanks of August (2010), ISBN 978-5-9902620-1-8"
+  description: >-
+    <p><b>7-8 August 2008.</b> After days of shelling around Tskhinvali, Georgian forces
+    open an offensive into South Ossetia from Gori overnight. By dawn the Russian 58th
+    Army is pouring south through the Roki Tunnel and Java, while airborne and naval
+    forces gather in Abkhazia for a second front towards Zugdidi and Senaki.</p>
+    <p><b>Blue (Georgia):</b> a small air arm of Su-25s, L-39s and Mi-24s with no
+    fighters, but a capable air defence of Buk-M1, Osa and S-125 that historically
+    downed a Tu-22M3 and several Su-25s. <b>Red (Russia, South Ossetian and Abkhaz
+    forces):</b> 4th Air and Air Defence Army fighters, Su-24 and Su-25 strike, Tu-22M3
+    bombers and the Black Sea Fleet off Ochamchire.</p>
+    <p>Fronts: Gori - Tskhinvali, the Enguri (Zugdidi - Ochamchire) and the Kodori Gorge.</p>
+
+factions:
+  blue: factions/georgia_aug_2008.json
+  red: factions/russia_aug_2008.json
+
+airfields:
+  # Georgia
+  - airport: Vaziani
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 10, name: "Georgian Air Force Su-25 Sqn"}
+      - {primary: BAI, secondary: air-to-ground, aircraft: [L-39ZA Albatros], size: 6}
+  - airport: Tbilisi-Lochini
+    side: blue
+    squadrons:
+      - {primary: Transport, aircraft: [Mi-8MTV2 Hip], size: 6}
+  - airport: Soganlug
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 6}
+  - airport: Kutaisi
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [L-39ZA Albatros], size: 6}
+  - airport: Senaki-Kolkhi
+    side: blue
+    squadrons:
+      - {primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 6}
+      - {primary: CAS, secondary: any, aircraft: [Mi-24P Hind-F], size: 4}
+  - {airport: Kobuleti, side: blue}
+  - {airport: Batumi, side: blue}
+  # Russia
+  - airport: Mozdok
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 12, name: "368th Assault Aviation Regiment"}
+      - {primary: BAI, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 8}
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 6}
+      # The long-range aviation flew from Shaykovka (Kaluga), off the map. Off-map
+      # spawns get no squadrons (the converter's runtime cannot air-start them, so they
+      # would never fly): the bombers and the tanker use the nearest big rear airfield.
+      - {primary: Strike, secondary: [Anti-ship], aircraft: [Tu-22M3 Backfire-C], size: 6, name: "52nd Heavy Bomber Aviation Regiment"}
+      - {primary: Refueling, aircraft: [IL-78M], size: 2}
+  - airport: Mineralnye Vody
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-29S Fulcrum-C], size: 8}
+      - {primary: Transport, aircraft: [IL-76MD], size: 4}
+      - {primary: AEW&C, aircraft: [A-50], size: 2}   # (from Ivanovo, off the map)
+  - airport: Krymsk
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [Su-27 Flanker-B], size: 12, name: "3rd Fighter Aviation Regiment"}
+  - airport: Beslan
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Mi-24P Hind-F], size: 8}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 8}
+  - {airport: Nalchik, side: red}
+  - airport: Gudauta
+    side: red
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 8}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 4}
+      - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 4}
+  - airport: Sukhumi-Babushara
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [L-39ZA Albatros], size: 4, name: "Abkhaz Air Force"}
+  - {airport: Sochi-Adler, side: red}
+
+fobs:
+  - {name: Gori, side: blue, at: [41.985, 44.100], pads: 2, ctld: true,
+     squadrons: [{primary: Air Assault, aircraft: [Mi-8MTV2 Hip], size: 4}]}
+  - {name: Zugdidi, side: blue, at: [42.508, 41.875], pads: 2, ctld: true}
+  - {name: Poti, side: blue, at: [42.150, 41.690], pads: 1}
+  - {name: Upper Kodori, side: blue, at: [43.020, 41.640], pads: 1, ctld: true}
+  - {name: Tskhinvali, side: red, at: [42.228, 43.968], pads: 2, ctld: true}
+  - {name: Java, side: red, at: [42.398, 43.928], pads: 2,
+     squadrons: [{primary: Air Assault, aircraft: [Mi-8MTV2 Hip], size: 4}]}
+  - {name: Roki Tunnel, side: red, at: [42.560, 44.110], pads: 1}
+  - {name: Ochamchire, side: red, at: [42.715, 41.470], pads: 2, ctld: true}
+
+objectives:
+  # ---- Georgia
+  - {type: merad, name: "GEO Buk-M1 Kareli", side: blue, at: [41.985, 43.905], system: SA-11}
+  - {type: merad, name: "GEO Buk-M1 Mukhrani", side: blue, at: [41.930, 44.580], system: SA-11}
+  - {type: merad, name: "GEO S-125 Tbilisi", side: blue, at: [41.720, 45.000], system: SA-3/S-125}
+  - {type: shorad, name: "GEO Osa Gori", side: blue, at: [42.020, 44.060]}
+  - {type: shorad, name: "GEO Osa Senaki", side: blue, at: [42.250, 42.080]}
+  - {type: ewr, name: "GEO 36D6 Gori", side: blue, at: [41.995, 44.140]}
+  - {type: ewr, name: "GEO Radar Shavnabada", side: blue, at: [41.660, 44.880]}
+  - {type: ewr, name: "GEO Radar Kopitnari", side: blue, at: [42.190, 42.500]}
+  - {type: aaa, name: "GEO ZU-23 Vaziani", side: blue, at: [41.640, 45.040]}
+  - {type: armor, name: "GEO 4th Brigade", side: blue, at: [42.030, 44.080]}
+  - {type: armor, name: "GEO 2nd Brigade Senaki", side: blue, at: [42.265, 42.040]}
+  - {type: armor, name: "GEO Zugdidi Garrison", side: blue, at: [42.495, 41.900]}
+  - {type: factory, name: "Tbilisi Aircraft Manufacturing", side: blue, at: [41.682, 44.880]}
+  - {type: factory, name: "Kutaisi Automotive Plant", side: blue, at: [42.230, 42.650]}
+  - {type: ammo, name: "Gori Military Base", side: blue, at: [41.978, 44.088]}
+  - {type: ammo, name: "Senaki Military Base", side: blue, at: [42.272, 42.045]}
+  - {type: ammo, name: "Vaziani Military Base", side: blue, at: [41.620, 45.010]}
+  - {type: motorpool, name: "Gori Motor Pool", side: blue, at: {near: Gori, bearing: 250, km: 3.6}}
+  - {type: strike, name: "Poti Port", side: blue, at: [42.155, 41.665]}
+  - {type: command, name: "Georgian MoD Tbilisi", side: blue, at: [41.715, 44.830]}
+  - {type: comms, name: "Tbilisi TV Tower", side: blue, at: [41.695, 44.785]}
+  - {type: power, name: "Enguri Dam", side: blue, at: [42.759, 42.033]}
+  - {type: ship, name: "GEO Navy Poti", side: blue, at: [42.160, 41.560]}
+  # ---- Russia, South Ossetia, Abkhazia
+  - {type: merad, name: "RUS Buk Java", side: red, at: [42.380, 43.950], system: SA-11}
+  - {type: shorad, name: "RUS Tunguska Roki", side: red, at: [42.540, 44.090]}
+  - {type: shorad, name: "RUS Osa Tskhinvali", side: red, at: [42.255, 43.960]}
+  - {type: lorad, name: "RUS S-300PS Mozdok", side: red, at: [43.760, 44.560], system: SA-10/S-300PS}
+  - {type: ewr, name: "RUS EWR Beslan", side: red, at: [43.180, 44.560]}
+  - {type: ewr, name: "RUS EWR Mozdok", side: red, at: [43.820, 44.640]}
+  - {type: ewr, name: "RUS EWR Gudauta", side: red, at: [43.120, 40.640]}
+  - {type: aaa, name: "ABK ZU-23 Sukhumi", side: red, at: [42.870, 41.140]}
+  - {type: armor, name: "RUS Peacekeepers Tskhinvali", side: red, at: [42.240, 43.950]}
+  - {type: armor, name: "RUS 58th Army Java", side: red, at: [42.390, 43.915]}
+  - {type: armor, name: "RUS VDV Ochamchire", side: red, at: [42.730, 41.485]}
+  - {type: factory, name: "Vladikavkaz Industrial", side: red, at: [43.030, 44.670]}
+  - {type: factory, name: "Gudauta Depot Works", side: red, at: [43.105, 40.630]}
+  - {type: ammo, name: "Java Ammunition Point", side: red, at: [42.402, 43.940]}
+  - {type: ammo, name: "Tskhinvali Ammunition Point", side: red, at: [42.235, 43.978]}
+  - {type: ammo, name: "Gudauta 7th Base Depot", side: red, at: [43.112, 40.590]}
+  - {type: ammo, name: "Beslan Depot", side: red, at: [43.195, 44.575]}
+  - {type: motorpool, name: "Java Staging Area", side: red, at: {near: Java, bearing: 200, km: 3.6}}
+  - {type: command, name: "58th Army HQ Vladikavkaz", side: red, at: [43.020, 44.685]}
+  - {type: ship, name: "Black Sea Fleet Ochamchire", side: red, at: [42.650, 41.330]}
+  - {type: ship, name: "Black Sea Fleet Sochi", side: red, at: [43.400, 39.850]}
+
+routes:
+  # Fronts
+  - {from: Gori, to: Tskhinvali, via: [[42.060, 44.070], [42.190, 43.990]]}
+  - {from: Zugdidi, to: Ochamchire, via: [[42.627, 41.735]]}
+  - {from: Upper Kodori, to: Sukhumi-Babushara}
+  # Georgian rear
+  - {from: Gori, to: Tbilisi-Lochini, via: [[41.925, 44.420], [41.845, 44.700]]}
+  - [Tbilisi-Lochini, Vaziani]
+  - [Tbilisi-Lochini, Soganlug]
+  - {from: Gori, to: Kutaisi, via: [[41.990, 43.600], [42.110, 43.050]]}
+  - {from: Kutaisi, to: Senaki-Kolkhi, via: [[42.160, 42.340]]}
+  - [Senaki-Kolkhi, Poti]
+  - [Senaki-Kolkhi, Zugdidi]
+  - [Poti, Kobuleti]
+  - [Kobuleti, Batumi]
+  # Russian / Ossetian / Abkhaz rear
+  - {from: Tskhinvali, to: Java}
+  - {from: Java, to: Roki Tunnel, via: [[42.470, 44.040]]}
+  - {from: Roki Tunnel, to: Beslan, via: [[42.690, 44.030], [43.040, 44.220]]}
+  - [Beslan, Mozdok]
+  - [Beslan, Nalchik]
+  - [Nalchik, Mineralnye Vody]
+  - {from: Ochamchire, to: Sukhumi-Babushara, via: [[42.800, 41.280]]}
+  - {from: Sukhumi-Babushara, to: Gudauta, via: [[43.090, 40.810]]}
+  - {from: Gudauta, to: Sochi-Adler, via: [[43.330, 40.240]]}
+
+shipping_lanes:
+  - {from: Sochi-Adler, to: Ochamchire, via: [[43.420, 39.900], [43.150, 40.300], [42.750, 41.200], [42.700, 41.400]]}

@@ -1,0 +1,210 @@
+CHECKS    placement: NO DCS charts (DCS or its RasterCharts not found) + Retribution landmap; routes: none (no DCS charts)
+AIRFIELD Ramat David (id 30) blue
+AIRFIELD Tel Nof (id 220) blue
+AIRFIELD Hatzor (id 222) blue
+AIRFIELD Hatzerim (id 81) blue
+AIRFIELD Megiddo (id 24) blue
+AIRFIELD Rosh Pina (id 34) blue
+AIRFIELD Kiryat Shmona (id 20) blue
+AIRFIELD Eyn Shemer (id 10) blue
+AIRFIELD Haifa (id 13) blue
+AIRFIELD Damascus (id 7) red
+AIRFIELD Mezzeh (id 25) red
+AIRFIELD Marj Ruhayyil (id 23) red
+AIRFIELD Khalkhalah (id 18) red
+AIRFIELD Al-Dumayr (id 9) red
+AIRFIELD An Nasiriyah (id 4) red
+AIRFIELD Tha'lah (id 5) red
+AIRFIELD Shayrat (id 36) red
+AIRFIELD Hama (id 14) red
+FOB Hermon blue pads=2
+PADS Hermon: centre 33.310084, 35.753218 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap exclusion zone: converter moves them
+CLEAR     FOB Quneitra compound (landmap)
+FOB Quneitra blue pads=2
+PADS Quneitra: centre 33.125082, 35.828211 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+CLEAR     FOB Nafah compound (landmap)
+FOB Nafah blue pads=2
+PADS Nafah: centre 33.000082, 35.803206 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+CLEAR     FOB Rafid compound (landmap)
+FOB Rafid blue pads=2
+PADS Rafid: centre 32.930080, 35.873204 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+CLEAR     FOB Beit Jinn compound (landmap)
+FOB Beit Jinn red pads=2
+PADS Beit Jinn: centre 33.334480, 35.924219 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+CLEAR     FOB Khan Arnabeh compound (landmap)
+FOB Khan Arnabeh red pads=2
+PADS Khan Arnabeh: centre 33.140079, 35.943212 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+CLEAR     FOB Tel Faris compound (landmap)
+FOB Tel Faris red pads=2
+PADS Tel Faris: centre 33.060076, 36.043209 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+CLEAR     FOB Tel Hara compound (landmap)
+FOB Tel Hara red pads=2
+PADS Tel Hara: centre 32.830073, 36.153201 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+ARMOR     'SYR 7th Inf Div - 78th Armoured Bde' -> Khan Arnabeh (red, 4.3 km)
+ARMOR     'SYR 7th Inf Div - 85th Inf Bde' -> Khan Arnabeh (red, 8.9 km)
+ARMOR     'SYR 7th Inf Div - 68th Inf Bde' -> Khan Arnabeh (red, 4.8 km)
+ARMOR     'SYR 9th Inf Div - 43rd Mech Bde' -> Tel Faris (red, 5.0 km)
+ARMOR     'SYR 9th Inf Div - 51st Armoured Bde' -> Tel Faris (red, 5.2 km)
+ARMOR     'SYR 5th Inf Div - 132nd Mech Bde' -> Tel Hara (red, 10.2 km)
+ARMOR     'SYR 5th Inf Div - 47th Armoured Bde' -> Tel Hara (red, 4.4 km)
+ARMOR     'SYR 82nd Para Bn (Hermon raid)' -> Beit Jinn (red, 2.5 km)
+MOVED     SYR Moroccan Expeditionary Bde: 700 m to [33.30495, 35.89451] (Retribution landmap town/forest/water)
+ARMOR     'SYR Moroccan Expeditionary Bde' -> Beit Jinn (red, 4.1 km)
+ARMOR     'SYR 1st Armoured Div' -> Tel Faris (red, 21.6 km)
+ARMOR     'SYR 3rd Armoured Div' -> Tel Faris (red, 20.1 km)
+MOVED     SYR Republican Guard: 1200 m to [33.47089, 36.35696] (Retribution landmap town/forest/water)
+ARMOR     'SYR Republican Guard' -> Mezzeh (red, 12.4 km)
+MERAD     'SYR SA-6 Khan Arnabeh' -> Khan Arnabeh (red, 6.0 km) system=SA-6
+MERAD     'SYR SA-6 Tel Faris' -> Tel Faris (red, 5.7 km) system=SA-6
+MERAD     'SYR SA-6 Tel Hara' -> Tel Hara (red, 5.9 km) system=SA-6
+MERAD     'SYR SA-6 Kanaker' -> Beit Jinn (red, 18.6 km) system=SA-6
+MERAD     'SYR SA-6 Hermon' -> Beit Jinn (red, 7.5 km) system=SA-6
+MERAD     'SYR SA-6 Sasa' -> Beit Jinn (red, 10.0 km) system=SA-6
+MERAD     'SYR SA-2 Kiswah' -> Mezzeh (red, 14.2 km) system=SA-2/S-75
+MERAD     'SYR SA-3 Mezzeh' -> Mezzeh (red, 5.6 km) system=SA-3/S-125
+MERAD     'SYR SA-2 Damascus North' -> Mezzeh (red, 21.2 km) system=SA-2/S-75
+MERAD     'SYR SA-3 Damascus Airport' -> Damascus (red, 7.2 km) system=SA-3/S-125
+MERAD     'SYR SA-2 Marj Ruhayyil' -> Marj Ruhayyil (red, 6.2 km) system=SA-2/S-75
+MERAD     'SYR SA-3 Khalkhalah' -> Khalkhalah (red, 5.2 km) system=SA-3/S-125
+MERAD     "SYR SA-2 Tha'lah" -> Tha'lah (red, 4.3 km) system=SA-2/S-75
+MOVED     SYR SA-3 Dumayr: 300 m to [33.64756, 36.80139] (Retribution landmap town/forest/water)
+MERAD     'SYR SA-3 Dumayr' -> Al-Dumayr (red, 6.4 km) system=SA-3/S-125
+MERAD     'SYR SA-3 An Nasiriyah' -> An Nasiriyah (red, 3.8 km) system=SA-3/S-125
+MOVED     SYR SA-2 Homs: 50 m to [34.64969, 36.75039] (Retribution landmap town/forest/water)
+MERAD     'SYR SA-2 Homs' -> Shayrat (red, 22.8 km) system=SA-2/S-75
+MOVED     SYR SA-2 Hama: 1400 m to [35.15405, 36.70545] (Retribution landmap town/forest/water)
+MERAD     'SYR SA-2 Hama' -> Hama (red, 4.0 km) system=SA-2/S-75
+SHORAD    'SYR ZSU-23-4 Khan Arnabeh' -> Khan Arnabeh (red, 3.9 km)
+SHORAD    'SYR ZSU-23-4 Tel Faris' -> Tel Faris (red, 3.0 km)
+SHORAD    'SYR ZSU-23-4 Tel Hara' -> Tel Hara (red, 2.9 km)
+SHORAD    'SYR ZSU-23-4 Beit Jinn' -> Beit Jinn (red, 2.7 km)
+SHORAD    'SYR ZSU-23-4 Marj Ruhayyil' -> Marj Ruhayyil (red, 3.2 km)
+SHORAD    'SYR ZSU-23-4 Khalkhalah' -> Khalkhalah (red, 3.7 km)
+SHORAD    'SYR ZSU-23-4 Mezzeh' -> Mezzeh (red, 1.9 km)
+SHORAD    'SYR ZSU-23-4 Dumayr' -> Al-Dumayr (red, 3.7 km)
+AAA       'SYR S-60 Damascus' -> Mezzeh (red, 8.2 km)
+AAA       'SYR KS-19 Damascus Airport' -> Damascus (red, 4.8 km)
+AAA       "SYR S-60 Tha'lah" -> Tha'lah (red, 3.7 km)
+AAA       'SYR S-60 Kiswah' -> Mezzeh (red, 15.6 km)
+EWR       'SYR EWR Hermon Slopes' -> Beit Jinn (red, 5.2 km)
+EWR       'SYR EWR Kiswah' -> Mezzeh (red, 16.7 km)
+EWR       'SYR EWR Dumayr' -> Al-Dumayr (red, 4.7 km)
+EWR       'SYR EWR Hama' -> Hama (red, 8.1 km)
+AMMO      'SYR Kanaker Depot' -> Beit Jinn (red, 17.3 km)
+AMMO      'SYR Kiswah Depot' -> Mezzeh (red, 16.4 km)
+MOVED     SYR Khalkhalah Depot: 450 m to [33.07338, 36.56734] (Retribution landmap town/forest/water)
+AMMO      'SYR Khalkhalah Depot' -> Khalkhalah (red, 2.5 km)
+AMMO      'SYR Dumayr Depot' -> Al-Dumayr (red, 1.5 km)
+MOTORPOOL 'SYR Khan Arnabeh Staging Area' -> Khan Arnabeh (red, 4.5 km)
+MOTORPOOL 'SYR Tel Faris Staging Area' -> Tel Faris (red, 4.5 km)
+MOTORPOOL 'SYR Tel Hara Staging Area' -> Tel Hara (red, 4.5 km)
+MOTORPOOL 'SYR Beit Jinn Staging Area' -> Beit Jinn (red, 4.5 km)
+FACTORY   'SYR Barzeh Industrial' -> Mezzeh (red, 11.6 km)
+FACTORY   'SYR Adra Industrial' -> Damascus (red, 20.5 km)
+COMMAND   'SYR General Staff HQ Damascus' -> Mezzeh (red, 7.0 km)
+COMMS     'SYR Damascus TV and Radio' -> Mezzeh (red, 10.5 km)
+POWER     'SYR Damascus Power Station' -> Al-Dumayr (red, 6.4 km)
+STRIKE    'SYR Kiswah Rail Yard' -> Mezzeh (red, 13.3 km)
+STRIKE    'SYR Damascus Fuel Depot' -> Damascus (red, 7.0 km)
+STRIKE    'SYR Homs Refinery' -> Shayrat (red, 37.5 km)
+ARMOR     'IDF 7th Armd Bde - 77th Bn (Valley of Tears)' -> Quneitra (blue, 3.6 km)
+ARMOR     'IDF 7th Armd Bde - 75th Bn' -> Quneitra (blue, 3.6 km)
+ARMOR     'IDF 188th Barak Bde - 74th Bn' -> Quneitra (blue, 6.2 km)
+ARMOR     'IDF 188th Barak Bde - 53rd Bn' -> Rafid (blue, 5.0 km)
+ARMOR     'IDF Golani Bde (Hermon)' -> Hermon (blue, 2.8 km)
+ARMOR     'IDF Rafid Garrison' -> Rafid (blue, 1.4 km)
+ARMOR     'IDF 240th Div (Laner) assembly' -> Rosh Pina (blue, 13.7 km)
+MOVED     IDF 146th Div (Peled) assembly: 550 m to [32.75807, 35.64540] (Retribution landmap town/forest/water)
+ARMOR     'IDF 146th Div (Peled) assembly' -> Rosh Pina (blue, 25.9 km)
+COMMAND   'IDF 36th Div HQ Nafah' -> Nafah (blue, 3.6 km)
+COMMAND   'IDF Northern Command Safed' -> Rosh Pina (blue, 7.1 km)
+MERAD     'IDF Hawk Nafah' -> Nafah (blue, 5.2 km) system=Hawk
+MERAD     'IDF Hawk Rosh Pina' -> Rosh Pina (blue, 3.0 km) system=Hawk
+MERAD     'IDF Hawk Ramat David' -> Ramat David (blue, 3.5 km) system=Hawk
+MERAD     'IDF Hawk Tel Nof' -> Tel Nof (blue, 3.9 km) system=Hawk
+MERAD     'IDF Hawk Hatzerim' -> Hatzerim (blue, 3.9 km) system=Hawk
+SHORAD    'IDF Chaparral Quneitra' -> Quneitra (blue, 2.9 km)
+SHORAD    'IDF Chaparral Nafah' -> Nafah (blue, 3.0 km)
+SHORAD    'IDF Chaparral Rosh Pina' -> Rosh Pina (blue, 2.8 km)
+SHORAD    'IDF Chaparral Kiryat Shmona' -> Kiryat Shmona (blue, 2.5 km)
+SHORAD    'IDF Chaparral Ramat David' -> Ramat David (blue, 3.3 km)
+SHORAD    'IDF Chaparral Hatzor' -> Hatzor (blue, 3.3 km)
+SHORAD    'IDF Chaparral Tel Nof' -> Tel Nof (blue, 4.5 km)
+AAA       'IDF Bofors Rafid' -> Rafid (blue, 2.2 km)
+AAA       'IDF Bofors Megiddo' -> Megiddo (blue, 2.0 km)
+EWR       'IDF Hermon Outpost Radar' -> Hermon (blue, 1.8 km)
+EWR       'IDF Radar Upper Galilee' -> Rosh Pina (blue, 15.2 km)
+EWR       'IDF Radar Carmel' -> Haifa (blue, 8.2 km)
+EWR       'IDF Radar Golan' -> Nafah (blue, 5.9 km)
+AMMO      'IDF Nafah Depot' -> Nafah (blue, 3.9 km)
+AMMO      'IDF Rosh Pina Depot' -> Rosh Pina (blue, 2.7 km)
+AMMO      'IDF Ramat David Depot' -> Ramat David (blue, 1.9 km)
+AMMO      'IDF Tel Nof Depot' -> Tel Nof (blue, 6.6 km)
+MOTORPOOL 'IDF Quneitra Motor Pool' -> Quneitra (blue, 4.5 km)
+MOTORPOOL 'IDF Nafah Motor Pool' -> Nafah (blue, 4.5 km)
+MOTORPOOL 'IDF Rafid Motor Pool' -> Rafid (blue, 4.5 km)
+MOVED     IDF Kishon Industrial Haifa: 500 m to [32.79213, 35.05470] (Retribution landmap town/forest/water)
+FACTORY   'IDF Kishon Industrial Haifa' -> Haifa (blue, 2.3 km)
+FACTORY   'IDF Ramat Hasharon Works' -> Tel Nof (blue, 34.6 km)
+STRIKE    'IDF Haifa Refinery' -> Haifa (blue, 0.3 km)
+RUNWAY    Ramat David: 3150 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Tel Nof: 3193 m, surface ? (osm; DCS no runway mesh)
+RUNWAY    Hatzor: 2786 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Hatzerim: 2750 m, asphalt (manual; DCS no runway mesh) - Wikipedia Hatzerim Airbase: 10R/28L 2,750 m asphalt
+RUNWAY    Megiddo: 2317 m, surface ? (osm; DCS no runway mesh)
+RUNWAY    Rosh Pina: 1114 m, surface ? (osm; DCS no runway mesh)
+RUNWAY    Kiryat Shmona: 1348 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Eyn Shemer: 1301 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Haifa: 1318 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Damascus: 3710 m, concrete (osm; DCS no runway mesh)
+RUNWAY    Mezzeh: 2779 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Marj Ruhayyil: 3003 m, surface ? (osm; DCS no runway mesh)
+RUNWAY    Khalkhalah: 3304 m, surface ? (osm; DCS no runway mesh)
+RUNWAY    Al-Dumayr: 3124 m, surface ? (osm; DCS no runway mesh)
+RUNWAY    An Nasiriyah: 2978 m, surface ? (osm; DCS no runway mesh)
+RUNWAY    Tha'lah: ? m, surface ? (no data; DCS no runway mesh)
+RUNWAY    Shayrat: 3176 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Hama: 2806 m, surface ? (osm; DCS no runway mesh)
+ROUTE Quneitra - Khan Arnabeh (8 km, 4 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Kiryat Shmona - Hermon (21 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Nafah - Quneitra (9 km, 3 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)
+ROUTE Rosh Pina - Nafah (21 km, 13 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Nafah - Rafid (7 km, 3 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Kiryat Shmona - Rosh Pina (24 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Rosh Pina - Ramat David (57 km, 28 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Ramat David - Megiddo (6 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Ramat David - Haifa (20 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Megiddo - Eyn Shemer (26 km, 11 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Eyn Shemer - Tel Nof (72 km, 18 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tel Nof - Hatzor (15 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Beit Jinn - Khan Arnabeh (25 km, 13 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Khan Arnabeh - Marj Ruhayyil (60 km, 21 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tel Faris - Khalkhalah (57 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tel Hara - Tha'lah (23 km, 8 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Marj Ruhayyil - Damascus (9 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Marj Ruhayyil - Mezzeh (32 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Damascus - Mezzeh (25 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Damascus - Khalkhalah (54 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Khalkhalah - Tha'lah (60 km, 20 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Damascus - Al-Dumayr (35 km, 16 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Al-Dumayr - An Nasiriyah (37 km, 15 waypoints, OSM roads, 2 convoy spawns)
+ROUTE An Nasiriyah - Shayrat (93 km, 26 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Shayrat - Hama (83 km, 21 waypoints, OSM roads, 2 convoy spawns)
+CTLD ZONE Hermon CTLD
+CTLD ZONE Quneitra CTLD
+CTLD ZONE Nafah CTLD
+CTLD ZONE Rafid CTLD
+CTLD ZONE Beit Jinn CTLD
+CTLD ZONE Khan Arnabeh CTLD
+CTLD ZONE Tel Faris CTLD
+CTLD ZONE Tel Hara CTLD
+
+WARNING: FOB Hermon: its compound (barracks, command centre, warehouse) would stand in Retribution landmap town/forest/water; no clear ground within 1.5 km: move it to the town edge
+WARNING: Hermon pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: Quneitra pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: Nafah pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: Rafid pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: Beit Jinn pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: Khan Arnabeh pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: Tel Faris pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: Tel Hara pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm

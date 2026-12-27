@@ -1,0 +1,198 @@
+{
+ "Al-Asad Airbase": {
+  "ourairports": {
+   "airport": "Al Asad Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ORAA",
+   "length_m": 4000,
+   "match_km": 1.0,
+   "ref": "09L/27R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 60
+  }
+ },
+ "Al-Kut Airport": {
+  "ourairports": {
+   "airport": "Ubaydah Bin Al Jarrah Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ORUB",
+   "length_m": 3556,
+   "match_km": 0.3,
+   "ref": "11R/29L",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Al-Sahra Airport": {
+  "ourairports": {
+   "airport": "Al Sahra Army Air Field",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ORSH",
+   "length_m": 3117,
+   "match_km": 0.8,
+   "ref": "14R/32L",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 46
+  }
+ },
+ "Al-Taji Airport": {
+  "ourairports": {
+   "airport": "Al Taji Army Air Field",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ORTI",
+   "length_m": 1759,
+   "match_km": 0.0,
+   "ref": "16/34",
+   "surface": "concrete",
+   "surface_raw": "PEM",
+   "width_m": 50
+  }
+ },
+ "Al-Taquddum Airport": {
+  "ourairports": {
+   "airport": "Al Taqaddum Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ORAT",
+   "length_m": 4019,
+   "match_km": 0.2,
+   "ref": "12R/30L",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 61
+  }
+ },
+ "Baghdad International Airport": {
+  "ourairports": {
+   "airport": "Baghdad International Airport / New Al Muthana Air Base",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ORBI",
+   "length_m": 4000,
+   "match_km": 1.1,
+   "ref": "15L/33R",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 60
+  }
+ },
+ "Balad Airbase": {
+  "ourairports": {
+   "airport": "Balad Southeast Airport / Joint Base Balad",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ORBD",
+   "length_m": 3504,
+   "match_km": 0.6,
+   "ref": "12/30",
+   "surface": "concrete",
+   "surface_raw": "PEM",
+   "width_m": 45
+  }
+ },
+ "Bashur Airport": {
+  "ourairports": {
+   "airport": "Bashur Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "ORBR",
+   "length_m": 2235,
+   "match_km": 0.1,
+   "ref": "13/31",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Erbil International Airport": {
+  "ourairports": {
+   "airport": "Erbil International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ORER",
+   "length_m": 4800,
+   "match_km": 0.3,
+   "ref": "18/36",
+   "surface": "concrete",
+   "surface_raw": "Concrete",
+   "width_m": 75
+  }
+ },
+ "Kharg Airfield": {
+  "ourairports": {
+   "airport": "Khark Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OIBQ",
+   "length_m": 1805,
+   "match_km": 0.1,
+   "ref": "14/32",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Kirkuk International Airport": {
+  "ourairports": {
+   "airport": "Kirkuk International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ORKK",
+   "length_m": 2990,
+   "match_km": 0.4,
+   "ref": "13/31",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Mosul International Airport": {
+  "ourairports": {
+   "airport": "Mosul International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ORBM",
+   "length_m": 2650,
+   "match_km": 0.1,
+   "ref": "15/33",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Qayyarah Airfield West": {
+  "ourairports": {
+   "airport": "Qayyarah West Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ORQW",
+   "length_m": 3501,
+   "match_km": 0.3,
+   "ref": "15/33",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 60
+  }
+ },
+ "Sulaimaniyah International Airport": {
+  "ourairports": {
+   "airport": "Jalal Talabani International Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ORSU",
+   "length_m": 3499,
+   "match_km": 0.0,
+   "ref": "13/31",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ }
+}

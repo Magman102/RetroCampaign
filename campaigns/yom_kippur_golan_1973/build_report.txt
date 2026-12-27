@@ -1,0 +1,159 @@
+AIRFIELD Rosh Pina (id 34) blue
+AIRFIELD Kiryat Shmona (id 20) blue
+AIRFIELD Ramat David (id 30) blue
+AIRFIELD Megiddo (id 24) blue
+AIRFIELD Eyn Shemer (id 10) blue
+AIRFIELD Haifa (id 13) blue
+AIRFIELD Hatzor (id 222) blue
+AIRFIELD Tel Nof (id 220) blue
+AIRFIELD Damascus (id 7) red
+AIRFIELD Mezzeh (id 25) red
+AIRFIELD Marj Ruhayyil (id 23) red
+AIRFIELD Khalkhalah (id 18) red
+AIRFIELD Tha'lah (id 5) red
+AIRFIELD Al-Dumayr (id 9) red
+AIRFIELD An Nasiriyah (id 4) red
+AIRFIELD Sayqal (id 35) red
+AIRFIELD Shayrat (id 36) red
+AIRFIELD Hama (id 14) red
+FOB Hermon blue pads=2
+FOB Quneitra blue pads=2
+FOB Nafah blue pads=2
+FOB Rafid blue pads=2
+FOB Beit Jinn red pads=2
+FOB Khan Arnabeh red pads=2
+FOB Tel Faris red pads=2
+FOB Tel Hara red pads=2
+MERAD     'SYR SA-6 Khan Arnabeh' -> Khan Arnabeh (red, 6.0 km) system=SA-6
+MERAD     'SYR SA-6 Tel Faris' -> Tel Faris (red, 5.7 km) system=SA-6
+MERAD     'SYR SA-6 Tel Hara' -> Tel Hara (red, 5.9 km) system=SA-6
+MERAD     'SYR SA-6 Kanaker' -> Khan Arnabeh (red, 20.0 km) system=SA-6
+MERAD     'SYR SA-6 Hermon' -> Beit Jinn (red, 8.7 km) system=SA-6
+MERAD     'SYR SA-2 Kiswah' -> Mezzeh (red, 14.2 km) system=SA-2/S-75
+MERAD     'SYR SA-3 Mezzeh' -> Mezzeh (red, 5.6 km) system=SA-3/S-125
+MERAD     'SYR SA-2 Damascus North' -> Mezzeh (red, 21.2 km) system=SA-2/S-75
+MERAD     'SYR SA-3 Damascus Airport' -> Damascus (red, 7.2 km) system=SA-3/S-125
+MERAD     'SYR SA-2 Marj Ruhayyil' -> Marj Ruhayyil (red, 6.2 km) system=SA-2/S-75
+MERAD     'SYR SA-3 Khalkhalah' -> Khalkhalah (red, 5.2 km) system=SA-3/S-125
+MERAD     'SYR SA-2 Thalah' -> Tha'lah (red, 4.3 km) system=SA-2/S-75
+MERAD     'SYR SA-3 Dumayr' -> Al-Dumayr (red, 6.5 km) system=SA-3/S-125
+MERAD     'SYR SA-2 Sayqal' -> Sayqal (red, 6.6 km) system=SA-2/S-75
+MERAD     'SYR SA-3 An Nasiriyah' -> An Nasiriyah (red, 3.8 km) system=SA-3/S-125
+MERAD     'SYR SA-2 Shayrat' -> Shayrat (red, 4.2 km) system=SA-2/S-75
+MERAD     'SYR SA-2 Hama' -> Hama (red, 3.6 km) system=SA-2/S-75
+SHORAD    'SYR ZSU-23 Khan Arnabeh' -> Khan Arnabeh (red, 3.9 km)
+SHORAD    'SYR ZSU-23 Tel Faris' -> Tel Faris (red, 3.0 km)
+SHORAD    'SYR ZSU-23 Tel Hara' -> Tel Hara (red, 2.9 km)
+SHORAD    'SYR ZSU-23 Marj Ruhayyil' -> Marj Ruhayyil (red, 3.2 km)
+SHORAD    'SYR ZSU-23 Khalkhalah' -> Khalkhalah (red, 3.7 km)
+SHORAD    'SYR ZSU-23 Mezzeh' -> Mezzeh (red, 1.9 km)
+SHORAD    'SYR ZSU-23 Dumayr' -> Al-Dumayr (red, 3.7 km)
+AAA       'SYR S-60 Damascus' -> Mezzeh (red, 8.5 km)
+AAA       'SYR KS-19 Damascus Airport' -> Damascus (red, 4.8 km)
+AAA       "SYR S-60 Tha'lah" -> Tha'lah (red, 3.7 km)
+AAA       'SYR S-60 Beit Jinn' -> Beit Jinn (red, 3.6 km)
+EWR       'SYR EWR Jabal Sheikh' -> Beit Jinn (red, 6.9 km)
+EWR       'SYR EWR Kiswah' -> Mezzeh (red, 16.7 km)
+EWR       'SYR EWR Damascus' -> Mezzeh (red, 10.1 km)
+EWR       'SYR EWR Dumayr' -> Al-Dumayr (red, 4.7 km)
+EWR       'SYR EWR Hama' -> Hama (red, 8.1 km)
+ARMOR     'SYR 9th Infantry Division' -> Khan Arnabeh (red, 7.5 km)
+ARMOR     'SYR 7th Infantry Division' -> Khan Arnabeh (red, 17.2 km)
+ARMOR     'SYR 5th Infantry Division' -> Tel Hara (red, 4.4 km)
+ARMOR     'SYR 1st Armoured Division' -> Tel Faris (red, 21.6 km)
+ARMOR     'SYR 3rd Armoured Division' -> Tel Faris (red, 20.1 km)
+ARMOR     'SYR Republican Guard' -> Mezzeh (red, 11.7 km)
+ARMOR     'SYR Hermon Commandos' -> Beit Jinn (red, 3.9 km)
+FACTORY   'SYR Barzeh Industrial' -> Mezzeh (red, 12.0 km)
+FACTORY   'SYR Adra Industrial City' -> Damascus (red, 20.5 km)
+AMMO      'SYR Kiswah Depot' -> Mezzeh (red, 16.4 km)
+AMMO      'SYR Khalkhalah Depot' -> Khalkhalah (red, 2.9 km)
+AMMO      'SYR Dumayr Depot' -> Al-Dumayr (red, 1.5 km)
+AMMO      'SYR Kanaker Depot' -> Beit Jinn (red, 19.3 km)
+MOTORPOOL 'SYR Khan Arnabeh Staging Area' -> Khan Arnabeh (red, 4.5 km)
+MOTORPOOL 'SYR Tel Faris Staging Area' -> Tel Faris (red, 4.5 km)
+MOTORPOOL 'SYR Tel Hara Staging Area' -> Tel Hara (red, 4.5 km)
+STRIKE    'SYR Kiswah Rail Yard' -> Mezzeh (red, 13.3 km)
+STRIKE    'SYR Damascus Fuel Depot' -> Damascus (red, 7.0 km)
+COMMAND   'SYR General Staff Damascus' -> Mezzeh (red, 7.1 km)
+COMMS     'SYR Damascus Radio' -> Mezzeh (red, 10.5 km)
+POWER     'SYR Dumayr Power Station' -> Al-Dumayr (red, 6.4 km)
+MERAD     'IDF Hawk Nafah' -> Nafah (blue, 5.2 km) system=Hawk
+MERAD     'IDF Hawk Rosh Pina' -> Rosh Pina (blue, 3.0 km) system=Hawk
+MERAD     'IDF Hawk Hermon' -> Hermon (blue, 3.0 km) system=Hawk
+MERAD     'IDF Hawk Ramat David' -> Ramat David (blue, 3.5 km) system=Hawk
+MERAD     'IDF Hawk Megiddo' -> Megiddo (blue, 4.9 km) system=Hawk
+MERAD     'IDF Hawk Haifa' -> Haifa (blue, 4.3 km) system=Hawk
+MERAD     'IDF Hawk Hatzor' -> Hatzor (blue, 3.2 km) system=Hawk
+MERAD     'IDF Hawk Tel Nof' -> Tel Nof (blue, 3.9 km) system=Hawk
+SHORAD    'IDF Chaparral Quneitra' -> Quneitra (blue, 2.9 km)
+SHORAD    'IDF Chaparral Nafah' -> Nafah (blue, 3.0 km)
+SHORAD    'IDF Chaparral Rosh Pina' -> Rosh Pina (blue, 2.8 km)
+SHORAD    'IDF Chaparral Kiryat Shmona' -> Kiryat Shmona (blue, 2.5 km)
+SHORAD    'IDF Chaparral Ramat David' -> Ramat David (blue, 3.3 km)
+SHORAD    'IDF Chaparral Hatzor' -> Hatzor (blue, 3.3 km)
+SHORAD    'IDF Chaparral Tel Nof' -> Tel Nof (blue, 4.5 km)
+AAA       'IDF Bofors Rafid' -> Rafid (blue, 2.2 km)
+AAA       'IDF Bofors Hermon' -> Hermon (blue, 2.4 km)
+AAA       'IDF Bofors Eyn Shemer' -> Eyn Shemer (blue, 4.5 km)
+EWR       'IDF Radar Meron' -> Rosh Pina (blue, 15.1 km)
+EWR       'IDF Radar Carmel' -> Haifa (blue, 9.0 km)
+EWR       'IDF Radar Golan' -> Nafah (blue, 5.9 km)
+EWR       'IDF Radar Hatzor' -> Hatzor (blue, 5.6 km)
+ARMOR     'IDF 188th Barak Brigade' -> Quneitra (blue, 2.8 km)
+ARMOR     'IDF 7th Armoured Brigade' -> Nafah (blue, 2.2 km)
+ARMOR     'IDF Rafid Garrison' -> Rafid (blue, 0.9 km)
+ARMOR     'IDF Hermon Garrison' -> Hermon (blue, 3.5 km)
+ARMOR     'IDF 36th Division Reserve' -> Nafah (blue, 14.5 km)
+FACTORY   'IDF Ramat Hasharon Works' -> Tel Nof (blue, 34.6 km)
+FACTORY   'IDF Kishon Industrial Haifa' -> Haifa (blue, 2.4 km)
+AMMO      'IDF Nafah Depot' -> Nafah (blue, 3.9 km)
+AMMO      'IDF Rosh Pina Depot' -> Rosh Pina (blue, 2.7 km)
+AMMO      'IDF Tel Nof Depot' -> Tel Nof (blue, 6.6 km)
+AMMO      'IDF Ramat David Depot' -> Ramat David (blue, 1.9 km)
+MOTORPOOL 'IDF Quneitra Motor Pool' -> Quneitra (blue, 4.5 km)
+MOTORPOOL 'IDF Hermon Motor Pool' -> Hermon (blue, 4.5 km)
+MOTORPOOL 'IDF Rafid Motor Pool' -> Rafid (blue, 4.5 km)
+STRIKE    'IDF Haifa Port' -> Haifa (blue, 4.2 km)
+STRIKE    'IDF Haifa Refinery' -> Haifa (blue, 1.7 km)
+COMMAND   'IDF Northern Command Safed' -> Rosh Pina (blue, 7.1 km)
+COMMS     'IDF Meron Comms' -> Rosh Pina (blue, 13.2 km)
+POWER     'IDF Haifa Power Station' -> Haifa (blue, 1.6 km)
+ROUTE Hermon - Beit Jinn (21 km, 8 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)  <- FRONT
+ROUTE Quneitra - Khan Arnabeh (8 km, 4 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Nafah - Tel Faris (37 km, 16 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Rafid - Tel Hara (23 km, 6 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Kiryat Shmona - Hermon (21 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Nafah - Quneitra (9 km, 3 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)
+ROUTE Rosh Pina - Nafah (21 km, 13 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Nafah - Rafid (7 km, 3 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Kiryat Shmona - Rosh Pina (24 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Rosh Pina - Ramat David (57 km, 28 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Ramat David - Megiddo (6 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Ramat David - Haifa (20 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Megiddo - Eyn Shemer (26 km, 11 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Eyn Shemer - Tel Nof (72 km, 18 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tel Nof - Hatzor (15 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Beit Jinn - Khan Arnabeh (25 km, 13 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Khan Arnabeh - Marj Ruhayyil (60 km, 21 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tel Faris - Khalkhalah (57 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tel Hara - Tha'lah (23 km, 8 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Marj Ruhayyil - Damascus (9 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Marj Ruhayyil - Mezzeh (32 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Damascus - Mezzeh (25 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Damascus - Khalkhalah (54 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Khalkhalah - Tha'lah (60 km, 20 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Damascus - Al-Dumayr (35 km, 16 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Al-Dumayr - Sayqal (52 km, 12 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Al-Dumayr - An Nasiriyah (37 km, 15 waypoints, OSM roads, 2 convoy spawns)
+ROUTE An Nasiriyah - Shayrat (93 km, 26 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Shayrat - Hama (83 km, 21 waypoints, OSM roads, 2 convoy spawns)
+CTLD ZONE Hermon CTLD
+CTLD ZONE Quneitra CTLD
+CTLD ZONE Nafah CTLD
+CTLD ZONE Rafid CTLD
+CTLD ZONE Beit Jinn CTLD
+CTLD ZONE Khan Arnabeh CTLD
+CTLD ZONE Tel Faris CTLD
+CTLD ZONE Tel Hara CTLD
+

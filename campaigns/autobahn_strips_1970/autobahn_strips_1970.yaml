@@ -1,0 +1,492 @@
+---
+# Germany CW - Autobahn Strips (Summer 1970)
+# Built by the retribution-campaign-maker skill from autobahn_strips_1970.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/Highway_strip
+# Source: https://de.wikipedia.org/wiki/Behelfsflugplatz
+# Source: https://en.wikipedia.org/wiki/Jagdbombergeschwader_33
+# Source: https://en.wikipedia.org/wiki/Group_of_Soviet_Forces_in_Germany
+# Source: https://en.wikipedia.org/wiki/W%C3%BCnsdorf
+# Source: https://en.wikipedia.org/wiki/Leuna_works
+# Source: https://en.wikipedia.org/wiki/Vockerode_Power_Station
+name: Germany CW - Autobahn Strips (Summer 1970)
+theater: GermanyCW
+authors: Magman102
+recommended_player_faction:
+  country: USA
+  name: NATO CENTAG 1970
+  authors: Magman102
+  description: '<p>NATO''s Central Army Group in West Germany, summer 1970: USAFE F-4E and F-100D wings,
+    Luftwaffe F-104G Starfighters, US Army and Bundeswehr armour, the Hawk belt and Chaparral.</p><p>Stand-ins:
+    F-4E-45MC for the F-4E of 1970, M60A3 for the M60A1, Leopard 1A3 for the Leopard 1 (1965), M109A6
+    for the M109, M163 Vulcan for the 1970 Vulcan trials guns, KC-135 Stratotanker as in service, the
+    Hawk model (Improved Hawk) for the 1970 basic Hawk.</p>'
+  locales:
+  - en_US
+  doctrine: coldwar
+  aircrafts:
+  - F-4E-45MC Phantom II
+  - F-100D Super Sabre
+  - F-104G Starfighter
+  - UH-1H Iroquois
+  - C-130
+  - KC-135 Stratotanker
+  awacs: []
+  tankers:
+  - KC-135 Stratotanker
+  frontline_units:
+  - M60A3 "Patton"
+  - Leopard 1A3
+  - M113
+  - M163 Vulcan Air Defense System
+  artillery_units:
+  - M109A6 Paladin
+  logistics_units:
+  - Truck M818 6x6
+  infantry_units:
+  - Infantry M4
+  - Infantry M249
+  missiles: []
+  preset_groups:
+  - Hawk
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - M48 Chaparral
+  - M163 Vulcan Air Defense System
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: UH-1H Iroquois
+recommended_enemy_faction:
+  country: GDR
+  name: GSFG and NVA 1970
+  authors: Magman102
+  description: '<p>The Group of Soviet Forces in Germany and the East German NVA, summer 1970: MiG-21
+    regiments, Fitter fighter-bombers, MiG-15 ground attack, the S-75 belt, the first SA-6 Kub regiments,
+    Shilka, Strela-1 and Scud-B (no S-125: the NVA got it in December 1971).</p><p>Stand-ins: Su-17M4
+    for the Su-7B (no Su-7 in DCS), MiG-21bis for the MiG-21PFM/SM, Mi-8MTV2 for the Mi-8T, An-26B for
+    the An-24/An-26, 2S1 for the 1970 howitzers, EWR 1L13 for the P-14/P-35 radars, S-75 for the SA-4
+    Krug army brigades.</p>'
+  locales:
+  - de_DE
+  doctrine: coldwar
+  aircrafts:
+  - MiG-21bis Fishbed-N
+  - Su-17M4 Fitter-K
+  - MiG-15bis Fagot
+  - Mi-8MTV2 Hip
+  - An-26B
+  awacs: []
+  tankers: []
+  frontline_units:
+  - T-55A
+  - BMP-1
+  - APC BTR-60
+  - BRDM-2
+  - ZSU-23-4 Shilka
+  artillery_units:
+  - 2S1 Gvozdika
+  - BM-21 Grad
+  logistics_units:
+  - Truck Ural-375
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Infantry RPG
+  missiles:
+  - SSM SS-1C Scud-B
+  preset_groups:
+  - SA-2/S-75
+  - SA-6
+  - SA-9 SHORAD
+  - ZSU-23-4 AAA
+  air_defense_units:
+  - EWR 1L13
+  - SA-9 Strela
+  - ZSU-23-4 Shilka
+  - S-60 57mm
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: Mi-8MTV2 Hip
+description: '<p><b>Play as NATO.</b> Summer 1970. The Cold War has turned hot and NATO has broken through
+  to Leipzig and Halle. The captured GDR air bases at Merseburg and Allstedt are the first targets of
+  every Pact raid, so the fighter-bombers disperse to the <b>Autobahn emergency strips</b> on the A9:
+  the F-4Es and a Luftwaffe <b>F-104G</b> detachment to Zollschen, the F-100Ds to Thurland. You start
+  on the strips, a short hop from the front on the Elbe. The bulk of USAFE and the Luftwaffe (Jagdbombergeschwader
+  33) fly from Merseburg and Allstedt.</p> <p>The Group of Soviet Forces in Germany and the NVA hold the
+  Elbe at Rosslau and Wittenberg and the road to Berlin. Their MiG-21 regiments fly from Holzdorf and
+  Sperenberg, with an NVA detachment on the Perwenitz strip on the Berlin ring. Take it and your jets
+  can start there.</p> <p>The advance: across the Elbe at Rosslau and Wittenberg, up the A9 through the
+  Flaeming to Treuenbrietzen and Juterbog, then Potsdam and Perwenitz. Knock out the Vockerode power station
+  and the Wuensdorf command bunker to blind the SAM belt around Berlin.</p> <p>Weapons are restricted
+  by date (no AIM-9J, no laser bombs). Campaign loadouts give the F-4E SUU-23 gun pods and Snakeyes for
+  CAS, Rockeye for BAI, M117 for strike and four Shrikes for SEAD; the F-100D and F-104G carry iron bombs;
+  the Mi-8 carries 250 kg bombs. Stand-ins: Su-17M4 for the Su-7B, MiG-21bis for the MiG-21PFM/SM, Mi-8MTV2
+  for the Mi-8T, An-26B for the An-24, M60A3 for the M60A1, Leopard 1A3 for the Leopard 1, the Hawk model
+  for the 1970 basic Hawk, the S-75 for the SA-4 Krug army brigades. The SA-6 Kub was just entering service.
+  Holzdorf really opened in 1979.</p>'
+miz: autobahn_strips_1970.miz
+performance: 2
+version: '10.9'
+recommended_start_date: 1970-07-15 11:00:00
+recommended_player_money: 2000
+recommended_enemy_money: 2200
+recommended_player_income_multiplier: 1.0
+recommended_enemy_income_multiplier: 1.1
+advanced_iads: true
+iads_config:
+- SAM-Hawk-Zollschen:
+  - IADS-COMMS-Leipzig
+  - IADS-POWER-Lippendorf
+- SAM-Hawk-Thurland:
+  - IADS-COMMS-Leipzig
+  - IADS-POWER-Lippendorf
+- SAM-Hawk-Merseburg:
+  - IADS-COMMS-Halle
+  - IADS-POWER-Deuben
+- SAM-Hawk-Allstedt:
+  - IADS-COMMS-Halle
+  - IADS-POWER-Deuben
+- SAM-Hawk-Halle:
+  - IADS-COMMS-Halle
+  - IADS-POWER-Deuben
+- SAM-Hawk-Leipzig:
+  - IADS-COMMS-Leipzig
+  - IADS-POWER-Lippendorf
+- SAM-Hawk-Bitterfeld:
+  - IADS-COMMS-Leipzig
+  - IADS-POWER-Lippendorf
+- SAM-Hawk-Eilenburg:
+  - IADS-COMMS-Leipzig
+  - IADS-POWER-Lippendorf
+- SAM-Hawk-Dahlener-Heide:
+  - IADS-COMMS-Leipzig
+  - IADS-POWER-Lippendorf
+- SAM-Hawk-Eisleben:
+  - IADS-COMMS-Halle
+  - IADS-POWER-Deuben
+- EWR-NATO-Petersberg:
+  - IADS-COMMS-Halle
+  - IADS-POWER-Deuben
+- EWR-NATO-Kyffhaeuser:
+  - IADS-COMMS-Halle
+  - IADS-POWER-Deuben
+- EWR-NATO-Rochlitzer-Berg:
+  - IADS-COMMS-Leipzig
+  - IADS-POWER-Lippendorf
+- IADS-CC-Halle:
+  - IADS-COMMS-Halle
+  - IADS-POWER-Deuben
+- SAM-S-75-Rosslau:
+  - IADS-COMMS-Jueterbog
+  - IADS-POWER-Vockerode
+- SAM-Kub-Woerlitz:
+  - IADS-COMMS-Jueterbog
+  - IADS-POWER-Vockerode
+- SAM-Kub-Wittenberg:
+  - IADS-COMMS-Jueterbog
+  - IADS-POWER-Vockerode
+- SAM-Kub-Pretzsch:
+  - IADS-COMMS-Jueterbog
+  - IADS-POWER-Vockerode
+- SAM-S-75-Zahna:
+  - IADS-COMMS-Jueterbog
+  - IADS-POWER-Vockerode
+- SAM-S-75-Torgau:
+  - IADS-COMMS-Jueterbog
+  - IADS-POWER-Vockerode
+- SAM-S-75-Holzdorf:
+  - IADS-COMMS-Jueterbog
+  - IADS-POWER-Vockerode
+- SAM-S-75-Treuenbrietzen:
+  - IADS-COMMS-Jueterbog
+  - IADS-POWER-Klingenberg
+- SAM-S-75-Zossen:
+  - IADS-COMMS-Berlin
+  - IADS-POWER-Klingenberg
+- SAM-S-75-Ludwigsfelde:
+  - IADS-COMMS-Berlin
+  - IADS-POWER-Klingenberg
+- SAM-S-75-Potsdam:
+  - IADS-COMMS-Berlin
+  - IADS-POWER-Klingenberg
+- SAM-S-75-Kremmen:
+  - IADS-COMMS-Berlin
+  - IADS-POWER-Klingenberg
+- EWR-Pact-Hagelberg:
+  - IADS-COMMS-Berlin
+  - IADS-POWER-Klingenberg
+- EWR-Pact-Golmberg:
+  - IADS-COMMS-Jueterbog
+  - IADS-POWER-Vockerode
+- EWR-Pact-Mueggelberge:
+  - IADS-COMMS-Berlin
+  - IADS-POWER-Klingenberg
+- IADS-CC-Wuensdorf:
+  - IADS-COMMS-Berlin
+  - IADS-POWER-Klingenberg
+- SAM-Hawk-Wettin:
+  - IADS-COMMS-Leipzig
+  - IADS-POWER-Lippendorf
+- SAM-Hawk-Loebnitz:
+  - IADS-COMMS-Leipzig
+  - IADS-POWER-Lippendorf
+- NATO EWR Zollschen:
+  - IADS-COMMS-Leipzig
+  - IADS-POWER-Lippendorf
+- NATO EWR Merseburg:
+  - IADS-COMMS-Halle
+  - IADS-POWER-Deuben
+- Pact EWR Holzdorf:
+  - IADS-COMMS-Jueterbog
+  - IADS-POWER-Vockerode
+- Pact EWR Sperenberg:
+  - IADS-COMMS-Berlin
+  - IADS-POWER-Klingenberg
+settings:
+  restrict_weapons_by_date: true
+  max_frontline_width: 60
+retrocampaign_personality:
+  red: deep_battle
+retrocampaign_payloads:
+  F-4E-45MC:
+    CAS:
+      1: '{SUU_23_POD_Wing}'
+      13: '{SUU_23_POD_Wing}'
+      3: '{HB_F4E_MK-82_Snakeye_3x}'
+      11: '{HB_F4E_MK-82_Snakeye_3x}'
+      7: '{HB_F4E_MK-82_Snakeye_6x}'
+      5: '{HB_F4E_AIM-7E}'
+      6: '{HB_F4E_AIM-7E}'
+      8: '{HB_F4E_AIM-7E}'
+      9: '{HB_F4E_AIM-7E}'
+      14: '{HB_ALE_40_30_60}'
+    BAI:
+      1: '{F4_SARGENT_TANK_370_GAL}'
+      13: '{F4_SARGENT_TANK_370_GAL_R}'
+      3: '{HB_F4E_ROCKEYE_3x}'
+      11: '{HB_F4E_ROCKEYE_3x}'
+      7: '{HB_F4E_ROCKEYE_6x}'
+      5: '{HB_F4E_AIM-7E}'
+      6: '{HB_F4E_AIM-7E}'
+      8: '{HB_F4E_AIM-7E}'
+      9: '{HB_F4E_AIM-7E}'
+      14: '{HB_ALE_40_30_60}'
+    STRIKE:
+      1: '{F4_SARGENT_TANK_370_GAL}'
+      13: '{F4_SARGENT_TANK_370_GAL_R}'
+      3: '{HB_F4E_M117_3x}'
+      11: '{HB_F4E_M117_3x}'
+      7: '{HB_F4E_M117_MER_5x}'
+      5: '{HB_F4E_AIM-7E}'
+      6: '{HB_F4E_AIM-7E}'
+      8: '{HB_F4E_AIM-7E}'
+      9: '{HB_F4E_AIM-7E}'
+      14: '{HB_ALE_40_30_60}'
+    SEAD:
+      1: '{LAU_34_AGM_45A}'
+      3: '{LAU_34_AGM_45A}'
+      11: '{LAU_34_AGM_45A}'
+      13: '{LAU_34_AGM_45A}'
+      7: '{F4_SARGENT_TANK_600_GAL}'
+      5: '{HB_F4E_AIM-7E}'
+      6: '{HB_F4E_AIM-7E}'
+      8: '{HB_F4E_AIM-7E}'
+      9: '{HB_F4E_AIM-7E}'
+      14: '{HB_ALE_40_30_60}'
+  F-100D:
+    STRIKE:
+      1: '{00F5DAC4-0466-4122-998F-B1A298E34113}'
+      7: '{00F5DAC4-0466-4122-998F-B1A298E34113}'
+      2: '{GD_F100_335_GAL_TANK_L}'
+      6: '{GD_F100_335_GAL_TANK_R}'
+      3: '{GD_F100_TER_M117_x2}'
+      5: '{GD_F100_TER_M117_x2}'
+    SEAD:
+      1: '{Mk82SNAKEYE}'
+      7: '{Mk82SNAKEYE}'
+      2: '{GD_F100_335_GAL_TANK_L}'
+      6: '{GD_F100_335_GAL_TANK_R}'
+      3: '{GD_F100_TER_MK-82_Snakeye_x3}'
+      5: '{GD_F100_TER_MK-82_Snakeye_x3}'
+  F-104G:
+    STRIKE:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{BCE4E030-38E9-423E-98ED-24BE3DA87C32}'
+      6: '{BCE4E030-38E9-423E-98ED-24BE3DA87C32}'
+      4: '{7A44FF09-527C-4B7E-B42B-3F111CFE50FB}'
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+  Mi-8MT:
+    CAS:
+      1: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      2: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      5: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      6: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      7: KORD_12_7
+      8: PKT_7_62
+    BAI:
+      1: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      2: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      5: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      6: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      7: KORD_12_7
+      8: PKT_7_62
+ground_forces:
+  SAM-Hawk-Zollschen: Hawk
+  SAM-Hawk-Thurland: Hawk
+  SAM-Hawk-Merseburg: Hawk
+  SAM-Hawk-Allstedt: Hawk
+  SAM-Hawk-Halle: Hawk
+  SAM-Hawk-Leipzig: Hawk
+  SAM-Hawk-Bitterfeld: Hawk
+  SAM-Hawk-Eilenburg: Hawk
+  SAM-Hawk-Dahlener-Heide: Hawk
+  SAM-Hawk-Eisleben: Hawk
+  SAM-S-75-Rosslau: SA-2/S-75
+  SAM-Kub-Woerlitz: SA-6
+  SAM-Kub-Wittenberg: SA-6
+  SAM-Kub-Pretzsch: SA-6
+  SAM-S-75-Zahna: SA-2/S-75
+  SAM-S-75-Torgau: SA-2/S-75
+  SAM-S-75-Holzdorf: SA-2/S-75
+  SAM-S-75-Treuenbrietzen: SA-2/S-75
+  SAM-S-75-Zossen: SA-2/S-75
+  SAM-S-75-Ludwigsfelde: SA-2/S-75
+  SAM-S-75-Potsdam: SA-2/S-75
+  SAM-S-75-Kremmen: SA-2/S-75
+  SAM-SR-Strela-Perwenitz: SA-9 SHORAD
+  SAM-SR-Strela-Holzdorf: SA-9 SHORAD
+  SAM-SR-Strela-Sperenberg: SA-9 SHORAD
+  SAM-SR-Strela-Treuenbrietzen: SA-9 SHORAD
+  SAM-SR-Strela-Wittenberg: SA-9 SHORAD
+  SAM-SR-Strela-Rosslau: SA-9 SHORAD
+  AAA-Shilka-Rosslau: ZSU-23-4 AAA
+  AAA-Shilka-Wittenberg: ZSU-23-4 AAA
+  AAA-Shilka-Treuenbrietzen: ZSU-23-4 AAA
+  AAA-Shilka-Potsdam: ZSU-23-4 AAA
+  AAA-Shilka-Holzdorf: ZSU-23-4 AAA
+  SAM-Hawk-Wettin: Hawk
+  SAM-Hawk-Loebnitz: Hawk
+squadrons:
+  137:  # Zollschen
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 4
+    name: USAFE F-4E Strip Detachment
+  - primary: Strike
+    secondary: any
+    aircraft:
+    - F-104G Starfighter
+    size: 4
+    name: Luftwaffe F-104G Strip Detachment
+  136:  # Thurland
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - F-100D Super Sabre
+    size: 4
+    name: F-100D Strip Detachment
+  169:  # Merseburg
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 12
+    name: USAFE Phantom Wing (air defence)
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 12
+    name: USAFE Phantom Wing (attack)
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 6
+    name: USAFE Phantom Wing (Iron Hand)
+  - primary: Transport
+    aircraft:
+    - C-130
+    size: 4
+  157:  # Allstedt
+  - primary: Strike
+    secondary: any
+    aircraft:
+    - F-104G Starfighter
+    size: 12
+    name: Jagdbombergeschwader 33
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-104G Starfighter
+    size: 8
+    name: Jagdbombergeschwader 33 (alert flight)
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker
+    size: 2
+  125:  # Perwenitz
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 4
+    name: NVA Strip Detachment Perwenitz
+  118:  # Holzdorf
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 16
+    name: Fighter Regiment Holzdorf
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 12
+    name: Fighter-Bomber Regiment (Su-7B stand-in)
+  101:  # Sperenberg
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 12
+    name: Fighter Regiment Sperenberg
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - MiG-15bis Fagot
+    size: 12
+    name: Ground-Attack Squadron (MiG-15)
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 8
+  - primary: Transport
+    aircraft:
+    - An-26B
+    size: 4
+  FOB Bitterfeld:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 6
+    name: 11th ACR Air Cavalry Troop
+  FOB Treuenbrietzen:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 8
+    name: NVA Helicopter Squadron

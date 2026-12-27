@@ -1,0 +1,377 @@
+# Germany CW - Autobahn Strips (Summer 1970), version 2: Leipzig to Berlin.
+# Rebuilt 2026-12-14 from the summary of the first version (made on Magman102's PC, lost before it
+# was saved). Version 2: performance 2, the F-104G added for NATO, and the AI flies mostly
+# from real airfields in the rear (Merseburg and Allstedt; Holzdorf and Sperenberg) while the
+# player jets start on the A9 Autobahn strips Zollschen and Thurland. The war moved from the
+# Fulda Gap to Leipzig - Berlin for short flights (the Fulda layout is in git history).
+# Player side = BLUE = NATO.
+campaign:
+  id: autobahn_strips_1970
+  name: "Germany CW - Autobahn Strips (Summer 1970)"
+  theater: GermanyCW
+  authors: Magman102
+  start: 1970-07-15 11:00:00
+  performance: 2
+  budget: {blue: 2000, red: 2200}
+  income: {blue: 1.0, red: 1.1}
+  advanced_iads: true
+  settings:
+    restrict_weapons_by_date: true
+    max_frontline_width: 60
+  # Owner, Dec 17 2026: the Pact grows over the campaign and pushes harder when
+  # losing; that is Deep Battle's echelons trait (the faction's own fit, set here so it
+  # stays). The lone-player limit is on for every mission (rc_config gci.loneGuard).
+  personality: {red: deep_battle}
+  sources:
+    - https://en.wikipedia.org/wiki/Highway_strip
+    - https://de.wikipedia.org/wiki/Behelfsflugplatz
+    - https://en.wikipedia.org/wiki/Jagdbombergeschwader_33
+    - https://en.wikipedia.org/wiki/Group_of_Soviet_Forces_in_Germany
+    - https://en.wikipedia.org/wiki/W%C3%BCnsdorf
+    - https://en.wikipedia.org/wiki/Leuna_works
+    - https://en.wikipedia.org/wiki/Vockerode_Power_Station
+  description: >-
+    <p><b>Play as NATO.</b> Summer 1970. The Cold War has turned hot and NATO has broken
+    through to Leipzig and Halle. The captured GDR air bases at Merseburg and Allstedt are
+    the first targets of every Pact raid, so the fighter-bombers disperse to the <b>Autobahn
+    emergency strips</b> on the A9: the F-4Es and a Luftwaffe <b>F-104G</b> detachment to
+    Zollschen, the F-100Ds to Thurland. You start on the strips, a short hop from the front
+    on the Elbe. The bulk of USAFE and the Luftwaffe (Jagdbombergeschwader 33) fly from
+    Merseburg and Allstedt.</p>
+    <p>The Group of Soviet Forces in Germany and the NVA hold the Elbe at Rosslau and
+    Wittenberg and the road to Berlin. Their MiG-21 regiments fly from Holzdorf and
+    Sperenberg, with an NVA detachment on the Perwenitz strip on the Berlin ring. Take it and
+    your jets can start there.</p>
+    <p>The advance: across the Elbe at Rosslau and Wittenberg, up the A9 through the Flaeming
+    to Treuenbrietzen and Juterbog, then Potsdam and Perwenitz. Knock out the Vockerode power
+    station and the Wuensdorf command bunker to blind the SAM belt around Berlin.</p>
+    <p>Weapons are restricted by date (no AIM-9J, no laser bombs). Campaign loadouts give
+    the F-4E SUU-23 gun pods and Snakeyes for CAS, Rockeye for BAI, M117 for strike and four
+    Shrikes for SEAD; the F-100D and F-104G carry iron bombs; the Mi-8 carries 250 kg bombs.
+    Stand-ins: Su-17M4 for the Su-7B, MiG-21bis for the MiG-21PFM/SM, Mi-8MTV2 for the Mi-8T,
+    An-26B for the An-24, M60A3 for the M60A1, Leopard 1A3 for the Leopard 1, the Hawk
+    model for the 1970 basic Hawk, the S-75 for the SA-4 Krug army brigades. The SA-6 Kub
+    was just entering service. Holzdorf really opened in 1979.</p>
+  payloads:
+    F-4E-45MC:
+      CAS: {1: "{SUU_23_POD_Wing}", 13: "{SUU_23_POD_Wing}", 3: "{HB_F4E_MK-82_Snakeye_3x}", 11: "{HB_F4E_MK-82_Snakeye_3x}",
+            7: "{HB_F4E_MK-82_Snakeye_6x}", 5: "{HB_F4E_AIM-7E}", 6: "{HB_F4E_AIM-7E}", 8: "{HB_F4E_AIM-7E}", 9: "{HB_F4E_AIM-7E}",
+            14: "{HB_ALE_40_30_60}"}
+      BAI: {1: "{F4_SARGENT_TANK_370_GAL}", 13: "{F4_SARGENT_TANK_370_GAL_R}", 3: "{HB_F4E_ROCKEYE_3x}", 11: "{HB_F4E_ROCKEYE_3x}",
+            7: "{HB_F4E_ROCKEYE_6x}", 5: "{HB_F4E_AIM-7E}", 6: "{HB_F4E_AIM-7E}", 8: "{HB_F4E_AIM-7E}", 9: "{HB_F4E_AIM-7E}",
+            14: "{HB_ALE_40_30_60}"}
+      STRIKE: {1: "{F4_SARGENT_TANK_370_GAL}", 13: "{F4_SARGENT_TANK_370_GAL_R}", 3: "{HB_F4E_M117_3x}", 11: "{HB_F4E_M117_3x}",
+               7: "{HB_F4E_M117_MER_5x}", 5: "{HB_F4E_AIM-7E}", 6: "{HB_F4E_AIM-7E}", 8: "{HB_F4E_AIM-7E}", 9: "{HB_F4E_AIM-7E}",
+               14: "{HB_ALE_40_30_60}"}
+      SEAD: {1: "{LAU_34_AGM_45A}", 3: "{LAU_34_AGM_45A}", 11: "{LAU_34_AGM_45A}", 13: "{LAU_34_AGM_45A}",
+             7: "{F4_SARGENT_TANK_600_GAL}", 5: "{HB_F4E_AIM-7E}", 6: "{HB_F4E_AIM-7E}", 8: "{HB_F4E_AIM-7E}", 9: "{HB_F4E_AIM-7E}",
+             14: "{HB_ALE_40_30_60}"}
+    F-100D:
+      STRIKE: {1: "{00F5DAC4-0466-4122-998F-B1A298E34113}", 7: "{00F5DAC4-0466-4122-998F-B1A298E34113}",
+               2: "{GD_F100_335_GAL_TANK_L}", 6: "{GD_F100_335_GAL_TANK_R}",
+               3: "{GD_F100_TER_M117_x2}", 5: "{GD_F100_TER_M117_x2}"}
+      SEAD: {1: "{Mk82SNAKEYE}", 7: "{Mk82SNAKEYE}", 2: "{GD_F100_335_GAL_TANK_L}", 6: "{GD_F100_335_GAL_TANK_R}",
+             3: "{GD_F100_TER_MK-82_Snakeye_x3}", 5: "{GD_F100_TER_MK-82_Snakeye_x3}"}
+    F-104G:
+      STRIKE: {1: "LEFT_TIP_TANK_F104", 7: "RIGHT_TIP_TANK_F104", 2: "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}",
+               6: "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}", 4: "{7A44FF09-527C-4B7E-B42B-3F111CFE50FB}",
+               3: "{AIM-9B}", 5: "{AIM-9B}"}
+    Mi-8MT:  # OFAB-250-270 (1962): Retribution dates the 100 kg OFAB-100-120 to 1980
+      CAS: {1: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 2: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 5: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 6: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 7: "KORD_12_7", 8: "PKT_7_62"}
+      BAI: {1: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 2: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 5: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 6: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 7: "KORD_12_7", 8: "PKT_7_62"}
+
+factions:
+  blue: factions/nato_centag_1970.json
+  red: factions/gsfg_and_nva_1970.json
+
+
+airfields:
+  # ================= NATO (blue = player). Player jets on the A9 Autobahn strips (small
+  # squadrons); the AI mostly from the captured real airfields behind them.
+  - airport: Zollschen           # A9 emergency strip (south of the Schkeuditz junction)
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [F-4E-45MC Phantom II], size: 4, name: "USAFE F-4E Strip Detachment"}
+      - {primary: Strike, secondary: any, aircraft: [F-104G Starfighter], size: 4, name: "Luftwaffe F-104G Strip Detachment"}
+  - airport: Thurland            # A9 emergency strip (near Bitterfeld)
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [F-100D Super Sabre], size: 4, name: "F-100D Strip Detachment"}
+  - airport: Merseburg           # real airfield, rear
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-4E-45MC Phantom II], size: 12, name: "USAFE Phantom Wing (air defence)"}
+      - {primary: BAI, secondary: air-to-ground, aircraft: [F-4E-45MC Phantom II], size: 12, name: "USAFE Phantom Wing (attack)"}
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [F-4E-45MC Phantom II], size: 6, name: "USAFE Phantom Wing (Iron Hand)"}
+      - {primary: Transport, aircraft: [C-130], size: 4}
+  - airport: Allstedt            # real airfield, rear
+    side: blue
+    squadrons:
+      - {primary: Strike, secondary: any, aircraft: [F-104G Starfighter], size: 12, name: "Jagdbombergeschwader 33"}
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-104G Starfighter], size: 8, name: "Jagdbombergeschwader 33 (alert flight)"}
+      - {primary: Refueling, aircraft: [KC-135 Stratotanker], size: 2}
+
+  # ================= GSFG / NVA (red). An NVA detachment on the Perwenitz strip, the
+  # regiments at Holzdorf and Sperenberg.
+  - airport: Perwenitz           # A10 Berlin ring strip
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [MiG-21bis Fishbed-N], size: 4, name: "NVA Strip Detachment Perwenitz"}
+  - airport: Holzdorf            # real airfield
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 16, name: "Fighter Regiment Holzdorf"}
+      - {primary: BAI, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 12, name: "Fighter-Bomber Regiment (Su-7B stand-in)"}
+  - airport: Sperenberg          # real airfield, rear
+    side: red
+    squadrons:
+      - {primary: Escort, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 12, name: "Fighter Regiment Sperenberg"}
+      - {primary: CAS, secondary: air-to-ground, aircraft: [MiG-15bis Fagot], size: 12, name: "Ground-Attack Squadron (MiG-15)"}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 8}
+      - {primary: Transport, aircraft: [An-26B], size: 4}
+
+fobs:
+  # NATO
+  - {name: FOB Bitterfeld, side: blue, at: [51.620, 12.330], pads: 6, ctld: true, military: true,
+     squadrons: [{primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 6, name: "11th ACR Air Cavalry Troop"}]}
+  # Pact
+  - {name: FOB Rosslau, side: red, at: [51.885, 12.240], pads: 4, ctld: true, military: true}   # Soviet garrison
+  - {name: FOB Wittenberg, side: red, at: [51.866, 12.646], pads: 4, ctld: true, military: true}   # Soviet garrison
+  - {name: FOB Treuenbrietzen, side: red, at: [52.097, 12.873], pads: 6, ctld: true,
+     squadrons: [{primary: CAS, secondary: any, aircraft: [Mi-8MTV2 Hip], size: 8, name: "NVA Helicopter Squadron"}]}
+  - {name: FOB Potsdam, side: red, at: [52.400, 13.060], pads: 4, ctld: true}
+
+objectives:
+  # ===================================================== NATO (blue)
+  # ---- Hawk, two layers (1970 doctrine, see NOTES.md "Air defence layers"):
+  #   forward belt 12-28 km behind the front, batteries 14-22 km apart with overlapping
+  #   rings: Wettin, Thurland, Bitterfeld, Loebnitz, Eilenburg, Dahlener Heide;
+  #   rear layer 33-60 km back over the air bases and cities, where NATO's Nike Hercules
+  #   belt stood (no Nike in DCS): Eisleben, Halle, Merseburg, Allstedt, Zollschen, Leipzig
+  - {type: merad_west, name: "SAM-Hawk-Zollschen", side: blue, at: {near: Zollschen, bearing: 90, km: 3}, system: Hawk, iads: [IADS-COMMS-Leipzig, IADS-POWER-Lippendorf]}
+  - {type: merad_west, name: "SAM-Hawk-Thurland", side: blue, at: {near: Thurland, bearing: 270, km: 4}, system: Hawk, iads: [IADS-COMMS-Leipzig, IADS-POWER-Lippendorf]}
+  - {type: merad_west, name: "SAM-Hawk-Merseburg", side: blue, at: {near: Merseburg, bearing: 30, km: 5}, system: Hawk, iads: [IADS-COMMS-Halle, IADS-POWER-Deuben]}
+  - {type: merad_west, name: "SAM-Hawk-Allstedt", side: blue, at: {near: Allstedt, bearing: 120, km: 5}, system: Hawk, iads: [IADS-COMMS-Halle, IADS-POWER-Deuben]}
+  - {type: merad_west, name: "SAM-Hawk-Halle", side: blue, at: [51.530, 11.980], system: Hawk, iads: [IADS-COMMS-Halle, IADS-POWER-Deuben]}
+  - {type: merad_west, name: "SAM-Hawk-Leipzig", side: blue, at: [51.360, 12.470], system: Hawk, iads: [IADS-COMMS-Leipzig, IADS-POWER-Lippendorf]}
+  - {type: merad_west, name: "SAM-Hawk-Bitterfeld", side: blue, at: {near: FOB Bitterfeld, bearing: 230, km: 8}, system: Hawk, iads: [IADS-COMMS-Leipzig, IADS-POWER-Lippendorf]}
+  - {type: merad_west, name: "SAM-Hawk-Eilenburg", side: blue, at: [51.460, 12.630], system: Hawk, iads: [IADS-COMMS-Leipzig, IADS-POWER-Lippendorf]}
+  - {type: merad_west, name: "SAM-Hawk-Dahlener-Heide", side: blue, at: [51.443, 12.851], system: Hawk, iads: [IADS-COMMS-Leipzig, IADS-POWER-Lippendorf]}   # east end of the forward belt (was Naumburg, a third battery behind Merseburg)
+  - {type: merad_west, name: "SAM-Hawk-Eisleben", side: blue, at: [51.530, 11.550], system: Hawk, iads: [IADS-COMMS-Halle, IADS-POWER-Deuben]}
+  # ---- Chaparral and Vulcan at bases and the FOB
+  - {type: shorad_west, name: "SAM-SR-Chaparral-Zollschen", side: blue, at: {near: Zollschen, bearing: 220, km: 1.5}}
+  - {type: shorad_west, name: "SAM-SR-Chaparral-Thurland", side: blue, at: {near: Thurland, bearing: 250, km: 1.5}}
+  - {type: shorad_west, name: "SAM-SR-Chaparral-Merseburg", side: blue, at: {near: Merseburg, bearing: 200, km: 2.5}}
+  - {type: shorad_west, name: "SAM-SR-Chaparral-Allstedt", side: blue, at: {near: Allstedt, bearing: 300, km: 2.5}}
+  - {type: shorad_west, name: "SAM-SR-Chaparral-Bitterfeld", side: blue, at: {near: FOB Bitterfeld, bearing: 200, km: 2}}
+  - {type: aaa, name: "AAA-Vulcan-Zollschen", side: blue, at: {near: Zollschen, bearing: 330, km: 1.5}}
+  - {type: aaa, name: "AAA-Vulcan-Thurland", side: blue, at: {near: Thurland, bearing: 20, km: 1.5}}
+  - {type: aaa, name: "AAA-Vulcan-Merseburg", side: blue, at: {near: Merseburg, bearing: 110, km: 2}}
+  - {type: aaa, name: "AAA-Vulcan-Allstedt", side: blue, at: {near: Allstedt, bearing: 30, km: 2}}
+  - {type: aaa, name: "AAA-Vulcan-Bitterfeld", side: blue, at: {near: FOB Bitterfeld, bearing: 280, km: 2}}
+  # ---- EWR (radar hills)
+  - {type: ewr, name: "EWR-NATO-Petersberg", side: blue, at: [51.598, 11.965], iads: [IADS-COMMS-Halle, IADS-POWER-Deuben]}
+  - {type: ewr, name: "EWR-NATO-Kyffhaeuser", side: blue, at: [51.413, 11.105], iads: [IADS-COMMS-Halle, IADS-POWER-Deuben]}
+  - {type: ewr, name: "EWR-NATO-Rochlitzer-Berg", side: blue, at: [51.040, 12.770], iads: [IADS-COMMS-Leipzig, IADS-POWER-Lippendorf]}
+  # ---- IADS network
+  - {type: command, name: "IADS-CC-Halle", side: blue, at: [51.440, 11.950], iads: [IADS-COMMS-Halle, IADS-POWER-Deuben]}
+  - {type: comms, name: "IADS-COMMS-Halle", side: blue, at: [51.470, 11.910]}
+  - {type: comms, name: "IADS-COMMS-Leipzig", side: blue, at: [51.310, 12.420]}
+  - {type: power, name: "IADS-POWER-Lippendorf", side: blue, at: [51.180, 12.370]}
+  - {type: power, name: "IADS-POWER-Deuben", side: blue, at: [51.110, 12.070]}
+  # ---- garrisons
+  - {type: armor, name: "ARM-3AD-Halle", side: blue, at: [51.480, 11.940]}
+  - {type: armor, name: "ARM-3AD-Leipzig", side: blue, at: [51.330, 12.380]}
+  - {type: armor, name: "ARM-8ID-Merseburg", side: blue, at: {near: Merseburg, bearing: 300, km: 5}}
+  - {type: armor, name: "ARM-11ACR-Bitterfeld", side: blue, at: {near: FOB Bitterfeld, bearing: 60, km: 5}}
+  - {type: armor, name: "ARM-11ACR-Thurland", side: blue, at: {near: Thurland, bearing: 120, km: 4}}
+  - {type: armor, name: "ARM-PzBrig-Delitzsch", side: blue, at: [51.530, 12.330]}
+  - {type: armor, name: "ARM-Naumburg", side: blue, at: [51.150, 11.830]}
+  - {type: armor, name: "ARM-Eisleben", side: blue, at: [51.520, 11.560]}
+  - {type: armor, name: "ARM-Zollschen-Guard", side: blue, at: {near: Zollschen, bearing: 300, km: 4}}
+  # ---- industry, depots, motor pools
+  - {type: scenery, category: factory, name: "Leuna Works", side: blue, at: [51.318, 12.015], fallback: factory}
+  - {type: scenery, category: factory, name: "Buna Works Schkopau", side: blue, at: [51.390, 11.960], fallback: factory}
+  - {type: ammo, name: "AMMO-Zollschen-Strip", side: blue, at: {near: Zollschen, bearing: 160, km: 2.5}}
+  - {type: ammo, name: "AMMO-Thurland-Strip", side: blue, at: {near: Thurland, bearing: 200, km: 2.5}}
+  - {type: ammo, name: "AMMO-Merseburg", side: blue, at: {near: Merseburg, bearing: 250, km: 3}}
+  - {type: ammo, name: "AMMO-Allstedt", side: blue, at: {near: Allstedt, bearing: 200, km: 3}}
+  - {type: ammo, name: "AMMO-Bitterfeld", side: blue, at: {near: FOB Bitterfeld, bearing: 250, km: 3}}
+  - {type: ammo, name: "AMMO-Halle", side: blue, at: [51.460, 12.030]}
+  - {type: motorpool, name: "MP-Merseburg", side: blue, at: {near: Merseburg, bearing: 330, km: 5}}
+  - {type: motorpool, name: "MP-Bitterfeld", side: blue, at: {near: FOB Bitterfeld, bearing: 330, km: 4.5}}
+  - {type: motorpool, name: "MP-Allstedt", side: blue, at: {near: Allstedt, bearing: 90, km: 6}}
+  - {type: motorpool, name: "MP-Leipzig", side: blue, at: [51.320, 12.330]}
+  # ---- strike targets
+  - {type: strike, name: "Leipzig Rail Yard", side: blue, at: [51.350, 12.390]}
+  - {type: strike, name: "Halle Rail Yard", side: blue, at: [51.475, 11.990]}
+  - {type: strike, name: "Saale Bridge Halle", side: blue, at: [51.490, 11.940]}
+  - {type: strike, name: "Schkeuditz Motorway Junction", side: blue, at: [51.400, 12.210]}
+  - {type: strike, name: "Merseburg POL Depot", side: blue, at: {near: Merseburg, bearing: 160, km: 2.5}}
+  - {type: strike, name: "Allstedt Weapons Storage", side: blue, at: {near: Allstedt, bearing: 330, km: 2.5}}
+  - {type: strike, name: "Zollschen Strip Fuel Point", side: blue, at: {near: Zollschen, bearing: 30, km: 1.2}}
+  - {type: strike, name: "Thurland Strip Fuel Point", side: blue, at: {near: Thurland, bearing: 120, km: 1.2}}
+
+  # ===================================================== GSFG / NVA (red)
+  # ---- SAM layers, GSFG/NVA 1970 (see NOTES.md "Air defence layers"):
+  #   division: one SA-6 Kub regiment (just entering service) 7-15 km behind the Elbe,
+  #     two batteries forward and one behind the gap, about 12-20 km apart;
+  #   army: S-75 standing in for the SA-4 Krug brigades (no Krug in DCS), 17-30 km back;
+  #   national (PVO/NVA FRR-16): S-75 around Berlin and the A9, on the Kremmen site
+  #     the NVA really used. No S-125: the NVA's first S-125 battalions came in Dec 1971.
+  - {type: merad, name: "SAM-S-75-Rosslau", side: red, at: {near: FOB Rosslau, bearing: 0, km: 10}, system: SA-2/S-75, iads: [IADS-COMMS-Jueterbog, IADS-POWER-Vockerode]}
+  - {type: merad, name: "SAM-Kub-Woerlitz", side: red, at: [51.830, 12.426], system: SA-6, iads: [IADS-COMMS-Jueterbog, IADS-POWER-Vockerode]}
+  - {type: merad, name: "SAM-Kub-Wittenberg", side: red, at: [51.866, 12.594], system: SA-6, iads: [IADS-COMMS-Jueterbog, IADS-POWER-Vockerode]}
+  - {type: merad, name: "SAM-Kub-Pretzsch", side: red, at: [51.751, 12.812], system: SA-6, iads: [IADS-COMMS-Jueterbog, IADS-POWER-Vockerode]}
+  - {type: merad, name: "SAM-S-75-Zahna", side: red, at: [51.937, 12.777], system: SA-2/S-75, iads: [IADS-COMMS-Jueterbog, IADS-POWER-Vockerode]}
+  - {type: merad, name: "SAM-S-75-Torgau", side: red, at: [51.580, 13.030], system: SA-2/S-75, iads: [IADS-COMMS-Jueterbog, IADS-POWER-Vockerode]}
+  - {type: merad, name: "SAM-S-75-Holzdorf", side: red, at: {near: Holzdorf, bearing: 300, km: 5}, system: SA-2/S-75, iads: [IADS-COMMS-Jueterbog, IADS-POWER-Vockerode]}
+  - {type: merad, name: "SAM-S-75-Treuenbrietzen", side: red, at: {near: FOB Treuenbrietzen, bearing: 60, km: 8}, system: SA-2/S-75, iads: [IADS-COMMS-Jueterbog, IADS-POWER-Klingenberg]}
+  - {type: merad, name: "SAM-S-75-Zossen", side: red, at: [52.220, 13.420], system: SA-2/S-75, iads: [IADS-COMMS-Berlin, IADS-POWER-Klingenberg]}
+  - {type: merad, name: "SAM-S-75-Ludwigsfelde", side: red, at: [52.300, 13.230], system: SA-2/S-75, iads: [IADS-COMMS-Berlin, IADS-POWER-Klingenberg]}
+  - {type: merad, name: "SAM-S-75-Potsdam", side: red, at: [52.360, 12.980], system: SA-2/S-75, iads: [IADS-COMMS-Berlin, IADS-POWER-Klingenberg]}
+  - {type: merad, name: "SAM-S-75-Kremmen", side: red, at: [52.775, 13.050], system: SA-2/S-75, iads: [IADS-COMMS-Berlin, IADS-POWER-Klingenberg]}   # NVA FRR-16 battalion site
+  # ---- Strela-1 and Shilka at bases and FOBs
+  - {type: shorad, name: "SAM-SR-Strela-Perwenitz", side: red, at: {near: Perwenitz, bearing: 200, km: 1.5}, system: SA-9 SHORAD}
+  - {type: shorad, name: "SAM-SR-Strela-Holzdorf", side: red, at: {near: Holzdorf, bearing: 90, km: 2.5}, system: SA-9 SHORAD}
+  - {type: shorad, name: "SAM-SR-Strela-Sperenberg", side: red, at: {near: Sperenberg, bearing: 90, km: 1.2}, system: SA-9 SHORAD}
+  - {type: shorad, name: "SAM-SR-Strela-Treuenbrietzen", side: red, at: {near: FOB Treuenbrietzen, bearing: 90, km: 2}, system: SA-9 SHORAD}
+  - {type: shorad, name: "SAM-SR-Strela-Wittenberg", side: red, at: {near: FOB Wittenberg, bearing: 0, km: 3}, system: SA-9 SHORAD}
+  - {type: shorad, name: "SAM-SR-Strela-Rosslau", side: red, at: {near: FOB Rosslau, bearing: 30, km: 3}, system: SA-9 SHORAD}
+  - {type: aaa, name: "AAA-Shilka-Rosslau", side: red, at: {near: FOB Rosslau, bearing: 90, km: 2}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "AAA-Shilka-Wittenberg", side: red, at: {near: FOB Wittenberg, bearing: 90, km: 2}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "AAA-Shilka-Treuenbrietzen", side: red, at: {near: FOB Treuenbrietzen, bearing: 200, km: 2}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "AAA-Shilka-Potsdam", side: red, at: {near: FOB Potsdam, bearing: 90, km: 2}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "AAA-Shilka-Holzdorf", side: red, at: {near: Holzdorf, bearing: 200, km: 2}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "AAA-S-60-Vockerode", side: red, at: [51.855, 12.375]}
+  - {type: aaa, name: "AAA-S-60-Wuensdorf", side: red, at: [52.185, 13.450]}
+  # ---- EWR
+  - {type: ewr, name: "EWR-Pact-Hagelberg", side: red, at: [52.135, 12.470], iads: [IADS-COMMS-Berlin, IADS-POWER-Klingenberg]}
+  - {type: ewr, name: "EWR-Pact-Golmberg", side: red, at: [51.995, 13.430], iads: [IADS-COMMS-Jueterbog, IADS-POWER-Vockerode]}
+  - {type: ewr, name: "EWR-Pact-Mueggelberge", side: red, at: [52.420, 13.630], iads: [IADS-COMMS-Berlin, IADS-POWER-Klingenberg]}
+  # ---- IADS network
+  - {type: command, name: "IADS-CC-Wuensdorf", side: red, at: [52.175, 13.465], iads: [IADS-COMMS-Berlin, IADS-POWER-Klingenberg]}
+  - {type: comms, name: "IADS-COMMS-Berlin", side: red, at: [52.230, 13.400]}
+  - {type: comms, name: "IADS-COMMS-Jueterbog", side: red, at: [51.985, 13.100]}
+  - {type: scenery, category: power, name: "IADS-POWER-Vockerode", side: red, at: [51.842, 12.350], fallback: power}
+  - {type: power, name: "IADS-POWER-Klingenberg", side: red, at: [52.490, 13.490]}
+  # ---- missiles
+  - {type: missile, name: "Scud-B Site Lehnin", side: red, at: [52.300, 12.750]}
+  - {type: missile, name: "Scud-B Site Baruth", side: red, at: [52.050, 13.250]}
+  # ---- transport and command targets
+  - {type: strike, name: "Elbe Bridge Wittenberg", side: red, at: [51.860, 12.640]}
+  - {type: strike, name: "Elbe Bridge Rosslau (A9)", side: red, at: [51.872, 12.250]}
+  - {type: strike, name: "Wittenberg Rail Yard", side: red, at: [51.868, 12.665]}
+  - {type: strike, name: "Juterbog Rail Yard", side: red, at: [51.990, 13.080]}
+  - {type: strike, name: "Potsdam Rail Yard", side: red, at: [52.390, 13.070]}
+  - {type: strike, name: "Michendorf Motorway Junction", side: red, at: [52.300, 13.030]}
+  - {type: strike, name: "Sperenberg POL Depot", side: red, at: {near: Sperenberg, bearing: 250, km: 2.5}}
+  - {type: strike, name: "Holzdorf Weapons Storage", side: red, at: {near: Holzdorf, bearing: 160, km: 2}}
+  - {type: strike, name: "Perwenitz Strip Fuel Point", side: red, at: {near: Perwenitz, bearing: 30, km: 1.2}}
+  # ---- industry
+  - {type: factory, name: "Piesteritz Nitrogen Works", side: red, at: [51.875, 12.595]}
+  - {type: factory, name: "Ludwigsfelde IFA Truck Works", side: red, at: [52.300, 13.270]}
+  - {type: factory, name: "Brandenburg Steel Works", side: red, at: [52.410, 12.530]}
+  # ---- depots, motor pools
+  - {type: ammo, name: "AMMO-Rosslau", side: red, at: {near: FOB Rosslau, bearing: 330, km: 3}}
+  - {type: ammo, name: "AMMO-Wittenberg", side: red, at: {near: FOB Wittenberg, bearing: 60, km: 3}}
+  - {type: ammo, name: "AMMO-Treuenbrietzen", side: red, at: {near: FOB Treuenbrietzen, bearing: 120, km: 3}}
+  - {type: ammo, name: "AMMO-Potsdam", side: red, at: {near: FOB Potsdam, bearing: 120, km: 3}}
+  - {type: ammo, name: "AMMO-Altes-Lager", side: red, at: [51.990, 12.990]}
+  - {type: ammo, name: "AMMO-Perwenitz-Strip", side: red, at: {near: Perwenitz, bearing: 160, km: 2.5}}
+  - {type: motorpool, name: "MP-Rosslau", side: red, at: {near: FOB Rosslau, bearing: 300, km: 5}}
+  - {type: motorpool, name: "MP-Wittenberg", side: red, at: {near: FOB Wittenberg, bearing: 30, km: 5}}
+  - {type: motorpool, name: "MP-Treuenbrietzen", side: red, at: {near: FOB Treuenbrietzen, bearing: 330, km: 5}}
+  - {type: motorpool, name: "MP-Potsdam", side: red, at: {near: FOB Potsdam, bearing: 200, km: 5}}
+  # ---- armour
+  - {type: armor, name: "ARM-Rosslau", side: red, at: {near: FOB Rosslau, bearing: 330, km: 6}}
+  - {type: armor, name: "ARM-1GTA-Wittenberg", side: red, at: {near: FOB Wittenberg, bearing: 60, km: 6}}
+  - {type: armor, name: "ARM-Coswig", side: red, at: [51.890, 12.430]}
+  - {type: armor, name: "ARM-NVA-Treuenbrietzen", side: red, at: {near: FOB Treuenbrietzen, bearing: 150, km: 6}}
+  - {type: armor, name: "ARM-Jueterbog", side: red, at: [51.970, 13.030]}
+  - {type: armor, name: "ARM-Wuensdorf-Garrison", side: red, at: [52.160, 13.440]}
+  - {type: armor, name: "ARM-Potsdam", side: red, at: {near: FOB Potsdam, bearing: 250, km: 5}}
+  - {type: armor, name: "ARM-Perwenitz-Guard", side: red, at: {near: Perwenitz, bearing: 250, km: 3}}
+  - {type: armor, name: "ARM-Holzdorf", side: red, at: {near: Holzdorf, bearing: 330, km: 4}}
+  - {type: armor, name: "ARM-Belzig", side: red, at: [52.130, 12.620]}
+
+  # ---- added from layers.py plan: road armour, front belts, real DCS map sites (fuel, power, HQs, depots)
+  - {type: armor, name: "Pact Armour FOB Treuenbrietzen-FOB Potsdam", side: red, at: [52.11541, 12.81881], heading: 19, max_shift_m: 300}
+  - {type: armor, name: "Pact Armour FOB Potsdam-FOB Treuenbrietzen", side: red, at: [52.35155, 13.04523], heading: 169, max_shift_m: 300}
+  - {type: armor, name: "Pact Armour Sperenberg-FOB Potsdam", side: red, at: [52.18008, 13.31471], heading: 305, max_shift_m: 300}
+  - {type: armor, name: "Pact Armour FOB Potsdam-Sperenberg", side: red, at: [52.38902, 13.08645], heading: 147, max_shift_m: 300}
+  - {type: armor, name: "Pact Armour Holzdorf-FOB Wittenberg", side: red, at: [51.76914, 13.19572], heading: 349, max_shift_m: 300}
+  - {type: armor, name: "Pact Armour FOB Wittenberg-Holzdorf", side: red, at: [51.86506, 12.70990], heading: 132, max_shift_m: 300}
+  - {type: armor, name: "Pact Armour FOB Treuenbrietzen-FOB Potsdam 2", side: red, at: [52.12114, 12.81404], heading: 293, max_shift_m: 300}
+  - {type: armor, name: "Pact Armour Sperenberg-FOB Potsdam 2", side: red, at: [52.17707, 13.32511], heading: 334, max_shift_m: 300}
+  - {type: armor, name: "Pact Armour FOB Potsdam-Sperenberg 2", side: red, at: [52.38362, 13.09389], heading: 131, max_shift_m: 300}
+  - {type: armor, name: "Pact Armour Holzdorf-FOB Wittenberg 2", side: red, at: [51.79066, 13.18668], heading: 328, max_shift_m: 300}
+  - {type: armor, name: "Pact Armour FOB Wittenberg-Holzdorf 2", side: red, at: [51.85970, 12.71789], heading: 125, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Merseburg-Allstedt", side: blue, at: [51.38476, 11.90906], heading: 339, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Allstedt-Merseburg", side: blue, at: [51.38532, 11.50391], heading: 109, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Zollschen-Merseburg", side: blue, at: [51.23616, 12.07237], heading: 275, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Merseburg-Zollschen", side: blue, at: [51.35422, 11.91863], heading: 166, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Merseburg-Allstedt 2", side: blue, at: [51.39190, 11.90594], heading: 324, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Allstedt-Merseburg 2", side: blue, at: [51.38151, 11.51399], heading: 110, max_shift_m: 300}
+  - {type: merad_west, name: "SAM-Hawk-Wettin", side: blue, at: [51.620, 11.800], iads: [IADS-COMMS-Leipzig, IADS-POWER-Lippendorf], system: Hawk}
+  - {type: shorad_west, name: "NATO SHORAD Belt Thurland-FOB Rosslau", side: blue, at: [51.75916, 12.11807]}
+  - {type: shorad_west, name: "NATO SHORAD Belt Thurland-FOB Rosslau 2", side: blue, at: [51.74131, 12.31175]}
+  - {type: merad_west, name: "SAM-Hawk-Loebnitz", side: blue, at: [51.610, 12.445], iads: [IADS-COMMS-Leipzig, IADS-POWER-Lippendorf], system: Hawk}   # 15 km behind the front (was 5 km, inside the Pact's gun range)
+  - {type: shorad_west, name: "NATO SHORAD Belt FOB Bitterfeld-FOB Wittenberg", side: blue, at: [51.73334, 12.34783]}
+  - {type: shorad_west, name: "NATO SHORAD Belt FOB Bitterfeld-FOB Wittenberg 2", side: blue, at: [51.65347, 12.50479]}
+  - {type: shorad, name: "Pact SHORAD Belt FOB Rosslau-Thurland", side: red, at: [51.82555, 12.32293]}
+  - {type: shorad, name: "Pact SHORAD Belt FOB Rosslau-Thurland 2", side: red, at: [51.83394, 12.13474]}
+  - {type: shorad, name: "Pact SHORAD Belt FOB Wittenberg-FOB Bitterfeld", side: red, at: [51.74604, 12.63191]}
+  - {type: shorad, name: "Pact SHORAD Belt FOB Wittenberg-FOB Bitterfeld 2", side: red, at: [51.83168, 12.47173]}
+  - {type: ewr, name: "NATO EWR Zollschen", side: blue, at: [51.18400, 11.98783], iads: [IADS-COMMS-Leipzig, IADS-POWER-Lippendorf]}
+  - {type: scenery, name: "NATO Power Zollschen", side: blue, at: [51.28477, 11.99370], category: power, radius_m: 150, max_buildings: 4}
+  - {type: ewr, name: "NATO EWR Merseburg", side: blue, at: [51.36590, 11.66222], iads: [IADS-COMMS-Halle, IADS-POWER-Deuben]}
+  - {type: scenery, name: "NATO Fuel Merseburg", side: blue, at: [51.35931, 11.95788], category: fuel, radius_m: 150, max_buildings: 6}
+  - {type: scenery, name: "NATO HQ Merseburg", side: blue, at: [51.36259, 11.96823], category: commandcenter, radius_m: 150, max_buildings: 1}
+  - {type: scenery, name: "NATO Fuel Allstedt", side: blue, at: [51.38686, 11.44514], category: fuel, radius_m: 150, max_buildings: 3}
+  - {type: scenery, name: "NATO HQ Allstedt", side: blue, at: [51.38338, 11.45177], category: commandcenter, radius_m: 150, max_buildings: 1}
+  - {type: scenery, name: "Pact Power Perwenitz", side: red, at: [52.56729, 12.94115], category: power, radius_m: 150, max_buildings: 8}
+  - {type: scenery, name: "Pact HQ Perwenitz", side: red, at: [52.65490, 12.99003], category: commandcenter, radius_m: 150, max_buildings: 1}
+  - {type: ewr, name: "Pact EWR Holzdorf", side: red, at: [51.68444, 13.28123], iads: [IADS-COMMS-Jueterbog, IADS-POWER-Vockerode]}
+  - {type: scenery, name: "Pact Fuel Holzdorf", side: red, at: [51.77065, 13.18248], category: fuel, radius_m: 150, max_buildings: 1}
+  - {type: scenery, name: "Pact HQ Holzdorf", side: red, at: [51.77033, 13.16264], category: commandcenter, radius_m: 150, max_buildings: 1}
+  - {type: ewr, name: "Pact EWR Sperenberg", side: red, at: [52.22788, 13.05292], iads: [IADS-COMMS-Berlin, IADS-POWER-Klingenberg]}
+  - {type: scenery, name: "Pact Fuel Sperenberg", side: red, at: [52.14442, 13.31779], category: fuel, radius_m: 150, max_buildings: 2}
+  - {type: scenery, name: "Pact HQ Sperenberg", side: red, at: [52.14221, 13.31087], category: commandcenter, radius_m: 331, max_buildings: 4}
+  - {type: scenery, name: "NATO Power S of FOB Bitterfeld", side: blue, at: [51.41616, 12.38835], category: power, radius_m: 209, max_buildings: 8}
+  - {type: scenery, name: "NATO Depot W of Thurland", side: blue, at: [51.72568, 11.97476], category: ware, radius_m: 596, max_buildings: 8}
+  - {type: scenery, name: "NATO Fuel Depot E of Zollschen 2", side: blue, at: [51.26786, 12.40620], category: fuel, radius_m: 150, max_buildings: 2}
+  - {type: scenery, name: "NATO HQ/Barracks S of Allstedt", side: blue, at: [51.24346, 11.39253], category: commandcenter, radius_m: 150, max_buildings: 3}
+  - {type: scenery, name: "NATO Industry NE of Zollschen", side: blue, at: [51.34010, 12.30196], category: factory, radius_m: 594, max_buildings: 8}
+  - {type: scenery, name: "NATO Power N of Merseburg", side: blue, at: [51.52475, 11.93388], category: power, radius_m: 150, max_buildings: 1}
+  - {type: scenery, name: "NATO Industry E of Merseburg", side: blue, at: [51.41252, 12.16495], category: factory, radius_m: 572, max_buildings: 8}
+  - {type: scenery, name: "NATO Industry NE of Merseburg", side: blue, at: [51.49680, 12.08065], category: factory, radius_m: 431, max_buildings: 8}
+  - {type: scenery, name: "Pact Fuel Depot NE of FOB Potsdam", side: red, at: [52.53376, 13.24769], category: fuel, radius_m: 397, max_buildings: 8}
+  - {type: scenery, name: "Pact Comms E of FOB Potsdam", side: red, at: [52.47311, 13.40598], category: comms, radius_m: 150, max_buildings: 2}
+  - {type: scenery, name: "Pact Ammo Bunkers E of Perwenitz", side: red, at: [52.64947, 13.28805], category: ammo, radius_m: 800, max_buildings: 8}
+  - {type: scenery, name: "Pact Depot E of Sperenberg", side: red, at: [52.04146, 13.74650], category: ware, radius_m: 800, max_buildings: 8}
+  - {type: scenery, name: "Pact Garrison HQ NW of FOB Rosslau 2", side: red, at: [52.15144, 12.02429], category: commandcenter, radius_m: 700, max_buildings: 8, types: [KASERNE, MILITARY_BUILDING, BARRACK]}
+  - {type: scenery, name: "Pact Power SE of FOB Potsdam", side: red, at: [52.31873, 13.26347], category: power, radius_m: 209, max_buildings: 8}
+  - {type: scenery, name: "Pact Fuel Depot W of FOB Potsdam", side: red, at: [52.43759, 12.53652], category: fuel, radius_m: 228, max_buildings: 8}
+  - {type: scenery, name: "Pact Ammo Bunkers E of FOB Potsdam", side: red, at: [52.39987, 13.50740], category: ammo, radius_m: 555, max_buildings: 8}
+
+routes:
+  # ---- the front on the Elbe
+  - {from: Thurland, to: FOB Rosslau, road: false}   # the saved road lines do not fit here (see NOTES.md)
+  - {from: FOB Bitterfeld, to: FOB Wittenberg, road: false}   # the saved road lines do not fit here (see NOTES.md)
+  # ---- NATO rear
+  - [Allstedt, Merseburg]
+  - [Merseburg, Zollschen]
+  - {from: Zollschen, to: Thurland, road: false}   # the saved road lines do not fit here (see NOTES.md)
+  - {from: Zollschen, to: FOB Bitterfeld, road: false}   # the saved road lines do not fit here (see NOTES.md)
+  - {from: Thurland, to: FOB Bitterfeld, road: false}   # the saved road lines do not fit here (see NOTES.md)
+  # ---- Pact chain to Berlin
+  - {from: FOB Rosslau, to: FOB Wittenberg, road: false}   # the saved road lines do not fit here (see NOTES.md)
+  - {from: FOB Rosslau, to: FOB Treuenbrietzen, road: false}   # the saved road lines do not fit here (see NOTES.md)
+  - {from: FOB Wittenberg, to: FOB Treuenbrietzen, road: false}   # the saved road lines do not fit here (see NOTES.md)
+  - [FOB Wittenberg, Holzdorf]
+  - {from: Holzdorf, to: Sperenberg, road: false}   # the saved road lines do not fit here (see NOTES.md)
+  - {from: FOB Treuenbrietzen, to: Sperenberg, road: false}   # the saved road lines do not fit here (see NOTES.md)
+  - [FOB Treuenbrietzen, FOB Potsdam]
+  - [Sperenberg, FOB Potsdam]
+  - {from: FOB Potsdam, to: Perwenitz, road: false}   # the saved road lines do not fit here (see NOTES.md)

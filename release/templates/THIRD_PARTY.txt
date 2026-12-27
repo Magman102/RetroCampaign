@@ -1,0 +1,23 @@
+Third-party software in this folder
+===================================
+
+DCS Retribution (dcs-retribution-dev\: game, pydcs_extensions, resources)
+  https://github.com/dcs-retribution/dcs-retribution
+  GNU Lesser General Public License v3.0: dcs-retribution-dev\LICENSE
+  The campaign logic in runtime\ is ported from it and is LGPL-3.0 as well.
+
+pydcs (lib\dcs), Retribution's fork at its pinned commit
+  https://github.com/dcs-retribution/pydcs
+  GNU Lesser General Public License v3.0: lib\pydcs-*.dist-info\licenses
+
+MOOSE (Moose_.lua)
+  https://github.com/FlightControl-Master/MOOSE
+  GNU General Public License v3.0
+
+Splash Damage 3.4.7 (converter\data\splash, --splash), by Stevey666
+  https://github.com/stephenpostlethwaite/DCSSplashDamageScript
+  MIT License: converter\data\splash\LICENSE_SplashDamage.txt
+
+The weather presets in converter\data\weather come from the 414th Training Redux
+mission. The Python packages setup.bat installs (requirements.txt) come from PyPI
+under their own licences.

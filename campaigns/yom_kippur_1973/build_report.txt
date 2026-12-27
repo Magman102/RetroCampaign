@@ -1,0 +1,180 @@
+AIRFIELD Melez (id 5) blue
+AIRFIELD Baluza (id 27) blue
+AIRFIELD Bir Hasanah (id 28) blue
+AIRFIELD El Arish (id 29) blue
+AIRFIELD Abu Rudeis (id 26) blue
+AIRFIELD Sharm El Sheikh International Airport (id 42) blue
+AIRFIELD Ovda (id 10) blue
+AIRFIELD Ramon Airbase (id 9) blue
+AIRFIELD Hatzerim (id 7) blue
+AIRFIELD Nevatim (id 8) blue
+AIRFIELD Hatzor (id 20) blue
+AIRFIELD Tel Nof (id 23) blue
+AIRFIELD Ramat David (id 50) blue
+AIRFIELD Abu Suwayr (id 2) red
+AIRFIELD Al Ismailiyah (id 4) red
+AIRFIELD Difarsuwar Airfield (id 1) red
+AIRFIELD Fayed (id 6) red
+AIRFIELD Kibrit Air Base (id 11) red
+AIRFIELD As Salihiyah (id 3) red
+AIRFIELD Bilbeis Air Base (id 16) red
+AIRFIELD Inshas Airbase (id 19) red
+AIRFIELD Cairo West (id 18) red
+AIRFIELD Al Mansurah (id 14) red
+AIRFIELD Beni Suef (id 33) red
+FOB Budapest blue pads=2
+FOB Qantara East blue pads=2
+FOB Hizayon blue pads=2
+FOB Mifreket blue pads=2
+FOB Mitzva blue pads=2
+FOB Mitla Pass blue pads=2
+FOB Port Said red pads=2
+FOB Qantara West red pads=2
+FOB Suez red pads=2
+MERAD     'EGY SA-3 Port Said' -> Port Said (red, 12.5 km) system=SA-3/S-125
+MERAD     'EGY SA-2 Qantara' -> Qantara West (red, 17.8 km) system=SA-2/S-75
+MERAD     'EGY SA-6 Qantara' -> Qantara West (red, 7.8 km) system=SA-6
+MERAD     'EGY SA-6 Ismailia North' -> Al Ismailiyah (red, 12.0 km) system=SA-6
+MERAD     'EGY SA-3 Ismailia' -> Abu Suwayr (red, 7.9 km) system=SA-3/S-125
+MERAD     'EGY SA-2 Abu Suwayr' -> Abu Suwayr (red, 5.2 km) system=SA-2/S-75
+MERAD     'EGY SA-6 Deversoir' -> Difarsuwar Airfield (red, 6.8 km) system=SA-6
+MERAD     'EGY SA-2 Fayed' -> Fayed (red, 9.9 km) system=SA-2/S-75
+MERAD     'EGY SA-3 Kabrit' -> Kibrit Air Base (red, 11.3 km) system=SA-3/S-125
+MERAD     'EGY SA-6 Suez' -> Suez (red, 12.7 km) system=SA-6
+MERAD     'EGY SA-2 Ataka' -> Suez (red, 6.3 km) system=SA-2/S-75
+MERAD     'EGY SA-2 Cairo East' -> Inshas Airbase (red, 26.4 km) system=SA-2/S-75
+MERAD     'EGY SA-3 Inshas' -> Inshas Airbase (red, 7.9 km) system=SA-3/S-125
+MERAD     'EGY SA-2 Cairo West' -> Cairo West (red, 14.9 km) system=SA-2/S-75
+MERAD     'EGY SA-2 Helwan' -> Cairo West (red, 46.5 km) system=SA-2/S-75
+MERAD     'EGY SA-3 Mansoura' -> Al Mansurah (red, 4.2 km) system=SA-3/S-125
+MERAD     'EGY SA-2 Beni Suef' -> Beni Suef (red, 6.5 km) system=SA-2/S-75
+SHORAD    'EGY ZSU-23 Ismailia' -> Al Ismailiyah (red, 2.1 km)
+SHORAD    'EGY ZSU-23 Fayed' -> Fayed (red, 2.9 km)
+SHORAD    'EGY ZSU-23 Qantara West' -> Qantara West (red, 2.5 km)
+SHORAD    'EGY ZSU-23 Suez' -> Suez (red, 9.1 km)
+SHORAD    'EGY ZSU-23 Inshas' -> Inshas Airbase (red, 2.3 km)
+SHORAD    'EGY ZSU-23 Bilbeis' -> Bilbeis Air Base (red, 2.2 km)
+SHORAD    'EGY ZSU-23 Cairo West' -> Cairo West (red, 3.6 km)
+AAA       'EGY S-60 Abu Suwayr' -> Abu Suwayr (red, 3.6 km)
+AAA       'EGY KS-19 Port Said' -> Port Said (red, 4.0 km)
+AAA       'EGY S-60 Mansoura' -> Al Mansurah (red, 2.0 km)
+AAA       'EGY S-60 Kibrit' -> Kibrit Air Base (red, 5.0 km)
+EWR       'EGY EWR Ataka' -> Suez (red, 3.4 km)
+EWR       'EGY EWR Port Said' -> Port Said (red, 7.3 km)
+EWR       'EGY EWR Ismailia' -> Al Ismailiyah (red, 6.9 km)
+EWR       'EGY EWR Cairo' -> Inshas Airbase (red, 20.3 km)
+ARMOR     'EGY 18th Infantry Division' -> Qantara West (red, 5.1 km)
+ARMOR     'EGY 2nd Infantry Division' -> Al Ismailiyah (red, 5.7 km)
+ARMOR     'EGY 16th Infantry Division' -> Al Ismailiyah (red, 3.8 km)
+ARMOR     'EGY 7th Infantry Division' -> Suez (red, 6.6 km)
+ARMOR     'EGY 19th Infantry Division' -> Difarsuwar Airfield (red, 3.2 km)
+ARMOR     'EGY 21st Armoured Division' -> Bilbeis Air Base (red, 34.3 km)
+ARMOR     'EGY 4th Armoured Division' -> Inshas Airbase (red, 33.3 km)
+FACTORY   'EGY Helwan Iron and Steel' -> Cairo West (red, 50.8 km)
+FACTORY   'EGY Abu Zaabal Engineering' -> Inshas Airbase (red, 11.7 km)
+AMMO      'EGY Ismailia Depot' -> Al Ismailiyah (red, 3.5 km)
+AMMO      'EGY Abu Suwayr Depot' -> Abu Suwayr (red, 2.3 km)
+AMMO      'EGY Bilbeis Depot' -> Bilbeis Air Base (red, 1.9 km)
+AMMO      'EGY Beni Suef Depot' -> Beni Suef (red, 2.2 km)
+MOTORPOOL 'EGY Qantara Staging Area' -> Qantara West (red, 4.0 km)
+MOTORPOOL 'EGY Suez Staging Area' -> Suez (red, 4.0 km)
+MOTORPOOL 'EGY Port Said Staging Area' -> Port Said (red, 4.5 km)
+STRIKE    'EGY Port Said Harbour' -> Port Said (red, 1.9 km)
+STRIKE    'EGY Suez Refinery' -> Suez (red, 1.7 km)
+COMMAND   'EGY Second Army HQ' -> Al Ismailiyah (red, 3.4 km)
+COMMAND   'EGY Central Command Cairo' -> Inshas Airbase (red, 30.7 km)
+COMMS     'EGY Cairo Tower' -> Cairo West (red, 32.4 km)
+POWER     'EGY Cairo North Power Station' -> Inshas Airbase (red, 26.7 km)
+MERAD     'IDF Hawk Refidim' -> Melez (blue, 6.5 km) system=Hawk
+MERAD     'IDF Hawk Baluza' -> Baluza (blue, 6.5 km) system=Hawk
+MERAD     'IDF Hawk Bir Hasanah' -> Bir Hasanah (blue, 6.1 km) system=Hawk
+MERAD     'IDF Hawk Abu Rudeis' -> Abu Rudeis (blue, 3.1 km) system=Hawk
+MERAD     'IDF Hawk Sharm' -> Sharm El Sheikh International Airport (blue, 2.6 km) system=Hawk
+MERAD     'IDF Hawk Hatzerim' -> Hatzerim (blue, 3.8 km) system=Hawk
+MERAD     'IDF Hawk Tel Nof' -> Tel Nof (blue, 3.1 km) system=Hawk
+MERAD     'IDF Hawk Hatzor' -> Hatzor (blue, 3.2 km) system=Hawk
+MERAD     'IDF Hawk Ramat David' -> Ramat David (blue, 2.7 km) system=Hawk
+MERAD     'IDF Hawk Dimona' -> Nevatim (blue, 21.8 km) system=Hawk
+SHORAD    'IDF Chaparral Refidim' -> Melez (blue, 3.1 km)
+SHORAD    'IDF Chaparral Baluza' -> Baluza (blue, 2.8 km)
+SHORAD    'IDF Chaparral El Arish' -> El Arish (blue, 3.1 km)
+SHORAD    'IDF Chaparral Hatzor' -> Hatzor (blue, 3.3 km)
+SHORAD    'IDF Chaparral Tel Nof' -> Tel Nof (blue, 3.2 km)
+SHORAD    'IDF Chaparral Hatzerim' -> Hatzerim (blue, 2.7 km)
+SHORAD    'IDF Chaparral Ovda' -> Ovda (blue, 3.4 km)
+AAA       'IDF Bofors Mitla' -> Mitla Pass (blue, 2.2 km)
+AAA       'IDF Bofors Hizayon' -> Hizayon (blue, 6.0 km)
+AAA       'IDF Bofors Ramat David' -> Ramat David (blue, 3.3 km)
+EWR       'IDF Radar Refidim' -> Melez (blue, 3.6 km)
+EWR       'IDF Radar Ras Sudr' -> Mitzva (blue, 21.5 km)
+EWR       'IDF Radar Baluza' -> Baluza (blue, 4.6 km)
+EWR       'IDF Radar Ramon' -> Ramon Airbase (blue, 19.6 km)
+EWR       'IDF Radar Hatzor' -> Hatzor (blue, 5.6 km)
+ARMOR     'IDF 14th Armored Brigade' -> Hizayon (blue, 17.9 km)
+ARMOR     'IDF 401st Armored Brigade' -> Mifreket (blue, 8.6 km)
+ARMOR     'IDF 460th Armored Brigade' -> Mitzva (blue, 9.2 km)
+ARMOR     'IDF Sinai Division Reserve' -> Melez (blue, 9.6 km)
+ARMOR     'IDF Budapest Strongpoint' -> Budapest (blue, 2.2 km)
+ARMOR     'IDF Qantara Strongpoint' -> Qantara East (blue, 4.0 km)
+FACTORY   'IDF Ramat Hasharon Works' -> Tel Nof (blue, 34.9 km)
+FACTORY   'IDF Beersheba Vehicle Works' -> Hatzerim (blue, 13.5 km)
+AMMO      'IDF Refidim Depot' -> Melez (blue, 3.7 km)
+AMMO      'IDF Baluza Depot' -> Baluza (blue, 2.5 km)
+AMMO      'IDF Tel Nof Depot' -> Tel Nof (blue, 5.4 km)
+AMMO      'IDF Hatzerim Depot' -> Hatzerim (blue, 5.8 km)
+MOTORPOOL 'IDF Refidim Motor Pool' -> Melez (blue, 4.5 km)
+MOTORPOOL 'IDF Hizayon Motor Pool' -> Hizayon (blue, 4.5 km)
+MOTORPOOL 'IDF Mitla Motor Pool' -> Mitla Pass (blue, 4.5 km)
+STRIKE    'IDF Abu Rudeis Oil Terminal' -> Abu Rudeis (blue, 4.6 km)
+STRIKE    'IDF Eilat Port' -> Ovda (blue, 43.4 km)
+COMMAND   'IDF Southern Command Beersheba' -> Hatzerim (blue, 12.6 km)
+COMMAND   'IDF Refidim HQ' -> Melez (blue, 2.2 km)
+COMMS     'IDF Refidim Comms' -> Melez (blue, 5.9 km)
+POWER     'IDF Beersheba Power' -> Hatzerim (blue, 16.0 km)
+SHIP      'IDF Saar Flotilla' -> El Arish (blue, 81.8 km)
+ROUTE Budapest - Port Said (28 km, 7 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Qantara East - Qantara West (11 km, 6 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Hizayon - Al Ismailiyah (8 km, 4 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Mifreket - Difarsuwar Airfield (8 km, 5 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Mitzva - Suez (17 km, 2 waypoints, hints only, 0 convoy spawns)  <- FRONT
+ROUTE Baluza - Budapest (24 km, 6 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Baluza - Qantara East (22 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Melez - Hizayon (82 km, 24 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Melez - Mifreket (80 km, 23 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Melez - Baluza (129 km, 42 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Melez - Bir Hasanah (34 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Bir Hasanah - Mitla Pass (72 km, 16 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Mitla Pass - Mitzva (41 km, 11 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Mitla Pass - Abu Rudeis (160 km, 54 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Melez - El Arish (108 km, 26 waypoints, OSM roads, 2 convoy spawns)
+ROUTE El Arish - Hatzerim (171 km, 45 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hatzerim - Ramon Airbase (73 km, 24 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Ramon Airbase - Ovda (119 km, 53 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hatzerim - Nevatim (44 km, 15 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hatzerim - Tel Nof (83 km, 24 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tel Nof - Hatzor (12 km, 6 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hatzor - Ramat David (130 km, 39 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Abu Rudeis - Sharm El Sheikh International Airport (195 km, 57 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Port Said - Qantara West (36 km, 6 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Qantara West - Al Ismailiyah (23 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Al Ismailiyah - Abu Suwayr (9 km, 4 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Al Ismailiyah - Difarsuwar Airfield (24 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Difarsuwar Airfield - Fayed (9 km, 4 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Fayed - Kibrit Air Base (22 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Kibrit Air Base - Suez (50 km, 23 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Qantara West - As Salihiyah (34 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE As Salihiyah - Abu Suwayr (35 km, 12 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Abu Suwayr - Bilbeis Air Base (56 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Bilbeis Air Base - Inshas Airbase (13 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Bilbeis Air Base - Al Mansurah (65 km, 19 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Inshas Airbase - Cairo West (65 km, 22 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Cairo West - Beni Suef (128 km, 33 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Inshas Airbase - Suez (131 km, 36 waypoints, OSM roads, 2 convoy spawns)
+CTLD ZONE Budapest CTLD
+CTLD ZONE Qantara East CTLD
+CTLD ZONE Hizayon CTLD
+CTLD ZONE Mifreket CTLD
+CTLD ZONE Mitla Pass CTLD
+CTLD ZONE Qantara West CTLD
+CTLD ZONE Suez CTLD
+

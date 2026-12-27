@@ -1,0 +1,122 @@
+# Caucasus - Fulcrum Black Sea (1989): part of the Fulcrum pack (lightweight MiG-29A campaigns).
+# Player side = BLUE (the MiG-29A side). Generated, then hand-tuned: edit and rebuild.
+campaign:
+  id: fulcrum_black_sea_1989
+  name: Caucasus - Fulcrum Black Sea (1989)
+  theater: Caucasus
+  authors: Magman102 (Fulcrum pack)
+  start: 1989-06-09 11:30:00
+  performance: 0
+  budget: {blue: 2400, red: 1800}
+  income: {blue: 1.25, red: 0.9}
+  advanced_iads: false
+  settings:
+    restrict_weapons_by_date: true
+  personality: {blue: preemptive, red: air_offensive}
+  sources:
+  - https://en.wikipedia.org/wiki/Montreux_Convention_Regarding_the_Regime_of_the_Straits
+  - https://en.wikipedia.org/wiki/Mikoyan_MiG-29
+  - https://en.wikipedia.org/wiki/USS_Forrestal
+  description: '<p><b>Fulcrum Black Sea - a lightweight MiG-29A campaign.</b> Alternative history, <b>9 June 1989,
+    11:30.</b> A NATO task force has seized <b>Batumi</b> and <b>Kobuleti</b> in a coup de main and parked a carrier
+    battle group off the coast. The Soviet 34th Air Army answers from <b>Senaki</b>. You fly the <b>MiG-29A</b>:
+    F-14 Tomcats, F-15 Eagles and F-16 Vipers over the Black Sea against a regiment of Fulcrums that would never
+    have been this lucky.</p><p><b>Blue (USSR):</b> three MiG-29A squadrons plus a strike flight and an A-50 at
+    Senaki, Su-24M and MiG-23 at Kutaisi, Mi-24 at Sukhumi. <b>Red (NATO Black Sea Task Force):</b> F-16C, F-15C,
+    F-4E, E-3A at Kobuleti, A-10 at Batumi, the carrier Forrestal (F-14A, F/A-18C, E-2C), AH-64 at Poti. Fronts:
+    Senaki - Poti and Samtredia - Kobuleti. No AIM-120 (restricted by date).</p><p>Pure fiction; the carrier stands
+    in for a task force that could not enter the Black Sea under the Montreux Convention.</p>'
+factions:
+  blue: factions/ussr_transcaucasus_1989.json
+  red: factions/nato_black_sea_1989.json
+airfields:
+- airport: Senaki-Kolkhi
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: Senaki MiG-29A
+      1st Squadron}
+  - {primary: TARCAP, secondary: air-to-air, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: Senaki
+      MiG-29A 2nd Squadron}
+  - {primary: Escort, secondary: air-to-air, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: Senaki
+      MiG-29A 3rd Squadron}
+  - {primary: BAI, secondary: air-to-ground, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 8, name: Senaki
+      MiG-29A Strike Flight}
+  - {primary: AEW&C, aircraft: [A-50], size: 2}
+- airport: Kutaisi
+  side: blue
+  squadrons:
+  - {primary: Strike, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 10}
+  - {primary: BARCAP, secondary: any, aircraft: [MiG-23MLD Flogger-K], size: 10}
+  - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 8}
+- airport: Sukhumi-Babushara
+  side: blue
+  squadrons:
+  - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 6}
+- airport: Kobuleti
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 12, name: Task Force
+      Viper}
+  - {primary: Escort, secondary: air-to-air, aircraft: [F-15C Eagle], size: 8, name: Task Force Eagle}
+  - {primary: CAS, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 8}
+  - {primary: AEW&C, aircraft: [E-3A], size: 2}
+  - {primary: Refueling, aircraft: [KC-135 Stratotanker], size: 2}
+- airport: Batumi
+  side: red
+  squadrons:
+  - {primary: CAS, secondary: air-to-ground, aircraft: [A-10A Thunderbolt II], size: 6}
+  - {primary: Air Assault, secondary: [Transport], aircraft: [UH-60A], size: 4}
+fobs:
+- {name: Samtredia, side: blue, at: [42.155, 42.34], pads: 4, pad_bearing: 0, squadrons: [{primary: Air Assault,
+      secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 4}]}
+- {name: Poti, side: red, at: [42.16, 41.735], pads: 6, pad_bearing: 90, squadrons: [{primary: CAS, secondary: any,
+      aircraft: [AH-64A Apache], size: 6}]}
+carriers:
+- {name: NATO Task Force CV, side: red, at: [41.6, 40.2], heading: 0, squadrons: [{primary: BARCAP, secondary: air-to-air,
+      aircraft: [F-14A Tomcat (Block 135-GR Late)], size: 12, name: Tomcat Squadron}, {primary: Strike, secondary: air-to-ground,
+      aircraft: [F/A-18C Hornet (Lot 20)], size: 12, name: Hornet Squadron}, {primary: AEW&C, aircraft: [E-2C Hawkeye],
+      size: 2}, {primary: Refueling, aircraft: [S-3B Tanker], size: 2}]}
+carrier_names:
+  NATO Task Force CV:
+    preferred_name: CV-59 Forrestal
+    preferred_type: CV-59 Forrestal
+objectives:
+- {type: shorad, name: SOV SHORAD Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 321, km: 2.3}}
+- {type: aaa, name: SOV AAA Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 141, km: 1.7}}
+- {type: ewr, name: SOV EWR Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 91, km: 13}}
+- {type: merad, name: SOV SAM Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 276, km: 8}, system: SA-6}
+- {type: ammo, name: SOV Ammo Depot Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 41, km: 3.4}}
+- {type: strike, name: SOV Fuel Depot Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 101, km: 5.6}}
+- {type: lorad, name: SOV SAM-L Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 211, km: 11}, system: SA-10/S-300PS}
+- {type: shorad, name: SOV SHORAD Kutaisi, side: blue, at: {near: Kutaisi, bearing: 312, km: 2.3}}
+- {type: aaa, name: SOV AAA Kutaisi, side: blue, at: {near: Kutaisi, bearing: 132, km: 1.7}}
+- {type: factory, name: SOV Vehicle Works Kutaisi, side: blue, at: {near: Kutaisi, bearing: 52, km: 6.5}}
+- {type: motorpool, name: SOV Motor Pool Kutaisi, side: blue, at: {near: Kutaisi, bearing: 82, km: 4.6}}
+- {type: ammo, name: SOV Ammo Depot Kutaisi, side: blue, at: {near: Kutaisi, bearing: 22, km: 3.4}}
+- {type: ewr, name: SOV EWR Kutaisi, side: blue, at: {near: Kutaisi, bearing: 72, km: 12}}
+- {type: shorad, name: SOV SHORAD Sukhumi-Babushara, side: blue, at: {near: Sukhumi-Babushara, bearing: 90, km: 2.0}}
+- {type: aaa, name: SOV AAA Sukhumi-Babushara, side: blue, at: {near: Sukhumi-Babushara, bearing: 57, km: 1.6}}
+- {type: shorad, name: SOV SHORAD Samtredia, side: blue, at: {near: Samtredia, bearing: 298, km: 1.3}}
+- {type: aaa, name: SOV AAA Samtredia, side: blue, at: {near: Samtredia, bearing: 148, km: 1.3}}
+- {type: armor, name: SOV Armor Group Samtredia, side: blue, at: {near: Samtredia, bearing: 238, km: 2.2}}
+- {type: shorad, name: NATO SHORAD Kobuleti, side: red, at: {near: Kobuleti, bearing: 94, km: 2.3}}
+- {type: aaa, name: NATO AAA Kobuleti, side: red, at: {near: Kobuleti, bearing: 274, km: 1.7}}
+- {type: ewr, name: NATO EWR Kobuleti, side: red, at: {near: Kobuleti, bearing: 80, km: 10.0}}
+- {type: merad, name: NATO SAM Kobuleti, side: red, at: {near: Kobuleti, bearing: 49, km: 8}, system: Hawk}
+- {type: ammo, name: NATO Ammo Depot Kobuleti, side: red, at: {near: Kobuleti, bearing: 174, km: 3.4}}
+- {type: strike, name: NATO Fuel Depot Kobuleti, side: red, at: {near: Kobuleti, bearing: 234, km: 5.6}}
+- {type: factory, name: NATO Vehicle Works Kobuleti, side: red, at: {near: Kobuleti, bearing: 194, km: 6.5}}
+- {type: motorpool, name: NATO Motor Pool Kobuleti, side: red, at: {near: Kobuleti, bearing: 224, km: 4.6}}
+- {type: shorad, name: NATO SHORAD Batumi, side: red, at: {near: Batumi, bearing: 88, km: 2.2}}
+- {type: aaa, name: NATO AAA Batumi, side: red, at: {near: Batumi, bearing: 120, km: 1.8}}
+- {type: shorad, name: NATO SHORAD Poti, side: red, at: {near: Poti, bearing: 131, km: 1.3}}
+- {type: aaa, name: NATO AAA Poti, side: red, at: {near: Poti, bearing: 341, km: 1.3}}
+- {type: armor, name: NATO Armor Group Poti, side: red, at: {near: Poti, bearing: 71, km: 2.2}}
+routes:
+- [Senaki-Kolkhi, Kutaisi]
+- [Senaki-Kolkhi, Sukhumi-Babushara]
+- [Kutaisi, Samtredia]
+- [Senaki-Kolkhi, Poti]
+- [Samtredia, Kobuleti]
+- [Poti, Kobuleti]
+- [Kobuleti, Batumi]

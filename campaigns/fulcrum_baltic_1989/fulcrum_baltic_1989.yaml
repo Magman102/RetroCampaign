@@ -1,0 +1,304 @@
+---
+# Germany CW - Fulcrum Baltic (Laage 1989)
+# Built by the retribution-campaign-maker skill from fulcrum_baltic_1989.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/16th_Air_Army
+# Source: https://en.wikipedia.org/wiki/Mikoyan_MiG-29
+name: Germany CW - Fulcrum Baltic (Laage 1989)
+theater: GermanyCW
+authors: Magman102 (Fulcrum pack)
+recommended_player_faction:
+  country: USSR
+  name: USSR Baltic Front (Fulcrum Baltic 1989)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>Alternative-history Soviet 16th Air Army and Baltic coast forces, summer 1989: a MiG-29A
+    detachment at Laage with MiG-23MLD, Su-24M, MiG-27K and Su-25 on the neighbouring fields. A-50 and
+    Il-78M are plausible reinforcements.</p>'
+  locales:
+  - ru_RU
+  doctrine: coldwar
+  aircrafts:
+  - MIG-29-FULCRUM
+  - MiG-29A Fulcrum-A
+  - MiG-23MLD Flogger-K
+  - MiG-21bis Fishbed-N
+  - MiG-27K Flogger-J2
+  - Su-24M Fencer-D
+  - Su-25 Frogfoot
+  - Mi-24V Hind-E
+  - Mi-8MTV2 Hip
+  - IL-76MD
+  awacs:
+  - A-50
+  tankers:
+  - IL-78M
+  frontline_units:
+  - MBT T-80B
+  - T-72B with Kontakt-1 ERA
+  - BMP-1
+  - BMP-2
+  - BTR-80
+  - APC BTR-70
+  - BRDM-2
+  - MT-LB
+  - ZSU-23-4 Shilka
+  - SA-13 Gopher (9K35 Strela-10M3)
+  artillery_units:
+  - 2S1 Gvozdika
+  - 2S3 Akatsiya
+  - BM-21 Grad
+  - BM-27 Uragan
+  logistics_units:
+  - LUV UAZ-469 Jeep
+  - Truck Ural-375
+  - Truck KAMAZ 43101
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Infantry RPG
+  - Paratrooper AKS
+  - MANPADS SA-18 Igla "Grouse"
+  - Mortar 2B11 120mm
+  missiles:
+  - SSM SS-1C Scud-B
+  preset_groups:
+  - SA-2/S-75
+  - SA-3/S-125
+  - SA-6
+  - SA-10/S-300PS
+  air_defense_units:
+  - EWR 1L13
+  - EWR 55G6
+  - SAM SA-8 Osa "Gecko" TEL
+  - SA-9 Strela
+  - SA-13 Gopher (9K35 Strela-10M3)
+  - ZSU-23-4 Shilka
+  - ZSU-57-2 'Sparka'
+  - AAA ZU-23 Closed Emplacement
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: Mi-8MTV2 Hip
+recommended_enemy_faction:
+  country: USA
+  name: NATO Schleswig-Holstein (Fulcrum Baltic 1989)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>NATO''s northern flank in Schleswig-Holstein, summer 1989: Luftwaffe and Marineflieger
+    F-4F and Tornado IDS, Danish and Dutch F-16A, USAFE F-15C and A-10A reinforcements, E-3A and KC-135.
+    No AIM-120 (restricted by date). Stand-ins: F-16CM Block 50 (dated 1991 in Retribution) for the F-16C
+    Block 25/30, F-4E for the F-4G Wild Weasel, M1A2 for the M1/M1A1, M109A6 for the M109A2, AV-8B NA
+    for the Harrier GR5.</p>'
+  locales:
+  - en_US
+  doctrine: coldwar
+  aircrafts:
+  - F-15C Eagle
+  - F-16CM Fighting Falcon (Block 50)
+  - F-16A
+  - F-4E Phantom II
+  - F-4F Phantom II
+  - Tornado IDS
+  - A-10A Thunderbolt II
+  - AH-64A Apache
+  - UH-1H Iroquois
+  - CH-47D
+  - C-130
+  awacs:
+  - E-3A
+  tankers:
+  - KC-135 Stratotanker
+  frontline_units:
+  - M1A2 Abrams
+  - Leopard 2
+  - Leopard 1A3
+  - Chieftain Mk.3
+  - M60A3 "Patton"
+  - M2A2 Bradley
+  - Marder 1A3
+  - FV510 Warrior
+  - M113
+  - TPz Fuchs
+  - M1045 HMMWV (BGM-71 TOW)
+  - Flakpanzer Gepard
+  - M163 Vulcan Air Defense System
+  artillery_units:
+  - M109A6 Paladin
+  - M270 Multiple Launch Rocket System
+  logistics_units:
+  - Truck M818 6x6
+  infantry_units:
+  - Infantry M249
+  - Infantry M4
+  - MANPADS Stinger
+  - Mortar 2B11 120mm
+  missiles: []
+  preset_groups:
+  - Hawk
+  - Roland
+  - Rapier
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - Flakpanzer Gepard
+  - M163 Vulcan Air Defense System
+  - M48 Chaparral
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: UH-1H Iroquois
+description: '<p><b>Fulcrum Baltic - a lightweight MiG-29A campaign.</b> Alternative history, <b>4 July
+  1989, 10:45.</b> A MiG-29A detachment at <b>Laage</b> (Mecklenburg) covers the Soviet push along the
+  Baltic coast towards Luebeck and Hamburg. The sea on your right and NATO fighters ahead: this is the
+  cleanest sweep-and-escort sandbox in the pack.</p><p><b>Blue (Soviet):</b> three MiG-29A squadrons and
+  a strike flight at Laage, Su-24M and MiG-23 at Tutow, Su-25 and MiG-27 at Parchim, helicopters at Schwerin.
+  <b>Red (NATO Schleswig-Holstein):</b> F-15C and E-3A at Hamburg, Danish/Dutch F-16A at Luebeck, Tornado
+  and F-4F at Kiel, A-10 at Uetersen. Fronts: Schwerin - Luebeck and Schwerin - Ratzeburg. No AIM-120
+  (restricted by date).</p><p>Liberties: MiG-29 at Laage and A-50/Il-78M are alternative history; NATO
+  jets are reinforcements by type, not by historical base.</p>'
+miz: fulcrum_baltic_1989.miz
+performance: 0
+version: '10.9'
+recommended_start_date: 1989-07-04 10:45:00
+recommended_player_money: 2400
+recommended_enemy_money: 1800
+recommended_player_income_multiplier: 1.25
+recommended_enemy_income_multiplier: 0.9
+advanced_iads: false
+settings:
+  restrict_weapons_by_date: true
+retrocampaign_personality:
+  blue: preemptive
+  red: air_offensive
+ground_forces:
+  SOV SAM Laage: SA-6
+  SOV SAM-L Laage: SA-10/S-300PS
+  NATO SAM Hamburg: Hawk
+  NATO SAM Lubeck: Hawk
+squadrons:
+  20:  # Laage
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: Laage MiG-29 1st Squadron
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: Laage MiG-29 2nd Squadron
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: Laage MiG-29 3rd Squadron
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 8
+    name: Laage MiG-29 Strike Flight
+  - primary: AEW&C
+    aircraft:
+    - A-50
+    size: 2
+  30:  # Tutow
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-24M Fencer-D
+    size: 10
+    name: Su-24M Strike Regiment
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-23MLD Flogger-K
+    size: 10
+  84:  # Parchim
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25 Frogfoot
+    size: 10
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - MiG-27K Flogger-J2
+    size: 8
+  17:  # Hamburg
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 12
+    name: USAFE F-15C Detachment
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 8
+  - primary: AEW&C
+    aircraft:
+    - E-3A
+    size: 2
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker
+    size: 2
+  81:  # Lubeck
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - F-16A
+    size: 12
+    name: Danish/Dutch F-16A Wing
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 6
+    name: Wild Weasel Flight
+  42:  # Kiel
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 10
+    name: Marineflieger Tornado
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - F-4F Phantom II
+    size: 10
+    name: Luftwaffe F-4F
+  86:  # Uetersen
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - A-10A Thunderbolt II
+    size: 8
+  Schwerin:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 4
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+  Ratzeburg:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-64A Apache
+    size: 6

@@ -1,0 +1,324 @@
+CHECKS    placement: DCS terrain layers (surface5) + Retribution landmap; routes: DCS road network (rn4)
+AIRFIELD Akrotiri (id 44) blue
+AIRFIELD Paphos (id 46) blue
+AIRFIELD Larnaca (id 47) blue
+AIRFIELD Beirut-Rafic Hariri (id 6) blue
+AIRFIELD Rene Mouawad (id 33) blue
+AIRFIELD Ramat David (id 30) blue
+AIRFIELD Kiryat Shmona (id 20) blue
+AIRFIELD Bassel Al-Assad (id 21) red
+AIRFIELD Hama (id 14) red
+AIRFIELD Al Qusayr (id 3) red
+AIRFIELD Shayrat (id 36) red
+AIRFIELD Rayak (id 32) red
+AIRFIELD Damascus (id 7) red
+AIRFIELD Al-Dumayr (id 9) red
+AIRFIELD Tiyas (id 39) red
+AIRFIELD Palmyra (id 28) red
+CLEAR     FOB Tartus compound (DCS terrain layers + landmap)
+FOB Tartus red pads=4
+PADS Tartus: centre 34.921420, 35.899183 (250 m at 90 deg, search), clear of towns/woods/water (DCS terrain layers), 100% open ground, landmap clear
+CLEAR     FOB Sa'sa compound (DCS terrain layers + landmap)
+FOB Sa'sa red pads=4
+PADS Sa'sa: centre 33.300825, 36.032276 (255 m at 79 deg, search), clear of towns/woods/water (DCS terrain layers), 100% open ground, landmap clear
+CARRIER LRS Halcyon Dawn blue
+CARRIER VDS Marshal Kaval red
+LORAD     'ARCLIGHT Battery Tiyas' -> Tiyas (red, 9.0 km) system=SA-10/S-300PS
+MOVED     VDF S-300 Damascus: 1250 m to [33.46878, 36.39641] (Retribution landmap town/forest/water)
+LORAD     'VDF S-300 Damascus' -> Damascus (red, 12.3 km) system=SA-10/S-300PS
+MOVED     VDF S-300 Hama: 50 m to [35.12005, 36.82149] (DCS terrain: forest in the footprint)
+LORAD     'VDF S-300 Hama' -> Hama (red, 9.9 km) system=SA-10/S-300PS
+MOVED     LRF Patriot Kaltos: 100 m to [34.67834, 33.00027] (DCS terrain: town in the footprint)
+LORAD_WEST 'LRF Patriot Kaltos' -> Akrotiri (blue, 9.9 km) system=Patriot
+MOVED     LRF Patriot Beirut: 1450 m to [33.78120, 35.56272] (DCS terrain: forest in the footprint)
+LORAD_WEST 'LRF Patriot Beirut' -> Beirut-Rafic Hariri (blue, 8.9 km) system=Patriot
+MOVED     LRF Patriot Galilee: 900 m to [32.71261, 35.25817] (DCS terrain: forest in the footprint)
+LORAD_WEST 'LRF Patriot Galilee' -> Ramat David (blue, 8.6 km) system=Patriot
+MOVED     LRF Kaltos Arsenal: 50 m to [34.88147, 33.53624] (DCS terrain: forest in the footprint)
+FACTORY   'LRF Kaltos Arsenal' -> Larnaca (blue, 8.0 km)
+MOVED     LRF Haifa Works: 300 m to [32.70323, 35.10237] (DCS terrain: forest in the footprint)
+FACTORY   'LRF Haifa Works' -> Ramat David (blue, 8.7 km)
+MOVED     VDF Homs Tank Works: 50 m to [34.56873, 36.73575] (DCS terrain: forest in the footprint)
+FACTORY   'VDF Homs Tank Works' -> Al Qusayr (red, 15.1 km)
+FACTORY   'VDF Damascus Arsenal' -> Damascus (red, 9.0 km)
+COASTAL   'VDF Silkworm Latakia' -> Bassel Al-Assad (red, 10.6 km) system=Silkworm
+COASTAL   'VDF Silkworm Tartus' -> Tartus (red, 5.5 km) system=Silkworm
+SHIP      'VDF Sea Wall Squadron' -> Bassel Al-Assad (red, 38.2 km)
+SHIP      'LRF Kaltos Picket' -> LRS Halcyon Dawn (blue, 50.2 km)
+ARMOR     "LRF Armour Kiryat Shmona-Sa'sa" -> Kiryat Shmona (blue, 4.1 km)
+ARMOR     'LRF Armour Rene Mouawad-Al Qusayr' -> Rene Mouawad (blue, 2.9 km)
+ARMOR     'LRF Armour Rene Mouawad-Tartus' -> Rene Mouawad (blue, 3.9 km)
+ARMOR     'LRF Armour Kiryat Shmona-Beirut-Rafic Hariri' -> Kiryat Shmona (blue, 2.9 km)
+ARMOR     'LRF Armour Beirut-Rafic Hariri-Kiryat Shmona' -> Beirut-Rafic Hariri (blue, 6.8 km)
+ARMOR     'LRF Armour Kiryat Shmona-Ramat David' -> Kiryat Shmona (blue, 3.6 km)
+ARMOR     "LRF Armour Kiryat Shmona-Sa'sa 2" -> Kiryat Shmona (blue, 22.7 km)
+ARMOR     'LRF Armour Rene Mouawad-Al Qusayr 2' -> Rene Mouawad (blue, 19.1 km)
+ARMOR     'LRF Armour Rene Mouawad-Tartus 2' -> Rene Mouawad (blue, 6.6 km)
+ARMOR     "LRF Armour Kiryat Shmona-Sa'sa 3" -> Kiryat Shmona (blue, 5.1 km)
+ARMOR     'LRF Armour Rene Mouawad-Al Qusayr 3' -> Rene Mouawad (blue, 4.5 km)
+ARMOR     'LRF Armour Rene Mouawad-Tartus 3' -> Rene Mouawad (blue, 2.9 km)
+ARMOR     "LRF Armour Kiryat Shmona-Sa'sa 4" -> Kiryat Shmona (blue, 23.0 km)
+ARMOR     'LRF Armour Rene Mouawad-Al Qusayr 4' -> Rene Mouawad (blue, 20.9 km)
+ARMOR     'LRF Armour Rene Mouawad-Tartus 4' -> Rene Mouawad (blue, 7.4 km)
+ARMOR     "LRF Armour Kiryat Shmona-Sa'sa 5" -> Kiryat Shmona (blue, 5.8 km)
+ARMOR     'LRF Armour Rene Mouawad-Al Qusayr 5' -> Rene Mouawad (blue, 4.9 km)
+ARMOR     'LRF Armour Rene Mouawad-Tartus 5' -> Rene Mouawad (blue, 2.2 km)
+ARMOR     'LRF Armour Rene Mouawad-Beirut-Rafic Hariri 2' -> Rene Mouawad (blue, 10.1 km)
+ARMOR     'LRF Armour Kiryat Shmona-Beirut-Rafic Hariri 2' -> Kiryat Shmona (blue, 3.4 km)
+ARMOR     'LRF Armour Beirut-Rafic Hariri-Kiryat Shmona 2' -> Beirut-Rafic Hariri (blue, 10.2 km)
+ARMOR     'LRF Armour Kiryat Shmona-Ramat David 2' -> Kiryat Shmona (blue, 4.4 km)
+ARMOR     "VDF Armour Sa'sa-Kiryat Shmona" -> Sa'sa (red, 4.7 km)
+ARMOR     'VDF Armour Al Qusayr-Rene Mouawad' -> Al Qusayr (red, 4.5 km)
+ARMOR     'VDF Armour Rayak-Beirut-Rafic Hariri' -> Rayak (red, 1.6 km)
+ARMOR     'VDF Armour Tartus-Rene Mouawad' -> Tartus (red, 4.5 km)
+ARMOR     'VDF Armour Rayak-Damascus' -> Rayak (red, 2.2 km)
+ARMOR     "VDF Armour Sa'sa-Damascus" -> Sa'sa (red, 4.9 km)
+ARMOR     'VDF Armour Tartus-Bassel Al-Assad' -> Tartus (red, 4.3 km)
+ARMOR     'VDF Armour Al Qusayr-Shayrat' -> Al Qusayr (red, 5.2 km)
+ARMOR     "VDF Armour Sa'sa-Kiryat Shmona 2" -> Sa'sa (red, 28.9 km)
+ARMOR     'VDF Armour Al Qusayr-Rene Mouawad 2' -> Al Qusayr (red, 15.4 km)
+ARMOR     'VDF Armour Rayak-Beirut-Rafic Hariri 2' -> Rayak (red, 13.6 km)
+ARMOR     'VDF Armour Tartus-Rene Mouawad 2' -> Tartus (red, 14.6 km)
+ARMOR     "VDF Armour Sa'sa-Kiryat Shmona 3" -> Sa'sa (red, 5.5 km)
+ARMOR     'VDF Armour Al Qusayr-Rene Mouawad 3' -> Al Qusayr (red, 4.6 km)
+ARMOR     'VDF Armour Rayak-Beirut-Rafic Hariri 3' -> Rayak (red, 2.1 km)
+ARMOR     'VDF Armour Tartus-Rene Mouawad 3' -> Tartus (red, 5.2 km)
+ARMOR     "VDF Armour Sa'sa-Kiryat Shmona 4" -> Sa'sa (red, 29.6 km)
+ARMOR     'VDF Armour Al Qusayr-Rene Mouawad 4' -> Al Qusayr (red, 16.0 km)
+ARMOR     'VDF Armour Tartus-Rene Mouawad 4' -> Tartus (red, 15.5 km)
+ARMOR     "VDF Armour Sa'sa-Kiryat Shmona 5" -> Sa'sa (red, 6.3 km)
+ARMOR     'VDF Armour Al Qusayr-Rene Mouawad 5' -> Al Qusayr (red, 5.3 km)
+ARMOR     'VDF Armour Rayak-Beirut-Rafic Hariri 4' -> Rayak (red, 3.1 km)
+ARMOR     'VDF Armour Tartus-Rene Mouawad 5' -> Tartus (red, 6.0 km)
+ARMOR     'VDF Armour Rayak-Damascus 2' -> Rayak (red, 2.8 km)
+MERAD_WEST 'LRF SAM Belt Rene Mouawad-Tartus' -> Rene Mouawad (blue, 13.4 km)
+SHORAD_WEST 'LRF SHORAD Belt Rene Mouawad-Tartus' -> Rene Mouawad (blue, 13.6 km)
+AAA       'LRF AAA Rene Mouawad-Tartus' -> Rene Mouawad (blue, 7.9 km)
+MERAD_WEST 'LRF SAM Belt Rene Mouawad-Al Qusayr' -> Rene Mouawad (blue, 10.2 km)
+SHORAD_WEST 'LRF SHORAD Belt Rene Mouawad-Al Qusayr' -> Rene Mouawad (blue, 17.0 km)
+SHORAD_WEST 'LRF SHORAD Belt Rene Mouawad-Al Qusayr 2' -> Rene Mouawad (blue, 9.6 km)
+AAA       'LRF AAA Rene Mouawad-Al Qusayr' -> Rene Mouawad (blue, 10.5 km)
+SHORAD_WEST 'LRF SHORAD Belt Beirut-Rafic Hariri-Rayak' -> Beirut-Rafic Hariri (blue, 15.9 km)
+SHORAD_WEST 'LRF SHORAD Belt Beirut-Rafic Hariri-Rayak 2' -> Beirut-Rafic Hariri (blue, 15.8 km)
+MERAD_WEST "LRF SAM Belt Kiryat Shmona-Sa'sa" -> Kiryat Shmona (blue, 8.5 km)
+SHORAD_WEST "LRF SHORAD Belt Kiryat Shmona-Sa'sa" -> Kiryat Shmona (blue, 9.4 km)
+SHORAD_WEST "LRF SHORAD Belt Kiryat Shmona-Sa'sa 2" -> Kiryat Shmona (blue, 11.6 km)
+AAA       "LRF AAA Kiryat Shmona-Sa'sa" -> Kiryat Shmona (blue, 8.5 km)
+MERAD     'VDF SAM Belt Tartus-Rene Mouawad' -> Tartus (red, 13.4 km)
+SHORAD    'VDF SHORAD Belt Tartus-Rene Mouawad' -> Tartus (red, 13.4 km)
+AAA       'VDF AAA Tartus-Rene Mouawad' -> Tartus (red, 7.9 km)
+MERAD     'VDF SAM Belt Al Qusayr-Rene Mouawad' -> Al Qusayr (red, 14.5 km)
+SHORAD    'VDF SHORAD Belt Al Qusayr-Rene Mouawad' -> Al Qusayr (red, 13.6 km)
+SHORAD    'VDF SHORAD Belt Al Qusayr-Rene Mouawad 2' -> Al Qusayr (red, 17.3 km)
+MOVED     VDF AAA Al Qusayr-Rene Mouawad: 50 m to [34.59116, 36.46255] (DCS terrain: forest in the footprint)
+AAA       'VDF AAA Al Qusayr-Rene Mouawad' -> Al Qusayr (red, 10.3 km)
+MERAD     'VDF SAM Belt Rayak-Beirut-Rafic Hariri' -> Rayak (red, 12.4 km)
+SHORAD    'VDF SHORAD Belt Rayak-Beirut-Rafic Hariri' -> Rayak (red, 15.7 km)
+AAA       'VDF AAA Rayak-Beirut-Rafic Hariri' -> Rayak (red, 9.1 km)
+MERAD     "VDF SAM Belt Sa'sa-Kiryat Shmona" -> Sa'sa (red, 14.5 km)
+SHORAD    "VDF SHORAD Belt Sa'sa-Kiryat Shmona" -> Sa'sa (red, 14.3 km)
+SHORAD    "VDF SHORAD Belt Sa'sa-Kiryat Shmona 2" -> Sa'sa (red, 10.9 km)
+AAA       "VDF AAA Sa'sa-Kiryat Shmona" -> Sa'sa (red, 8.1 km)
+AMMO      'LRF Ammo Depot Garrison Akrotiri' -> Akrotiri (blue, 6.8 km)
+EWR       'LRF EWR Paphos' -> Paphos (blue, 12.4 km)
+AMMO      'LRF Ammo Depot Garrison Paphos' -> Paphos (blue, 6.0 km)
+LORAD_WEST 'LRF SAM-L Larnaca' -> Larnaca (blue, 18.1 km)
+AMMO      'LRF Ammo Depot Garrison Larnaca' -> Larnaca (blue, 21.0 km)
+AMMO      'LRF Ammo Depot Garrison Beirut-Rafic Hariri' -> Beirut-Rafic Hariri (blue, 6.0 km)
+AMMO      'LRF Ammo Depot Garrison Rene Mouawad' -> Rene Mouawad (blue, 9.5 km)
+EWR       'LRF EWR Ramat David' -> Ramat David (blue, 40.6 km)
+AMMO      'LRF Ammo Depot Garrison Ramat David' -> Ramat David (blue, 8.4 km)
+LORAD_WEST 'LRF SAM-L Kiryat Shmona' -> Kiryat Shmona (blue, 17.5 km)
+AMMO      'LRF Ammo Depot Garrison Kiryat Shmona' -> Kiryat Shmona (blue, 5.6 km)
+LORAD     'VDF SAM-L Bassel Al-Assad' -> Bassel Al-Assad (red, 12.2 km)
+MISSILE   'VDF Missile Brigade Bassel Al-Assad' -> Bassel Al-Assad (red, 16.9 km)
+EWR       'VDF EWR Hama' -> Hama (red, 20.0 km)
+MISSILE   'VDF Missile Brigade Hama' -> Shayrat (red, 26.2 km)
+LORAD     'VDF SAM-L Al Qusayr' -> Shayrat (red, 17.4 km)
+AMMO      'VDF Ammo Depot Garrison Al Qusayr' -> Al Qusayr (red, 5.8 km)
+MISSILE   'VDF Missile Brigade Al Qusayr' -> Al Qusayr (red, 16.5 km)
+LORAD     'VDF SAM-L Shayrat' -> Shayrat (red, 17.9 km)
+AMMO      'VDF Ammo Depot Garrison Shayrat' -> Shayrat (red, 11.8 km)
+MISSILE   'VDF Missile Brigade Shayrat' -> Al-Dumayr (red, 43.0 km)
+LORAD     'VDF SAM-L Rayak' -> Rayak (red, 18.0 km)
+MISSILE   'VDF Missile Brigade Rayak' -> Damascus (red, 28.5 km)
+EWR       'VDF EWR Damascus' -> Rayak (red, 37.6 km)
+AMMO      'VDF Ammo Depot Garrison Damascus' -> Damascus (red, 3.6 km)
+MISSILE   'VDF Missile Brigade Damascus' -> Damascus (red, 8.7 km)
+LORAD     'VDF SAM-L Al-Dumayr' -> Al-Dumayr (red, 18.0 km)
+AMMO      'VDF Ammo Depot Garrison Al-Dumayr' -> Al-Dumayr (red, 6.7 km)
+OIL       'LRF Oil Platform Akrotiri' -> Akrotiri (blue, 30.6 km)
+SHIP      'LRF Naval Group Paphos' -> Akrotiri (blue, 24.6 km)
+OIL       'LRF Oil Platform Paphos' -> Paphos (blue, 30.2 km)
+SHIP      'LRF Naval Group Beirut-Rafic Hariri' -> Beirut-Rafic Hariri (blue, 25.1 km)
+OIL       'LRF Oil Platform Beirut-Rafic Hariri' -> Beirut-Rafic Hariri (blue, 30.1 km)
+SHIP      'LRF Naval Group Rene Mouawad' -> Rene Mouawad (blue, 34.2 km)
+COASTAL   'VDF Coastal Missiles Bassel Al-Assad' -> Bassel Al-Assad (red, 14.1 km)
+OIL       'VDF Oil Platform Bassel Al-Assad' -> Tartus (red, 21.0 km)
+MOVED     LRF Hawk Paphos: 50 m to [34.75333, 32.54772] (DCS terrain: forest in the footprint)
+MERAD_WEST 'LRF Hawk Paphos' -> Paphos (blue, 7.0 km) system=Hawk
+EWR       'VDF EWR Orontes' -> Hama (red, 34.6 km)
+EWR       'LRF EWR Mesaoria' -> Larnaca (blue, 39.3 km)
+EWR       'LRF EWR Cape Greco' -> Larnaca (blue, 41.4 km)
+MOVED     LRF EWR Qornet: 750 m to [34.36092, 35.91193] (Retribution landmap town/forest/water)
+EWR       'LRF EWR Qornet' -> Rene Mouawad (blue, 26.9 km)
+EWR       'LRF EWR Carmel' -> Ramat David (blue, 12.6 km)
+MERAD_WEST 'LRF Hawk Larnaca' -> Larnaca (blue, 7.2 km) system=Hawk
+MERAD_WEST 'LRF NASAMS Beirut' -> Beirut-Rafic Hariri (blue, 8.6 km) system=NASAMS AIM-120C
+MERAD_WEST 'LRF Hawk Ramat David' -> Ramat David (blue, 6.0 km) system=Hawk
+EWR       'VDF EWR Tiyas' -> Tiyas (red, 15.0 km)
+EWR       'VDF EWR Palmyra' -> Palmyra (red, 15.0 km)
+EWR       'VDF EWR Al-Dumayr' -> Al-Dumayr (red, 15.0 km)
+EWR       'VDF EWR Shayrat' -> Shayrat (red, 15.0 km)
+EWR       "VDF EWR Sa'sa" -> Sa'sa (red, 12.0 km)
+MERAD     'VDF Buk Bassel' -> Bassel Al-Assad (red, 5.2 km) system=SA-11
+MERAD     'VDF Buk Hama' -> Hama (red, 8.0 km) system=SA-11
+MERAD     'VDF Kub Shayrat' -> Shayrat (red, 8.0 km) system=SA-6
+MERAD     'VDF Buk Damascus' -> Damascus (red, 10.0 km) system=SA-11
+MERAD     'VDF Buk Tiyas' -> Tiyas (red, 10.0 km) system=SA-11
+MERAD     'VDF Kub Palmyra' -> Palmyra (red, 8.0 km) system=SA-6
+MOVED     VDF Buk Al-Dumayr: 350 m to [33.64130, 36.67445] (DCS terrain: town in the footprint)
+MERAD     'VDF Buk Al-Dumayr' -> Al-Dumayr (red, 7.8 km) system=SA-11
+AIRFIELD TARGETS 4 at 4 of 16 airfields (auto; scenery.py airfield lists what each could have)
+SCENERY   'LRF Power Akrotiri' (power, 2 buildings: BENGAL_POWER_HUB) -> Akrotiri (blue, 0.6 km)
+SCENERY   'LRF Fuel Akrotiri' (fuel, 1 buildings: FUEL_STORAGE) -> Akrotiri (blue, 0.6 km)
+SCENERY   'LRF HQ Akrotiri' (commandcenter, 1 buildings: CG_BUILDING07) -> Akrotiri (blue, 1.6 km)
+SCENERY   'LRF Fuel Rene Mouawad' (fuel, 3 buildings: AIRBASE_TBILISI_TANK_01) -> Rene Mouawad (blue, 0.8 km)
+SCENERY   'LRF HQ Rene Mouawad' (commandcenter, 1 buildings: KDP) -> Rene Mouawad (blue, 0.5 km)
+SCENERY   'LRF Power Ramat David' (power, 1 buildings: POWER_PLANT_01) -> Ramat David (blue, 17.5 km)
+SCENERY   'LRF Power Kiryat Shmona' (power, 2 buildings: BENGAL_POWER_HUB) -> Kiryat Shmona (blue, 1.0 km)
+SCENERY   'LRF Fuel Kiryat Shmona' (fuel, 2 buildings: AIRBASE_TBILISI_TANK_01) -> Kiryat Shmona (blue, 0.6 km)
+SCENERY   'LRF HQ Kiryat Shmona' (commandcenter, 1 buildings: KDP_SMALL) -> Kiryat Shmona (blue, 0.4 km)
+SCENERY   'VDF Fuel Bassel Al-Assad' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01) -> Bassel Al-Assad (red, 0.7 km)
+SCENERY   'VDF HQ Bassel Al-Assad' (commandcenter, 1 buildings: CG_BUILDING07) -> Bassel Al-Assad (red, 0.7 km)
+SCENERY   'VDF Power Hama' (power, 1 buildings: POWER_PLANT_01) -> Hama (red, 3.0 km)
+SCENERY   'VDF Power Al Qusayr' (power, 2 buildings: POWER_PLANT_01) -> Al Qusayr (red, 10.8 km)
+SCENERY   'VDF Fuel Al Qusayr' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01) -> Al Qusayr (red, 2.0 km)
+SCENERY   'VDF HQ Al Qusayr' (commandcenter, 1 buildings: KDP) -> Al Qusayr (red, 1.1 km)
+SCENERY   'VDF Power Shayrat' (power, 1 buildings: BENGAL_POWER_HUB) -> Al Qusayr (red, 17.5 km)
+SCENERY   'VDF Fuel Rayak' (fuel, 3 buildings: AIRBASE_TBILISI_TANK_01) -> Rayak (red, 1.1 km)
+SCENERY   'VDF HQ Rayak' (commandcenter, 1 buildings: KDP) -> Rayak (red, 1.3 km)
+SCENERY   'VDF Power Damascus' (power, 3 buildings: BENGAL_POWER_HUB) -> Damascus (red, 1.4 km)
+SCENERY   'VDF Fuel Damascus' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01, AIRBASE_TBILISI_TANK_02, FUEL_STORAGE_TANKS, US_AFB_LIQ_TANK_02) -> Damascus (red, 1.6 km)
+SCENERY   'VDF HQ Damascus' (commandcenter, 2 buildings: CG_BUILDING07) -> Damascus (red, 2.6 km)
+SCENERY   'VDF Power Al-Dumayr' (power, 1 buildings: BENGAL_POWER_HUB) -> Al-Dumayr (red, 0.6 km)
+SCENERY   'VDF Power Tiyas' (power, 7 buildings: BENGAL_POWER_HUB, POWER_TRANS_STATION) -> Tiyas (red, 26.8 km)
+SCENERY   'VDF Fuel Tiyas' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_02) -> Tiyas (red, 1.0 km)
+SCENERY   'VDF HQ Tiyas' (commandcenter, 2 buildings: CG_BUILDING07, KDP) -> Tiyas (red, 0.7 km)
+SCENERY   'VDF Power Palmyra' (power, 1 buildings: BENGAL_POWER_HUB) -> Palmyra (red, 8.6 km)
+SCENERY   'LRF Power SW of Ramat David' (power, 4 buildings: BENGAL_POWER_HUB) -> Ramat David (blue, 30.6 km)
+SCENERY   'LRF HQ/Barracks NW of Ramat David' (commandcenter, 2 buildings: CG_BUILDING07) -> Ramat David (blue, 19.2 km)
+SCENERY   'LRF Comms SE of Kiryat Shmona' (comms, 3 buildings: NDB_HIGH_TOWER) -> Kiryat Shmona (blue, 28.5 km)
+SCENERY   'LRF Ammo Bunkers N of Rene Mouawad' (ammo, 6 buildings: BUNKERHILL) -> Rene Mouawad (blue, 18.1 km)
+SCENERY   'LRF Power N of Larnaca 2' (power, 4 buildings: BENGAL_POWER_HUB) -> Larnaca (blue, 33.4 km)
+SCENERY   'LRF Industry S of Kiryat Shmona' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_09, CONCORD_FACIL_02, NEVAD_VEGAS_INDUSTRIAL_03) -> Kiryat Shmona (blue, 42.8 km)
+SCENERY   'LRF Depot N of Kiryat Shmona' (ware, 7 buildings: HANGAR_COVER) -> Kiryat Shmona (blue, 17.8 km)
+SCENERY   'LRF Industry N of Akrotiri' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_09, CONCORD_FACIL_02, NEVAD_VEGAS_INDUSTRIAL_03) -> Akrotiri (blue, 16.0 km)
+SCENERY   'LRF Depot SE of Kiryat Shmona' (ware, 6 buildings: WAREHOUSE) -> Kiryat Shmona (blue, 58.6 km)
+SCENERY   'LRF Industry SE of Kiryat Shmona' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_05, BENGAL_INDUSTRIAL_OBJECT_08, INDUSTRIAL_HANGAR_02) -> Kiryat Shmona (blue, 23.8 km)
+SCENERY   'LRF Fuel Depot N of Ramat David' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01, FUEL_STORAGE_TANKS, LIQ_TANK) -> Ramat David (blue, 20.2 km)
+SCENERY   'LRF Depot SW of Kiryat Shmona' (ware, 4 buildings: HUNGAR_041, HUNGAR_042) -> Kiryat Shmona (blue, 15.1 km)
+SCENERY   'LRF Industry SE of Kiryat Shmona 2' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_08, CONCORD_FACIL_02, INDUSTRIAL_HANGAR_02, NEVAD_VEGAS_INDUSTRIAL_03) -> Kiryat Shmona (blue, 45.2 km)
+SCENERY   'LRF Depot W of Kiryat Shmona' (ware, 3 buildings: WAREHOUSE) -> Kiryat Shmona (blue, 17.4 km)
+SCENERY   'LRF Industry SE of Kiryat Shmona 3' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_05, BENGAL_INDUSTRIAL_OBJECT_08, INDUSTRIAL_HANGAR_02, NEVAD_VEGAS_INDUSTRIAL_03) -> Kiryat Shmona (blue, 33.3 km)
+SCENERY   'LRF Industry E of Kiryat Shmona' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_05, BENGAL_INDUSTRIAL_OBJECT_08, CONCORD_FACIL_02, INDUSTRIAL_HANGAR_02) -> Kiryat Shmona (blue, 16.6 km)
+SCENERY   'VDF HQ/Barracks W of Damascus' (commandcenter, 2 buildings: CG_BUILDING07, KDP) -> Damascus (red, 15.8 km)
+SCENERY   'VDF Ammo Bunkers NW of Shayrat' (ammo, 8 buildings: BUNKERHILL) -> Shayrat (red, 17.2 km)
+SCENERY   "VDF Depot NE of Sa'sa" (ware, 8 buildings: HANGAR_COVER, WAREHOUSE) -> Sa'sa (red, 18.9 km)
+SCENERY   'VDF Industry W of Al-Dumayr' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_05, BENGAL_INDUSTRIAL_OBJECT_09, NEVAD_VEGAS_INDUSTRIAL_03) -> Al-Dumayr (red, 16.4 km)
+SCENERY   'VDF HQ/Barracks NW of Damascus' (commandcenter, 2 buildings: CG_BUILDING07) -> Damascus (red, 19.6 km)
+SCENERY   'VDF Ammo Bunkers SW of Damascus' (ammo, 8 buildings: BUNKERHILL) -> Damascus (red, 19.4 km)
+SCENERY   'VDF Depot NE of Al Qusayr' (ware, 8 buildings: WAREHOUSE) -> Al Qusayr (red, 18.2 km)
+SCENERY   "VDF Industry N of Sa'sa" (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, INDUSTRIAL_HANGAR_02, NEVAD_VEGAS_INDUSTRIAL_03) -> Sa'sa (red, 21.1 km)
+SCENERY   'VDF Power S of Bassel Al-Assad' (power, 8 buildings: POWER_TRANS_STATION) -> Bassel Al-Assad (red, 25.9 km)
+SCENERY   'VDF Industry NE of Al Qusayr' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_05, BENGAL_INDUSTRIAL_OBJECT_08, NEVAD_VEGAS_INDUSTRIAL_03) -> Al Qusayr (red, 24.4 km)
+SCENERY   "VDF Comms NE of Sa'sa" (comms, 2 buildings: AIRBASE_ANTENNA_01) -> Sa'sa (red, 28.7 km)
+SCENERY   'VDF Depot NW of Bassel Al-Assad' (ware, 8 buildings: HUNGAR_023, HUNGAR_036, HUNGAR_041, HUNGAR_042) -> Bassel Al-Assad (red, 17.2 km)
+SCENERY   "VDF Power E of Sa'sa" (power, 1 buildings: BENGAL_POWER_HUB) -> Sa'sa (red, 22.0 km)
+SCENERY   'VDF Fuel Depot N of Damascus' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01, FUEL_STORAGE_TANKS, LIQ_TANK) -> Damascus (red, 21.4 km)
+SCENERY   'VDF Depot W of Damascus' (ware, 8 buildings: WAREHOUSE) -> Damascus (red, 19.4 km)
+SCENERY   'VDF Power N of Al-Dumayr' (power, 1 buildings: BENGAL_POWER_HUB) -> Al-Dumayr (red, 15.5 km)
+SCENERY   'VDF Ammo Bunkers S of Al Qusayr' (ammo, 6 buildings: BUNKERHILL) -> Al Qusayr (red, 15.3 km)
+SCENERY   'VDF Depot E of Rayak' (ware, 6 buildings: WAREHOUSE) -> Rayak (red, 16.0 km)
+SCENERY   'VDF Ammo Bunkers N of Al Qusayr' (ammo, 6 buildings: BUNKERHILL) -> Al Qusayr (red, 31.5 km)
+SCENERY   "VDF Depot S of Sa'sa" (ware, 4 buildings: WAREHOUSE) -> Sa'sa (red, 52.4 km)
+SCENERY   'VDF Fuel Depot NE of Tiyas' (fuel, 8 buildings: AIRBASE_TBILISI_TANK_01) -> Tiyas (red, 23.5 km)
+SCENERY   'VDF Industry E of Tiyas' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_05, BENGAL_INDUSTRIAL_OBJECT_08, CONCORD_FACIL_02, INDUSTRIAL_HANGAR_02) -> Tiyas (red, 21.3 km)
+SCENERY   "VDF Fuel Depot S of Sa'sa" (fuel, 4 buildings: AIRBASE_TBILISI_TANK_02, FUEL_STORAGE_TANKS) -> Sa'sa (red, 34.3 km)
+SCENERY   "VDF Depot NW of Sa'sa" (ware, 3 buildings: WAREHOUSE) -> Sa'sa (red, 16.5 km)
+SCENERY   'VDF Industry NE of Tiyas' (factory, 8 buildings: BAGRAM_INDUSTRIAL_01, BENGAL_INDUSTRIAL_OBJECT_05, BENGAL_INDUSTRIAL_OBJECT_08, CONCORD_FACIL_02, INDUSTRIAL_HANGAR_02, NEVAD_VEGAS_INDUSTRIAL_03) -> Tiyas (red, 24.0 km)
+SCENERY   "VDF Fuel Depot S of Sa'sa 2" (fuel, 4 buildings: AIRBASE_TBILISI_TANK_02, FUEL_STORAGE_TANKS) -> Sa'sa (red, 20.5 km)
+SCENERY   'VDF Depot S of Rayak' (ware, 3 buildings: WAREHOUSE) -> Rayak (red, 15.7 km)
+SCENERY   "VDF Fuel Depot SW of Sa'sa" (fuel, 3 buildings: AIRBASE_TBILISI_TANK_02) -> Sa'sa (red, 16.8 km)
+SCENERY   'VDF Depot NW of Rayak' (ware, 3 buildings: WAREHOUSE) -> Rayak (red, 19.6 km)
+SCENERY   AIRFIELD 'Beirut-Rafic Hariri Fuel' (fuel, 8 buildings: US_AFB_LIQ_TANK_02) -> Beirut-Rafic Hariri (blue, 1.6 km)
+SCENERY   AIRFIELD 'Ramat David Fuel' (fuel, 4 buildings: AIRBASE_TBILISI_TANK_02) -> Ramat David (blue, 0.5 km)
+SCENERY   AIRFIELD 'Palmyra Fuel' (fuel, 3 buildings: AIRBASE_TBILISI_TANK_01) -> Palmyra (red, 1.0 km)
+SCENERY   AIRFIELD 'Shayrat Hangars' (ware, 5 buildings: HANGARCOVERED) -> Shayrat (red, 1.8 km)
+RUNWAY    Akrotiri: 2745 m, asphalt (osm; DCS runway_65m)
+RUNWAY    Paphos: 2699 m, asphalt (osm; DCS runway_60m)
+RUNWAY    Larnaca: 3037 m, asphalt (osm; DCS runway_60m)
+RUNWAY    Beirut-Rafic Hariri: 4023 m, concrete (osm; DCS no runway mesh)
+RUNWAY    Rene Mouawad: 3000 m, concrete (osm; DCS no runway mesh)
+RUNWAY    Ramat David: 3150 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Kiryat Shmona: 1348 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Bassel Al-Assad: 3200 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Hama: 2806 m, paved (DCS runway mesh) (osm; DCS runway_60m)
+RUNWAY    Al Qusayr: 3048 m, concrete (osm; DCS no runway mesh)
+RUNWAY    Shayrat: 3176 m, asphalt (osm; DCS runway_65m)
+RUNWAY    Rayak: 2978 m, paved (DCS runway mesh) (osm; DCS runway_60m)
+RUNWAY    Damascus: 3710 m, concrete (osm; DCS runway_65m)
+RUNWAY    Al-Dumayr: 3124 m, surface ? (osm; DCS no runway mesh)
+RUNWAY    Tiyas: 3186 m, concrete (osm; DCS runway_60m)
+RUNWAY    Palmyra: 3035 m, paved (DCS runway mesh) (osm; DCS runway_60m)
+ROUTE Rene Mouawad - Tartus (41 km, 12 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROADCHK   route Rene Mouawad - Tartus: 64/64 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Rene Mouawad - Al Qusayr (70 km, 33 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROADCHK   route Rene Mouawad - Al Qusayr: 87/87 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Beirut-Rafic Hariri - Rayak (57 km, 31 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROADCHK   route Beirut-Rafic Hariri - Rayak: 82/82 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Kiryat Shmona - Sa'sa (107 km, 40 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROADCHK   route Kiryat Shmona - Sa'sa: 92/92 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Beirut-Rafic Hariri - Rene Mouawad (113 km, 46 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Beirut-Rafic Hariri - Rene Mouawad: 89/97 on DCS roads (<25 m of the road graph), 0 near (<150 m), 8 off
+OFF-ROAD  route Beirut-Rafic Hariri - Rene Mouawad via[9] [33.9546, 35.59406]: no DCS road within 150 m
+OFF-ROAD  route Beirut-Rafic Hariri - Rene Mouawad via[10] [33.9753, 35.61359]: no DCS road within 150 m
+OFF-ROAD  route Beirut-Rafic Hariri - Rene Mouawad via[11] [33.97795, 35.63059]: no DCS road within 150 m
+OFF-ROAD  route Beirut-Rafic Hariri - Rene Mouawad via[12] [33.98429, 35.63875]: no DCS road within 150 m
+OFF-ROAD  route Beirut-Rafic Hariri - Rene Mouawad via[13] [34.0019, 35.64788]: no DCS road within 150 m
+OFF-ROAD  route Beirut-Rafic Hariri - Rene Mouawad via[14] [34.01175, 35.64926]: no DCS road within 150 m
+OFF-ROAD  route Beirut-Rafic Hariri - Rene Mouawad via[15] [34.0193, 35.63372]: no DCS road within 150 m
+OFF-ROAD  route Beirut-Rafic Hariri - Rene Mouawad via[16] [34.03556, 35.62853]: no DCS road within 150 m
+ROUTE Kiryat Shmona - Beirut-Rafic Hariri (89 km, 42 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)
+ROADCHK   route Kiryat Shmona - Beirut-Rafic Hariri: 119/120 on DCS roads (<25 m of the road graph), 0 near (<150 m), 1 off
+OFF-ROAD  route Kiryat Shmona - Beirut-Rafic Hariri via[31] [33.6034, 35.39146]: no DCS road within 150 m
+ROUTE Ramat David - Kiryat Shmona (87 km, 39 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Ramat David - Kiryat Shmona: 93/93 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Akrotiri - Paphos (49 km, 21 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Akrotiri - Paphos: 73/73 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Akrotiri - Larnaca (81 km, 28 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Akrotiri - Larnaca: 81/84 on DCS roads (<25 m of the road graph), 0 near (<150 m), 3 off
+OFF-ROAD  route Akrotiri - Larnaca spawn_to[0] [34.89368, 33.58013]: no DCS road within 150 m
+OFF-ROAD  route Akrotiri - Larnaca spawn_to[1] [34.89274, 33.58131]: no DCS road within 150 m
+OFF-ROAD  route Akrotiri - Larnaca spawn_to[2] [34.89181, 33.58249]: no DCS road within 150 m
+ROUTE Tartus - Bassel Al-Assad (51 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Tartus - Bassel Al-Assad: 69/69 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Bassel Al-Assad - Hama (87 km, 37 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Bassel Al-Assad - Hama: 89/89 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Hama - Shayrat (83 km, 21 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Hama - Shayrat: 77/77 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Al Qusayr - Shayrat (41 km, 13 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Al Qusayr - Shayrat: 74/74 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Shayrat - Tiyas (73 km, 19 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Shayrat - Tiyas: 70/70 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Tiyas - Palmyra (61 km, 16 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Tiyas - Palmyra: 67/67 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Rayak - Damascus (88 km, 28 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Rayak - Damascus: 80/80 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Sa'sa - Damascus (53 km, 14 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Sa'sa - Damascus: 63/63 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE Damascus - Al-Dumayr (35 km, 16 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route Damascus - Al-Dumayr: 79/79 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+LANE Larnaca - Beirut-Rafic Hariri
+
+WARNING: 12 of 1460 route points are more than 150 m from any DCS road (3 routes: Beirut-Rafic Hariri - Rene Mouawad 8, Kiryat Shmona - Beirut-Rafic Hariri 1, Akrotiri - Larnaca 3): convoys drive On Road, so add a `via` on the right road and rerun roads.py (OFF-ROAD lines above)

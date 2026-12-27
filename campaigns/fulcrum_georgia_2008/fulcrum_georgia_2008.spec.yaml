@@ -1,0 +1,152 @@
+# Caucasus - Fulcrum Georgia (2008 what-if): part of the Fulcrum pack (lightweight MiG-29A campaigns).
+# Player side = BLUE (the MiG-29A side). Generated, then hand-tuned: edit and rebuild.
+campaign:
+  id: fulcrum_georgia_2008
+  name: Caucasus - Fulcrum Georgia (2008 what-if)
+  theater: Caucasus
+  authors: Magman102 (Fulcrum pack)
+  start: 2008-08-08 11:00:00
+  performance: 0
+  budget: {blue: 2200, red: 2200}
+  income: {blue: 1.2, red: 1.0}
+  advanced_iads: false
+  settings:
+    restrict_weapons_by_date: true
+  personality: {blue: umbrella, red: air_offensive}
+  sources:
+  - https://en.wikipedia.org/wiki/Russo-Georgian_War
+  - https://en.wikipedia.org/wiki/Order_of_battle_of_the_Russo-Georgian_War
+  description: '<p><b>Fulcrum Georgia - a lightweight MiG-29A campaign.</b> What-if, <b>8 August 2008, 11:00.</b>
+    In this version of history Georgia bought a regiment of second-hand <b>MiG-29A</b> ''Fulcrums'' from Ukraine
+    and Poland. The Russian 58th Army pours through the Roki Tunnel and the Su-27, MiG-29S and Su-24M of the 4th
+    Air Army cross the Caucasus. You are the outnumbered defender: stop the strike packages, protect Gori and the
+    Kutaisi-Senaki corridor.</p><p><b>Blue (Georgia):</b> two MiG-29A regiments at Vaziani and Kutaisi, Su-25 and
+    L-39 for attack, Mi-24 and Buk-M1, Osa and S-125 air defence. <b>Red (Russia):</b> Su-27 at Beslan, MiG-29S
+    at Nalchik, Su-24M, Su-25 and an A-50 at Mozdok, an S-300PS at Mozdok and Buk at Java. Fronts: Gori - Tskhinvali
+    and Zugdidi - Ochamchire. Georgia never had any MiG-29: this is a deliberately unfair fight, designed for the
+    Fulcrum to shine.</p>'
+factions:
+  blue: factions/georgia_2008_fulcrum.json
+  red: factions/russia_2008_fulcrum.json
+airfields:
+- airport: Vaziani
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 10, name: Georgian Air
+      Force 1st Fulcrum 1st Squadron}
+  - {primary: TARCAP, secondary: air-to-air, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 10, name: Georgian
+      Air Force 1st Fulcrum 2nd Squadron}
+  - {primary: Escort, secondary: air-to-air, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 10, name: Georgian
+      Air Force 1st Fulcrum 3rd Squadron}
+  - {primary: BAI, secondary: air-to-ground, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 8, name: Georgian
+      Air Force 1st Fulcrum Strike Flight}
+- airport: Kutaisi
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 10, name: Georgian Air
+      Force 2nd Fulcrum}
+  - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 8}
+  - {primary: BAI, secondary: air-to-ground, aircraft: [L-39ZA Albatros], size: 6}
+- airport: Senaki-Kolkhi
+  side: blue
+  squadrons:
+  - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 6}
+  - {primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 6}
+- airport: Mozdok
+  side: red
+  squadrons:
+  - {primary: Strike, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 10, name: Su-24M Strike Regiment}
+  - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 10, name: 368th Assault Aviation
+      Regiment}
+  - {primary: AEW&C, aircraft: [A-50], size: 2}
+  - {primary: Refueling, aircraft: [IL-78M], size: 2}
+- airport: Beslan
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [Su-27 Flanker-B], size: 12, name: 4th Air Army Flankers}
+  - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 4}
+- airport: Nalchik
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MiG-29S Fulcrum-C], size: 10, name: Russian 4th Army Fulcrum-C}
+- airport: Gudauta
+  side: red
+  squadrons:
+  - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 8}
+  - {primary: CAS, secondary: any, aircraft: [Mi-24P Hind-F], size: 4}
+fobs:
+- {name: Gori, side: blue, at: [41.985, 44.1], pads: 4, pad_bearing: 0, squadrons: [{primary: CAS, secondary: any,
+      aircraft: [Mi-24P Hind-F], size: 4}]}
+- {name: Zugdidi, side: blue, at: [42.508, 41.875], pads: 4, pad_bearing: 90, squadrons: [{primary: Air Assault,
+      secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 4}]}
+- {name: Tskhinvali, side: red, at: [42.228, 43.968], pads: 4, pad_bearing: 90, squadrons: [{primary: CAS, secondary: any,
+      aircraft: [Mi-24V Hind-E], size: 4}]}
+- {name: Java, side: red, at: [42.398, 43.928], pads: 4, pad_bearing: 90, squadrons: [{primary: Air Assault, secondary: [
+        Transport], aircraft: [Mi-8MTV2 Hip], size: 4}]}
+- {name: Ochamchire, side: red, at: [42.715, 41.47], pads: 4, pad_bearing: 90}
+objectives:
+- {type: shorad, name: GEO SHORAD Vaziani, side: blue, at: {near: Vaziani, bearing: 18, km: 2.3}}
+- {type: aaa, name: GEO AAA Vaziani, side: blue, at: {near: Vaziani, bearing: 198, km: 1.7}}
+- {type: ewr, name: GEO EWR Vaziani, side: blue, at: {near: Vaziani, bearing: 148, km: 13}}
+- {type: merad, name: GEO SAM Vaziani, side: blue, at: {near: Vaziani, bearing: 333, km: 8}, system: SA-11}
+- {type: ammo, name: GEO Ammo Depot Vaziani, side: blue, at: {near: Vaziani, bearing: 98, km: 3.4}}
+- {type: strike, name: GEO Fuel Depot Vaziani, side: blue, at: {near: Vaziani, bearing: 158, km: 5.6}}
+- {type: merad, name: GEO SAM Vaziani 2, side: blue, at: {near: Vaziani, bearing: 3, km: 12}, system: SA-3/S-125}
+- {type: shorad, name: GEO SHORAD Kutaisi, side: blue, at: {near: Kutaisi, bearing: 16, km: 2.3}}
+- {type: aaa, name: GEO AAA Kutaisi, side: blue, at: {near: Kutaisi, bearing: 196, km: 1.7}}
+- {type: factory, name: GEO Vehicle Works Kutaisi, side: blue, at: {near: Kutaisi, bearing: 116, km: 6.5}}
+- {type: motorpool, name: GEO Motor Pool Kutaisi, side: blue, at: {near: Kutaisi, bearing: 146, km: 4.6}}
+- {type: ammo, name: GEO Ammo Depot Kutaisi, side: blue, at: {near: Kutaisi, bearing: 86, km: 3.4}}
+- {type: ewr, name: GEO EWR Kutaisi, side: blue, at: {near: Kutaisi, bearing: 136, km: 12}}
+- {type: shorad, name: GEO SHORAD Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 18, km: 2.2}}
+- {type: aaa, name: GEO AAA Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 228, km: 1.6}}
+- {type: armor, name: GEO Armor Group Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 303, km: 5}}
+- {type: ammo, name: GEO Ammo Depot Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 108, km: 3.3}}
+- {type: merad, name: GEO SAM Senaki-Kolkhi, side: blue, at: {near: Senaki-Kolkhi, bearing: 353, km: 7}, system: SA-11}
+- {type: shorad, name: GEO SHORAD Gori, side: blue, at: {near: Gori, bearing: 38, km: 1.3}}
+- {type: aaa, name: GEO AAA Gori, side: blue, at: {near: Gori, bearing: 248, km: 1.3}}
+- {type: armor, name: GEO Armor Group Gori, side: blue, at: {near: Gori, bearing: 338, km: 2.2}}
+- {type: shorad, name: GEO SHORAD Zugdidi, side: blue, at: {near: Zugdidi, bearing: 5, km: 1.3}}
+- {type: aaa, name: GEO AAA Zugdidi, side: blue, at: {near: Zugdidi, bearing: 215, km: 1.3}}
+- {type: armor, name: GEO Armor Group Zugdidi, side: blue, at: {near: Zugdidi, bearing: 305, km: 2.2}}
+- {type: shorad, name: RUS SHORAD Mozdok, side: red, at: {near: Mozdok, bearing: 262, km: 2.3}}
+- {type: aaa, name: RUS AAA Mozdok, side: red, at: {near: Mozdok, bearing: 82, km: 1.7}}
+- {type: factory, name: RUS Vehicle Works Mozdok, side: red, at: {near: Mozdok, bearing: 2, km: 6.5}}
+- {type: motorpool, name: RUS Motor Pool Mozdok, side: red, at: {near: Mozdok, bearing: 32, km: 4.6}}
+- {type: ammo, name: RUS Ammo Depot Mozdok, side: red, at: {near: Mozdok, bearing: 332, km: 3.4}}
+- {type: ewr, name: RUS EWR Mozdok, side: red, at: {near: Mozdok, bearing: 22, km: 12}}
+- {type: lorad, name: RUS SAM-L Mozdok, side: red, at: {near: Mozdok, bearing: 222, km: 11}, system: SA-10/S-300PS}
+- {type: shorad, name: RUS SHORAD Beslan, side: red, at: {near: Beslan, bearing: 267, km: 2.3}}
+- {type: aaa, name: RUS AAA Beslan, side: red, at: {near: Beslan, bearing: 87, km: 1.7}}
+- {type: ewr, name: RUS EWR Beslan, side: red, at: {near: Beslan, bearing: 37, km: 13}}
+- {type: merad, name: RUS SAM Beslan, side: red, at: {near: Beslan, bearing: 222, km: 8}, system: SA-11}
+- {type: ammo, name: RUS Ammo Depot Beslan, side: red, at: {near: Beslan, bearing: 347, km: 3.4}}
+- {type: strike, name: RUS Fuel Depot Beslan, side: red, at: {near: Beslan, bearing: 47, km: 5.6}}
+- {type: shorad, name: RUS SHORAD Nalchik, side: red, at: {near: Nalchik, bearing: 227, km: 2.2}}
+- {type: aaa, name: RUS AAA Nalchik, side: red, at: {near: Nalchik, bearing: 77, km: 1.6}}
+- {type: armor, name: RUS Armor Group Nalchik, side: red, at: {near: Nalchik, bearing: 152, km: 5}}
+- {type: ammo, name: RUS Ammo Depot Nalchik, side: red, at: {near: Nalchik, bearing: 317, km: 3.3}}
+- {type: merad, name: RUS SAM Nalchik, side: red, at: {near: Nalchik, bearing: 202, km: 7}, system: SA-11}
+- {type: shorad, name: RUS SHORAD Gudauta, side: red, at: {near: Gudauta, bearing: 20, km: 2.2}}
+- {type: aaa, name: RUS AAA Gudauta, side: red, at: {near: Gudauta, bearing: 32, km: 1.6}}
+- {type: shorad, name: RUS SHORAD Tskhinvali, side: red, at: {near: Tskhinvali, bearing: 218, km: 1.3}}
+- {type: aaa, name: RUS AAA Tskhinvali, side: red, at: {near: Tskhinvali, bearing: 68, km: 1.3}}
+- {type: armor, name: RUS Armor Group Tskhinvali, side: red, at: {near: Tskhinvali, bearing: 158, km: 2.2}}
+- {type: shorad, name: RUS SHORAD Java, side: red, at: {near: Java, bearing: 223, km: 1.3}}
+- {type: aaa, name: RUS AAA Java, side: red, at: {near: Java, bearing: 73, km: 1.3}}
+- {type: armor, name: RUS Armor Group Java, side: red, at: {near: Java, bearing: 163, km: 2.2}}
+- {type: shorad, name: RUS SHORAD Ochamchire, side: red, at: {near: Ochamchire, bearing: 185, km: 1.3}}
+- {type: aaa, name: RUS AAA Ochamchire, side: red, at: {near: Ochamchire, bearing: 35, km: 1.3}}
+- {type: armor, name: RUS Armor Group Ochamchire, side: red, at: {near: Ochamchire, bearing: 125, km: 2.2}}
+routes:
+- [Vaziani, Gori]
+- [Gori, Kutaisi]
+- [Kutaisi, Senaki-Kolkhi]
+- [Senaki-Kolkhi, Zugdidi]
+- [Gori, Tskhinvali]
+- [Tskhinvali, Java]
+- [Java, Beslan]
+- [Beslan, Mozdok]
+- [Beslan, Nalchik]
+- [Zugdidi, Ochamchire]
+- [Ochamchire, Gudauta]

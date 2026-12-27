@@ -1,0 +1,47 @@
+AIRFIELD Senaki-Kolkhi (id 23) blue
+AIRFIELD Kutaisi (id 25) blue
+AIRFIELD Sukhumi-Babushara (id 20) blue
+AIRFIELD Kobuleti (id 24) red
+AIRFIELD Batumi (id 22) red
+FOB Samtredia blue pads=4
+FOB Poti red pads=6
+CARRIER NATO Task Force CV red
+SHORAD    'SOV SHORAD Senaki-Kolkhi' -> Senaki-Kolkhi (blue, 2.3 km)
+AAA       'SOV AAA Senaki-Kolkhi' -> Senaki-Kolkhi (blue, 1.7 km)
+EWR       'SOV EWR Senaki-Kolkhi' -> Senaki-Kolkhi (blue, 13.0 km)
+MERAD     'SOV SAM Senaki-Kolkhi' -> Senaki-Kolkhi (blue, 8.0 km) system=SA-6
+AMMO      'SOV Ammo Depot Senaki-Kolkhi' -> Senaki-Kolkhi (blue, 3.4 km)
+STRIKE    'SOV Fuel Depot Senaki-Kolkhi' -> Senaki-Kolkhi (blue, 5.6 km)
+LORAD     'SOV SAM-L Senaki-Kolkhi' -> Senaki-Kolkhi (blue, 11.0 km) system=SA-10/S-300PS
+SHORAD    'SOV SHORAD Kutaisi' -> Kutaisi (blue, 2.3 km)
+AAA       'SOV AAA Kutaisi' -> Kutaisi (blue, 1.7 km)
+FACTORY   'SOV Vehicle Works Kutaisi' -> Kutaisi (blue, 6.5 km)
+MOTORPOOL 'SOV Motor Pool Kutaisi' -> Kutaisi (blue, 4.6 km)
+AMMO      'SOV Ammo Depot Kutaisi' -> Kutaisi (blue, 3.4 km)
+EWR       'SOV EWR Kutaisi' -> Kutaisi (blue, 12.0 km)
+SHORAD    'SOV SHORAD Sukhumi-Babushara' -> Sukhumi-Babushara (blue, 2.0 km)
+AAA       'SOV AAA Sukhumi-Babushara' -> Sukhumi-Babushara (blue, 1.6 km)
+SHORAD    'SOV SHORAD Samtredia' -> Samtredia (blue, 1.3 km)
+AAA       'SOV AAA Samtredia' -> Samtredia (blue, 1.3 km)
+ARMOR     'SOV Armor Group Samtredia' -> Samtredia (blue, 2.2 km)
+SHORAD    'NATO SHORAD Kobuleti' -> Kobuleti (red, 2.3 km)
+AAA       'NATO AAA Kobuleti' -> Kobuleti (red, 1.7 km)
+EWR       'NATO EWR Kobuleti' -> Kobuleti (red, 10.0 km)
+MERAD     'NATO SAM Kobuleti' -> Kobuleti (red, 8.0 km) system=Hawk
+AMMO      'NATO Ammo Depot Kobuleti' -> Kobuleti (red, 3.4 km)
+STRIKE    'NATO Fuel Depot Kobuleti' -> Kobuleti (red, 5.6 km)
+FACTORY   'NATO Vehicle Works Kobuleti' -> Kobuleti (red, 6.5 km)
+MOTORPOOL 'NATO Motor Pool Kobuleti' -> Kobuleti (red, 4.6 km)
+SHORAD    'NATO SHORAD Batumi' -> Batumi (red, 2.2 km)
+AAA       'NATO AAA Batumi' -> Batumi (red, 1.8 km)
+SHORAD    'NATO SHORAD Poti' -> Poti (red, 1.3 km)
+AAA       'NATO AAA Poti' -> Poti (red, 1.3 km)
+ARMOR     'NATO Armor Group Poti' -> Poti (red, 2.2 km)
+ROUTE Senaki-Kolkhi - Kutaisi (37 km, 12 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Senaki-Kolkhi - Sukhumi-Babushara (123 km, 39 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)
+ROUTE Kutaisi - Samtredia (5 km, 2 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Senaki-Kolkhi - Poti (33 km, 8 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Samtredia - Kobuleti (68 km, 22 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Poti - Kobuleti (26 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Kobuleti - Batumi (48 km, 20 waypoints, OSM roads, 2 convoy spawns)
+

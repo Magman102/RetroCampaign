@@ -1,0 +1,156 @@
+{
+ "Bagram": {
+  "ourairports": {
+   "airport": "Bagram Airfield",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OAIX",
+   "length_m": 3603,
+   "match_km": 0.1,
+   "ref": "03R/21L",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 46
+  }
+ },
+ "Bost": {
+  "ourairports": {
+   "airport": "Bost Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OABT",
+   "length_m": 2301,
+   "match_km": 0.0,
+   "ref": "01/19",
+   "surface": "asphalt",
+   "surface_raw": "Asphalt",
+   "width_m": 31
+  }
+ },
+ "Herat": {
+  "ourairports": {
+   "airport": "Herat - Khwaja Abdullah Ansari International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OAHR",
+   "length_m": 3014,
+   "match_km": 0.2,
+   "ref": "18/36",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Jalalabad": {
+  "ourairports": {
+   "airport": "Jalalabad Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OAJL",
+   "length_m": 2213,
+   "match_km": 0.1,
+   "ref": "13/31",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Kabul": {
+  "ourairports": {
+   "airport": "Kabul International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OAKB",
+   "length_m": 3500,
+   "match_km": 0.0,
+   "ref": "11/29",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 50
+  }
+ },
+ "Kandahar": {
+  "ourairports": {
+   "airport": "Ahmad Shah Baba International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OAKN",
+   "length_m": 3210,
+   "match_km": 0.0,
+   "ref": "05/23",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Kandahar Heliport": {
+  "ourairports": {
+   "airport": "Ahmad Shah Baba International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OAKN",
+   "length_m": 3210,
+   "match_km": 1.7,
+   "ref": "05/23",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Maymana Zahiraddin Faryabi": {
+  "ourairports": {
+   "airport": "Maymana Zahiraddin Faryabi Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OAMN",
+   "length_m": 1551,
+   "match_km": 0.0,
+   "ref": "14/32",
+   "surface": "gravel",
+   "surface_raw": "GVL",
+   "width_m": 23
+  }
+ },
+ "Shindand": {
+  "ourairports": {
+   "airport": "Shindand Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OASD",
+   "length_m": 2786,
+   "match_km": 0.2,
+   "ref": "18/36",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 49
+  }
+ },
+ "Shindand Heliport": {
+  "ourairports": {
+   "airport": "Shindand Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OASD",
+   "length_m": 2786,
+   "match_km": 0.8,
+   "ref": "18/36",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 49
+  }
+ },
+ "Tarinkot": {
+  "ourairports": {
+   "airport": "Tarinkot Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OATN",
+   "length_m": 2225,
+   "match_km": 0.2,
+   "ref": "12/30",
+   "surface": "concrete",
+   "surface_raw": "Concrete",
+   "width_m": 27
+  }
+ }
+}

@@ -1,0 +1,133 @@
+# Germany CW - Fulcrum Alert (Wittstock 1989): part of the Fulcrum pack (lightweight MiG-29A campaigns).
+# Player side = BLUE (the MiG-29A side). Generated, then hand-tuned: edit and rebuild.
+campaign:
+  id: fulcrum_alert_1989
+  name: Germany CW - Fulcrum Alert (Wittstock 1989)
+  theater: GermanyCW
+  authors: Magman102 (Fulcrum pack)
+  start: 1989-06-20 11:00:00
+  performance: 0
+  budget: {blue: 2400, red: 1800}
+  income: {blue: 1.25, red: 0.9}
+  advanced_iads: false
+  settings:
+    restrict_weapons_by_date: true
+  personality: {blue: umbrella, red: air_offensive}
+  sources:
+  - https://en.wikipedia.org/wiki/16th_Air_Army
+  - https://www.scramble.nl/orbats/east-germany/airforce
+  - https://en.wikipedia.org/wiki/Mikoyan_MiG-29
+  description: '<p><b>Fulcrum Alert - a lightweight MiG-29A campaign.</b> Alternative history, <b>20 June 1989,
+    11:00.</b> Talks have collapsed and the Group of Soviet Forces in Germany is moving on the North German Plain.
+    You fly the new <b>MiG-29A</b> with the Wittstock fighter regiment from <b>Wittstock</b>: the best air-superiority
+    jet the Pact owns, with R-27R/ET and R-73, a short-legged but deadly fighter. The A-50 and the ground radars
+    give you the picture; use it.</p><p><b>Blue (Soviet 16th Air Army):</b> three MiG-29A squadrons plus a strike
+    flight at Wittstock, Su-24M and MiG-23/27 at Stendal, Su-25 and Mi-24 at Gardelegen and Salzwedel. <b>Red (NATO
+    NORTHAG):</b> F-15C and E-3A at Wunstorf, F-16 and Phantoms at Celle, Tornado and A-10 at Fassberg, AH-64 at
+    Wolfsburg. No AIM-120 (restricted by date).</p><p>Fronts: Gardelegen - Wolfsburg and Salzwedel - Fassberg. About
+    100 km of sky between the two air arms: sweep, escort the Su-24s, and kill the Tornados before they reach Stendal.
+    Small, fast, mostly air-to-air. Stand-ins and liberties: A-50/Il-78M and USAFE F-15C in theatre, F-16CM Block
+    50 for the Block 30, F-4E for the F-4G, M1A2 for the M1.</p>'
+factions:
+  blue: factions/ussr_wittstock_1989.json
+  red: factions/nato_northag_1989.json
+airfields:
+- airport: Wittstock
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: Wittstock MiG-29
+      1st Squadron}
+  - {primary: TARCAP, secondary: air-to-air, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: Wittstock
+      MiG-29 2nd Squadron}
+  - {primary: Escort, secondary: air-to-air, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: Wittstock
+      MiG-29 3rd Squadron}
+  - {primary: BAI, secondary: air-to-ground, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 8, name: Wittstock
+      MiG-29 Strike Flight}
+  - {primary: AEW&C, aircraft: [A-50], size: 2}
+  - {primary: Transport, aircraft: [IL-76MD], size: 4}
+- airport: Stendal
+  side: blue
+  squadrons:
+  - {primary: Strike, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 10, name: Su-24M Strike Regiment}
+  - {primary: BARCAP, secondary: any, aircraft: [MiG-23MLD Flogger-K], size: 10}
+  - {primary: BAI, secondary: air-to-ground, aircraft: [MiG-27K Flogger-J2], size: 8}
+- airport: Gardelegen
+  side: blue
+  squadrons:
+  - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25 Frogfoot], size: 10, name: Su-25 Close Support Regiment}
+  - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 6}
+- airport: Wunstorf
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: air-to-air, aircraft: [F-15C Eagle], size: 12, name: 36th TFW Detachment}
+  - {primary: Escort, secondary: air-to-air, aircraft: [F-15C Eagle], size: 8, name: Eagle Escort Flight}
+  - {primary: AEW&C, aircraft: [E-3A], size: 2}
+  - {primary: Refueling, aircraft: [KC-135 Stratotanker], size: 2}
+- airport: Celle
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 12, name: Viper Squadron}
+  - {primary: CAS, secondary: air-to-ground, aircraft: [F-16A], size: 8, name: F-16A Netherlands/Belgium}
+  - {primary: SEAD, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 6, name: Wild Weasel Flight}
+- airport: Fassberg
+  side: red
+  squadrons:
+  - {primary: Strike, secondary: air-to-ground, aircraft: [Tornado IDS], size: 10, name: Tornado Wing}
+  - {primary: BARCAP, secondary: any, aircraft: [F-4F Phantom II], size: 10, name: Luftwaffe F-4F}
+  - {primary: CAS, secondary: air-to-ground, aircraft: [A-10A Thunderbolt II], size: 8}
+fobs:
+- {name: Salzwedel, side: blue, at: [52.855, 11.155], pads: 4, pad_bearing: 0, squadrons: [{primary: Air Assault,
+      secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 4}]}
+- {name: Wolfsburg, side: red, at: [52.425, 10.79], pads: 4, pad_bearing: 180, squadrons: [{primary: CAS, secondary: any,
+      aircraft: [AH-64A Apache], size: 6}]}
+objectives:
+- {type: shorad, name: SOV SHORAD Wittstock, side: blue, at: {near: Wittstock, bearing: 304, km: 2.3}}
+- {type: aaa, name: SOV AAA Wittstock, side: blue, at: {near: Wittstock, bearing: 124, km: 1.7}}
+- {type: ewr, name: SOV EWR Wittstock, side: blue, at: {near: Wittstock, bearing: 74, km: 13}}
+- {type: merad, name: SOV SAM Wittstock, side: blue, at: {near: Wittstock, bearing: 259, km: 8}, system: SA-6}
+- {type: ammo, name: SOV Ammo Depot Wittstock, side: blue, at: {near: Wittstock, bearing: 24, km: 3.4}}
+- {type: strike, name: SOV Fuel Depot Wittstock, side: blue, at: {near: Wittstock, bearing: 84, km: 5.6}}
+- {type: lorad, name: SOV SAM-L Wittstock, side: blue, at: {near: Wittstock, bearing: 194, km: 11}, system: SA-10/S-300PS}
+- {type: shorad, name: SOV SHORAD Stendal, side: blue, at: {near: Stendal, bearing: 322, km: 2.3}}
+- {type: aaa, name: SOV AAA Stendal, side: blue, at: {near: Stendal, bearing: 142, km: 1.7}}
+- {type: factory, name: SOV Vehicle Works Stendal, side: blue, at: {near: Stendal, bearing: 62, km: 6.5}}
+- {type: motorpool, name: SOV Motor Pool Stendal, side: blue, at: {near: Stendal, bearing: 92, km: 4.6}}
+- {type: ammo, name: SOV Ammo Depot Stendal, side: blue, at: {near: Stendal, bearing: 32, km: 3.4}}
+- {type: ewr, name: SOV EWR Stendal, side: blue, at: {near: Stendal, bearing: 82, km: 12}}
+- {type: shorad, name: SOV SHORAD Gardelegen, side: blue, at: {near: Gardelegen, bearing: 313, km: 2.2}}
+- {type: aaa, name: SOV AAA Gardelegen, side: blue, at: {near: Gardelegen, bearing: 163, km: 1.6}}
+- {type: armor, name: SOV Armor Group Gardelegen, side: blue, at: {near: Gardelegen, bearing: 238, km: 5}}
+- {type: ammo, name: SOV Ammo Depot Gardelegen, side: blue, at: {near: Gardelegen, bearing: 43, km: 3.3}}
+- {type: merad, name: SOV SAM Gardelegen, side: blue, at: {near: Gardelegen, bearing: 288, km: 7}, system: SA-6}
+- {type: shorad, name: SOV SHORAD Salzwedel, side: blue, at: {near: Salzwedel, bearing: 267, km: 1.3}}
+- {type: aaa, name: SOV AAA Salzwedel, side: blue, at: {near: Salzwedel, bearing: 117, km: 1.3}}
+- {type: armor, name: SOV Armor Group Salzwedel, side: blue, at: {near: Salzwedel, bearing: 207, km: 2.2}}
+- {type: shorad, name: NATO SHORAD Wunstorf, side: red, at: {near: Wunstorf, bearing: 139, km: 2.3}}
+- {type: aaa, name: NATO AAA Wunstorf, side: red, at: {near: Wunstorf, bearing: 319, km: 1.7}}
+- {type: ewr, name: NATO EWR Wunstorf, side: red, at: {near: Wunstorf, bearing: 269, km: 13}}
+- {type: merad, name: NATO SAM Wunstorf, side: red, at: {near: Wunstorf, bearing: 94, km: 8}, system: Hawk}
+- {type: ammo, name: NATO Ammo Depot Wunstorf, side: red, at: {near: Wunstorf, bearing: 219, km: 3.4}}
+- {type: strike, name: NATO Fuel Depot Wunstorf, side: red, at: {near: Wunstorf, bearing: 279, km: 5.6}}
+- {type: shorad, name: NATO SHORAD Celle, side: red, at: {near: Celle, bearing: 128, km: 2.2}}
+- {type: aaa, name: NATO AAA Celle, side: red, at: {near: Celle, bearing: 338, km: 1.6}}
+- {type: armor, name: NATO Armor Group Celle, side: red, at: {near: Celle, bearing: 53, km: 5}}
+- {type: ammo, name: NATO Ammo Depot Celle, side: red, at: {near: Celle, bearing: 218, km: 3.3}}
+- {type: merad, name: NATO SAM Celle, side: red, at: {near: Celle, bearing: 103, km: 7}, system: Hawk}
+- {type: shorad, name: NATO SHORAD Fassberg, side: red, at: {near: Fassberg, bearing: 166, km: 2.3}}
+- {type: aaa, name: NATO AAA Fassberg, side: red, at: {near: Fassberg, bearing: 346, km: 1.7}}
+- {type: factory, name: NATO Vehicle Works Fassberg, side: red, at: {near: Fassberg, bearing: 266, km: 6.5}}
+- {type: motorpool, name: NATO Motor Pool Fassberg, side: red, at: {near: Fassberg, bearing: 296, km: 4.6}}
+- {type: ammo, name: NATO Ammo Depot Fassberg, side: red, at: {near: Fassberg, bearing: 236, km: 3.4}}
+- {type: ewr, name: NATO EWR Fassberg, side: red, at: {near: Fassberg, bearing: 286, km: 12}}
+- {type: shorad, name: NATO SHORAD Wolfsburg, side: red, at: {near: Wolfsburg, bearing: 133, km: 1.3}}
+- {type: aaa, name: NATO AAA Wolfsburg, side: red, at: {near: Wolfsburg, bearing: 343, km: 1.3}}
+- {type: armor, name: NATO Armor Group Wolfsburg, side: red, at: {near: Wolfsburg, bearing: 73, km: 2.2}}
+routes:
+- [Wittstock, Stendal]
+- [Stendal, Gardelegen]
+- [Gardelegen, Salzwedel]
+- [Gardelegen, Wolfsburg]
+- [Salzwedel, Fassberg]
+- [Wolfsburg, Celle]
+- [Celle, Fassberg]
+- [Celle, Wunstorf]

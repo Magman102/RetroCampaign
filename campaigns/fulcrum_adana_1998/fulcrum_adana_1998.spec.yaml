@@ -1,0 +1,128 @@
+# Syria - Fulcrum Adana (1998): part of the Fulcrum pack (lightweight MiG-29A campaigns).
+# Player side = BLUE (the MiG-29A side). Generated, then hand-tuned: edit and rebuild.
+campaign:
+  id: fulcrum_adana_1998
+  name: Syria - Fulcrum Adana (1998)
+  theater: Syria
+  authors: Magman102 (Fulcrum pack)
+  start: 1998-07-09 10:30:00
+  performance: 0
+  budget: {blue: 2400, red: 1800}
+  income: {blue: 1.25, red: 0.9}
+  advanced_iads: false
+  settings:
+    restrict_weapons_by_date: true
+  personality: {blue: umbrella, red: air_offensive}
+  sources:
+  - https://en.wikipedia.org/wiki/Adana_Agreement
+  - https://en.wikipedia.org/wiki/Syrian_Air_Force
+  - https://en.wikipedia.org/wiki/Turkish_Air_Force
+  description: '<p><b>Fulcrum Adana - a lightweight MiG-29A campaign.</b> Alternative history, <b>9 July 1998, 10:30.</b>
+    Turkey''s Adana ultimatum is ignored; the border war nobody expected starts in broad daylight. Syria''s MiG-29A
+    squadrons have moved up to <b>Aleppo</b> and <b>Minakh</b>. You face the Turkish Air Force''s F-16C Vipers and
+    F-4E Phantoms: numerically even, but your radar and R-73 are worth a fair fight.</p><p><b>Blue (Syria):</b>
+    MiG-29A at Aleppo and Minakh, MiG-23 and Su-22 at Abu al-Duhur, SA-2/3/5/6. <b>Red (Turkey):</b> F-16C at Incirlik,
+    F-4E at Gaziantep, strike Vipers at Adana, helicopters at Hatay and Kilis. No AIM-120 on either side (restricted
+    by date; Turkey''s AIM-120s come later). Fronts: Minakh - Kilis and Abu al-Duhur - Hatay. Hypothetical; the
+    real ultimatum was in October 1998, moved to July here for clear summer weather.</p>'
+factions:
+  blue: factions/syria_adana_1998.json
+  red: factions/turkey_adana_1998.json
+airfields:
+- airport: Aleppo
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 8, name: Aleppo MiG-29A
+      1st Squadron}
+  - {primary: Escort, secondary: air-to-air, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 6, name: Aleppo
+      MiG-29A 2nd Squadron}
+  - {primary: BAI, secondary: air-to-ground, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 4, name: Aleppo
+      MiG-29A Strike Flight}
+- airport: Minakh
+  side: blue
+  squadrons:
+  - {primary: TARCAP, secondary: any, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 8, name: Minakh Forward
+      Squadron}
+  - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 6}
+- airport: Abu al-Duhur
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MiG-23MLD Flogger-K], size: 10}
+  - {primary: Strike, secondary: air-to-ground, aircraft: [Su-22M4 Fitter-K], size: 10}
+  - {primary: BARCAP, secondary: any, aircraft: [MiG-21bis Fishbed-N], size: 8}
+- airport: Incirlik
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: air-to-air, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 12, name: Viper
+      Squadron (Incirlik)}
+  - {primary: Escort, secondary: air-to-air, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 8}
+  - {primary: Refueling, aircraft: [KC-135 Stratotanker], size: 2}
+- airport: Gaziantep
+  side: red
+  squadrons:
+  - {primary: CAS, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 8, name: F-4E 2020 Squadron}
+  - {primary: SEAD, secondary: air-to-ground, aircraft: [F-4E-45MC Phantom II], size: 6}
+- airport: Adana Sakirpasa
+  side: red
+  squadrons:
+  - {primary: Strike, secondary: air-to-ground, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 10, name: Viper
+      Strike Squadron}
+  - {primary: Transport, aircraft: [C-130], size: 4}
+- airport: Hatay
+  side: red
+  squadrons:
+  - {primary: CAS, secondary: any, aircraft: [AH-1W SuperCobra], size: 6}
+fobs:
+- {name: Kilis, side: red, at: [36.718, 37.115], pads: 4, pad_bearing: 0, squadrons: [{primary: Air Assault, secondary: [
+        Transport], aircraft: [UH-60A], size: 4}]}
+objectives:
+- {type: shorad, name: SYR SHORAD Aleppo, side: blue, at: {near: Aleppo, bearing: 61, km: 2.3}}
+- {type: aaa, name: SYR AAA Aleppo, side: blue, at: {near: Aleppo, bearing: 241, km: 1.7}}
+- {type: ewr, name: SYR EWR Aleppo, side: blue, at: {near: Aleppo, bearing: 191, km: 13}}
+- {type: merad, name: SYR SAM Aleppo, side: blue, at: {near: Aleppo, bearing: 16, km: 8}, system: SA-6}
+- {type: ammo, name: SYR Ammo Depot Aleppo, side: blue, at: {near: Aleppo, bearing: 141, km: 3.4}}
+- {type: strike, name: SYR Fuel Depot Aleppo, side: blue, at: {near: Aleppo, bearing: 201, km: 5.6}}
+- {type: lorad, name: SYR SAM-L Aleppo, side: blue, at: {near: Aleppo, bearing: 311, km: 11}, system: SA-5/S-200}
+- {type: shorad, name: SYR SHORAD Minakh, side: blue, at: {near: Minakh, bearing: 77, km: 2.2}}
+- {type: aaa, name: SYR AAA Minakh, side: blue, at: {near: Minakh, bearing: 287, km: 1.6}}
+- {type: armor, name: SYR Armor Group Minakh, side: blue, at: {near: Minakh, bearing: 2, km: 5}}
+- {type: ammo, name: SYR Ammo Depot Minakh, side: blue, at: {near: Minakh, bearing: 167, km: 3.3}}
+- {type: merad, name: SYR SAM Minakh, side: blue, at: {near: Minakh, bearing: 52, km: 7}, system: SA-6}
+- {type: shorad, name: SYR SHORAD Abu al-Duhur, side: blue, at: {near: Abu al-Duhur, bearing: 24, km: 2.3}}
+- {type: aaa, name: SYR AAA Abu al-Duhur, side: blue, at: {near: Abu al-Duhur, bearing: 204, km: 1.7}}
+- {type: factory, name: SYR Vehicle Works Abu al-Duhur, side: blue, at: {near: Abu al-Duhur, bearing: 124, km: 6.5}}
+- {type: motorpool, name: SYR Motor Pool Abu al-Duhur, side: blue, at: {near: Abu al-Duhur, bearing: 154, km: 4.6}}
+- {type: ammo, name: SYR Ammo Depot Abu al-Duhur, side: blue, at: {near: Abu al-Duhur, bearing: 94, km: 3.4}}
+- {type: ewr, name: SYR EWR Abu al-Duhur, side: blue, at: {near: Abu al-Duhur, bearing: 144, km: 12}}
+- {type: shorad, name: TUR SHORAD Incirlik, side: red, at: {near: Incirlik, bearing: 180, km: 2.3}}
+- {type: aaa, name: TUR AAA Incirlik, side: red, at: {near: Incirlik, bearing: 360, km: 1.7}}
+- {type: ewr, name: TUR EWR Incirlik, side: red, at: {near: Incirlik, bearing: 310, km: 13}}
+- {type: merad, name: TUR SAM Incirlik, side: red, at: {near: Incirlik, bearing: 135, km: 8}, system: Hawk}
+- {type: ammo, name: TUR Ammo Depot Incirlik, side: red, at: {near: Incirlik, bearing: 260, km: 3.4}}
+- {type: strike, name: TUR Fuel Depot Incirlik, side: red, at: {near: Incirlik, bearing: 320, km: 5.6}}
+- {type: shorad, name: TUR SHORAD Gaziantep, side: red, at: {near: Gaziantep, bearing: 280, km: 2.2}}
+- {type: aaa, name: TUR AAA Gaziantep, side: red, at: {near: Gaziantep, bearing: 130, km: 1.6}}
+- {type: armor, name: TUR Armor Group Gaziantep, side: red, at: {near: Gaziantep, bearing: 205, km: 5}}
+- {type: ammo, name: TUR Ammo Depot Gaziantep, side: red, at: {near: Gaziantep, bearing: 10, km: 3.3}}
+- {type: merad, name: TUR SAM Gaziantep, side: red, at: {near: Gaziantep, bearing: 255, km: 7}, system: Hawk}
+- {type: shorad, name: TUR SHORAD Adana Sakirpasa, side: red, at: {near: Adana Sakirpasa, bearing: 178, km: 2.3}}
+- {type: aaa, name: TUR AAA Adana Sakirpasa, side: red, at: {near: Adana Sakirpasa, bearing: 358, km: 1.7}}
+- {type: factory, name: TUR Vehicle Works Adana Sakirpasa, side: red, at: {near: Adana Sakirpasa, bearing: 278,
+    km: 6.5}}
+- {type: motorpool, name: TUR Motor Pool Adana Sakirpasa, side: red, at: {near: Adana Sakirpasa, bearing: 308, km: 4.6}}
+- {type: ammo, name: TUR Ammo Depot Adana Sakirpasa, side: red, at: {near: Adana Sakirpasa, bearing: 248, km: 3.4}}
+- {type: ewr, name: TUR EWR Adana Sakirpasa, side: red, at: {near: Adana Sakirpasa, bearing: 298, km: 12}}
+- {type: shorad, name: TUR SHORAD Hatay, side: red, at: {near: Hatay, bearing: 135, km: 2.2}}
+- {type: aaa, name: TUR AAA Hatay, side: red, at: {near: Hatay, bearing: 345, km: 1.6}}
+- {type: shorad, name: TUR SHORAD Kilis, side: red, at: {near: Kilis, bearing: 257, km: 1.3}}
+- {type: aaa, name: TUR AAA Kilis, side: red, at: {near: Kilis, bearing: 107, km: 1.3}}
+- {type: armor, name: TUR Armor Group Kilis, side: red, at: {near: Kilis, bearing: 197, km: 2.2}}
+routes:
+- [Aleppo, Abu al-Duhur]
+- [Aleppo, Minakh]
+- [Minakh, Kilis]
+- [Kilis, Gaziantep]
+- [Gaziantep, Incirlik]
+- [Incirlik, Adana Sakirpasa]
+- [Incirlik, Hatay]
+- [Abu al-Duhur, Hatay]

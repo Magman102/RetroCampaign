@@ -1,0 +1,369 @@
+---
+# Syria - Yom Kippur War, Golan (October 1973)
+# Built by the retribution-campaign-maker skill from yom_kippur_golan_1973.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/Yom_Kippur_War
+# Source: https://en.wikipedia.org/wiki/Golan_Heights_in_the_Yom_Kippur_War
+# Source: https://en.wikipedia.org/wiki/Battle_of_the_Valley_of_Tears
+# Source: https://en.wikipedia.org/wiki/Syrian_Air_Force
+# Source: https://www.jewishvirtuallibrary.org/israel-air-force-in-the-yom-kippur-war
+name: Syria - Yom Kippur War, Golan (October 1973)
+theater: Syria
+authors: retribution-campaign-maker
+recommended_player_faction:
+  country: Israel
+  name: Israel (Oct 1973, Golan)
+  authors: retribution-campaign-maker
+  description: '<p>Israel Defense Forces on Yom Kippur, 6 October 1973, northern command: F-4E Phantom
+    and A-4 Skyhawk squadrons, I-Hawk batteries, Chaparral and L/70 Bofors, and the 188th Barak and 7th
+    Armoured Brigades holding the Golan with Centurion and Sherman stand-ins. Requires the A-4E-C community
+    mod. Stand-ins: M60A3 for the Centurion and M60A1, M109A6 for the M109, Sherman III for the M51 Super
+    Sherman, AN/FPS-117 for the TPS-series radars, UH-1H for the Bell 205, CH-53E for the CH-53D. Not
+    in DCS (so absent): Mirage IIIC/Nesher, Super Mystere, Centurion, Vautour.</p>'
+  locales:
+  - he_IL
+  aircrafts:
+  - F-4E Phantom II
+  - A-4E Skyhawk
+  - UH-1H Iroquois
+  - CH-53E
+  - C-130
+  awacs: []
+  tankers: []
+  frontline_units:
+  - M60A3 "Patton"
+  - M4A2(75) Sherman
+  - Sherman III
+  - M113
+  artillery_units:
+  - M109A6 Paladin
+  logistics_units:
+  - Truck M818 6x6
+  - Truck GMC "Jimmy" 6x6 Truck
+  - M151 1/4-ton 4x4 utility truck
+  infantry_units:
+  - Infantry M4
+  preset_groups:
+  - Hawk
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - M48 Chaparral
+  - Bofors 40 mm Gun
+  - ZSU-23-4 Shilka
+  naval_units: []
+  missiles: []
+  requirements:
+    A-4E-C community mod: https://github.com/heclak/community-a4e-c
+  has_jtac: false
+  doctrine: coldwar
+  building_set: default
+  unrestricted_satnav: false
+  weapons_introduction_year_overrides: {}
+recommended_enemy_faction:
+  country: Syria
+  name: Syria (Oct 1973)
+  authors: retribution-campaign-maker
+  description: '<p>Syrian Arab Army and Air Force at the opening of the Golan offensive, 6 October 1973:
+    MiG-21 and Su-20 squadrons, Mi-8 commando helicopters, the SA-2/SA-3 ring around Damascus and the
+    first SA-6 batteries behind the Golan line, three infantry divisions with T-55/T-62/BMP-1 and the
+    1st and 3rd Armoured Divisions in reserve. Stand-ins: MiG-21bis for the MiG-21MF/PFM, Su-17M4 for
+    the Su-7BMK/Su-20, Mi-8MTV2 for the Mi-8T, EWR 1L13 for the P-12/P-15 radars, Igla for the SA-7, Grad
+    for the BM-21. Not in DCS (so absent): MiG-17, Su-7, Il-28, Il-14, Mi-4, Iraqi/Jordanian contingents''
+    Hunters and Centurions.</p>'
+  locales:
+  - ar_SY
+  aircrafts:
+  - MiG-21bis Fishbed-N
+  - Su-17M4 Fitter-K
+  - Mi-8MTV2 Hip
+  awacs: []
+  tankers: []
+  frontline_units:
+  - T-55A
+  - T-62
+  - PT-76
+  - BMP-1
+  - APC BTR-60
+  - ATGM AT-3 Sagger 9P133
+  - ZSU-23-4 Shilka
+  artillery_units:
+  - BM-21 Grad
+  logistics_units:
+  - Truck Ural-375
+  - Truck GAZ-66
+  - LUV UAZ-469 Jeep
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Infantry RPG
+  - MANPADS SA-18 Igla "Grouse"
+  preset_groups:
+  - SA-2/S-75
+  - SA-3/S-125
+  - SA-6
+  air_defense_units:
+  - EWR 1L13
+  - ZSU-23-4 Shilka
+  - ZSU-57-2 'Sparka'
+  - S-60 57mm
+  - AAA KS-19 100mm
+  - ZU-23 on Ural-375
+  naval_units: []
+  missiles: []
+  requirements: {}
+  has_jtac: false
+  doctrine: coldwar
+  building_set: default
+  unrestricted_satnav: false
+  weapons_introduction_year_overrides: {}
+description: '<p><b>6 October 1973, 14:00.</b> Syria attacks the Golan Heights with three infantry divisions
+  (5th, 7th, 9th) and the 1st and 3rd Armoured Divisions behind them: about 1,400 tanks against roughly
+  180 Israeli tanks of the 188th Barak and 7th Armoured Brigades. Syrian Su-20s and MiG-21s hit Israeli
+  positions and the Mount Hermon outpost, Mi-8 commandos are lifted onto Hermon, and the SA-2/3/6 belt
+  covers the whole plateau.</p> <p><b>Blue (Israel, player):</b> F-4E Phantoms and A-4E Skyhawks (needs
+  the A-4E-C mod), I-Hawk, Chaparral and Bofors, thin armour at Nafah, Quneitra and Rafid. No Mirage III
+  in stock DCS, so the Phantom carries the air-superiority role. <b>Red (Syria):</b> MiG-21, Su-20 and
+  Mi-8 squadrons, the SAM belt, the first-line divisions and the armoured reserve.</p> <p>Fronts: Hermon
+  - Beit Jinn, Quneitra - Khan Arnabeh, Nafah - Tel Faris and Rafid - Tel Hara. Jordan, Iraq and Egypt
+  are off this campaign (see the Sinai campaign for the southern front). Unit-to-base assignments and
+  SAM positions are approximate.</p>'
+miz: yom_kippur_golan_1973.miz
+performance: 2
+version: '10.9'
+recommended_start_date: 1973-10-06 14:00:00
+recommended_player_money: 1300
+recommended_enemy_money: 1800
+recommended_player_income_multiplier: 1.0
+recommended_enemy_income_multiplier: 1.0
+advanced_iads: false
+settings:
+  restrict_weapons_by_date: true
+retrocampaign_personality:
+  red: preemptive
+ground_forces:
+  SYR SA-6 Khan Arnabeh: SA-6
+  SYR SA-6 Tel Faris: SA-6
+  SYR SA-6 Tel Hara: SA-6
+  SYR SA-6 Kanaker: SA-6
+  SYR SA-6 Hermon: SA-6
+  SYR SA-2 Kiswah: SA-2/S-75
+  SYR SA-3 Mezzeh: SA-3/S-125
+  SYR SA-2 Damascus North: SA-2/S-75
+  SYR SA-3 Damascus Airport: SA-3/S-125
+  SYR SA-2 Marj Ruhayyil: SA-2/S-75
+  SYR SA-3 Khalkhalah: SA-3/S-125
+  SYR SA-2 Thalah: SA-2/S-75
+  SYR SA-3 Dumayr: SA-3/S-125
+  SYR SA-2 Sayqal: SA-2/S-75
+  SYR SA-3 An Nasiriyah: SA-3/S-125
+  SYR SA-2 Shayrat: SA-2/S-75
+  SYR SA-2 Hama: SA-2/S-75
+  IDF Hawk Nafah: Hawk
+  IDF Hawk Rosh Pina: Hawk
+  IDF Hawk Hermon: Hawk
+  IDF Hawk Ramat David: Hawk
+  IDF Hawk Megiddo: Hawk
+  IDF Hawk Haifa: Hawk
+  IDF Hawk Hatzor: Hawk
+  IDF Hawk Tel Nof: Hawk
+squadrons:
+  34:  # Rosh Pina
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 6
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - A-4E Skyhawk
+    size: 8
+  20:  # Kiryat Shmona
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 4
+  30:  # Ramat David
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-4E Phantom II
+    size: 12
+    name: 201 Squadron
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - A-4E Skyhawk
+    size: 14
+    name: 110 Squadron
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - A-4E Skyhawk
+    size: 12
+    name: 115 Squadron
+  24:  # Megiddo
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - A-4E Skyhawk
+    size: 10
+  10:  # Eyn Shemer
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - A-4E Skyhawk
+    size: 8
+  13:  # Haifa
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 4
+  222:  # Hatzor
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-4E Phantom II
+    size: 12
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - A-4E Skyhawk
+    size: 12
+    name: 116 Squadron
+  220:  # Tel Nof
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-4E Phantom II
+    size: 14
+    name: 119 Squadron (Bats)
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 12
+    name: 107 Squadron
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 8
+    name: 69 Squadron (Hammers)
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - CH-53E
+    size: 6
+    name: 114 Squadron
+  - primary: Transport
+    aircraft:
+    - C-130
+    size: 4
+    name: 120 Squadron
+  7:  # Damascus
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 16
+  - primary: Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+  25:  # Mezzeh
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 14
+  23:  # Marj Ruhayyil
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 12
+    name: Su-20 squadron
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 10
+    name: Commando helicopter group
+  18:  # Khalkhalah
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 14
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 8
+  5:  # Tha'lah
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 10
+  9:  # Al-Dumayr
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 14
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 10
+  4:  # An Nasiriyah
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 12
+  35:  # Sayqal
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 12
+  36:  # Shayrat
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 10
+  14:  # Hama
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 10
+  Hermon:
+  - primary: Air Assault
+    aircraft:
+    - UH-1H Iroquois
+    size: 4
+  Nafah:
+  - primary: Air Assault
+    aircraft:
+    - UH-1H Iroquois
+    size: 4
+  Beit Jinn:
+  - primary: Air Assault
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 6
+  Tel Faris:
+  - primary: Air Assault
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 6

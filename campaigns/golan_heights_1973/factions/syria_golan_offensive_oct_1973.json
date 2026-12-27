@@ -1,0 +1,58 @@
+{
+  "country": "Syria",
+  "name": "Syria (Golan offensive, Oct 1973)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p>Syrian Arab Army and Air Force for Operation Badr on the Golan, 6 October 1973: MiG-21 and Su-20 squadrons, Mi-8 helicopters for the commando raid on Mount Hermon, the SA-2/SA-3 ring around Damascus and the mobile SA-6 batteries behind the 5th, 7th and 9th Infantry Divisions, with the 1st and 3rd Armoured Divisions in reserve. Stock DCS only. Stand-ins: MiG-21bis for the MiG-21MF/PFM, Su-17M4 for the Su-7BMK and Su-20, Mi-8MTV2 for the Mi-8T, T-55A for the T-54/T-55 and the T-62 (the DCS T-62 needs a mod), EWR 1L13 for the P-12/P-15 radars, BM-21 Grad for the BM-21. Not in stock DCS, so absent: MiG-17, Su-7, Il-28, Mi-4, the SA-7 (the stock MANPADS are all later types).</p>",
+  "locales": [
+    "ar_SY"
+  ],
+  "aircrafts": [
+    "MiG-21bis Fishbed-N",
+    "Su-17M4 Fitter-K",
+    "Mi-8MTV2 Hip"
+  ],
+  "awacs": [],
+  "tankers": [],
+  "frontline_units": [
+    "T-55A",
+    "PT-76",
+    "BMP-1",
+    "APC BTR-60",
+    "BRDM-2",
+    "ATGM AT-3 Sagger 9P133",
+    "ZSU-23-4 Shilka"
+  ],
+  "artillery_units": [
+    "BM-21 Grad"
+  ],
+  "logistics_units": [
+    "Truck Ural-375",
+    "Truck GAZ-66",
+    "LUV UAZ-469 Jeep"
+  ],
+  "infantry_units": [
+    "Infantry AK-74 Rus",
+    "Infantry RPG"
+  ],
+  "preset_groups": [
+    "SA-2/S-75",
+    "SA-3/S-125",
+    "SA-6"
+  ],
+  "air_defense_units": [
+    "EWR 1L13",
+    "ZSU-23-4 Shilka",
+    "ZSU-57-2 'Sparka'",
+    "S-60 57mm",
+    "AAA KS-19 100mm",
+    "ZU-23 on Ural-375"
+  ],
+  "naval_units": [],
+  "missiles": [],
+  "requirements": {},
+  "has_jtac": false,
+  "doctrine": "coldwar",
+  "building_set": "default",
+  "unrestricted_satnav": false,
+  "weapons_introduction_year_overrides": {}
+}

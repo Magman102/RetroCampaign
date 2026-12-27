@@ -1,0 +1,58 @@
+== festung_berlin_1990.yaml
+WARNING: red faction 'NATO Central Front 1990': F-16CM Fighting Falcon (Block 50) entered service in 1991, after the campaign starts (1990)
+WARNING: red faction 'NATO Central Front 1990': M1A2 Abrams entered service in 1992, after the campaign starts (1990)
+WARNING: red faction 'NATO Central Front 1990': M109A6 Paladin entered service in 1994, after the campaign starts (1990)
+Loading the GermanyCW theater through Retribution...
+
+26 control points:
+  [blue   ] Wittstock (AIRBASE) links: Tegel; short_range_sams=1
+  [blue   ] Zerbst (AIRBASE) links: FOB Genthin, FOB Schoenebeck; medium_range_sams=1, short_range_sams=1, ewrs=1, armor_groups=1
+  [blue   ] Briest (AIRBASE) links: FOB Genthin, FOB Potsdam; medium_range_sams=3, short_range_sams=1, ewrs=1, armor_groups=1, strike_locations=1
+  [red    ] Celle (AIRBASE) links: Braunschweig, Fassberg, Hannover; long_range_sams=1, short_range_sams=1, ammunition_depots=1
+  [red    ] Fassberg (AIRBASE) links: Celle, Gardelegen; medium_range_sams=1, short_range_sams=1, armor_groups=1, strike_locations=1
+  [blue   ] Finow (AIRBASE) links: Tegel, Werneuchen; short_range_sams=1
+  [blue   ] Gatow (AIRBASE) links: FOB Potsdam, FOB Spandau; long_range_sams=1, medium_range_sams=2, short_range_sams=1
+  [red    ] Gutersloh (AIRBASE) links: Wunstorf; no objectives
+  [red    ] Hannover (AIRBASE) links: Celle, Wunstorf; short_range_sams=1
+  [red    ] Mahlwinkel (AIRBASE) links: FOB Genthin, FOB Helmstedt, FOB Schoenebeck; medium_range_sams=1, short_range_sams=1, armor_groups=1, motorpools=1
+  [blue   ] Schonefeld (AIRBASE) links: Brand, FOB Karlshorst, Sperenberg; medium_range_sams=1, short_range_sams=1, ewrs=1
+  [blue   ] Stendal (AIRBASE) links: FOB Genthin, Gardelegen; medium_range_sams=2, short_range_sams=1, armor_groups=1, ammunition_depots=1, motorpools=1
+  [blue   ] Tegel (AIRBASE) links: FOB Spandau, Finow, Tempelhof, Wittstock; long_range_sams=1, short_range_sams=1, aaa=1, factories=1
+  [blue   ] Tempelhof (AIRBASE) links: FOB Karlshorst, Tegel; short_range_sams=1, strike_locations=1
+  [blue   ] Werneuchen (AIRBASE) links: FOB Karlshorst, Finow; short_range_sams=1, strike_locations=1
+  [red    ] Wunstorf (AIRBASE) links: Gutersloh, Hannover; short_range_sams=1
+  [blue   ] Brand (AIRBASE) links: Schonefeld; short_range_sams=1, ammunition_depots=1
+  [blue   ] Sperenberg (AIRBASE) links: FOB Potsdam, Schonefeld; short_range_sams=1, strike_locations=1, missile_sites=1, motorpools=1
+  [red    ] Braunschweig (AIRBASE) links: Celle, FOB Helmstedt, Gardelegen; long_range_sams=1, medium_range_sams=1, short_range_sams=1, factories=2, ammunition_depots=1, strike_locations=2, motorpools=1
+  [red    ] Gardelegen (AIRBASE) links: Braunschweig, Fassberg, Stendal; medium_range_sams=2, short_range_sams=1, aaa=1, ewrs=2, armor_groups=1, ammunition_depots=1, motorpools=1
+  [red    ] FOB Helmstedt (FOB) links: Braunschweig, Mahlwinkel; medium_range_sams=1, aaa=1, ewrs=1, armor_groups=1, ammunition_depots=1, strike_locations=1
+  [red    ] FOB Schoenebeck (FOB) links: Mahlwinkel, Zerbst; aaa=1, armor_groups=1, ammunition_depots=1
+  [blue   ] FOB Spandau (FOB) links: Gatow, Tegel; medium_range_sams=1, aaa=1, ewrs=1, ammunition_depots=1, strike_locations=1
+  [blue   ] FOB Karlshorst (FOB) links: Schonefeld, Tempelhof, Werneuchen; aaa=1, armor_groups=2, ammunition_depots=1, iads_command_center=1
+  [blue   ] FOB Potsdam (FOB) links: Briest, Gatow, Sperenberg; aaa=1, armor_groups=1, factories=1, ammunition_depots=1
+  [blue   ] FOB Genthin (FOB) links: Briest, Mahlwinkel, Stendal, Zerbst; aaa=1, armor_groups=1, ammunition_depots=1, motorpools=1
+
+Fronts at start (blue-red routes): [('Zerbst', 'FOB Schoenebeck'), ('Stendal', 'Gardelegen'), ('FOB Genthin', 'Mahlwinkel')]
+
+Retribution checks: 0 errors, 3 warnings
+
+Running the converter: "C:\RetroCampaign\.venv\Scripts\python.exe" -m converter --campaign "C:\RetroCampaign\campaigns\festung_berlin_1990\festung_berlin_1990.yaml" --seed 1
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+WARNING root: Incompatible loadout for Tornado IDS skipped: STRIKE
+A save from an earlier conversion of this campaign will be refused: this is a new world.
+INFO ret2dcs: Retribution game ready in 9.6 s (turn 0)
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+WARNING root: Incompatible loadout for Tornado IDS skipped: STRIKE
+INFO ret2dcs: blue commander: deep_battle, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: red commander: airland, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\festung_berlin_1990\RetroCampaign_Data.lua (0.7 MB, 7476 Lua constants)
+INFO ret2dcs: Loaded in Lua 5.1 and recounted: {'controlPoints': 26, 'frontLines': 3, 'objectives': 104, 'objectiveUnits': 553, 'squadrons': 44, 'iadsNodes': 54, 'pendingGroundOrders': 303, 'dataFormat': 1}
+INFO ret2dcs: blue commander: deep_battle (set with --blue-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: red commander: airland (set with --red-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\festung_berlin_1990\RetroCampaign_Germany_CW_-_Festung_Berlin__October_1990.miz: {'optionsView': 'optview_allies', 'ownedAirbases': 20, 'limitedAircraftAirbases': 0, 'dynamicSpawnAirbases': 20, 'unitWarehouses': 6, 'dynamicFarps': 6, 'airwingWarehouseObjects': 26, 'groupsInMission': 309, 'scriptActions': 3, 'requiredModules': 0, 'sdbEnabler': 0, 'csarTemplates': 2, 'sizeMB': 1.84}
+(full converter output: C:\RetroCampaign\out\festung_berlin_1990\convert_log.txt)
+Not about this campaign (this PC's Retribution / DCS install):
+   ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+CONVERTER OK

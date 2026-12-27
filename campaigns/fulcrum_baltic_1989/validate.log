@@ -1,0 +1,43 @@
+== fulcrum_baltic_1989.yaml
+WARNING: red faction 'NATO Schleswig-Holstein (Fulcrum Baltic 1989)': F-16CM Fighting Falcon (Block 50) entered service in 1991, after the campaign starts (1989)
+WARNING: red faction 'NATO Schleswig-Holstein (Fulcrum Baltic 1989)': M1A2 Abrams entered service in 1992, after the campaign starts (1989)
+WARNING: red faction 'NATO Schleswig-Holstein (Fulcrum Baltic 1989)': M109A6 Paladin entered service in 1994, after the campaign starts (1989)
+Loading the GermanyCW theater through Retribution...
+
+9 control points:
+  [red    ] Hamburg (AIRBASE) links: Lubeck, Uetersen; medium_range_sams=1, short_range_sams=1, aaa=1, ammunition_depots=1, strike_locations=1
+  [blue   ] Laage (AIRBASE) links: Parchim, Tutow; long_range_sams=1, medium_range_sams=1, short_range_sams=1, aaa=1, ewrs=1, ammunition_depots=1, strike_locations=1
+  [blue   ] Tutow (AIRBASE) links: Laage; short_range_sams=1, aaa=1
+  [red    ] Kiel (AIRBASE) links: Lubeck; short_range_sams=1, aaa=1, ewrs=1, factories=1, ammunition_depots=1, motorpools=1
+  [red    ] Lubeck (AIRBASE) links: Hamburg, Kiel, Schwerin; short_range_sams=1, aaa=1, armor_groups=1, ammunition_depots=1
+  [blue   ] Parchim (AIRBASE) links: Laage, Schwerin; short_range_sams=1, aaa=1, ewrs=1, factories=1, ammunition_depots=1, motorpools=1
+  [red    ] Uetersen (AIRBASE) links: Hamburg; short_range_sams=1, aaa=1, ewrs=1
+  [red    ] Ratzeburg (FOB) links: Schwerin; medium_range_sams=1, short_range_sams=1, aaa=1, armor_groups=1
+  [blue   ] Schwerin (FOB) links: Lubeck, Parchim, Ratzeburg; short_range_sams=1, aaa=1, armor_groups=1
+
+Fronts at start (blue-red routes): [('Schwerin', 'Lubeck'), ('Schwerin', 'Ratzeburg')]
+WARNING: blue has no squadron with primary ['SEAD', 'Transport'] (they may still fly it as secondary)
+WARNING: red has no squadron with primary ['Transport'] (they may still fly it as secondary)
+
+Retribution checks: 0 errors, 5 warnings
+
+Running the converter: "C:\RetroCampaign\.venv\Scripts\python.exe" -m converter --campaign "C:\RetroCampaign\campaigns\fulcrum_baltic_1989\fulcrum_baltic_1989.yaml" --seed 1
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+WARNING root: Incompatible loadout for Tornado IDS skipped: STRIKE
+A save from an earlier conversion of this campaign will be refused: this is a new world.
+INFO ret2dcs: Retribution game ready in 7.9 s (turn 0)
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+WARNING root: Incompatible loadout for Tornado IDS skipped: STRIKE
+INFO ret2dcs: blue commander: preemptive, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: red commander: air_offensive, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\fulcrum_baltic_1989\RetroCampaign_Data.lua (0.4 MB, 4093 Lua constants)
+INFO ret2dcs: Loaded in Lua 5.1 and recounted: {'controlPoints': 9, 'frontLines': 2, 'objectives': 42, 'objectiveUnits': 199, 'squadrons': 21, 'iadsNodes': 26, 'pendingGroundOrders': 151, 'dataFormat': 1}
+INFO ret2dcs: blue commander: preemptive (set with --blue-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: red commander: air_offensive (set with --red-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\fulcrum_baltic_1989\RetroCampaign_Germany_CW_-_Fulcrum_Baltic__Laage_1989.miz: {'optionsView': 'optview_allies', 'ownedAirbases': 7, 'limitedAircraftAirbases': 0, 'dynamicSpawnAirbases': 7, 'unitWarehouses': 2, 'dynamicFarps': 2, 'airwingWarehouseObjects': 9, 'groupsInMission': 189, 'scriptActions': 3, 'requiredModules': 0, 'sdbEnabler': 0, 'csarTemplates': 2, 'sizeMB': 1.79}
+(full converter output: C:\RetroCampaign\out\fulcrum_baltic_1989\convert_log.txt)
+Not about this campaign (this PC's Retribution / DCS install):
+   ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+CONVERTER OK

@@ -1,0 +1,61 @@
+AIRFIELD Al-Dumayr (id 9) blue
+AIRFIELD Sayqal (id 35) blue
+AIRFIELD Rayak (id 32) blue
+AIRFIELD Ramat David (id 30) red
+AIRFIELD Rosh Pina (id 34) red
+AIRFIELD Kiryat Shmona (id 20) red
+AIRFIELD Megiddo (id 24) red
+FOB Joub Jannine blue pads=4
+FOB Khiam red pads=4
+SHORAD    'SYR SHORAD Al-Dumayr' -> Al-Dumayr (blue, 2.3 km)
+AAA       'SYR AAA Al-Dumayr' -> Al-Dumayr (blue, 1.7 km)
+EWR       'SYR EWR Al-Dumayr' -> Al-Dumayr (blue, 13.0 km)
+MERAD     'SYR SAM Al-Dumayr' -> Al-Dumayr (blue, 8.0 km) system=SA-6
+AMMO      'SYR Ammo Depot Al-Dumayr' -> Al-Dumayr (blue, 3.4 km)
+STRIKE    'SYR Fuel Depot Al-Dumayr' -> Al-Dumayr (blue, 5.6 km)
+LORAD     'SYR SAM-L Al-Dumayr' -> Al-Dumayr (blue, 11.0 km) system=SA-5/S-200
+SHORAD    'SYR SHORAD Sayqal' -> Sayqal (blue, 2.3 km)
+AAA       'SYR AAA Sayqal' -> Sayqal (blue, 1.7 km)
+FACTORY   'SYR Vehicle Works Sayqal' -> Sayqal (blue, 6.5 km)
+MOTORPOOL 'SYR Motor Pool Sayqal' -> Sayqal (blue, 4.6 km)
+AMMO      'SYR Ammo Depot Sayqal' -> Sayqal (blue, 3.4 km)
+EWR       'SYR EWR Sayqal' -> Sayqal (blue, 12.0 km)
+SHORAD    'SYR SHORAD Rayak' -> Rayak (blue, 2.2 km)
+AAA       'SYR AAA Rayak' -> Rayak (blue, 1.6 km)
+ARMOR     'SYR Armor Group Rayak' -> Rayak (blue, 5.0 km)
+AMMO      'SYR Ammo Depot Rayak' -> Rayak (blue, 3.3 km)
+MERAD     'SYR SAM Rayak' -> Rayak (blue, 7.0 km) system=SA-6
+SHORAD    'SYR SHORAD Joub Jannine' -> Joub Jannine (blue, 1.3 km)
+AAA       'SYR AAA Joub Jannine' -> Joub Jannine (blue, 1.3 km)
+ARMOR     'SYR Armor Group Joub Jannine' -> Joub Jannine (blue, 2.2 km)
+SHORAD    'IAF SHORAD Ramat David' -> Ramat David (red, 2.3 km)
+AAA       'IAF AAA Ramat David' -> Ramat David (red, 1.7 km)
+EWR       'IAF EWR Ramat David' -> Ramat David (red, 13.0 km)
+MERAD     'IAF SAM Ramat David' -> Ramat David (red, 8.0 km) system=Hawk
+AMMO      'IAF Ammo Depot Ramat David' -> Ramat David (red, 3.4 km)
+STRIKE    'IAF Fuel Depot Ramat David' -> Ramat David (red, 5.6 km)
+SHORAD    'IAF SHORAD Rosh Pina' -> Rosh Pina (red, 2.2 km)
+AAA       'IAF AAA Rosh Pina' -> Rosh Pina (red, 1.6 km)
+ARMOR     'IAF Armor Group Rosh Pina' -> Rosh Pina (red, 5.0 km)
+AMMO      'IAF Ammo Depot Rosh Pina' -> Rosh Pina (red, 3.3 km)
+MERAD     'IAF SAM Rosh Pina' -> Rosh Pina (red, 7.0 km) system=Hawk
+SHORAD    'IAF SHORAD Kiryat Shmona' -> Kiryat Shmona (red, 2.2 km)
+AAA       'IAF AAA Kiryat Shmona' -> Kiryat Shmona (red, 1.6 km)
+SHORAD    'IAF SHORAD Megiddo' -> Megiddo (red, 2.3 km)
+AAA       'IAF AAA Megiddo' -> Megiddo (red, 1.7 km)
+FACTORY   'IAF Vehicle Works Megiddo' -> Megiddo (red, 6.5 km)
+MOTORPOOL 'IAF Motor Pool Megiddo' -> Megiddo (red, 4.6 km)
+AMMO      'IAF Ammo Depot Megiddo' -> Megiddo (red, 3.4 km)
+EWR       'IAF EWR Megiddo' -> Megiddo (red, 12.0 km)
+SHORAD    'IAF SHORAD Khiam' -> Khiam (red, 1.3 km)
+AAA       'IAF AAA Khiam' -> Khiam (red, 1.3 km)
+ARMOR     'IAF Armor Group Khiam' -> Khiam (red, 2.2 km)
+ROUTE Sayqal - Al-Dumayr (52 km, 12 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Al-Dumayr - Rayak (103 km, 37 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Rayak - Joub Jannine (32 km, 11 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Joub Jannine - Khiam (46 km, 24 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Khiam - Kiryat Shmona (10 km, 7 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)
+ROUTE Kiryat Shmona - Rosh Pina (24 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Rosh Pina - Megiddo (72 km, 32 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Megiddo - Ramat David (6 km, 5 waypoints, OSM roads, 2 convoy spawns)
+

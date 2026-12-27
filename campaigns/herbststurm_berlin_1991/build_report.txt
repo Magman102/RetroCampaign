@@ -1,0 +1,147 @@
+AIRFIELD Brand (id 34) blue
+AIRFIELD Finow (id 12) blue
+AIRFIELD Werneuchen (id 31) blue
+AIRFIELD Marxwalde (id 46) blue
+AIRFIELD Templin (id 15) blue
+AIRFIELD Chojna (id 36) blue
+AIRFIELD Holzdorf (id 118) blue
+AIRFIELD Tegel (id 28) red
+AIRFIELD Tempelhof (id 29) red
+AIRFIELD Gatow (id 14) red
+AIRFIELD Oranienburg (id 49) red
+AIRFIELD Neuruppin (id 24) red
+AIRFIELD Briest (id 6) red
+AIRFIELD Altes Lager (id 2) red
+AIRFIELD Zerbst (id 4) red
+FOB FOB Bernau blue pads=4
+FOB FOB Hoppegarten blue pads=4
+FOB FOB Koenigs Wusterhausen blue pads=4
+FOB FOB Marzahn red pads=4
+FOB FOB Koepenick red pads=4
+OFF-MAP Bomber Stream West red
+LORAD_WEST 'SAM-LR-Patriot-Berlin' -> Tegel (red, 6.7 km) system=Patriot
+LORAD_WEST 'SAM-LR-Patriot-Brandenburg' -> Briest (red, 7.7 km) system=Patriot
+MERAD_WEST 'SAM-MR-Hawk-Spandau' -> Gatow (red, 8.5 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Oranienburg' -> Oranienburg (red, 8.4 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Neukoelln' -> Tempelhof (red, 4.6 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Neuruppin' -> Neuruppin (red, 8.9 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Altes-Lager' -> Altes Lager (red, 11.8 km) system=Hawk
+SHORAD_WEST 'SAM-SR-Roland-Tegel' -> Tegel (red, 2.0 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Tempelhof' -> Tempelhof (red, 1.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Rapier-Gatow' -> Gatow (red, 1.5 km) system=Rapier
+SHORAD_WEST 'SAM-SR-Roland-Oranienburg' -> Oranienburg (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Neuruppin' -> Neuruppin (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Briest' -> Briest (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Altes-Lager' -> Altes Lager (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Zerbst' -> Zerbst (red, 2.5 km) system=Roland
+AAA       'AAA-Gepard-Marzahn' -> FOB Marzahn (red, 2.0 km)
+AAA       'AAA-Gepard-Koepenick' -> FOB Koepenick (red, 2.0 km)
+AAA       'AAA-Vulcan-Tegel' -> Tegel (red, 1.5 km)
+EWR       'EWR-NATO-Teufelsberg' -> Gatow (red, 7.4 km)
+EWR       'EWR-NATO-Mueggelberge' -> FOB Koepenick (red, 4.6 km)
+EWR       'EWR-NATO-Ruppin' -> Neuruppin (red, 6.6 km)
+EWR       'EWR-NATO-Hagelberg' -> Zerbst (red, 27.4 km)
+COMMAND   'IADS-CC-Berlin-Olympiastadion' -> Tegel (red, 6.2 km)
+COMMS     'IADS-COMMS-Berlin' -> Tegel (red, 4.4 km)
+POWER     'IADS-POWER-Berlin' -> Tegel (red, 5.0 km)
+COMMS     'IADS-COMMS-West' -> Briest (red, 10.2 km)
+POWER     'IADS-POWER-West' -> Briest (red, 6.2 km)
+ARMOR     'ARM-US-Berlin-Brigade' -> Tempelhof (red, 8.3 km)
+ARMOR     'ARM-3AD-Marzahn' -> FOB Marzahn (red, 5.0 km)
+ARMOR     'ARM-8ID-Koepenick' -> FOB Koepenick (red, 5.0 km)
+ARMOR     'ARM-1AD-Oranienburg' -> Oranienburg (red, 6.0 km)
+ARMOR     'ARM-VII-Corps-Altes-Lager' -> Altes Lager (red, 6.0 km)
+ARMOR     'ARM-PzBrig-Neuruppin' -> Neuruppin (red, 6.0 km)
+ARMOR     'ARM-UK-Berlin-Infantry-Bde' -> Gatow (red, 5.4 km)
+FACTORY   'Brandenburg Steelworks (NATO Repair Depot)' -> Briest (red, 6.0 km)
+AMMO      'AMMO-Marzahn' -> FOB Marzahn (red, 3.0 km)
+AMMO      'AMMO-Koepenick' -> FOB Koepenick (red, 3.0 km)
+AMMO      'AMMO-Oranienburg' -> Oranienburg (red, 3.0 km)
+AMMO      'AMMO-Altes-Lager' -> Altes Lager (red, 3.0 km)
+AMMO      'AMMO-Berlin-Brigade' -> Tempelhof (red, 5.8 km)
+MOTORPOOL 'MP-Oranienburg' -> Oranienburg (red, 4.5 km)
+MOTORPOOL 'MP-Altes-Lager' -> Altes Lager (red, 5.0 km)
+MOTORPOOL 'MP-Briest' -> Briest (red, 5.0 km)
+STRIKE    'Spandau Rail Yard' -> Tegel (red, 7.2 km)
+STRIKE    'Glienicke Bridge' -> Gatow (red, 7.7 km)
+STRIKE    'Oranienburg POL Depot' -> Oranienburg (red, 2.5 km)
+STRIKE    'Havel Bridge Brandenburg' -> Briest (red, 7.7 km)
+STRIKE    'Zerbst POL Depot' -> Zerbst (red, 2.5 km)
+LORAD     'SAM-LR-S-300-Werneuchen-Nord' -> Werneuchen (blue, 10.1 km) system=SA-10/S-300PS
+LORAD     'SAM-LR-S-200-Templin' -> Templin (blue, 13.0 km) system=SA-5/S-200
+MERAD     'SAM-MR-Buk-Bernau-Ost' -> Werneuchen (blue, 5.5 km) system=SA-11
+MERAD     'SAM-MR-Buk-Hoppegarten-Ost' -> FOB Hoppegarten (blue, 11.6 km) system=SA-11
+MERAD     'SAM-MR-Kub-Wusterhausen-Ost' -> FOB Koenigs Wusterhausen (blue, 10.5 km) system=SA-6
+MERAD     'SAM-MR-Kub-Holzdorf' -> Holzdorf (blue, 9.7 km) system=SA-6
+MERAD     'SAM-MR-S-125-Strausberg' -> Werneuchen (blue, 10.6 km) system=SA-3/S-125
+MERAD     'SAM-MR-S-75-Eberswalde' -> Finow (blue, 10.8 km) system=SA-2/S-75
+MERAD     'SAM-MR-S-125-Frankfurt-Oder' -> Marxwalde (blue, 33.5 km) system=SA-3/S-125
+SHORAD    'SAM-SR-Osa-Brand' -> Brand (blue, 2.5 km)
+SHORAD    'SAM-SR-Osa-Finow' -> Finow (blue, 2.5 km)
+SHORAD    'SAM-SR-Osa-Werneuchen' -> Werneuchen (blue, 2.5 km)
+SHORAD    'SAM-SR-Strela-Templin' -> Templin (blue, 2.5 km)
+SHORAD    'SAM-SR-Strela-Holzdorf' -> Holzdorf (blue, 2.5 km)
+AAA       'AAA-Shilka-Marxwalde' -> Marxwalde (blue, 2.0 km)
+AAA       'AAA-Shilka-Chojna' -> Chojna (blue, 2.0 km)
+AAA       'AAA-Shilka-Bernau' -> FOB Bernau (blue, 2.0 km)
+AAA       'AAA-Shilka-Hoppegarten' -> FOB Hoppegarten (blue, 2.0 km)
+AAA       'AAA-Shilka-Wusterhausen' -> FOB Koenigs Wusterhausen (blue, 2.0 km)
+EWR       'EWR-Pact-Seelower-Hoehen' -> Marxwalde (blue, 12.4 km)
+EWR       'EWR-Pact-Lausitz' -> Brand (blue, 32.2 km)
+EWR       'EWR-Pact-Uckermark' -> Templin (blue, 30.4 km)
+COMMAND   'NVA MoD Strausberg' -> Werneuchen (blue, 9.5 km)
+STRIKE    'GSFG HQ Wuensdorf' -> FOB Koenigs Wusterhausen (blue, 18.0 km)
+FACTORY   'Eisenhuettenstadt Steelworks' -> Marxwalde (blue, 58.0 km)
+MISSILE   'GSFG Scud Brigade Fuerstenwalde' -> FOB Koenigs Wusterhausen (blue, 29.2 km)
+STRIKE    'Oder Bridge Frankfurt' -> Marxwalde (blue, 36.7 km)
+STRIKE    'Oder Bridge Kuestrin' -> Marxwalde (blue, 25.9 km)
+STRIKE    'Ruedersdorf Rail Junction' -> FOB Hoppegarten (blue, 9.0 km)
+STRIKE    'Schwedt Refinery' -> Chojna (blue, 20.8 km)
+STRIKE    'Werneuchen POL Depot' -> Werneuchen (blue, 2.5 km)
+AMMO      'AMMO-Bernau' -> FOB Bernau (blue, 3.0 km)
+AMMO      'AMMO-Hoppegarten' -> FOB Hoppegarten (blue, 3.0 km)
+AMMO      'AMMO-Wusterhausen' -> FOB Koenigs Wusterhausen (blue, 3.0 km)
+AMMO      'AMMO-Holzdorf' -> Holzdorf (blue, 3.0 km)
+AMMO      'AMMO-Brand' -> Brand (blue, 3.0 km)
+MOTORPOOL 'MP-Bernau-Staging' -> FOB Bernau (blue, 5.0 km)
+MOTORPOOL 'MP-Wusterhausen-Staging' -> FOB Koenigs Wusterhausen (blue, 5.0 km)
+MOTORPOOL 'MP-Holzdorf-Staging' -> Holzdorf (blue, 5.0 km)
+ARMOR     'ARM-20th-Guards-Army-Bernau' -> FOB Bernau (blue, 6.0 km)
+ARMOR     'ARM-NVA-1st-MSD-Hoppegarten' -> FOB Hoppegarten (blue, 5.0 km)
+ARMOR     'ARM-1st-Guards-Tank-Army-Wusterhausen' -> FOB Koenigs Wusterhausen (blue, 6.0 km)
+ARMOR     'ARM-8th-Guards-Army-Holzdorf' -> Holzdorf (blue, 6.0 km)
+ARMOR     'ARM-2nd-Guards-Tank-Army-Templin' -> Templin (blue, 6.0 km)
+ROUTE Oranienburg - FOB Bernau (28 km, 9 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE FOB Marzahn - FOB Hoppegarten (4 km, 3 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE FOB Koepenick - FOB Koenigs Wusterhausen (14 km, 8 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Altes Lager - Holzdorf (29 km, 11 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Neuruppin - Templin (64 km, 20 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Tegel - Oranienburg (14 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tegel - Tempelhof (9 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tempelhof - FOB Marzahn (9 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tempelhof - FOB Koepenick (6 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tempelhof - Gatow (15 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Gatow - Briest (74 km, 24 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Briest - Zerbst (59 km, 24 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Zerbst - Altes Lager (77 km, 30 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Oranienburg - Neuruppin (44 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Bernau - Werneuchen (7 km, 3 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Werneuchen - Finow (37 km, 11 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Finow - Templin (27 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Hoppegarten - Werneuchen (11 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Hoppegarten - Marxwalde (38 km, 18 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Hoppegarten - FOB Koenigs Wusterhausen (28 km, 11 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Koenigs Wusterhausen - Brand (36 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Brand - Holzdorf (70 km, 22 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Brand - Marxwalde (109 km, 34 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Marxwalde - Chojna (52 km, 20 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Chojna - Finow (62 km, 16 waypoints, OSM roads, 2 convoy spawns)
+CTLD ZONE Tegel CTLD
+CTLD ZONE Tempelhof CTLD
+CTLD ZONE Gatow CTLD
+CTLD ZONE FOB Bernau CTLD
+CTLD ZONE FOB Hoppegarten CTLD
+CTLD ZONE FOB Koenigs Wusterhausen CTLD
+CTLD ZONE FOB Marzahn CTLD
+CTLD ZONE FOB Koepenick CTLD
+

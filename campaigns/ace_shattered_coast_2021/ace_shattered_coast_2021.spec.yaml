@@ -1,0 +1,495 @@
+# Syria - ACE COMBAT: Shattered Coast (2021, FICTION)
+# An Ace Combat-style campaign in a Strangereal-like world. Player side = BLUE (Lyrenian Republic).
+# style: ace_combat makes the RetroCampaign converter add unlimited player weapons, the Ace Combat
+# ammo counter and the story briefings below; Retribution ignores the keys.
+campaign:
+  id: ace_shattered_coast_2021
+  name: Syria - ACE COMBAT Shattered Coast (2021 fiction)
+  theater: Syria
+  authors: Magman102 / Claude campaign maker (fiction)
+  start: 2021-07-14 11:00:00
+  performance: 2
+  budget: {blue: 2600, red: 3200}
+  income: {blue: 1.2, red: 1.1}
+  advanced_iads: true
+  settings:
+    restrict_weapons_by_date: false
+  personality: {blue: airland, red: deep_battle}
+  style: ace_combat
+  ace_combat:
+    loadouts:                 # F10 > Ace Combat > Loadout (pick on the ground at an own base)
+    - {name: Standard, msl_per_missile: 8, sp_per_store: 4, rkt_per_rocket: 2, min_msl: 24}
+    - {name: Missile Carrier, msl_per_missile: 12, sp_per_store: 2, rkt_per_rocket: 1, min_msl: 48}
+    - {name: Strike Package, msl_per_missile: 4, sp_per_store: 8, rkt_per_rocket: 4, min_msl: 12}
+    - {name: Kingfisher (ace), msl_per_missile: 3, sp_per_store: 2, rkt_per_rocket: 1, min_msl: 8}
+    default_loadout: Standard
+    rearm: land               # magazines refill after landing at an own base
+    counter_every_seconds: 300  # the MSL / SP counter every 5 minutes, when it changed
+    low_reminder_seconds: 300 # AMMO LOW at once, then every 5 minutes until resupplied
+  sources:
+  - Fiction. Places, airfields and roads are the real DCS Syria map; nations, people and events are invented.
+  description: '<p><b>ACE COMBAT - SHATTERED COAST.</b> <i>Fiction in an Ace Combat-style world.</i> <b>14 July
+    2021, 11:00.</b> Three weeks ago the Varkeshi Dominion poured out of the desert in Operation Sandglass, took the
+    Latakia coast, Tartus, the Homs Gap, the Bekaa and the Golan, and burned the Lyrenian Republic Air Force on its
+    runways. What is left of it holds the island of Kaltos (Cyprus), the Beirut-Tripoli pocket and Galilee. Today
+    Lyrena strikes back: Operation Heron''s Return.</p><p><b>Blue - Lyrenian Republic (player):</b> F-15C Halcyon
+    Squadron at Akrotiri, Mirage 2000C, F-16C, F-15E, A-10C, AV-8B, AH-64D, the carrier LRS Halcyon Dawn with F/A-18C
+    and F-14B, Patriot, Hawk and NASAMS. <b>Red - Varkeshi Dominion:</b> Su-27 Vargr Squadron at Shayrat, Su-30,
+    J-11A, MiG-29S, MiG-31, Su-34, Su-24M, Su-25T, Tu-22M3, Ka-50, Mi-28N, the carrier VDS Marshal Kaval with Su-33,
+    S-300 rings and the ARCLIGHT battery at Tiyas, Buk and Tor belts, Scuds and Silkworms.</p><p><b>Fronts:</b> the
+    coast road north of Tripoli, the Homs Gap, the Beirut-Damascus road over the mountains and the Golan.
+    <b>Ace Combat mode (RetroCampaign converter):</b> unlimited weapons for every player slot (AI flights keep normal loadouts), an MSL / SP
+    counter every 5 minutes, four loadout presets, AMMO LOW reminders, and a story briefing for each side.</p>'
+factions:
+  blue: factions/lyrenian_republic_2021.json
+  red: factions/varkeshi_dominion_2021.json
+
+story:
+  title: ACE COMBAT - SHATTERED COAST
+  prologue: |
+    STRANGEREAL. THE SARNIC RIM, 2021.
+
+    In 1999 the asteroid Ulysses broke apart over the world. One fragment fell into the Varkeshi
+    desert east of Palmyra and left a crater forty kilometres wide - "the Scar". Hundreds of
+    thousands fled west toward the green coast of the Lyrenian Republic. Lyrena let some in.
+    Then it closed the border at the Nahr al-Kabir and built the Wall.
+
+    For twenty years the two nations lived back to back: Lyrena rich on its ports and the island
+    of Kaltos, Varkesh rebuilding in the dust under Marshal-Regent Idris Kaval. In 2019 the
+    Lighthouse War on another continent tore down the satellites of the whole world. For months
+    no GPS, no datalinks, no eyes in orbit. Air forces went back to radar, maps and pilots.
+
+    In the Silence, Varkesh dug something at Tiyas. Lyrenian intelligence calls it ARCLIGHT:
+    a battery built from Ulysses fragment metal that can reach aircraft four hundred kilometres
+    away. On 21 June 2021 the Dominion launched Operation Sandglass. In seven days - the Burning
+    Week - it took Latakia, Tartus, the Homs Gap, the Bekaa and the Golan, and caught most of the
+    Lyrenian Republic Air Force on the ground.
+
+    14 July 2021. Two air forces, one coast, and the pilots who will decide who keeps it.
+  blue: |
+    LYRENIAN REPUBLIC AIR FORCE - 7th TACTICAL FIGHTER WING, AKROTIRI, ISLE OF KALTOS
+    OPERATION HERON'S RETURN
+
+    Pilots, I will not lie to you. We lost two hundred aircraft in the Burning Week. Rayak, Hama,
+    Bassel - our fields are flying Varkeshi flags. The Dominion calls it "the Reclamation". It is
+    an invasion, and every town they took has gone dark.
+
+    You are what is left, and you are enough. HALCYON SQUADRON - the Kingfishers - came back from
+    the first night with six jets out of twelve and four kills each. The enemy already has a name
+    for the blue kingfisher on your tails. Make them say it on the radio.
+
+    YOUR WAR
+    - Hold Kaltos and the Beirut-Tripoli pocket. If the island falls, the Republic falls.
+    - Break the coast road north of Tripoli and retake Tartus and Bassel Al-Assad.
+    - Open the Homs Gap (Al Qusayr, Shayrat) and the Beirut-Damascus road (Rayak).
+    - Push up the Golan from Kiryat Shmona toward Damascus.
+    - Find ARCLIGHT at Tiyas. When the SAM rings around it are down, kill it.
+
+    THE ENEMY
+    VARGR SQUADRON at Shayrat: Su-27s with a black wolf on the tail. Lt. Col. Sevrin Dask,
+    "Vargr 1", shot down our wing commander on the first night. Do not fight them alone.
+    The carrier VDS Marshal Kaval and her Su-33s are off the Latakia coast. Silkworm sites watch
+    the sea lanes. Tu-22M3 bombers wait at Palmyra for a clear night over Kaltos.
+
+    FRIENDS
+    AWACS "LANTERN" (E-3A, Akrotiri) watches the whole coast. The carrier LRS Halcyon Dawn and
+    her Hornets and Tomcats sail between Kaltos and Beirut. Apaches at Kiryat Shmona and Beirut.
+
+    Bring them home, Kingfishers. All of them.
+                                        - Col. Mara Venn, commander 7th TFW
+  red: |
+    VARKESHI DOMINION AIR FORCE - 1st GUARDS AIR ARMY, SHAYRAT
+    OPERATION SANDGLASS - PHASE TWO: THE SEA WALL
+
+    Sons and daughters of the Scar. Twenty years ago our families walked west with nothing and
+    found the Lyrenian Wall. Twenty years we drank dust while they sold our water back to us from
+    their ports. In seven days you tore that Wall down. The coast is ours again, from Bassel to
+    the Homs Gap and the Golan. History will call it the Reclamation.
+
+    Now the Republic gathers what it has left on the island of Kaltos and calls it a
+    counter-offensive. They have one thing left: a handful of pilots who refuse to die. Their best
+    flies an Eagle with a blue bird on the tail. Our pilots call it "the Kingfisher". The
+    Marshal-Regent wants that bird in a cage.
+
+    YOUR WAR
+    - Hold the coast road, Tartus and Bassel Al-Assad. Keep the Sea Wall closed.
+    - Hold the Homs Gap and the Bekaa. The road to Damascus stays shut.
+    - Finish the pocket: Rene Mouawad, Beirut, then Galilee from the Golan.
+    - Close the sea: the Marshal Kaval and the Silkworms decide who sails to Kaltos.
+    - Strike Kaltos itself. Akrotiri, Paphos and Larnaca are within reach of Palmyra's bombers.
+
+    YOUR SHIELD
+    ARCLIGHT at Tiyas guards the heart of the Dominion. S-300 rings at Tiyas, Damascus and Hama,
+    Buk and Tor belts on the fronts, Scud brigades in the desert. Under that umbrella the
+    Republic's jets die.
+
+    YOUR SWORD
+    VARGR SQUADRON - Su-27s, the black wolves of Shayrat. Lt. Col. Sevrin Dask leads. Fly with
+    them and you fly with the best pilots on the Rim.
+    AWACS "MINARET" (A-50, Tiyas) speaks for the whole sky.
+
+    The sand runs one way. Turn it over.
+                                        - Gen. Hadi Rask, 1st Guards Air Army
+
+airfields:
+# ---------------- BLUE: Lyrenian Republic ----------------
+- airport: Akrotiri
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: air-to-air, aircraft: [F-15C Eagle], size: 12, name: Halcyon Squadron, nickname: Kingfishers}
+  - {primary: Strike, secondary: air-to-ground, aircraft: [F-15E Strike Eagle (Suite 4+)], size: 10, name: Anvil Squadron}
+  - {primary: AEW&C, aircraft: [E-3A], size: 2, name: Lantern Flight}
+  - {primary: Refueling, aircraft: [KC-135 Stratotanker], size: 2, name: Wellspring Flight}
+- airport: Paphos
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [Mirage 2000C], size: 10, name: Sable Squadron}
+  - {primary: Transport, aircraft: [C-130J-30], size: 2, name: Pelican Flight}
+- airport: Larnaca
+  side: blue
+  squadrons:
+  - {primary: SEAD, secondary: air-to-ground, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 12, name: Wildcat Squadron}
+  - {primary: CAS, secondary: air-to-ground, aircraft: [A-10C Thunderbolt II (Suite 7)], size: 10, name: Boar Squadron}
+- airport: Beirut-Rafic Hariri
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 10, name: Cedar Squadron}
+  - {primary: CAS, secondary: any, aircraft: [AH-64D Apache Longbow], size: 8, name: Hornet's Nest}
+  - {primary: Air Assault, secondary: [Transport], aircraft: [UH-60A], size: 4, name: Shepherd Flight}
+- airport: Rene Mouawad
+  side: blue
+  squadrons:
+  - {primary: CAS, secondary: air-to-ground, aircraft: [A-10C Thunderbolt II (Suite 7)], size: 8, name: Tusk Squadron}
+  - {primary: BAI, secondary: air-to-ground, aircraft: [AV-8B Harrier II Night Attack], size: 8, name: Gannet Squadron}
+- airport: Ramat David
+  side: blue
+  squadrons:
+  - {primary: TARCAP, secondary: air-to-air, aircraft: [F-15C Eagle], size: 10, name: Garnet Squadron}
+  - {primary: DEAD, secondary: air-to-ground, aircraft: [F-15E Strike Eagle (Suite 4+)], size: 8, name: Hammer Squadron}
+  - {primary: Refueling, aircraft: [KC-135 Stratotanker MPRS], size: 2, name: Riverbed Flight}
+  - {primary: Air Assault, secondary: [Transport], aircraft: [CH-47F Block I], size: 4, name: Mule Flight}
+- airport: Kiryat Shmona
+  side: blue
+  squadrons:
+  - {primary: CAS, secondary: any, aircraft: [AH-64D Apache Longbow], size: 8, name: Thorn Flight}
+# ---------------- RED: Varkeshi Dominion ----------------
+- airport: Bassel Al-Assad
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [Su-30 Flanker-C], size: 12, name: Sirocco Regiment}
+  - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25T Frogfoot], size: 10, name: Dune Regiment}
+- airport: Hama
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MiG-29S Fulcrum-C], size: 12, name: Falx Regiment}
+  - {primary: Strike, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 10, name: Hammerfall Regiment}
+- airport: Al Qusayr
+  side: red
+  squadrons:
+  - {primary: CAS, secondary: air-to-ground, aircraft: [Su-25T Frogfoot], size: 10, name: Scorpion Regiment}
+  - {primary: CAS, secondary: any, aircraft: [Mi-28N Havoc], size: 8, name: Jackal Flight}
+- airport: Shayrat
+  side: red
+  squadrons:
+  - {primary: TARCAP, secondary: air-to-air, aircraft: [Su-27 Flanker-B], size: 12, name: Vargr Squadron, nickname: Black Wolves}
+  - {primary: Strike, secondary: air-to-ground, aircraft: [Su-34 Fullback], size: 10, name: Anvil of Kaval Regiment}
+- airport: Rayak
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MIG-29-FULCRUM], size: 10, name: Bekaa Guard Regiment}
+  - {primary: CAS, secondary: any, aircraft: [Ka-50 Hokum III], size: 8, name: Raptor Flight}
+- airport: Damascus
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: air-to-air, aircraft: [J-11A Flanker-L], size: 12, name: Citadel Regiment}
+  - {primary: SEAD, secondary: air-to-ground, aircraft: [Su-24M Fencer-D], size: 8, name: Viper Hunter Regiment}
+  - {primary: Refueling, aircraft: [IL-78M], size: 2, name: Oasis Flight}
+  - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 4, name: Caravan Flight}
+- airport: Al-Dumayr
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-31 Foxhound], size: 8, name: Longbow Regiment}
+  - {primary: DEAD, secondary: air-to-ground, aircraft: [Su-34 Fullback], size: 8, name: Sandstorm Regiment}
+- airport: Tiyas
+  side: red
+  squadrons:
+  - {primary: Escort, secondary: air-to-air, aircraft: [Su-27 Flanker-B], size: 10, name: Arclight Guard Regiment}
+  - {primary: AEW&C, aircraft: [A-50], size: 2, name: Minaret Flight}
+  - {primary: Transport, aircraft: [IL-76MD], size: 2, name: Camel Flight}
+- airport: Palmyra
+  side: red
+  squadrons:
+  - {primary: Strike, secondary: air-to-ground, aircraft: [Tu-22M3 Backfire-C], size: 8, name: Scar Bomber Regiment}
+
+carriers:
+- name: LRS Halcyon Dawn
+  side: blue
+  at: [34.30, 34.55]
+  heading: 0
+  squadrons:
+  - {primary: Strike, secondary: any, aircraft: [F/A-18C Hornet (Lot 20)], size: 12, name: Seahawk Squadron}
+  - {primary: BARCAP, secondary: air-to-air, aircraft: [F-14B Tomcat], size: 10, name: Bluewater Squadron}
+  - {primary: AEW&C, aircraft: [E-2C Hawkeye], size: 2, name: Beacon Flight}
+  - {primary: Refueling, aircraft: [S-3B Tanker], size: 2, name: Canteen Flight}
+- name: VDS Marshal Kaval
+  side: red
+  at: [35.75, 35.25]
+  heading: 0
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [Su-33 Flanker-D], size: 12, name: Tidewolf Regiment}
+carrier_names:
+  LRS Halcyon Dawn: {preferred_name: LRS Halcyon Dawn, preferred_type: CVN-74 John C. Stennis}
+  VDS Marshal Kaval: {preferred_name: VDS Marshal Kaval, preferred_type: CV 1143.5 Admiral Kuznetsov}
+
+fobs:
+- {name: Tartus, side: red, at: [34.92135, 35.89645], pads: 4, pad_bearing: 90, squadrons: [{primary: Air Assault,
+      secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 4, name: Tartus Lift Flight}]}
+- {name: Sa'sa, side: red, at: [33.30031, 36.02961], pads: 4, pad_bearing: 90, squadrons: [{primary: CAS, secondary: any,
+      aircraft: [Mi-24P Hind-F], size: 6, name: Golan Hind Flight}]}
+
+objectives:
+# Story sites placed by hand; the rest from layers.py plan / scenery.py suggest below.
+- {type: lorad, name: ARCLIGHT Battery Tiyas, side: red, at: {near: Tiyas, bearing: 60, km: 9}, system: SA-10/S-300PS, iads: [VDF Power Tiyas]}
+- {type: lorad, name: VDF S-300 Damascus, side: red, at: {near: Damascus, bearing: 300, km: 12}, system: SA-10/S-300PS, iads: [VDF Power Damascus]}
+- {type: lorad, name: VDF S-300 Hama, side: red, at: {near: Hama, bearing: 90, km: 10}, system: SA-10/S-300PS, iads: [VDF Power Hama]}
+- {type: lorad_west, name: LRF Patriot Kaltos, side: blue, at: [34.67794, 33.00124], system: Patriot, iads: [LRF Power Akrotiri]}
+- {type: lorad_west, name: LRF Patriot Beirut, side: blue, at: {near: Beirut-Rafic Hariri, bearing: 120, km: 10}, system: Patriot}
+- {type: lorad_west, name: LRF Patriot Galilee, side: blue, at: {near: Ramat David, bearing: 60, km: 8}, system: Patriot, iads: [LRF Power Ramat David]}
+- {type: factory, name: LRF Kaltos Arsenal, side: blue, at: {near: Larnaca, bearing: 280, km: 8}}
+- {type: factory, name: LRF Haifa Works, side: blue, at: {near: Ramat David, bearing: 300, km: 9}}
+- {type: factory, name: VDF Homs Tank Works, side: red, at: {near: Shayrat, bearing: 300, km: 18}}
+- {type: factory, name: VDF Damascus Arsenal, side: red, at: {near: Damascus, bearing: 20, km: 9}}
+- {type: coastal, name: VDF Silkworm Latakia, side: red, at: [35.47124, 35.86699], system: Silkworm}
+- {type: coastal, name: VDF Silkworm Tartus, side: red, at: [34.96879, 35.87934], system: Silkworm}
+- {type: ship, name: VDF Sea Wall Squadron, side: red, at: [35.30, 35.55]}
+- {type: ship, name: LRF Kaltos Picket, side: blue, at: [34.75, 34.60]}
+
+# --- layers.py plan (pasted) ---
+- {type: armor, name: LRF Armour Kiryat Shmona-Sa'sa, side: blue, at: [33.18242, 35.61479], heading: 161, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Al Qusayr, side: blue, at: [34.58216, 36.04176], heading: 85, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Tartus, side: blue, at: [34.55647, 35.99696], heading: 235, max_shift_m: 300}
+- {type: armor, name: LRF Armour Kiryat Shmona-Beirut-Rafic Hariri, side: blue, at: [33.24131, 35.59181], heading: 329, max_shift_m: 300}
+- {type: armor, name: LRF Armour Beirut-Rafic Hariri-Kiryat Shmona, side: blue, at: [33.76565, 35.46795], heading: 221, max_shift_m: 300}
+- {type: armor, name: LRF Armour Kiryat Shmona-Ramat David, side: blue, at: [33.18533, 35.60930], heading: 208, max_shift_m: 300}
+- {type: armor, name: LRF Armour Kiryat Shmona-Sa'sa 2, side: blue, at: [33.09211, 35.78900], heading: 40, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Al Qusayr 2, side: blue, at: [34.67986, 36.18802], heading: 64, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Tartus 2, side: blue, at: [34.64201, 35.97766], heading: 345, max_shift_m: 300}
+- {type: armor, name: LRF Armour Kiryat Shmona-Sa'sa 3, side: blue, at: [33.17908, 35.62940], heading: 119, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Al Qusayr 3, side: blue, at: [34.58967, 36.06047], heading: 23, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Tartus 3, side: blue, at: [34.56627, 35.99620], heading: 1, max_shift_m: 300}
+- {type: armor, name: LRF Armour Kiryat Shmona-Sa'sa 4, side: blue, at: [33.09553, 35.79610], heading: 34, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Al Qusayr 4, side: blue, at: [34.68033, 36.21076], heading: 105, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Tartus 4, side: blue, at: [34.64856, 35.97347], heading: 345, max_shift_m: 300}
+- {type: armor, name: LRF Armour Kiryat Shmona-Sa'sa 5, side: blue, at: [33.17650, 35.63724], heading: 110, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Al Qusayr 5, side: blue, at: [34.60094, 36.06309], heading: 37, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Tartus 5, side: blue, at: [34.57353, 35.99614], heading: 0, max_shift_m: 300}
+- {type: armor, name: LRF Armour Rene Mouawad-Beirut-Rafic Hariri 2, side: blue, at: [34.50556, 35.96715], heading: 209, max_shift_m: 300}
+- {type: armor, name: LRF Armour Kiryat Shmona-Beirut-Rafic Hariri 2, side: blue, at: [33.24522, 35.58637], heading: 264, max_shift_m: 300}
+- {type: armor, name: LRF Armour Beirut-Rafic Hariri-Kiryat Shmona 2, side: blue, at: [33.73640, 35.45287], heading: 181, max_shift_m: 300}
+- {type: armor, name: LRF Armour Kiryat Shmona-Ramat David 2, side: blue, at: [33.17760, 35.60878], heading: 182, max_shift_m: 300}
+- {type: armor, name: VDF Armour Sa'sa-Kiryat Shmona, side: red, at: [33.26648, 35.99895], heading: 225, max_shift_m: 300}
+- {type: armor, name: VDF Armour Al Qusayr-Rene Mouawad, side: red, at: [34.56550, 36.52249], heading: 312, max_shift_m: 300}
+- {type: armor, name: VDF Armour Rayak-Beirut-Rafic Hariri, side: red, at: [33.86527, 35.98404], heading: 282, max_shift_m: 300}
+- {type: armor, name: VDF Armour Tartus-Rene Mouawad, side: red, at: [34.88362, 35.91510], heading: 177, max_shift_m: 300}
+- {type: armor, name: VDF Armour Rayak-Damascus, side: red, at: [33.83171, 35.98327], heading: 219, max_shift_m: 300}
+- {type: armor, name: VDF Armour Sa'sa-Damascus, side: red, at: [33.32345, 36.07435], heading: 41, max_shift_m: 300}
+- {type: armor, name: VDF Armour Tartus-Bassel Al-Assad, side: red, at: [34.95939, 35.88545], heading: 360, max_shift_m: 300}
+- {type: armor, name: VDF Armour Al Qusayr-Shayrat, side: red, at: [34.52237, 36.57635], heading: 181, max_shift_m: 300}
+- {type: armor, name: VDF Armour Sa'sa-Kiryat Shmona 2, side: red, at: [33.07699, 35.86936], heading: 188, max_shift_m: 300}
+- {type: armor, name: VDF Armour Al Qusayr-Rene Mouawad 2, side: red, at: [34.68026, 36.47044], heading: 342, max_shift_m: 300}
+- {type: armor, name: VDF Armour Rayak-Beirut-Rafic Hariri 2, side: red, at: [33.81685, 35.84626], heading: 276, max_shift_m: 300}
+- {type: armor, name: VDF Armour Tartus-Rene Mouawad 2, side: red, at: [34.79824, 35.95315], heading: 154, max_shift_m: 300}
+- {type: armor, name: VDF Armour Sa'sa-Kiryat Shmona 3, side: red, at: [33.26305, 35.99133], heading: 240, max_shift_m: 300}
+- {type: armor, name: VDF Armour Al Qusayr-Rene Mouawad 3, side: red, at: [34.57327, 36.52210], heading: 24, max_shift_m: 300}
+- {type: armor, name: VDF Armour Rayak-Beirut-Rafic Hariri 3, side: red, at: [33.86690, 35.97562], heading: 283, max_shift_m: 300}
+- {type: armor, name: VDF Armour Tartus-Rene Mouawad 3, side: red, at: [34.87621, 35.91149], heading: 178, max_shift_m: 300}
+- {type: armor, name: VDF Armour Sa'sa-Kiryat Shmona 4, side: red, at: [33.06966, 35.87101], heading: 180, max_shift_m: 300}
+- {type: armor, name: VDF Armour Al Qusayr-Rene Mouawad 4, side: red, at: [34.68572, 36.46800], heading: 312, max_shift_m: 300}
+- {type: armor, name: VDF Armour Tartus-Rene Mouawad 4, side: red, at: [34.79014, 35.95371], heading: 148, max_shift_m: 300}
+- {type: armor, name: VDF Armour Sa'sa-Kiryat Shmona 5, side: red, at: [33.25711, 35.98601], heading: 228, max_shift_m: 300}
+- {type: armor, name: VDF Armour Al Qusayr-Rene Mouawad 5, side: red, at: [34.57499, 36.51367], heading: 273, max_shift_m: 300}
+- {type: armor, name: VDF Armour Rayak-Beirut-Rafic Hariri 4, side: red, at: [33.86510, 35.95886], heading: 258, max_shift_m: 300}
+- {type: armor, name: VDF Armour Tartus-Rene Mouawad 5, side: red, at: [34.86869, 35.91256], heading: 160, max_shift_m: 300}
+- {type: armor, name: VDF Armour Rayak-Damascus 2, side: red, at: [33.82722, 35.97620], heading: 221, max_shift_m: 300}
+- {type: merad_west, name: LRF SAM Belt Rene Mouawad-Tartus, side: blue, at: [34.70552, 35.97120]}
+- {type: shorad_west, name: LRF SHORAD Belt Rene Mouawad-Tartus, side: blue, at: [34.70765, 36.05099]}
+- {type: aaa, name: LRF AAA Rene Mouawad-Tartus, side: blue, at: [34.66070, 36.00945]}
+- {type: merad_west, name: LRF SAM Belt Rene Mouawad-Al Qusayr, side: blue, at: [34.58886, 36.12278]}
+- {type: shorad_west, name: LRF SHORAD Belt Rene Mouawad-Al Qusayr, side: blue, at: [34.64652, 36.18274]}
+- {type: shorad_west, name: LRF SHORAD Belt Rene Mouawad-Al Qusayr 2, side: blue, at: [34.52724, 36.08376]}
+- {type: aaa, name: LRF AAA Rene Mouawad-Al Qusayr, side: blue, at: [34.56723, 36.12251]}
+- {type: shorad_west, name: LRF SHORAD Belt Beirut-Rafic Hariri-Rayak, side: blue, at: [33.90335, 35.62670]}
+- {type: shorad_west, name: LRF SHORAD Belt Beirut-Rafic Hariri-Rayak 2, side: blue, at: [33.76946, 35.63937]}
+- {type: merad_west, name: LRF SAM Belt Kiryat Shmona-Sa'sa, side: blue, at: [33.23200, 35.68456], iads: [LRF Power Kiryat Shmona]}
+- {type: shorad_west, name: LRF SHORAD Belt Kiryat Shmona-Sa'sa, side: blue, at: [33.28996, 35.64555]}
+- {type: shorad_west, name: LRF SHORAD Belt Kiryat Shmona-Sa'sa 2, side: blue, at: [33.17277, 35.70929]}
+- {type: aaa, name: LRF AAA Kiryat Shmona-Sa'sa, side: blue, at: [33.21462, 35.68652]}
+- {type: merad, name: VDF SAM Belt Tartus-Rene Mouawad, side: red, at: [34.80513, 35.93670], iads: [VDF Power S of Bassel Al-Assad]}
+- {type: shorad, name: VDF SHORAD Belt Tartus-Rene Mouawad, side: red, at: [34.83958, 36.00460]}
+- {type: aaa, name: VDF AAA Tartus-Rene Mouawad, side: red, at: [34.84997, 35.89839]}
+- {type: merad, name: VDF SAM Belt Al Qusayr-Rene Mouawad, side: red, at: [34.58299, 36.41440], iads: [VDF Power Al Qusayr]}
+- {type: shorad, name: VDF SHORAD Belt Al Qusayr-Rene Mouawad, side: red, at: [34.51025, 36.44116]}
+- {type: shorad, name: VDF SHORAD Belt Al Qusayr-Rene Mouawad 2, side: red, at: [34.63946, 36.40368]}
+- {type: aaa, name: VDF AAA Al Qusayr-Rene Mouawad, side: red, at: [34.59115, 36.46201]}
+- {type: merad, name: VDF SAM Belt Rayak-Beirut-Rafic Hariri, side: red, at: [33.83295, 35.85569]}
+- {type: shorad, name: VDF SHORAD Belt Rayak-Beirut-Rafic Hariri, side: red, at: [33.78016, 35.84070]}
+- {type: aaa, name: VDF AAA Rayak-Beirut-Rafic Hariri, side: red, at: [33.86066, 35.89025]}
+- {type: merad, name: VDF SAM Belt Sa'sa-Kiryat Shmona, side: red, at: [33.27074, 35.87779], iads: [VDF Power E of Sa'sa]}
+- {type: shorad, name: VDF SHORAD Belt Sa'sa-Kiryat Shmona, side: red, at: [33.21330, 35.91645]}
+- {type: shorad, name: VDF SHORAD Belt Sa'sa-Kiryat Shmona 2, side: red, at: [33.34276, 35.92414]}
+- {type: aaa, name: VDF AAA Sa'sa-Kiryat Shmona, side: red, at: [33.30115, 35.94283]}
+- {type: ammo, name: LRF Ammo Depot Garrison Akrotiri, side: blue, at: [34.65118, 32.99460]}
+- {type: scenery, name: LRF Power Akrotiri, side: blue, at: [34.58513, 32.98671], category: power, radius_m: 150, max_buildings: 2}
+- {type: scenery, name: LRF Fuel Akrotiri, side: blue, at: [34.58522, 32.98611], category: fuel, radius_m: 150, max_buildings: 1}
+- {type: scenery, name: LRF HQ Akrotiri, side: blue, at: [34.58651, 32.97123], category: commandcenter, radius_m: 150, max_buildings: 1}
+- {type: ewr, name: LRF EWR Paphos, side: blue, at: [34.82956, 32.48669], iads: [LRF Power Akrotiri]}
+- {type: ammo, name: LRF Ammo Depot Garrison Paphos, side: blue, at: [34.75054, 32.43287]}
+- {type: lorad_west, name: LRF SAM-L Larnaca, side: blue, at: [34.84887, 33.42833], iads: [LRF Power N of Larnaca 2]}
+- {type: ammo, name: LRF Ammo Depot Garrison Larnaca, side: blue, at: [35.05267, 33.69545]}
+- {type: ammo, name: LRF Ammo Depot Garrison Beirut-Rafic Hariri, side: blue, at: [33.77152, 35.47954]}
+- {type: ammo, name: LRF Ammo Depot Garrison Rene Mouawad, side: blue, at: [34.50900, 35.97549]}
+- {type: scenery, name: LRF Fuel Rene Mouawad, side: blue, at: [34.59554, 36.01538], category: fuel, radius_m: 150, max_buildings: 3}
+- {type: scenery, name: LRF HQ Rene Mouawad, side: blue, at: [34.59379, 36.01197], category: commandcenter, radius_m: 150, max_buildings: 1}
+- {type: ewr, name: LRF EWR Ramat David, side: blue, at: [32.31957, 35.31987], iads: [LRF Power SW of Ramat David]}
+- {type: ammo, name: LRF Ammo Depot Garrison Ramat David, side: blue, at: [32.71111, 35.25696]}
+- {type: scenery, name: LRF Power Ramat David, side: blue, at: [32.63195, 35.36644], category: power, radius_m: 150, max_buildings: 1}
+- {type: lorad_west, name: LRF SAM-L Kiryat Shmona, side: blue, at: [33.29765, 35.43487], iads: [LRF Power Kiryat Shmona]}
+- {type: ammo, name: LRF Ammo Depot Garrison Kiryat Shmona, side: blue, at: [33.24462, 35.54649]}
+- {type: scenery, name: LRF Power Kiryat Shmona, side: blue, at: [33.21856, 35.58612], category: power, radius_m: 150, max_buildings: 2}
+- {type: scenery, name: LRF Fuel Kiryat Shmona, side: blue, at: [33.21768, 35.58982], category: fuel, radius_m: 150, max_buildings: 2}
+- {type: scenery, name: LRF HQ Kiryat Shmona, side: blue, at: [33.21387, 35.59233], category: commandcenter, radius_m: 150, max_buildings: 1}
+- {type: lorad, name: VDF SAM-L Bassel Al-Assad, side: red, at: [35.34795, 36.06523], iads: [VDF Power S of Bassel Al-Assad]}
+- {type: missile, name: VDF Missile Brigade Bassel Al-Assad, side: red, at: [35.25214, 35.93995], heading: 261}
+- {type: scenery, name: VDF Fuel Bassel Al-Assad, side: red, at: [35.41009, 35.95198], category: fuel, radius_m: 194, max_buildings: 8}
+- {type: scenery, name: VDF HQ Bassel Al-Assad, side: red, at: [35.40637, 35.94265], category: commandcenter, radius_m: 150, max_buildings: 1}
+- {type: ewr, name: VDF EWR Hama, side: red, at: [35.14513, 36.92959], iads: [VDF Power Hama]}
+- {type: missile, name: VDF Missile Brigade Hama, side: red, at: [34.72016, 36.97433], heading: 261}
+- {type: scenery, name: VDF Power Hama, side: red, at: [35.14532, 36.71201], category: power, radius_m: 150, max_buildings: 1}
+- {type: lorad, name: VDF SAM-L Al Qusayr, side: red, at: [34.59365, 36.76564], iads: [VDF Power Shayrat]}
+- {type: ammo, name: VDF Ammo Depot Garrison Al Qusayr, side: red, at: [34.61426, 36.60312]}
+- {type: missile, name: VDF Missile Brigade Al Qusayr, side: red, at: [34.59992, 36.74735], heading: 261}
+- {type: scenery, name: VDF Power Al Qusayr, side: red, at: [34.65837, 36.61933], category: power, radius_m: 150, max_buildings: 2}
+- {type: scenery, name: VDF Fuel Al Qusayr, side: red, at: [34.55726, 36.58725], category: fuel, radius_m: 150, max_buildings: 8}
+- {type: scenery, name: VDF HQ Al Qusayr, side: red, at: [34.56875, 36.58387], category: commandcenter, radius_m: 150, max_buildings: 1}
+- {type: lorad, name: VDF SAM-L Shayrat, side: red, at: [34.51456, 37.10053], iads: [VDF Power Shayrat]}
+- {type: ammo, name: VDF Ammo Depot Garrison Shayrat, side: red, at: [34.59080, 36.94904]}
+- {type: missile, name: VDF Missile Brigade Shayrat, side: red, at: [33.97546, 36.90371], heading: 261}
+- {type: scenery, name: VDF Power Shayrat, side: red, at: [34.60071, 36.75813], category: power, radius_m: 150, max_buildings: 1}
+- {type: lorad, name: VDF SAM-L Rayak, side: red, at: [33.97323, 36.11607]}
+- {type: missile, name: VDF Missile Brigade Rayak, side: red, at: [33.55078, 36.25062], heading: 261}
+- {type: scenery, name: VDF Fuel Rayak, side: red, at: [33.85150, 35.99930], category: fuel, radius_m: 150, max_buildings: 3}
+- {type: scenery, name: VDF HQ Rayak, side: red, at: [33.85679, 35.99984], category: commandcenter, radius_m: 150, max_buildings: 1}
+- {type: ewr, name: VDF EWR Damascus, side: red, at: [33.76825, 36.38107], iads: [VDF Power Al-Dumayr]}
+- {type: ammo, name: VDF Ammo Depot Garrison Damascus, side: red, at: [33.39656, 36.50145]}
+- {type: missile, name: VDF Missile Brigade Damascus, side: red, at: [33.35147, 36.54825], heading: 261}
+- {type: scenery, name: VDF Power Damascus, side: red, at: [33.41474, 36.52580], category: power, radius_m: 150, max_buildings: 3}
+- {type: scenery, name: VDF Fuel Damascus, side: red, at: [33.41354, 36.50882], category: fuel, radius_m: 150, max_buildings: 8}
+- {type: scenery, name: VDF HQ Damascus, side: red, at: [33.41897, 36.49121], category: commandcenter, radius_m: 150, max_buildings: 2}
+- {type: lorad, name: VDF SAM-L Al-Dumayr, side: red, at: [33.63407, 36.94113], iads: [VDF Power N of Al-Dumayr]}
+- {type: ammo, name: VDF Ammo Depot Garrison Al-Dumayr, side: red, at: [33.67028, 36.75410]}
+- {type: scenery, name: VDF Power Al-Dumayr, side: red, at: [33.61370, 36.74419], category: power, radius_m: 150, max_buildings: 1}
+- {type: scenery, name: VDF Power Tiyas, side: red, at: [34.60677, 37.90376], category: power, radius_m: 150, max_buildings: 7}
+- {type: scenery, name: VDF Fuel Tiyas, side: red, at: [34.53159, 37.62783], category: fuel, radius_m: 242, max_buildings: 8}
+- {type: scenery, name: VDF HQ Tiyas, side: red, at: [34.52876, 37.62675], category: commandcenter, radius_m: 150, max_buildings: 2}
+- {type: scenery, name: VDF Power Palmyra, side: red, at: [34.61391, 38.25323], category: power, radius_m: 150, max_buildings: 1}
+- {type: scenery, name: LRF Power SW of Ramat David, side: blue, at: [32.43502, 35.00824], category: power, radius_m: 150, max_buildings: 4}
+- {type: scenery, name: LRF HQ/Barracks NW of Ramat David, side: blue, at: [32.80915, 35.06780], category: commandcenter, radius_m: 176, max_buildings: 2}
+- {type: scenery, name: LRF Comms SE of Kiryat Shmona, side: blue, at: [32.98328, 35.72508], category: comms, radius_m: 193, max_buildings: 3}
+- {type: scenery, name: LRF Ammo Bunkers N of Rene Mouawad, side: blue, at: [34.74762, 36.05816], category: ammo, radius_m: 324, max_buildings: 6}
+- {type: scenery, name: LRF Power N of Larnaca 2, side: blue, at: [35.15728, 33.50465], category: power, radius_m: 150, max_buildings: 4}
+- {type: scenery, name: LRF Industry S of Kiryat Shmona, side: blue, at: [32.85356, 35.75436], category: factory, radius_m: 452, max_buildings: 8}
+- {type: scenery, name: LRF Depot N of Kiryat Shmona, side: blue, at: [33.37528, 35.61426], category: ware, radius_m: 254, max_buildings: 7}
+- {type: scenery, name: LRF Industry N of Akrotiri, side: blue, at: [34.72941, 32.94521], category: factory, radius_m: 800, max_buildings: 8}
+- {type: scenery, name: LRF Depot SE of Kiryat Shmona, side: blue, at: [32.74507, 35.87916], category: ware, radius_m: 150, max_buildings: 6}
+- {type: scenery, name: LRF Industry SE of Kiryat Shmona, side: blue, at: [33.10793, 35.81550], category: factory, radius_m: 385, max_buildings: 8}
+- {type: scenery, name: LRF Fuel Depot N of Ramat David, side: blue, at: [32.84847, 35.17778], category: fuel, radius_m: 162, max_buildings: 8}
+- {type: scenery, name: LRF Depot SW of Kiryat Shmona, side: blue, at: [33.09977, 35.51084], category: ware, radius_m: 303, max_buildings: 4}
+- {type: scenery, name: LRF Industry SE of Kiryat Shmona 2, side: blue, at: [32.88209, 35.87400], category: factory, radius_m: 288, max_buildings: 8}
+- {type: scenery, name: LRF Depot W of Kiryat Shmona, side: blue, at: [33.26278, 35.41734], category: ware, radius_m: 150, max_buildings: 3}
+- {type: scenery, name: LRF Industry SE of Kiryat Shmona 3, side: blue, at: [33.01911, 35.86532], category: factory, radius_m: 327, max_buildings: 8}
+- {type: scenery, name: LRF Industry E of Kiryat Shmona, side: blue, at: [33.25606, 35.76697], category: factory, radius_m: 289, max_buildings: 8}
+- {type: scenery, name: VDF HQ/Barracks W of Damascus, side: red, at: [33.45949, 36.35312], category: commandcenter, radius_m: 170, max_buildings: 2}
+- {type: scenery, name: VDF Ammo Bunkers NW of Shayrat, side: red, at: [34.61883, 36.80419], category: ammo, radius_m: 501, max_buildings: 8}
+- {type: scenery, name: VDF Depot NE of Sa'sa, side: red, at: [33.40767, 36.18789], category: ware, radius_m: 497, max_buildings: 8}
+- {type: scenery, name: VDF Industry W of Al-Dumayr, side: red, at: [33.60133, 36.57314], category: factory, radius_m: 720, max_buildings: 8}
+- {type: scenery, name: VDF HQ/Barracks NW of Damascus, side: red, at: [33.55148, 36.37071], category: commandcenter, radius_m: 175, max_buildings: 2}
+- {type: scenery, name: VDF Ammo Bunkers SW of Damascus, side: red, at: [33.28533, 36.39409], category: ammo, radius_m: 516, max_buildings: 8}
+- {type: scenery, name: VDF Depot NE of Al Qusayr, side: red, at: [34.72002, 36.65017], category: ware, radius_m: 236, max_buildings: 8}
+- {type: scenery, name: VDF Industry N of Sa'sa, side: red, at: [33.48197, 36.09793], category: factory, radius_m: 800, max_buildings: 8}
+- {type: scenery, name: VDF Power S of Bassel Al-Assad, side: red, at: [35.17058, 35.93097], category: power, radius_m: 262, max_buildings: 8}
+- {type: scenery, name: VDF Industry NE of Al Qusayr, side: red, at: [34.71258, 36.77379], category: factory, radius_m: 581, max_buildings: 8}
+- {type: scenery, name: VDF Comms NE of Sa'sa, side: red, at: [33.50946, 36.21020], category: comms, radius_m: 171, max_buildings: 2}
+- {type: scenery, name: VDF Depot NW of Bassel Al-Assad, side: red, at: [35.53104, 35.84094], category: ware, radius_m: 742, max_buildings: 8}
+- {type: scenery, name: VDF Power E of Sa'sa, side: red, at: [33.25375, 36.25905], category: power, radius_m: 150, max_buildings: 1}
+- {type: scenery, name: VDF Fuel Depot N of Damascus, side: red, at: [33.61209, 36.45775], category: fuel, radius_m: 278, max_buildings: 8}
+- {type: scenery, name: VDF Depot W of Damascus, side: red, at: [33.36340, 36.32397], category: ware, radius_m: 272, max_buildings: 8}
+- {type: scenery, name: VDF Power N of Al-Dumayr, side: red, at: [33.74235, 36.80002], category: power, radius_m: 150, max_buildings: 1}
+- {type: scenery, name: VDF Ammo Bunkers S of Al Qusayr, side: red, at: [34.43833, 36.51895], category: ammo, radius_m: 324, max_buildings: 6}
+- {type: scenery, name: VDF Depot E of Rayak, side: red, at: [33.80332, 36.15072], category: ware, radius_m: 150, max_buildings: 6}
+- {type: scenery, name: VDF Ammo Bunkers N of Al Qusayr, side: red, at: [34.83323, 36.69711], category: ammo, radius_m: 324, max_buildings: 6}
+- {type: scenery, name: VDF Depot S of Sa'sa, side: red, at: [32.82915, 36.00002], category: ware, radius_m: 150, max_buildings: 4}
+- {type: scenery, name: VDF Fuel Depot NE of Tiyas, side: red, at: [34.61076, 37.86298], category: fuel, radius_m: 150, max_buildings: 8}
+- {type: scenery, name: VDF Industry E of Tiyas, side: red, at: [34.45773, 37.84786], category: factory, radius_m: 481, max_buildings: 8}
+- {type: scenery, name: VDF Fuel Depot S of Sa'sa, side: red, at: [32.99229, 36.05549], category: fuel, radius_m: 182, max_buildings: 4}
+- {type: scenery, name: VDF Depot NW of Sa'sa, side: red, at: [33.42693, 35.93602], category: ware, radius_m: 150, max_buildings: 3}
+- {type: scenery, name: VDF Industry NE of Tiyas, side: red, at: [34.68602, 37.80200], category: factory, radius_m: 304, max_buildings: 8}
+- {type: scenery, name: VDF Fuel Depot S of Sa'sa 2, side: red, at: [33.12911, 36.11284], category: fuel, radius_m: 182, max_buildings: 4}
+- {type: scenery, name: VDF Depot S of Rayak, side: red, at: [33.71047, 35.96784], category: ware, radius_m: 150, max_buildings: 3}
+- {type: scenery, name: VDF Fuel Depot SW of Sa'sa, side: red, at: [33.21506, 35.88017], category: fuel, radius_m: 150, max_buildings: 3}
+- {type: scenery, name: VDF Depot NW of Rayak, side: red, at: [33.97667, 35.83838], category: ware, radius_m: 150, max_buildings: 3}
+- {type: oil, name: LRF Oil Platform Akrotiri, side: blue, at: [34.66, 33.31]}
+- {type: ship, name: LRF Naval Group Paphos, side: blue, at: [34.60513, 32.72145]}
+- {type: oil, name: LRF Oil Platform Paphos, side: blue, at: [34.49596, 32.67288]}
+- {type: ship, name: LRF Naval Group Beirut-Rafic Hariri, side: blue, at: [34.05118, 35.48304]}
+- {type: oil, name: LRF Oil Platform Beirut-Rafic Hariri, side: blue, at: [34.07098, 35.62016]}
+- {type: ship, name: LRF Naval Group Rene Mouawad, side: blue, at: [34.42, 35.70]}
+- {type: coastal, name: VDF Coastal Missiles Bassel Al-Assad, side: red, at: [35.27727, 35.95024]}
+- {type: oil, name: VDF Oil Platform Bassel Al-Assad, side: red, at: [35.07607, 35.76390]}
+
+# --- extra air defence (density check) ---
+- {type: merad_west, name: LRF Hawk Paphos, side: blue, at: {near: Paphos, bearing: 60, km: 7}, system: Hawk, iads: [LRF Power Akrotiri]}
+- {type: ewr, name: VDF EWR Orontes, side: red, at: [35.43, 36.71], iads: [VDF Power Hama]}
+- {type: ewr, name: LRF EWR Mesaoria, side: blue, at: [35.04984, 33.25163], iads: [LRF Power Akrotiri]}
+- {type: ewr, name: LRF EWR Cape Greco, side: blue, at: [34.97, 34.06], iads: [LRF Power N of Larnaca 2]}
+- {type: ewr, name: LRF EWR Qornet, side: blue, at: [34.36, 35.92]}
+- {type: ewr, name: LRF EWR Carmel, side: blue, at: [32.74155, 35.08355], iads: [LRF Power Ramat David]}
+- {type: merad_west, name: LRF Hawk Larnaca, side: blue, at: [34.93641, 33.63837], system: Hawk, iads: [LRF Power N of Larnaca 2]}
+- {type: merad_west, name: LRF NASAMS Beirut, side: blue, at: [33.75975, 35.53322], system: NASAMS AIM-120C}
+- {type: merad_west, name: LRF Hawk Ramat David, side: blue, at: {near: Ramat David, bearing: 200, km: 6}, system: Hawk, iads: [LRF Power Ramat David]}
+- {type: ewr, name: VDF EWR Tiyas, side: red, at: {near: Tiyas, bearing: 90, km: 15}, iads: [VDF Power Tiyas]}
+- {type: ewr, name: VDF EWR Palmyra, side: red, at: {near: Palmyra, bearing: 60, km: 15}, iads: [VDF Power Palmyra]}
+- {type: ewr, name: VDF EWR Al-Dumayr, side: red, at: {near: Al-Dumayr, bearing: 90, km: 15}, iads: [VDF Power Al-Dumayr]}
+- {type: ewr, name: VDF EWR Shayrat, side: red, at: {near: Shayrat, bearing: 120, km: 15}, iads: [VDF Power Shayrat]}
+- {type: ewr, name: VDF EWR Sa'sa, side: red, at: {near: Sa'sa, bearing: 60, km: 12}, iads: [VDF Power E of Sa'sa]}
+- {type: merad, name: VDF Buk Bassel, side: red, at: [35.35701, 35.94619], system: SA-11, iads: [VDF Power S of Bassel Al-Assad]}
+- {type: merad, name: VDF Buk Hama, side: red, at: {near: Hama, bearing: 270, km: 8}, system: SA-11, iads: [VDF Power Hama]}
+- {type: merad, name: VDF Kub Shayrat, side: red, at: {near: Shayrat, bearing: 250, km: 8}, system: SA-6, iads: [VDF Power Shayrat]}
+- {type: merad, name: VDF Buk Damascus, side: red, at: {near: Damascus, bearing: 250, km: 10}, system: SA-11, iads: [VDF Power Damascus]}
+- {type: merad, name: VDF Buk Tiyas, side: red, at: {near: Tiyas, bearing: 270, km: 10}, system: SA-11, iads: [VDF Power Tiyas]}
+- {type: merad, name: VDF Kub Palmyra, side: red, at: {near: Palmyra, bearing: 270, km: 8}, system: SA-6, iads: [VDF Power Palmyra]}
+- {type: merad, name: VDF Buk Al-Dumayr, side: red, at: {near: Al-Dumayr, bearing: 300, km: 8}, system: SA-11, iads: [VDF Power Al-Dumayr]}
+
+routes:
+# fronts
+- [Rene Mouawad, Tartus]
+- [Rene Mouawad, Al Qusayr]
+- [Beirut-Rafic Hariri, Rayak]
+- [Kiryat Shmona, Sa'sa]
+# blue rear
+- [Beirut-Rafic Hariri, Rene Mouawad]
+- [Kiryat Shmona, Beirut-Rafic Hariri]
+- [Ramat David, Kiryat Shmona]
+- [Akrotiri, Paphos]
+- [Akrotiri, Larnaca]
+# red rear
+- [Tartus, Bassel Al-Assad]
+- [Bassel Al-Assad, Hama]
+- [Hama, Shayrat]
+- [Al Qusayr, Shayrat]
+- [Shayrat, Tiyas]
+- [Tiyas, Palmyra]
+- [Rayak, Damascus]
+- [Sa'sa, Damascus]
+- [Damascus, Al-Dumayr]
+shipping_lanes:
+- {from: Larnaca, to: Beirut-Rafic Hariri, via: [[34.85, 33.70], [34.50, 34.40], [33.95, 35.30], [33.86, 35.45]]}

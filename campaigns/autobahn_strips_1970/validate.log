@@ -1,0 +1,116 @@
+== autobahn_strips_1970.yaml
+WARNING: blue faction 'NATO CENTAG 1970': Leopard 1A3 entered service in 1974, after the campaign starts (1970)
+WARNING: blue faction 'NATO CENTAG 1970': M163 Vulcan Air Defense System entered service in 1989, after the campaign starts (1970)
+WARNING: blue faction 'NATO CENTAG 1970': M109A6 Paladin entered service in 1994, after the campaign starts (1970)
+WARNING: blue faction 'NATO CENTAG 1970': M163 Vulcan Air Defense System entered service in 1989, after the campaign starts (1970)
+WARNING: blue faction 'NATO CENTAG 1970': no AWACS (fine for nations without one, but no AEW&C flights)
+WARNING: red faction 'GSFG and NVA 1970': MiG-21bis Fishbed-N entered service in 1972, after the campaign starts (1970)
+WARNING: red faction 'GSFG and NVA 1970': Su-17M4 Fitter-K entered service in 1981, after the campaign starts (1970)
+WARNING: red faction 'GSFG and NVA 1970': Mi-8MTV2 Hip entered service in 1981, after the campaign starts (1970)
+WARNING: red faction 'GSFG and NVA 1970': 2S1 Gvozdika entered service in 1972, after the campaign starts (1970)
+WARNING: red faction 'GSFG and NVA 1970': no AWACS (fine for nations without one, but no AEW&C flights)
+WARNING: red faction 'GSFG and NVA 1970': no tankers
+ERROR root: Unable to load faction : resources/factions/uk_1990.json
+Traceback (most recent call last):
+  File "/home/claude/retrocampaign-converter/dcs-retribution-dev/game/factions/factionloader.py", line 53, in load_factions
+    factions[data["name"]] = Faction.from_dict(data)
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/retrocampaign-converter/dcs-retribution-dev/game/factions/faction.py", line 240, in from_dict
+    faction.naval_units = {
+                          ^
+  File "/home/claude/retrocampaign-converter/dcs-retribution-dev/game/factions/faction.py", line 241, in <setcomp>
+    ShipUnitType.named(n) for n in json.get("naval_units", [])
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/retrocampaign-converter/dcs-retribution-dev/game/dcs/shipunittype.py", line 41, in named
+    return cls._by_name[cls._migrator().get(name, name)]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'R05 Invincible'
+ERROR root: Unable to load faction : resources/factions/US_UK_Falklands.json
+Traceback (most recent call last):
+  File "/home/claude/retrocampaign-converter/dcs-retribution-dev/game/factions/factionloader.py", line 53, in load_factions
+    factions[data["name"]] = Faction.from_dict(data)
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/retrocampaign-converter/dcs-retribution-dev/game/factions/faction.py", line 240, in from_dict
+    faction.naval_units = {
+                          ^
+  File "/home/claude/retrocampaign-converter/dcs-retribution-dev/game/factions/faction.py", line 241, in <setcomp>
+    ShipUnitType.named(n) for n in json.get("naval_units", [])
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/retrocampaign-converter/dcs-retribution-dev/game/dcs/shipunittype.py", line 41, in named
+    return cls._by_name[cls._migrator().get(name, name)]
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'R05 Invincible'
+Loading the GermanyCW theater through Retribution...
+
+12 control points:
+  [red    ] Sperenberg (AIRBASE) links: FOB Potsdam, FOB Treuenbrietzen, Holzdorf; medium_range_sams=2, short_range_sams=1, aaa=1, ewrs=1, armor_groups=3, strike_locations=1, missile_sites=1, iads_command_center=1, iads_connection_node=1
+  [red    ] Holzdorf (AIRBASE) links: FOB Wittenberg, Sperenberg; medium_range_sams=2, short_range_sams=1, aaa=1, ewrs=1, armor_groups=3, strike_locations=1
+  [red    ] Perwenitz (AIRBASE) links: FOB Potsdam; medium_range_sams=1, short_range_sams=1, armor_groups=1, ammunition_depots=1, strike_locations=1
+  [blue   ] Thurland (AIRBASE) links: FOB Bitterfeld, FOB Rosslau, Zollschen; medium_range_sams=2, short_range_sams=4, aaa=1, ewrs=1, armor_groups=1, ammunition_depots=1, strike_locations=1
+  [blue   ] Zollschen (AIRBASE) links: FOB Bitterfeld, Merseburg, Thurland; medium_range_sams=3, short_range_sams=1, aaa=1, ewrs=2, armor_groups=4, ammunition_depots=1, strike_locations=3, motorpools=1, iads_connection_node=1, iads_power_source=2
+  [blue   ] Allstedt (AIRBASE) links: Merseburg; medium_range_sams=2, short_range_sams=1, aaa=1, ewrs=2, armor_groups=3, ammunition_depots=1, strike_locations=1, motorpools=1
+  [blue   ] Merseburg (AIRBASE) links: Allstedt, Zollschen; medium_range_sams=2, short_range_sams=1, aaa=1, armor_groups=5, ammunition_depots=2, strike_locations=3, motorpools=1, iads_command_center=1, iads_connection_node=1
+  [red    ] FOB Rosslau (FOB) links: FOB Treuenbrietzen, FOB Wittenberg, Thurland; medium_range_sams=1, short_range_sams=3, aaa=2, armor_groups=2, ammunition_depots=1, strike_locations=1, motorpools=1, iads_power_source=1
+  [red    ] FOB Wittenberg (FOB) links: FOB Bitterfeld, FOB Rosslau, FOB Treuenbrietzen, Holzdorf; medium_range_sams=2, short_range_sams=3, aaa=1, armor_groups=3, factories=1, ammunition_depots=1, strike_locations=2, motorpools=1
+  [red    ] FOB Treuenbrietzen (FOB) links: FOB Potsdam, FOB Rosslau, FOB Wittenberg, Sperenberg; medium_range_sams=4, short_range_sams=1, aaa=1, ewrs=2, armor_groups=5, ammunition_depots=2, strike_locations=1, motorpools=1, iads_connection_node=1
+  [red    ] FOB Potsdam (FOB) links: FOB Treuenbrietzen, Perwenitz, Sperenberg; medium_range_sams=2, aaa=1, ewrs=1, armor_groups=4, factories=2, ammunition_depots=1, strike_locations=2, missile_sites=1, motorpools=1, iads_power_source=1
+  [blue   ] FOB Bitterfeld (FOB) links: FOB Wittenberg, Thurland, Zollschen; medium_range_sams=3, short_range_sams=2, aaa=1, armor_groups=2, ammunition_depots=1, motorpools=1
+
+Fronts at start (blue-red routes): [('Thurland', 'FOB Rosslau'), ('FOB Bitterfeld', 'FOB Wittenberg')]
+
+Runways of the airfields with fixed-wing squadrons:
+  Sperenberg                2550 m  concrete (osm)
+  Holzdorf                  2571 m  asphalt (osm)
+  Perwenitz                 3291 m  ? (osm)
+  Thurland                  1769 m  ? (osm)
+  Zollschen                    ? m  ? (no data)
+  Allstedt                     ? m  ? (no data)
+  Merseburg                    ? m  ? (no data)
+WARNING: RUNWAY Zollschen: runway length unknown (runways.py osm/lua/set); F-4E-45MC Phantom II needs 2000 m
+WARNING: RUNWAY Zollschen: runway length unknown (runways.py osm/lua/set); F-104G Starfighter needs 1500 m
+WARNING: RUNWAY Merseburg: runway length unknown (runways.py osm/lua/set); F-4E-45MC Phantom II needs 2000 m
+WARNING: RUNWAY Merseburg: runway length unknown (runways.py osm/lua/set); F-4E-45MC Phantom II needs 2000 m
+WARNING: RUNWAY Merseburg: runway length unknown (runways.py osm/lua/set); F-4E-45MC Phantom II needs 2000 m
+WARNING: RUNWAY Merseburg: runway length unknown (runways.py osm/lua/set); C-130 needs 1000 m
+WARNING: RUNWAY Allstedt: runway length unknown (runways.py osm/lua/set); F-104G Starfighter needs 1500 m
+WARNING: RUNWAY Allstedt: runway length unknown (runways.py osm/lua/set); F-104G Starfighter needs 1500 m
+WARNING: RUNWAY Allstedt: runway length unknown (runways.py osm/lua/set); KC-135 Stratotanker needs 2400 m
+WARNING: red has no squadron with primary ['SEAD'] (they may still fly it as secondary)
+
+Route road check skipped: DCS raster charts not found
+
+density (performance 2): 184 objectives on 12 bases (15.3/base), 51 more than 15 km from any base (28%), 16 objective types, 16 routes (2 fronts)
+WARNING: thin: 184 objectives (15.3/base); aim for 170+ and 18+/base at performance 2 (Falcon: 217, 22/base) - `layers.py plan`
+WARNING: objectives hug the bases: 28% are more than 15 km out (aim 40%; Falcon 44%): add the front belt and rear layer
+WARNING: blue: 5 EWRs (aim 6+, about one per two SAM sites)
+WARNING: blue: 15 armour groups (aim 20+: on the supply roads and at real army bases)
+WARNING: red: 5 EWRs (aim 6+, about one per two SAM sites)
+WARNING: armour: 17 of 36 groups within 1 km of a supply road (aim 60%+; Blackball 96%): put armour beside the route roads at the base exits so the front meets it (`layers.py plan --only roads`); off-road: ARM-3AD-Halle, ARM-3AD-Leipzig, ARM-8ID-Merseburg, ARM-11ACR-Bitterfeld, ARM-11ACR-Thurland, ARM-PzBrig-Delitzsch ...
+
+Retribution checks: 0 errors, 27 warnings
+
+Running the converter: /home/claude/retrocampaign-converter/.venv/bin/python -m converter --campaign /home/claude/retrocampaign-converter/campaigns/autobahn_strips_1970/autobahn_strips_1970.yaml --seed 1
+ERROR root: Unable to load faction : resources/factions/uk_1990.json
+Traceback (most recent call last):
+ERROR root: Unable to load faction : resources/factions/US_UK_Falklands.json
+Traceback (most recent call last):
+ERROR pydcs: Cannot read registry keys on non-Windows OS, returning None
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+Couldn't detect any installed DCS World version
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+INFO ret2dcs: Loadouts restricted to 1970-07-15 (restrict_weapons_by_date): 4 aircraft types changed: F-104G Starfighter (TARCAP, BARCAP, CAS, INTERCEPTION, ESCORT, BAI, SWEEP, OCA_RUNWAY, OCA_AIRCRAFT, ARMED_RECON); F-4E-45MC Phantom II (TARCAP, BARCAP, INTERCEPTION, ANTISHIP, DEAD, ESCORT, SWEEP, OCA_RUNWAY, OCA_AIRCRAFT, SEAD_ESCORT, SEAD_SWEEP, ARMED_RECON); MiG-21bis Fishbed-N (TARCAP, BARCAP, CAS, INTERCEPTION, STRIKE, ESCORT, BAI, SWEEP, OCA_AIRCRAFT, ARMED_RECON); Su-17M4 Fitter-K (CAS, STRIKE, ANTISHIP, SEAD, DEAD, BAI, OCA_RUNWAY, OCA_AIRCRAFT, SEAD_ESCORT, SEAD_SWEEP, ARMED_RECON)
+INFO ret2dcs: Wrote /home/claude/retrocampaign-converter/out/autobahn_strips_1970/RetroCampaign_Data.lua (0.7 MB, 8511 Lua constants)
+INFO ret2dcs: Loaded in Lua 5.1 and recounted: {'controlPoints': 12, 'frontLines': 2, 'objectives': 189, 'objectiveUnits': 987, 'squadrons': 19, 'iadsNodes': 38, 'pendingGroundOrders': 306, 'dataFormat': 1}
+INFO ret2dcs: blue commander: airland for NATO CENTAG 1970 (US forces (usa): AirLand Battle / air power); --blue-personality overrides it
+INFO ret2dcs: red commander: deep_battle for GSFG and NVA 1970 (Warsaw Pact (gdr): Soviet deep operations); --red-personality overrides it
+Couldn't detect any installed DCS World version
+Couldn't detect any installed DCS World version
+Couldn't detect any installed DCS World version
+Couldn't detect any installed DCS World version
+INFO ret2dcs: Wrote /home/claude/retrocampaign-converter/out/autobahn_strips_1970/RetroCampaign_Germany_CW_-_Autobahn_Strips__Summer_1970.miz: {'optionsView': 'optview_allies', 'ownedAirbases': 7, 'limitedAircraftAirbases': 0, 'dynamicSpawnAirbases': 7, 'unitWarehouses': 5, 'dynamicFarps': 5, 'airwingWarehouseObjects': 12, 'groupsInMission': 198, 'scriptActions': 3, 'requiredModules': 0, 'sdbEnabler': 0, 'csarTemplates': 2, 'sizeMB': 1.83}
+(full converter output: /home/claude/retrocampaign-converter/out/autobahn_strips_1970/convert_log.txt)
+Not about this campaign (this PC's Retribution / DCS install):
+   ERROR root: Unable to load faction : resources/factions/US_UK_Falklands.json
+   ERROR root: Unable to load faction : resources/factions/uk_1990.json
+CONVERTER RAN, BUT RETRIBUTION REPORTED 1 ERRORS (fix them):
+   ERROR pydcs: Cannot read registry keys on non-Windows OS, returning None

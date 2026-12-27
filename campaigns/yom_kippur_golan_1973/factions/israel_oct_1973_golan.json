@@ -1,0 +1,54 @@
+{
+  "country": "Israel",
+  "name": "Israel (Oct 1973, Golan)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p>Israel Defense Forces on Yom Kippur, 6 October 1973, northern command: F-4E Phantom and A-4 Skyhawk squadrons, I-Hawk batteries, Chaparral and L/70 Bofors, and the 188th Barak and 7th Armoured Brigades holding the Golan with Centurion and Sherman stand-ins. Requires the A-4E-C community mod. Stand-ins: M60A3 for the Centurion and M60A1, M109A6 for the M109, Sherman III for the M51 Super Sherman, AN/FPS-117 for the TPS-series radars, UH-1H for the Bell 205, CH-53E for the CH-53D. Not in DCS (so absent): Mirage IIIC/Nesher, Super Mystere, Centurion, Vautour.</p>",
+  "locales": [
+    "he_IL"
+  ],
+  "aircrafts": [
+    "F-4E Phantom II",
+    "A-4E Skyhawk",
+    "UH-1H Iroquois",
+    "CH-53E",
+    "C-130"
+  ],
+  "awacs": [],
+  "tankers": [],
+  "frontline_units": [
+    "M60A3 \"Patton\"",
+    "M4A2(75) Sherman",
+    "Sherman III",
+    "M113"
+  ],
+  "artillery_units": [
+    "M109A6 Paladin"
+  ],
+  "logistics_units": [
+    "Truck M818 6x6",
+    "Truck GMC \"Jimmy\" 6x6 Truck",
+    "M151 1/4-ton 4x4 utility truck"
+  ],
+  "infantry_units": [
+    "Infantry M4"
+  ],
+  "preset_groups": [
+    "Hawk"
+  ],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "M48 Chaparral",
+    "Bofors 40 mm Gun",
+    "ZSU-23-4 Shilka"
+  ],
+  "naval_units": [],
+  "missiles": [],
+  "requirements": {
+    "A-4E-C community mod": "https://github.com/heclak/community-a4e-c"
+  },
+  "has_jtac": false,
+  "doctrine": "coldwar",
+  "building_set": "default",
+  "unrestricted_satnav": false,
+  "weapons_introduction_year_overrides": {}
+}

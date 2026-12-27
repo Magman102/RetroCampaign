@@ -1,0 +1,682 @@
+---
+# Syria - ACE COMBAT Shattered Coast (2021 fiction)
+# Built by the retribution-campaign-maker skill from ace_shattered_coast_2021.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: Fiction. Places, airfields and roads are the real DCS Syria map; nations, people and events are invented.
+name: Syria - ACE COMBAT Shattered Coast (2021 fiction)
+theater: Syria
+authors: Magman102 / Claude campaign maker (fiction)
+recommended_player_faction:
+  country: Combined Joint Task Forces Blue
+  name: Lyrenian Republic 2021 (Ace Combat fiction)
+  authors: retribution-campaign-maker
+  description: '<p><b>FICTION - Ace Combat style.</b> The Lyrenian Republic Air Force and Navy in the
+    Sarnic War of 2021: a coastal trade republic with a mixed Western inventory (Eagles, Vipers, Hornets
+    and Tomcats off the carrier LRS Halcyon Dawn''s group, Mirage 2000s bought before the war, Strike
+    Eagles, Warthogs and Apaches), Patriot, Hawk and NASAMS air defence. Countries and units are invented;
+    the aircraft are stock DCS.</p>'
+  locales:
+  - en_US
+  aircrafts:
+  - F-15C Eagle
+  - F-15E Strike Eagle (Suite 4+)
+  - F-16CM Fighting Falcon (Block 50)
+  - F/A-18C Hornet (Lot 20)
+  - F-14B Tomcat
+  - Mirage 2000C
+  - A-10C Thunderbolt II (Suite 7)
+  - AV-8B Harrier II Night Attack
+  - AH-64D Apache Longbow
+  - UH-60A
+  - CH-47F Block I
+  - C-130J-30
+  awacs:
+  - E-3A
+  - E-2C Hawkeye
+  tankers:
+  - KC-135 Stratotanker
+  - KC-135 Stratotanker MPRS
+  - S-3B Tanker
+  frontline_units:
+  - M1A2 Abrams
+  - M2A2 Bradley
+  - M1126 Stryker ICV (M2 HMG)
+  - M1134 Stryker ATGM (BGM-71 TOW)
+  - LAV-25
+  - M1043 HMMWV (M2 HMG)
+  - M1097 Heavy HMMWV Avenger
+  - M6 Linebacker
+  artillery_units:
+  - M109A6 Paladin
+  - M270 Multiple Launch Rocket System
+  logistics_units:
+  - Truck M818 6x6
+  infantry_units:
+  - Infantry M249
+  - Infantry M4
+  - MANPADS Stinger
+  - Mortar 2B11 120mm
+  preset_groups:
+  - Patriot
+  - Hawk
+  - NASAMS AIM-120C
+  naval_units:
+  - FFG Oliver Hazard Perry
+  - DDG Arleigh Burke IIa
+  - CG Ticonderoga
+  - CVN-74 John C. Stennis
+  missiles: []
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - M1097 Heavy HMMWV Avenger
+  - M6 Linebacker
+  - M163 Vulcan Air Defense System
+  - Flakpanzer Gepard
+  requirements: {}
+  carrier_names:
+  - LRS Halcyon Dawn
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: MQ-9 Reaper
+  doctrine: modern
+recommended_enemy_faction:
+  country: Combined Joint Task Forces Red
+  name: Varkeshi Dominion 2021 (Ace Combat fiction)
+  authors: retribution-campaign-maker
+  description: '<p><b>FICTION - Ace Combat style.</b> The Varkeshi Dominion Air and Naval Forces in the
+    Sarnic War of 2021: a desert power rebuilt after the Ulysses impact, flying Flankers of every kind
+    (Su-27, Su-30, J-11A, carrier Su-33s off the VDS Marshal Kaval), Fulcrums, Foxhounds, Fullbacks and
+    Backfire bombers, behind S-300, Buk and Tor belts, Scud batteries and Silkworm coastal sites. The
+    ARCLIGHT battery at Tiyas is lore, played by an S-300 site. Countries and units are invented; the
+    aircraft are stock DCS.</p>'
+  locales:
+  - ru_RU
+  aircrafts:
+  - Su-27 Flanker-B
+  - Su-30 Flanker-C
+  - J-11A Flanker-L
+  - Su-33 Flanker-D
+  - MiG-29S Fulcrum-C
+  - MIG-29-FULCRUM
+  - MiG-31 Foxhound
+  - Su-34 Fullback
+  - Su-24M Fencer-D
+  - Su-25T Frogfoot
+  - Tu-22M3 Backfire-C
+  - Ka-50 Hokum III
+  - Mi-24P Hind-F
+  - Mi-28N Havoc
+  - Mi-8MTV2 Hip
+  - IL-76MD
+  awacs:
+  - A-50
+  tankers:
+  - IL-78M
+  frontline_units:
+  - T-90A
+  - T-72B3 model 2011
+  - BMP-3
+  - BMP-2
+  - BTR-82A
+  - BTR-80
+  - SA-19 Grison (2K22 Tunguska)
+  artillery_units:
+  - 2S19 Msta-S
+  - BM-27 Uragan
+  logistics_units:
+  - LUV UAZ-469 Jeep
+  - Truck Ural-375
+  infantry_units:
+  - Infantry AK-74 Rus
+  - MANPADS SA-18 Igla "Grouse"
+  - Mortar 2B11 120mm
+  - Paratrooper RPG-16
+  missiles:
+  - SSM SS-1C Scud-B
+  preset_groups:
+  - SA-10/S-300PS
+  - SA-11
+  - SA-6
+  - SA-15 SHORAD
+  - SA-19 SHORAD
+  - Silkworm
+  - Russian Navy
+  naval_units:
+  - Frigate 1135M Rezky
+  - Corvette 1241.1 Molniya
+  - Cruiser 1164 Moskva
+  - CV 1143.5 Admiral Kuznetsov
+  air_defense_units:
+  - EWR 1L13
+  - EWR 55G6
+  - SA-15 Tor
+  - SA-19 Grison (2K22 Tunguska)
+  - SAM SA-8 Osa "Gecko" TEL
+  - ZSU-23-4 Shilka
+  - AAA ZU-23 Closed Emplacement
+  requirements: {}
+  carrier_names:
+  - VDS Marshal Kaval
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: Yak-52
+description: '<p><b>ACE COMBAT - SHATTERED COAST.</b> <i>Fiction in an Ace Combat-style world.</i> <b>14
+  July 2021, 11:00.</b> Three weeks ago the Varkeshi Dominion poured out of the desert in Operation Sandglass,
+  took the Latakia coast, Tartus, the Homs Gap, the Bekaa and the Golan, and burned the Lyrenian Republic
+  Air Force on its runways. What is left of it holds the island of Kaltos (Cyprus), the Beirut-Tripoli
+  pocket and Galilee. Today Lyrena strikes back: Operation Heron''s Return.</p><p><b>Blue - Lyrenian Republic
+  (player):</b> F-15C Halcyon Squadron at Akrotiri, Mirage 2000C, F-16C, F-15E, A-10C, AV-8B, AH-64D,
+  the carrier LRS Halcyon Dawn with F/A-18C and F-14B, Patriot, Hawk and NASAMS. <b>Red - Varkeshi Dominion:</b>
+  Su-27 Vargr Squadron at Shayrat, Su-30, J-11A, MiG-29S, MiG-31, Su-34, Su-24M, Su-25T, Tu-22M3, Ka-50,
+  Mi-28N, the carrier VDS Marshal Kaval with Su-33, S-300 rings and the ARCLIGHT battery at Tiyas, Buk
+  and Tor belts, Scuds and Silkworms.</p><p><b>Fronts:</b> the coast road north of Tripoli, the Homs Gap,
+  the Beirut-Damascus road over the mountains and the Golan. <b>Ace Combat mode (RetroCampaign converter):</b>
+  unlimited weapons for every player slot (AI flights keep normal loadouts), an MSL / SP counter every
+  5 minutes, four loadout presets, AMMO LOW reminders, and a story briefing for each side.</p>'
+miz: ace_shattered_coast_2021.miz
+performance: 2
+version: '10.9'
+recommended_start_date: 2021-07-14 11:00:00
+recommended_player_money: 2600
+recommended_enemy_money: 3200
+recommended_player_income_multiplier: 1.2
+recommended_enemy_income_multiplier: 1.1
+advanced_iads: true
+iads_config:
+- ARCLIGHT Battery Tiyas:
+  - VDF Power Tiyas
+- VDF S-300 Damascus:
+  - VDF Power Damascus
+- VDF S-300 Hama:
+  - VDF Power Hama
+- LRF Patriot Kaltos:
+  - LRF Power Akrotiri
+- LRF Patriot Galilee:
+  - LRF Power Ramat David
+- LRF SAM Belt Kiryat Shmona-Sa'sa:
+  - LRF Power Kiryat Shmona
+- VDF SAM Belt Tartus-Rene Mouawad:
+  - VDF Power S of Bassel Al-Assad
+- VDF SAM Belt Al Qusayr-Rene Mouawad:
+  - VDF Power Al Qusayr
+- VDF SAM Belt Sa'sa-Kiryat Shmona:
+  - VDF Power E of Sa'sa
+- LRF EWR Paphos:
+  - LRF Power Akrotiri
+- LRF SAM-L Larnaca:
+  - LRF Power N of Larnaca 2
+- LRF EWR Ramat David:
+  - LRF Power SW of Ramat David
+- LRF SAM-L Kiryat Shmona:
+  - LRF Power Kiryat Shmona
+- VDF SAM-L Bassel Al-Assad:
+  - VDF Power S of Bassel Al-Assad
+- VDF EWR Hama:
+  - VDF Power Hama
+- VDF SAM-L Al Qusayr:
+  - VDF Power Shayrat
+- VDF SAM-L Shayrat:
+  - VDF Power Shayrat
+- VDF EWR Damascus:
+  - VDF Power Al-Dumayr
+- VDF SAM-L Al-Dumayr:
+  - VDF Power N of Al-Dumayr
+- LRF Hawk Paphos:
+  - LRF Power Akrotiri
+- VDF EWR Orontes:
+  - VDF Power Hama
+- LRF EWR Mesaoria:
+  - LRF Power Akrotiri
+- LRF EWR Cape Greco:
+  - LRF Power N of Larnaca 2
+- LRF EWR Carmel:
+  - LRF Power Ramat David
+- LRF Hawk Larnaca:
+  - LRF Power N of Larnaca 2
+- LRF Hawk Ramat David:
+  - LRF Power Ramat David
+- VDF EWR Tiyas:
+  - VDF Power Tiyas
+- VDF EWR Palmyra:
+  - VDF Power Palmyra
+- VDF EWR Al-Dumayr:
+  - VDF Power Al-Dumayr
+- VDF EWR Shayrat:
+  - VDF Power Shayrat
+- VDF EWR Sa'sa:
+  - VDF Power E of Sa'sa
+- VDF Buk Bassel:
+  - VDF Power S of Bassel Al-Assad
+- VDF Buk Hama:
+  - VDF Power Hama
+- VDF Kub Shayrat:
+  - VDF Power Shayrat
+- VDF Buk Damascus:
+  - VDF Power Damascus
+- VDF Buk Tiyas:
+  - VDF Power Tiyas
+- VDF Kub Palmyra:
+  - VDF Power Palmyra
+- VDF Buk Al-Dumayr:
+  - VDF Power Al-Dumayr
+settings:
+  restrict_weapons_by_date: false
+retrocampaign_personality:
+  blue: airland
+  red: deep_battle
+retrocampaign_style: ace_combat
+retrocampaign_ace_combat:
+  loadouts:
+  - name: Standard
+    msl_per_missile: 8
+    sp_per_store: 4
+    rkt_per_rocket: 2
+    min_msl: 24
+  - name: Missile Carrier
+    msl_per_missile: 12
+    sp_per_store: 2
+    rkt_per_rocket: 1
+    min_msl: 48
+  - name: Strike Package
+    msl_per_missile: 4
+    sp_per_store: 8
+    rkt_per_rocket: 4
+    min_msl: 12
+  - name: Kingfisher (ace)
+    msl_per_missile: 3
+    sp_per_store: 2
+    rkt_per_rocket: 1
+    min_msl: 8
+  default_loadout: Standard
+  rearm: land
+  counter_every_seconds: 300
+  low_reminder_seconds: 300
+retrocampaign_story:
+  title: 'ACE COMBAT - SHATTERED COAST
+
+    '
+  prologue: 'STRANGEREAL. THE SARNIC RIM, 2021.
+
+
+    In 1999 the asteroid Ulysses broke apart over the world. One fragment fell into the Varkeshi
+
+    desert east of Palmyra and left a crater forty kilometres wide - "the Scar". Hundreds of
+
+    thousands fled west toward the green coast of the Lyrenian Republic. Lyrena let some in.
+
+    Then it closed the border at the Nahr al-Kabir and built the Wall.
+
+
+    For twenty years the two nations lived back to back: Lyrena rich on its ports and the island
+
+    of Kaltos, Varkesh rebuilding in the dust under Marshal-Regent Idris Kaval. In 2019 the
+
+    Lighthouse War on another continent tore down the satellites of the whole world. For months
+
+    no GPS, no datalinks, no eyes in orbit. Air forces went back to radar, maps and pilots.
+
+
+    In the Silence, Varkesh dug something at Tiyas. Lyrenian intelligence calls it ARCLIGHT:
+
+    a battery built from Ulysses fragment metal that can reach aircraft four hundred kilometres
+
+    away. On 21 June 2021 the Dominion launched Operation Sandglass. In seven days - the Burning
+
+    Week - it took Latakia, Tartus, the Homs Gap, the Bekaa and the Golan, and caught most of the
+
+    Lyrenian Republic Air Force on the ground.
+
+
+    14 July 2021. Two air forces, one coast, and the pilots who will decide who keeps it.
+
+    '
+  blue: "LYRENIAN REPUBLIC AIR FORCE - 7th TACTICAL FIGHTER WING, AKROTIRI, ISLE OF KALTOS\nOPERATION\
+    \ HERON'S RETURN\n\nPilots, I will not lie to you. We lost two hundred aircraft in the Burning Week.\
+    \ Rayak, Hama,\nBassel - our fields are flying Varkeshi flags. The Dominion calls it \"the Reclamation\"\
+    . It is\nan invasion, and every town they took has gone dark.\n\nYou are what is left, and you are\
+    \ enough. HALCYON SQUADRON - the Kingfishers - came back from\nthe first night with six jets out of\
+    \ twelve and four kills each. The enemy already has a name\nfor the blue kingfisher on your tails.\
+    \ Make them say it on the radio.\n\nYOUR WAR\n- Hold Kaltos and the Beirut-Tripoli pocket. If the\
+    \ island falls, the Republic falls.\n- Break the coast road north of Tripoli and retake Tartus and\
+    \ Bassel Al-Assad.\n- Open the Homs Gap (Al Qusayr, Shayrat) and the Beirut-Damascus road (Rayak).\n\
+    - Push up the Golan from Kiryat Shmona toward Damascus.\n- Find ARCLIGHT at Tiyas. When the SAM rings\
+    \ around it are down, kill it.\n\nTHE ENEMY\nVARGR SQUADRON at Shayrat: Su-27s with a black wolf on\
+    \ the tail. Lt. Col. Sevrin Dask,\n\"Vargr 1\", shot down our wing commander on the first night. Do\
+    \ not fight them alone.\nThe carrier VDS Marshal Kaval and her Su-33s are off the Latakia coast. Silkworm\
+    \ sites watch\nthe sea lanes. Tu-22M3 bombers wait at Palmyra for a clear night over Kaltos.\n\nFRIENDS\n\
+    AWACS \"LANTERN\" (E-3A, Akrotiri) watches the whole coast. The carrier LRS Halcyon Dawn and\nher\
+    \ Hornets and Tomcats sail between Kaltos and Beirut. Apaches at Kiryat Shmona and Beirut.\n\nBring\
+    \ them home, Kingfishers. All of them.\n                                    - Col. Mara Venn, commander\
+    \ 7th TFW\n"
+  red: "VARKESHI DOMINION AIR FORCE - 1st GUARDS AIR ARMY, SHAYRAT\nOPERATION SANDGLASS - PHASE TWO: THE\
+    \ SEA WALL\n\nSons and daughters of the Scar. Twenty years ago our families walked west with nothing\
+    \ and\nfound the Lyrenian Wall. Twenty years we drank dust while they sold our water back to us from\n\
+    their ports. In seven days you tore that Wall down. The coast is ours again, from Bassel to\nthe Homs\
+    \ Gap and the Golan. History will call it the Reclamation.\n\nNow the Republic gathers what it has\
+    \ left on the island of Kaltos and calls it a\ncounter-offensive. They have one thing left: a handful\
+    \ of pilots who refuse to die. Their best\nflies an Eagle with a blue bird on the tail. Our pilots\
+    \ call it \"the Kingfisher\". The\nMarshal-Regent wants that bird in a cage.\n\nYOUR WAR\n- Hold the\
+    \ coast road, Tartus and Bassel Al-Assad. Keep the Sea Wall closed.\n- Hold the Homs Gap and the Bekaa.\
+    \ The road to Damascus stays shut.\n- Finish the pocket: Rene Mouawad, Beirut, then Galilee from the\
+    \ Golan.\n- Close the sea: the Marshal Kaval and the Silkworms decide who sails to Kaltos.\n- Strike\
+    \ Kaltos itself. Akrotiri, Paphos and Larnaca are within reach of Palmyra's bombers.\n\nYOUR SHIELD\n\
+    ARCLIGHT at Tiyas guards the heart of the Dominion. S-300 rings at Tiyas, Damascus and Hama,\nBuk\
+    \ and Tor belts on the fronts, Scud brigades in the desert. Under that umbrella the\nRepublic's jets\
+    \ die.\n\nYOUR SWORD\nVARGR SQUADRON - Su-27s, the black wolves of Shayrat. Lt. Col. Sevrin Dask leads.\
+    \ Fly with\nthem and you fly with the best pilots on the Rim.\nAWACS \"MINARET\" (A-50, Tiyas) speaks\
+    \ for the whole sky.\n\nThe sand runs one way. Turn it over.\n                                   \
+    \ - Gen. Hadi Rask, 1st Guards Air Army\n"
+ground_forces:
+  ARCLIGHT Battery Tiyas: SA-10/S-300PS
+  VDF S-300 Damascus: SA-10/S-300PS
+  VDF S-300 Hama: SA-10/S-300PS
+  LRF Patriot Kaltos: Patriot
+  LRF Patriot Beirut: Patriot
+  LRF Patriot Galilee: Patriot
+  VDF Silkworm Latakia: Silkworm
+  VDF Silkworm Tartus: Silkworm
+  LRF Hawk Paphos: Hawk
+  LRF Hawk Larnaca: Hawk
+  LRF NASAMS Beirut: NASAMS AIM-120C
+  LRF Hawk Ramat David: Hawk
+  VDF Buk Bassel: SA-11
+  VDF Buk Hama: SA-11
+  VDF Kub Shayrat: SA-6
+  VDF Buk Damascus: SA-11
+  VDF Buk Tiyas: SA-11
+  VDF Kub Palmyra: SA-6
+  VDF Buk Al-Dumayr: SA-11
+carriers:
+  LRS Halcyon Dawn:
+    preferred_name: LRS Halcyon Dawn
+    preferred_type: CVN-74 John C. Stennis
+  VDS Marshal Kaval:
+    preferred_name: VDS Marshal Kaval
+    preferred_type: CV 1143.5 Admiral Kuznetsov
+squadrons:
+  44:  # Akrotiri
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 12
+    name: Halcyon Squadron
+    nickname: Kingfishers
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - F-15E Strike Eagle (Suite 4+)
+    size: 10
+    name: Anvil Squadron
+  - primary: AEW&C
+    aircraft:
+    - E-3A
+    size: 2
+    name: Lantern Flight
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker
+    size: 2
+    name: Wellspring Flight
+  46:  # Paphos
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - Mirage 2000C
+    size: 10
+    name: Sable Squadron
+  - primary: Transport
+    aircraft:
+    - C-130J-30
+    size: 2
+    name: Pelican Flight
+  47:  # Larnaca
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 12
+    name: Wildcat Squadron
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - A-10C Thunderbolt II (Suite 7)
+    size: 10
+    name: Boar Squadron
+  6:  # Beirut-Rafic Hariri
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 10
+    name: Cedar Squadron
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-64D Apache Longbow
+    size: 8
+    name: Hornet's Nest
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-60A
+    size: 4
+    name: Shepherd Flight
+  33:  # Rene Mouawad
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - A-10C Thunderbolt II (Suite 7)
+    size: 8
+    name: Tusk Squadron
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - AV-8B Harrier II Night Attack
+    size: 8
+    name: Gannet Squadron
+  30:  # Ramat David
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 10
+    name: Garnet Squadron
+  - primary: DEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-15E Strike Eagle (Suite 4+)
+    size: 8
+    name: Hammer Squadron
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker MPRS
+    size: 2
+    name: Riverbed Flight
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - CH-47F Block I
+    size: 4
+    name: Mule Flight
+  20:  # Kiryat Shmona
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-64D Apache Longbow
+    size: 8
+    name: Thorn Flight
+  21:  # Bassel Al-Assad
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - Su-30 Flanker-C
+    size: 12
+    name: Sirocco Regiment
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25T Frogfoot
+    size: 10
+    name: Dune Regiment
+  14:  # Hama
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-29S Fulcrum-C
+    size: 12
+    name: Falx Regiment
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-24M Fencer-D
+    size: 10
+    name: Hammerfall Regiment
+  3:  # Al Qusayr
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25T Frogfoot
+    size: 10
+    name: Scorpion Regiment
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-28N Havoc
+    size: 8
+    name: Jackal Flight
+  36:  # Shayrat
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - Su-27 Flanker-B
+    size: 12
+    name: Vargr Squadron
+    nickname: Black Wolves
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-34 Fullback
+    size: 10
+    name: Anvil of Kaval Regiment
+  32:  # Rayak
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    size: 10
+    name: Bekaa Guard Regiment
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Ka-50 Hokum III
+    size: 8
+    name: Raptor Flight
+  7:  # Damascus
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - J-11A Flanker-L
+    size: 12
+    name: Citadel Regiment
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - Su-24M Fencer-D
+    size: 8
+    name: Viper Hunter Regiment
+  - primary: Refueling
+    aircraft:
+    - IL-78M
+    size: 2
+    name: Oasis Flight
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+    name: Caravan Flight
+  9:  # Al-Dumayr
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-31 Foxhound
+    size: 8
+    name: Longbow Regiment
+  - primary: DEAD
+    secondary: air-to-ground
+    aircraft:
+    - Su-34 Fullback
+    size: 8
+    name: Sandstorm Regiment
+  39:  # Tiyas
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - Su-27 Flanker-B
+    size: 10
+    name: Arclight Guard Regiment
+  - primary: AEW&C
+    aircraft:
+    - A-50
+    size: 2
+    name: Minaret Flight
+  - primary: Transport
+    aircraft:
+    - IL-76MD
+    size: 2
+    name: Camel Flight
+  28:  # Palmyra
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tu-22M3 Backfire-C
+    size: 8
+    name: Scar Bomber Regiment
+  Tartus:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+    name: Tartus Lift Flight
+  Sa'sa:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24P Hind-F
+    size: 6
+    name: Golan Hind Flight
+  LRS Halcyon Dawn:
+  - primary: Strike
+    secondary: any
+    aircraft:
+    - F/A-18C Hornet (Lot 20)
+    size: 12
+    name: Seahawk Squadron
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-14B Tomcat
+    size: 10
+    name: Bluewater Squadron
+  - primary: AEW&C
+    aircraft:
+    - E-2C Hawkeye
+    size: 2
+    name: Beacon Flight
+  - primary: Refueling
+    aircraft:
+    - S-3B Tanker
+    size: 2
+    name: Canteen Flight
+  VDS Marshal Kaval:
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - Su-33 Flanker-D
+    size: 12
+    name: Tidewolf Regiment

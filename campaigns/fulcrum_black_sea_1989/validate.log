@@ -1,0 +1,43 @@
+== fulcrum_black_sea_1989.yaml
+WARNING: red faction 'NATO Black Sea Task Force (Fulcrum Black Sea 1989)': F-16CM Fighting Falcon (Block 50) entered service in 1991, after the campaign starts (1989)
+WARNING: red faction 'NATO Black Sea Task Force (Fulcrum Black Sea 1989)': M1A2 Abrams entered service in 1992, after the campaign starts (1989)
+WARNING: red faction 'NATO Black Sea Task Force (Fulcrum Black Sea 1989)': M109A6 Paladin entered service in 1994, after the campaign starts (1989)
+Loading the Caucasus theater through Retribution...
+C:\RetroCampaign\dcs-retribution-dev\game\theater\landmap.py:49: UserWarning: Unpickling a shapely <2.0 geometry object. Please save the pickle again as this compatibility may be removed in a future version of shapely.
+  return pickle.load(f)
+
+8 control points:
+  [blue   ] Sukhumi-Babushara (AIRBASE) links: Senaki-Kolkhi; short_range_sams=1, aaa=1
+  [red    ] Batumi (AIRBASE) links: Kobuleti; short_range_sams=1, aaa=1
+  [blue   ] Senaki-Kolkhi (AIRBASE) links: Kutaisi, Poti, Sukhumi-Babushara; long_range_sams=1, medium_range_sams=1, short_range_sams=1, aaa=1, ewrs=1, ammunition_depots=1, strike_locations=1
+  [red    ] Kobuleti (AIRBASE) links: Batumi, Poti, Samtredia; medium_range_sams=1, short_range_sams=1, aaa=1, ewrs=1, factories=1, ammunition_depots=1, strike_locations=1, motorpools=1
+  [blue   ] Kutaisi (AIRBASE) links: Samtredia, Senaki-Kolkhi; short_range_sams=1, aaa=1, ewrs=1, factories=1, ammunition_depots=1, motorpools=1
+  [red    ] NATO Task Force CV (AIRCRAFT_CARRIER_GROUP) links: -; no objectives
+  [red    ] Poti (FOB) links: Kobuleti, Senaki-Kolkhi; short_range_sams=1, aaa=1, armor_groups=1
+  [blue   ] Samtredia (FOB) links: Kobuleti, Kutaisi; short_range_sams=1, aaa=1, armor_groups=1
+
+Fronts at start (blue-red routes): [('Senaki-Kolkhi', 'Poti'), ('Samtredia', 'Kobuleti')]
+WARNING: blue has no squadron with primary ['SEAD', 'Transport'] (they may still fly it as secondary)
+WARNING: red has no squadron with primary ['SEAD', 'Transport'] (they may still fly it as secondary)
+
+Retribution checks: 0 errors, 5 warnings
+
+Running the converter: "C:\RetroCampaign\.venv\Scripts\python.exe" -m converter --campaign "C:\RetroCampaign\campaigns\fulcrum_black_sea_1989\fulcrum_black_sea_1989.yaml" --seed 1
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+C:\RetroCampaign\dcs-retribution-dev\game\theater\landmap.py:49: UserWarning: Unpickling a shapely <2.0 geometry object. Please save the pickle again as this compatibility may be removed in a future version of shapely.
+  return pickle.load(f)
+INFO ret2dcs: Retribution game ready in 5.0 s (turn 0)
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+INFO ret2dcs: blue commander: preemptive, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: red commander: air_offensive, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\fulcrum_black_sea_1989\RetroCampaign_Data.lua (0.3 MB, 3856 Lua constants)
+INFO ret2dcs: Loaded in Lua 5.1 and recounted: {'controlPoints': 8, 'frontLines': 2, 'objectives': 34, 'objectiveUnits': 167, 'squadrons': 22, 'iadsNodes': 20, 'pendingGroundOrders': 204, 'dataFormat': 1}
+INFO ret2dcs: blue commander: preemptive (set with --blue-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: red commander: air_offensive (set with --red-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\fulcrum_black_sea_1989\RetroCampaign_Caucasus_-_Fulcrum_Black_Sea__1989.miz: {'optionsView': 'optview_allies', 'ownedAirbases': 5, 'limitedAircraftAirbases': 0, 'dynamicSpawnAirbases': 5, 'unitWarehouses': 3, 'dynamicFarps': 2, 'airwingWarehouseObjects': 7, 'groupsInMission': 175, 'scriptActions': 3, 'requiredModules': 0, 'sdbEnabler': 0, 'csarTemplates': 2, 'sizeMB': 1.79}
+(full converter output: C:\RetroCampaign\out\fulcrum_black_sea_1989\convert_log.txt)
+Not about this campaign (this PC's Retribution / DCS install):
+   ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+CONVERTER OK

@@ -1,0 +1,405 @@
+---
+# Sinai - Yom Kippur War (October 1973)
+# Built by the retribution-campaign-maker skill from yom_kippur_1973.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/Yom_Kippur_War
+# Source: https://en.wikipedia.org/wiki/Operation_Badr_(1973)
+# Source: https://en.wikipedia.org/wiki/Egyptian_Air_Defense_Forces
+# Source: https://www.jewishvirtuallibrary.org/israel-air-force-in-the-yom-kippur-war
+# Source: https://scientiamilitaria.journals.ac.za/pub/article/download/749/731
+# Source: https://www.cia.gov/readingroom/node/2015827
+name: Sinai - Yom Kippur War (October 1973)
+theater: Sinai
+authors: retribution-campaign-maker
+recommended_player_faction:
+  country: Israel
+  name: Israel (Oct 1973)
+  authors: retribution-campaign-maker
+  description: '<p>Israel Defense Forces on Yom Kippur, 6 October 1973: F-4E Phantom and A-4 Skyhawk squadrons,
+    I-Hawk batteries, Chaparral and L/70 Bofors, M60 / Sherman / M113 armour thinly spread along the Bar-Lev
+    Line. Requires the A-4E-C community mod. Stand-ins: M60A3 for the M60A1 and Centurion, M109A6 for
+    the M109, Sherman III for the M51 Super Sherman, AN/FPS-117 for the TPS-series radars, UH-1H for the
+    Bell 205, CH-53E for the CH-53D. Not in DCS (so absent): Mirage IIIC/Nesher, Super Mystere, Ouragan,
+    Centurion, AH-1 Cobra for 1973, Sa''ar missile boats beyond the La Combattante stand-in.</p>'
+  locales:
+  - he_IL
+  aircrafts:
+  - F-4E Phantom II
+  - A-4E Skyhawk
+  - UH-1H Iroquois
+  - CH-53E
+  - C-130
+  awacs: []
+  tankers: []
+  frontline_units:
+  - M60A3 "Patton"
+  - M4A2(75) Sherman
+  - Sherman III
+  - M113
+  artillery_units:
+  - M109A6 Paladin
+  logistics_units:
+  - Truck M818 6x6
+  - Truck GMC "Jimmy" 6x6 Truck
+  - M151 1/4-ton 4x4 utility truck
+  infantry_units:
+  - Infantry M4
+  preset_groups:
+  - Hawk
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - M48 Chaparral
+  - Bofors 40 mm Gun
+  - ZSU-23-4 Shilka
+  naval_units:
+  - FAC La Combattante IIa
+  missiles: []
+  requirements:
+    A-4E-C community mod: https://github.com/heclak/community-a4e-c
+  has_jtac: false
+  doctrine: coldwar
+  building_set: default
+  unrestricted_satnav: false
+  weapons_introduction_year_overrides: {}
+recommended_enemy_faction:
+  country: Egypt
+  name: Egypt (Oct 1973)
+  authors: retribution-campaign-maker
+  description: '<p>Egyptian Armed Forces at Operation Badr, 6 October 1973: Soviet-built MiG-21, MiG-19,
+    Su-20 and Tu-16 air arm, the SA-2/SA-3/SA-6 air-defence belt west of the Suez Canal, T-55/T-62/BMP-1
+    equipped infantry divisions. Stand-ins: MiG-21bis for the MiG-21MF, Su-17M4 for the Su-7BMK/Su-20,
+    Mi-8MTV2 for the Mi-8T, EWR 1L13 for the P-12/P-15 radars, Igla for the SA-7, Grad for the BM-21 and
+    D-30 artillery. Not in DCS (so absent): MiG-17, Su-7, Il-28, Il-14, An-12, Mi-6, Osa/Komar missile
+    boats, Romeo submarines.</p>'
+  locales:
+  - ar_EG
+  aircrafts:
+  - MiG-21bis Fishbed-N
+  - MiG-19P Farmer-B
+  - MiG-15bis Fagot
+  - Su-17M4 Fitter-K
+  - Tu-16 Badger
+  - Mi-8MTV2 Hip
+  awacs: []
+  tankers: []
+  frontline_units:
+  - T-55A
+  - T-62
+  - PT-76
+  - BMP-1
+  - APC BTR-60
+  - ATGM AT-3 Sagger 9P133
+  - ZSU-23-4 Shilka
+  artillery_units:
+  - BM-21 Grad
+  logistics_units:
+  - Truck Ural-375
+  - Truck GAZ-66
+  - LUV UAZ-469 Jeep
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Infantry RPG
+  - MANPADS SA-18 Igla "Grouse"
+  preset_groups:
+  - SA-2/S-75
+  - SA-3/S-125
+  - SA-6
+  air_defense_units:
+  - EWR 1L13
+  - ZSU-23-4 Shilka
+  - ZSU-57-2 'Sparka'
+  - S-60 57mm
+  - AAA KS-19 100mm
+  - ZU-23 on Ural-375
+  naval_units: []
+  missiles: []
+  requirements: {}
+  has_jtac: false
+  doctrine: coldwar
+  building_set: default
+  unrestricted_satnav: false
+  weapons_introduction_year_overrides: {}
+description: '<p><b>6 October 1973, 14:00.</b> On Yom Kippur, Egypt opens Operation Badr: 222 aircraft
+  strike Israeli airfields, radars, Hawk batteries and command posts in Sinai while the Second and Third
+  Armies cross the Suez Canal under the umbrella of the densest air defence in the world, 100+ SA-2, SA-3
+  and SA-6 batteries stacked along the west bank.</p> <p><b>Blue (Israel, player):</b> F-4E Phantoms and
+  A-4E Skyhawks (needs the A-4E-C mod), I-Hawk, Chaparral and Bofors, and a thin screen of armour on the
+  Bar-Lev Line. No Mirage III / Nesher in stock DCS, so the Phantom carries the air-superiority role.
+  <b>Red (Egypt):</b> MiG-21, MiG-19, Su-20 and Tu-16 squadrons, the SAM belt, and two field armies of
+  T-55/T-62/BMP-1.</p> <p>Fronts: Port Said - Budapest, Qantara, Ismailia - Hizayon, Great Bitter Lake
+  (Deversoir - Mifreket) and Suez - Mitzva. Syria, the Golan and the Egyptian deep rear (Aswan) are off
+  this campaign. Unit-to-base assignments are approximate.</p> <p><b>Stand-ins and liberties:</b> see
+  the faction descriptions. SAM positions are belt positions, not surveyed sites.</p>'
+miz: yom_kippur_1973.miz
+performance: 2
+version: '10.9'
+recommended_start_date: 1973-10-06 14:00:00
+recommended_player_money: 1400
+recommended_enemy_money: 1800
+recommended_player_income_multiplier: 1.0
+recommended_enemy_income_multiplier: 1.0
+advanced_iads: false
+settings:
+  restrict_weapons_by_date: true
+retrocampaign_personality:
+  red: preemptive
+ground_forces:
+  EGY SA-3 Port Said: SA-3/S-125
+  EGY SA-2 Qantara: SA-2/S-75
+  EGY SA-6 Qantara: SA-6
+  EGY SA-6 Ismailia North: SA-6
+  EGY SA-3 Ismailia: SA-3/S-125
+  EGY SA-2 Abu Suwayr: SA-2/S-75
+  EGY SA-6 Deversoir: SA-6
+  EGY SA-2 Fayed: SA-2/S-75
+  EGY SA-3 Kabrit: SA-3/S-125
+  EGY SA-6 Suez: SA-6
+  EGY SA-2 Ataka: SA-2/S-75
+  EGY SA-2 Cairo East: SA-2/S-75
+  EGY SA-3 Inshas: SA-3/S-125
+  EGY SA-2 Cairo West: SA-2/S-75
+  EGY SA-2 Helwan: SA-2/S-75
+  EGY SA-3 Mansoura: SA-3/S-125
+  EGY SA-2 Beni Suef: SA-2/S-75
+  IDF Hawk Refidim: Hawk
+  IDF Hawk Baluza: Hawk
+  IDF Hawk Bir Hasanah: Hawk
+  IDF Hawk Abu Rudeis: Hawk
+  IDF Hawk Sharm: Hawk
+  IDF Hawk Hatzerim: Hawk
+  IDF Hawk Tel Nof: Hawk
+  IDF Hawk Hatzor: Hawk
+  IDF Hawk Ramat David: Hawk
+  IDF Hawk Dimona: Hawk
+squadrons:
+  5:  # Melez
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - A-4E Skyhawk
+    size: 12
+    name: Refidim detachment
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 6
+  27:  # Baluza
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 4
+  28:  # Bir Hasanah
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - A-4E Skyhawk
+    size: 8
+  29:  # El Arish
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - A-4E Skyhawk
+    size: 8
+  26:  # Abu Rudeis
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - UH-1H Iroquois
+    size: 4
+  42:  # Sharm El Sheikh International Airport
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - A-4E Skyhawk
+    size: 6
+    name: Ophir detachment
+  10:  # Ovda
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - A-4E Skyhawk
+    size: 10
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-4E Phantom II
+    size: 8
+  9:  # Ramon Airbase
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 8
+  7:  # Hatzerim
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 12
+    name: 69 Squadron (Hammers)
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - A-4E Skyhawk
+    size: 12
+    name: 102 Squadron
+  8:  # Nevatim
+  - primary: Transport
+    aircraft:
+    - C-130
+    size: 4
+    name: 120 Squadron
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - A-4E Skyhawk
+    size: 10
+  20:  # Hatzor
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-4E Phantom II
+    size: 12
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - A-4E Skyhawk
+    size: 12
+    name: 116 Squadron
+  23:  # Tel Nof
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-4E Phantom II
+    size: 14
+    name: 119 Squadron (Bats)
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 12
+    name: 107 Squadron
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - CH-53E
+    size: 6
+    name: 114 Squadron
+  50:  # Ramat David
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-4E Phantom II
+    size: 12
+    name: 201 Squadron
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - A-4E Skyhawk
+    size: 12
+    name: 110 Squadron
+  2:  # Abu Suwayr
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 16
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MiG-19P Farmer-B
+    size: 8
+  4:  # Al Ismailiyah
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 8
+  1:  # Difarsuwar Airfield
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 8
+    name: Commando helicopter group
+  6:  # Fayed
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 14
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 10
+  11:  # Kibrit Air Base
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - MiG-19P Farmer-B
+    size: 10
+  3:  # As Salihiyah
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 12
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 8
+  16:  # Bilbeis Air Base
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 12
+  19:  # Inshas Airbase
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 16
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-19P Farmer-B
+    size: 8
+  18:  # Cairo West
+  - primary: Strike
+    secondary:
+    - Anti-ship
+    aircraft:
+    - Tu-16 Badger
+    size: 8
+    name: Tu-16 Badger regiment
+  14:  # Al Mansurah
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 12
+  33:  # Beni Suef
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tu-16 Badger
+    size: 8
+  Hizayon:
+  - primary: Air Assault
+    aircraft:
+    - UH-1H Iroquois
+    size: 4
+  Qantara West:
+  - primary: Air Assault
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 6

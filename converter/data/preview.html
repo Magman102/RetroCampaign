@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<!-- RetroCampaign converter map preview (converter/preview.py writes this page). -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+html,body,#map{height:100%;margin:0}
+body{font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8e8e8;background:#111}
+#panel{position:absolute;z-index:1000;top:10px;left:54px;width:300px;max-height:calc(100% - 20px);overflow:auto;
+  background:rgba(18,20,24,.92);border:1px solid #333;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+#panel header{padding:10px 12px 8px;border-bottom:1px solid #2c2c2c}
+#panel h1{font-size:15px;margin:0 0 2px;font-weight:600;color:#fff}
+#panel .sub{color:#9aa;font-size:12px}
+#panel section{padding:8px 12px;border-bottom:1px solid #2c2c2c}
+#panel section:last-child{border-bottom:0}
+#panel h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a96a3;margin:0 0 6px;font-weight:600}
+.seg{display:flex;border:1px solid #444;border-radius:6px;overflow:hidden}
+.seg button{flex:1;background:transparent;color:#ccc;border:0;padding:6px 4px;font:inherit;cursor:pointer}
+.seg button.on{background:#2f6fde;color:#fff}
+.seg button+button{border-left:1px solid #444}
+.hint{color:#8a96a3;font-size:12px;margin-top:6px}
+label.ly{display:flex;align-items:center;gap:6px;padding:2px 0;cursor:pointer}
+label.ly.off{display:none}
+table.cnt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.cnt td{padding:2px 0}table.cnt td.n{text-align:right;width:44px}
+table.cnt th{font-weight:600;text-align:right;color:#8a96a3;font-size:11px}
+.b{color:#7fb2ff}.r{color:#ff7f7f}
+.warn{color:#ffcf5c}.err{color:#ff8a8a}
+select{background:#222;color:#ddd;border:1px solid #444;border-radius:4px;font:inherit;padding:1px 4px}
+.ico{font:700 10px/14px system-ui,sans-serif;color:#fff;border:2px solid #000;border-radius:3px;text-align:center;white-space:nowrap}
+.lbl{background:rgba(15,15,15,.72);color:#fff;border:0;box-shadow:none;padding:0 4px;font-size:11px}
+.lbl.blue{color:#a9cbff}.lbl.red{color:#ffaaaa}.lbl.neutral{color:#ddd}
+.leaflet-tooltip.lbl:before{display:none}
+.f10t{white-space:nowrap;font:600 11px system-ui,sans-serif;padding:0 3px;border-radius:2px;pointer-events:none}
+.leaflet-popup-content{font-size:12px;line-height:1.45}
+</style></head>
+<body><div id="map"></div>
+<div id="panel">
+  <header><h1 id="t"></h1><div class="sub" id="st"></div></header>
+  <section>
+    <h2>View</h2>
+    <div class="seg"><button id="vCampaign" class="on">Campaign</button><button id="vServer">Server at start</button></div>
+    <div class="hint" id="vHint"></div>
+  </section>
+  <section><h2>Layers</h2><div id="layers"></div>
+    <div id="f10side" style="margin-top:4px">F10 drawings seen by <select id="coa">
+      <option value="all">everyone</option><option value="2">blue</option><option value="1">red</option></select></div>
+  </section>
+  <section><h2>Forces</h2><table class="cnt" id="cnt"></table></section>
+  <section id="srvbox"><h2>Preview run</h2><div id="srv"></div></section>
+</div>
+<script>
+const D = /*PREVIEW_DATA*/null;
+const COL = {blue:'#2f7bff', red:'#ff3030', neutral:'#b5b5b5'};
+const col = s => COL[s] || COL.neutral;
+const rgba = c => c ? `rgba(${Math.round(c[0]*255)},${Math.round(c[1]*255)},${Math.round(c[2]*255)},${c[3]})` : 'transparent';
+const DASH = {0:null,1:null,2:'8 6',3:'2 5',4:'8 4 2 4',5:'14 6',6:'8 4 8 10'};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const km = m => m ? (m/1000).toFixed(m < 10000 ? 1 : 0) + ' km' : '-';
+
+const map = L.map('map', {preferCanvas:true, zoomControl:true});
+const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  {maxZoom:18, attribution:'Imagery &copy; Esri'});
+const ref = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+  {maxZoom:18, opacity:.85});
+const roads = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
+  {maxZoom:18, opacity:.6});
+const satRoads = L.layerGroup([sat, roads, ref]);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'&copy; OpenStreetMap contributors'});
+const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {maxZoom:17, attribution:'&copy; OpenTopoMap (CC-BY-SA)'});
+const dark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {maxZoom:18, attribution:'&copy; OpenStreetMap &copy; CARTO'});
+satRoads.addTo(map);
+L.control.layers({'Satellite with roads':satRoads, 'Satellite':sat, 'OpenStreetMap':osm, 'Topographic':topo, 'Dark':dark}, {},
+  {position:'topright'}).addTo(map);
+L.control.scale({imperial:false, position:'bottomright'}).addTo(map);
+
+// ---- symbols ----
+function icon(text, side, w, border) {
+  return L.divIcon({className:'', iconSize:[w+4,18], iconAnchor:[(w+4)/2,9],
+    html:`<div class="ico" style="background:${col(side)};width:${w}px;border-color:${border||'#000'}">${text}</div>`});
+}
+const BASE_SYM = {airbase:['✈',22], fob:['FOB',28], farp:['H',18], carrier:['CV',22], lha:['LHA',28], off_map:['OFF',28]};
+const TARGET_ABBR = {fuel:'FU', ammo:'AM', factory:'FA', power:'PW', comms:'CM', commandcenter:'C2', oil:'OI', ware:'WH',
+  derrick:'OI', village:'VI', allycamp:'CA', aa:'AA', armor:'AR', missile:'MS', coastal:'CO', ship:'SH'};
+
+const all = [];
+const groups = {};
+function group(key) { return groups[key] || (groups[key] = L.layerGroup()); }
+
+for (const b of D.bases) {
+  if (!b.ll) continue;
+  all.push(b.ll);
+  const [sym, w] = BASE_SYM[b.type] || ['?', 18];
+  const isShip = b.type === 'carrier' || b.type === 'lha';
+  const g = group(isShip ? 'ships' : b.type === 'airbase' ? 'airfields' : 'fobs');
+  L.marker(b.ll, {icon:icon(sym, b.owner, w)})
+    .bindTooltip(esc(b.name), {permanent:true, direction:'right', offset:[8,0], className:'lbl ' + b.owner})
+    .bindPopup(`<b>${esc(b.name)}</b><br>${esc(b.type)}, ${esc(b.owner)}` +
+      (b.squadrons.length ? `<br><br><b>Squadrons</b><br>${b.squadrons.map(esc).join('<br>')}` : ''))
+    .addTo(g);
+  if (b.capture) L.circle(b.ll, {radius:b.capture, color:col(b.owner), weight:1, fill:false, dashArray:'4 4'})
+    .bindTooltip(`capture zone ${km(b.capture)}`).addTo(group('capture'));
+}
+for (const o of D.objectives) {
+  if (!o.ll) continue;
+  all.push(o.ll);
+  const pop = `<b>${esc(o.name)}</b> (${esc(o.owner)})<br>${esc(o.kind)}${o.category ? ', ' + esc(o.category) : ''}` +
+    (o.threat ? `<br>threat range ${km(o.threat)}` : '') + (o.detect ? `<br>detection range ${km(o.detect)}` : '') +
+    (o.types.length ? `<br><br>${o.types.map(esc).join('<br>')}` : '') + (o.dead ? '<br><b>destroyed</b>' : '');
+  const border = o.dead ? '#888' : null;
+  if (o.kind === 'sam') {
+    L.marker(o.ll, {icon:icon(o.cls, o.owner, 20, border)}).bindPopup(pop).bindTooltip(esc(o.types[0] || o.name)).addTo(group('sams'));
+    if (o.threat && o.threat >= 4000) L.circle(o.ll, {radius:o.threat, color:col(o.owner), weight:1.2, opacity:.9,
+      fillColor:col(o.owner), fillOpacity:.07}).addTo(group('samRings'));
+    if (o.detect) L.circle(o.ll, {radius:o.detect, color:col(o.owner), weight:.6, opacity:.5, fill:false, dashArray:'3 6'})
+      .addTo(group('detect'));
+  } else if (o.kind === 'ewr') {
+    L.marker(o.ll, {icon:icon('EW', o.owner, 20, border)}).bindPopup(pop).addTo(group('ewr'));
+    if (o.detect) L.circle(o.ll, {radius:o.detect, color:col(o.owner), weight:.6, opacity:.5, fill:false, dashArray:'3 6'})
+      .addTo(group('detect'));
+  } else if (o.kind === 'building' || o.kind === 'iadsBuilding') {
+    const t = TARGET_ABBR[o.category] || (o.kind === 'iadsBuilding' ? 'C2' : 'ST');
+    L.marker(o.ll, {icon:L.divIcon({className:'', iconSize:[24,18], iconAnchor:[12,9],
+      html:`<div class="ico" style="background:#e8a317;color:#111;width:20px;border-color:${col(o.owner)}">${t}</div>`})})
+      .bindPopup(pop).addTo(group('targets'));
+  } else {
+    const t = TARGET_ABBR[o.category] || TARGET_ABBR[o.kind] || (o.kind === 'motorpool' ? 'MP' : 'GR');
+    L.marker(o.ll, {icon:icon(t, o.owner, 20, border)}).bindPopup(pop).addTo(group('other'));
+  }
+}
+for (const r of D.routes) {
+  if (r.pts.length < 2) continue;
+  const sea = r.kind !== 'road';
+  L.polyline(r.pts, {color: sea ? '#9fd8ff' : '#f5f5f5', weight: sea ? 1.5 : 2, opacity:.6, dashArray: sea ? '10 6' : '1 6'})
+    .bindTooltip(`${sea ? 'shipping lane' : 'supply road'}: ${esc(r.from)} - ${esc(r.to)}`).addTo(group('routes'));
+}
+// Retribution's front (campaign view): the route between the two bases and the line position.
+for (const f of D.fronts) {
+  if (f.route.length > 1) L.polyline(f.route, {color:'#ffd400', weight:2, opacity:.55, dashArray:'6 6'}).addTo(group('frontCampaign'));
+  if (f.bar.length > 1) L.polyline(f.bar, {color:'#ffd400', weight:5, opacity:.95})
+    .bindTooltip(`${esc(f.name)}<br>Retribution's line position (${esc(f.blue)} vs ${esc(f.red)})`).addTo(group('frontCampaign'));
+}
+// The runtime's front (server view).
+const S = D.server;
+for (const line of S.blue) if (line.length > 1) L.polyline(line, {color:'#3d8bff', weight:2.5, opacity:.95}).addTo(group('frontServer'));
+for (const line of S.red) if (line.length > 1) L.polyline(line, {color:'#ff4040', weight:2.5, opacity:.95}).addTo(group('frontServer'));
+for (const line of S.flot) if (line.length > 1) {
+  L.polyline(line, {color:'#000', weight:7, opacity:.45}).addTo(group('frontServer'));
+  L.polyline(line, {color:'#ffd400', weight:4, opacity:1}).bindTooltip('front line (FLOT), drawn by the mission').addTo(group('frontServer'));
+}
+for (const gr of S.groups) if (gr.ll) L.circleMarker(gr.ll, {radius:4, weight:1, color:'#000', fillColor:col(gr.side), fillOpacity:1})
+  .bindTooltip(`${esc(gr.side)} ${esc(gr.kind)} group`).addTo(group('units'));
+
+// F10 drawings, rebuilt when the coalition filter changes.
+function drawF10(filter) {
+  const g = group('f10'); g.clearLayers();
+  for (const m of S.marks) {
+    if (filter !== 'all' && m.coalition !== -1 && String(m.coalition) !== filter) continue;
+    const stroke = {color:rgba(m.color), opacity:1, weight:m.lineType === 0 ? 0 : 2, dashArray:DASH[m.lineType] || null};
+    if (m.kind === 'circle' && m.center) {
+      L.circle(m.center, {...stroke, radius:m.radius, fillColor:rgba(m.fill), fillOpacity:1, fill:!!m.fill}).addTo(g);
+    } else if (m.kind === 'line' && m.points) {
+      L.polyline(m.points, stroke).addTo(g);
+    } else if (m.kind === 'polygon' && m.points) {
+      L.polygon(m.points, {...stroke, fillColor:rgba(m.fill), fillOpacity:1, fill:!!m.fill}).addTo(g);
+    } else if (m.kind === 'arrow' && m.points && m.points.length > 1) {
+      const [a, b] = m.points;
+      L.polyline([a, b], {...stroke, weight:3}).addTo(g);
+      const ang = Math.atan2(b[0]-a[0], (b[1]-a[1]) * Math.cos(b[0]*Math.PI/180));
+      const len = Math.hypot(b[0]-a[0], (b[1]-a[1]) * Math.cos(b[0]*Math.PI/180)) * .25;
+      const tip = (d) => [b[0] - len*Math.sin(ang+d), b[1] - len*Math.cos(ang+d)/Math.cos(b[0]*Math.PI/180)];
+      L.polygon([b, tip(.45), tip(-.45)], {color:rgba(m.color), weight:1, fillColor:rgba(m.color), fillOpacity:.9}).addTo(g);
+    } else if (m.kind === 'text' && m.point) {
+      const size = Math.max(9, Math.min(16, (m.fontSize || 12) - 2));
+      L.marker(m.point, {interactive:false, icon:L.divIcon({className:'', iconSize:null, iconAnchor:[0,0],
+        html:`<span class="f10t" style="color:${rgba(m.color)};background:${rgba(m.fill)};font-size:${size}px">${esc(m.text)}</span>`})}).addTo(g);
+    }
+  }
+}
+drawF10('all');
+document.getElementById('coa').onchange = e => drawF10(e.target.value);
+
+// ---- layer list and views ----
+const LAYERS = [
+  ['airfields', 'Airfields', 'both', true], ['fobs', 'FOBs and FARPs', 'both', true], ['ships', 'Carriers and LHAs', 'both', true],
+  ['capture', 'Capture zones', 'both', false], ['sams', 'SAM sites', 'both', true], ['samRings', 'SAM threat rings', 'both', true],
+  ['ewr', 'EWRs', 'both', true], ['detect', 'Radar detection rings', 'both', false], ['targets', 'Strike targets', 'both', true],
+  ['other', 'Ground forces at bases, ships, missiles', 'both', false], ['routes', 'Supply roads and shipping lanes', 'both', true],
+  ['frontCampaign', "Front (Retribution's line)", 'campaign', true], ['frontServer', 'Front (drawn by the mission)', 'server', true],
+  ['units', 'Ground groups at the front', 'server', true], ['f10', 'F10 drawings (as in DCS)', 'server', true],
+];
+const wanted = {};
+for (const [key, , , on] of LAYERS) wanted[key] = on;
+const box = document.getElementById('layers');
+for (const [key, label, view] of LAYERS) {
+  const n = groups[key] ? groups[key].getLayers().length : 0;
+  const el = document.createElement('label'); el.className = 'ly'; el.dataset.view = view;
+  el.innerHTML = `<input type="checkbox" ${wanted[key] ? 'checked' : ''} ${n ? '' : 'disabled'}> ${label}` +
+    (n ? '' : ' <span class="hint">(none)</span>');
+  el.querySelector('input').onchange = e => { wanted[key] = e.target.checked; apply(); };
+  box.appendChild(el);
+}
+let view = 'campaign';
+function apply() {
+  for (const [key, , v] of LAYERS) {
+    const show = wanted[key] && (v === 'both' || v === view) && groups[key];
+    if (!groups[key]) continue;
+    if (show && !map.hasLayer(groups[key])) groups[key].addTo(map);
+    if (!show && map.hasLayer(groups[key])) map.removeLayer(groups[key]);
+  }
+  for (const el of box.children) el.classList.toggle('off', !(el.dataset.view === 'both' || el.dataset.view === view));
+  document.getElementById('f10side').style.display = view === 'server' ? '' : 'none';
+  document.getElementById('vCampaign').classList.toggle('on', view === 'campaign');
+  document.getElementById('vServer').classList.toggle('on', view === 'server');
+  document.getElementById('vHint').textContent = view === 'campaign'
+    ? 'What Retribution set up: bases, sites, targets and its front line positions.'
+    : `What the converted mission shows ${Math.round((S.seconds || 600) / 60)} minutes in: its own front line, the groups holding it and its F10 drawings.`;
+}
+document.getElementById('vCampaign').onclick = () => { view = 'campaign'; apply(); };
+document.getElementById('vServer').onclick = () => { view = 'server'; apply(); };
+
+// ---- header, counts, run status ----
+const M = D.meta;
+document.getElementById('t').textContent = M.campaign || 'Campaign';
+document.getElementById('st').innerHTML = `${esc(M.theater)} &middot; ${esc((M.startTime || M.startDate || '').replace('T', ' ').slice(0, 16))}<br>` +
+  `<span class="b">${esc(M.factions && M.factions.blue)}</span> vs <span class="r">${esc(M.factions && M.factions.red)}</span>`;
+const count = (side, f) => side === 'b' ? f('blue') : f('red');
+const rows = [
+  ['Airfields', s => D.bases.filter(b => b.owner === s && b.type === 'airbase').length],
+  ['FOBs and FARPs', s => D.bases.filter(b => b.owner === s && (b.type === 'fob' || b.type === 'farp')).length],
+  ['Carriers and LHAs', s => D.bases.filter(b => b.owner === s && (b.type === 'carrier' || b.type === 'lha')).length],
+  ['Squadrons', s => D.bases.filter(b => b.owner === s).reduce((n, b) => n + b.squadrons.length, 0)],
+  ['SAM long range', s => D.objectives.filter(o => o.owner === s && o.cls === 'LR').length],
+  ['SAM medium range', s => D.objectives.filter(o => o.owner === s && o.cls === 'MR').length],
+  ['SAM short range / AAA', s => D.objectives.filter(o => o.owner === s && (o.cls === 'SR' || o.cls === 'AA')).length],
+  ['EWRs', s => D.objectives.filter(o => o.owner === s && o.kind === 'ewr').length],
+  ['Strike targets', s => D.objectives.filter(o => o.owner === s && (o.kind === 'building' || o.kind === 'iadsBuilding')).length],
+  ['Ground groups at the front', s => S.groups.filter(g => g.side === s).length],
+];
+document.getElementById('cnt').innerHTML = '<tr><td></td><th class="b">Blue</th><th class="r">Red</th></tr>' +
+  rows.map(([label, f]) => `<tr><td>${label}</td><td class="n b">${count('b', f)}</td><td class="n r">${count('r', f)}</td></tr>`).join('') +
+  `<tr><td>Fronts</td><td class="n" colspan="2" style="text-align:right">${D.fronts.length}</td></tr>`;
+const srv = document.getElementById('srv');
+if (S.runError) {
+  srv.innerHTML = `<div class="err">The mission script stopped in the preview run, so the server view is incomplete:</div><div>${esc(S.runError)}</div>`;
+} else {
+  srv.innerHTML = `Ran the mission script for ${Math.round((S.seconds || 0) / 60)} minutes outside DCS ` +
+    `(runtime ${esc(M.runtimeVersion || '?')}): ${S.marks.length} F10 drawings, ${S.flot.length} front line(s).` +
+    (S.errorCount ? `<div class="warn">${S.errorCount} script error(s) logged:</div>${S.errors.slice(0, 5).map(e => `<div>${esc(e)}</div>`).join('')}` :
+      '<div class="hint">No script errors.</div>');
+}
+
+apply();
+if (all.length) map.fitBounds(L.latLngBounds(all).pad(0.08)); else map.setView([42, 42], 7);
+</script>
+</body></html>

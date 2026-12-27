@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroCampaign converter</title>
+<!-- The converter app's page (converter/app/server.py serves it). -->
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8e8e8;background:#111;display:flex}
+#side{width:370px;min-width:370px;height:100%;overflow:auto;background:#16181c;border-right:1px solid #2c2c2c;display:flex;flex-direction:column}
+#side header{padding:12px 14px 10px;border-bottom:1px solid #2c2c2c}
+h1{font-size:16px;margin:0;font-weight:600;color:#fff}
+.sub{color:#8a96a3;font-size:12px}
+section{padding:10px 14px;border-bottom:1px solid #2c2c2c}
+h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a96a3;margin:0 0 6px;font-weight:600}
+.seg{display:flex;border:1px solid #444;border-radius:6px;overflow:hidden}
+.seg button{flex:1;background:transparent;color:#ccc;border:0;padding:6px 4px;font:inherit;cursor:pointer}
+.seg button.on{background:#2f6fde;color:#fff}
+.seg button+button{border-left:1px solid #444}
+input,select{background:#222;color:#e8e8e8;border:1px solid #444;border-radius:4px;font:inherit;padding:4px 6px;width:100%}
+input[type=checkbox]{width:auto;margin:0}
+label{display:block;margin:6px 0 2px;color:#bcc5ce}
+label.ck{display:flex;align-items:center;gap:7px;margin:5px 0;cursor:pointer;color:#e8e8e8}
+.row{display:flex;gap:8px}.row>div{flex:1;min-width:0}
+.list{margin-top:6px;max-height:260px;overflow:auto;border:1px solid #333;border-radius:6px;background:#121316}
+.item{padding:6px 8px;cursor:pointer;border-bottom:1px solid #222}
+.item:last-child{border-bottom:0}
+.item:hover{background:#1f2329}
+.item.on{background:#21416f}
+.item .m{color:#8a96a3;font-size:12px}
+.empty{padding:8px;color:#8a96a3}
+details summary{cursor:pointer;color:#bcc5ce;margin:2px 0}
+details[open] summary{margin-bottom:4px}
+.actions{padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:#16181c;border-top:1px solid #2c2c2c;margin-top:auto}
+button.btn{background:#2a2e35;color:#e8e8e8;border:1px solid #444;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+button.btn:hover:not(:disabled){background:#343a43}
+button.btn.pri{background:#2f6fde;border-color:#2f6fde;color:#fff}
+button.btn.pri:hover:not(:disabled){background:#3d7cf0}
+button.btn:disabled{opacity:.45;cursor:default}
+button.small{padding:3px 8px;font-size:12px}
+.hint{color:#8a96a3;font-size:12px;margin-top:4px}
+.warn{color:#ffcf5c}.err{color:#ff8a8a}.ok{color:#8fdc8f}
+.banner{margin:10px 14px 0;padding:8px 10px;border:1px solid #6b5520;background:#2a2312;border-radius:6px;color:#ffdf8a;font-size:12px}
+#main{flex:1;display:flex;flex-direction:column;min-width:0;height:100%}
+#bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #2c2c2c;background:#16181c;min-height:46px;flex-wrap:wrap}
+#bar .tabs{margin-left:auto;width:160px}
+#state{font-weight:600}
+#resinfo{color:#bcc5ce;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#views{flex:1;position:relative}
+#map,#log,#idle{position:absolute;inset:0}
+#map{border:0;width:100%;height:100%;background:#111}
+#log{margin:0;padding:10px 12px;overflow:auto;font:12px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;background:#0d0e10;color:#cfd6dd}
+#idle{display:flex;align-items:center;justify-content:center;color:#8a96a3;text-align:center;padding:30px}
+.hide{display:none!important}
+</style></head>
+<body>
+<div id="side">
+  <header><h1>RetroCampaign converter</h1><div class="sub" id="ver"></div></header>
+  <div id="noret" class="banner hide"></div>
+  <section>
+    <h2>Convert from</h2>
+    <div class="seg" id="srcTabs">
+      <button data-src="campaign" class="on">Campaign</button><button data-src="save">Save</button><button data-src="converted">Converted</button>
+    </div>
+    <div id="srcCampaign">
+      <input id="q" placeholder="Search campaigns or maps" style="margin-top:8px" autocomplete="off">
+      <div class="list" id="campaigns"></div>
+    </div>
+    <div id="srcSave" class="hide">
+      <div class="list" id="saves"></div>
+      <label for="savePath">Or a save file's full path</label>
+      <input id="savePath" placeholder="C:\...\something.retribution">
+    </div>
+    <div id="srcConverted" class="hide">
+      <div class="list" id="conversions"></div>
+      <div class="hint">Shows the map of a mission converted earlier, without converting again.</div>
+    </div>
+  </section>
+  <section id="optBox">
+    <h2>Options</h2>
+    <div id="facBox" class="row">
+      <div><label for="blue">Blue faction</label><input id="blue" list="facList" autocomplete="off"></div>
+      <div><label for="red">Red faction</label><input id="red" list="facList" autocomplete="off"></div>
+    </div>
+    <datalist id="facList"></datalist>
+    <div class="hint" id="facHint"></div>
+    <label for="weather">Weather</label><select id="weather"></select>
+    <label for="splash">Splash damage script</label>
+    <select id="splash"><option value="off">off</option><option value="standard">standard (bombs, rockets and missiles)</option>
+      <option value="ground">standard with ground ordnance (artillery and tank shells too)</option></select>
+    <label for="style">Play style</label>
+    <select id="style"><option value="campaign">campaign's own</option>
+      <option value="ace_combat">Ace Combat: unlimited player weapons, MSL / SP counter, loadouts, AI keep real ammo</option>
+      <option value="normal">normal (Ace Combat off)</option></select>
+    <label class="ck"><input type="checkbox" id="sdb"> Modern F-15E SDB mod (GBU-39 racks) <span class="sub" id="sdbHint"></span></label>
+    <details>
+      <summary>Advanced</summary>
+      <div class="row">
+        <div><label for="bluePersonality">Blue doctrine</label><select id="bluePersonality"></select></div>
+        <div><label for="redPersonality">Red doctrine</label><select id="redPersonality"></select></div>
+      </div>
+      <div class="row">
+        <div><label for="seed">Seed</label><input id="seed" type="number"></div>
+        <div><label for="startDate">Start date</label><input id="startDate" type="date"></div>
+      </div>
+      <div class="hint">The same seed gives the same campaign, so Convert matches the Preview you saw.
+        <button class="btn small" id="newSeed" type="button">New seed</button></div>
+      <div class="row">
+        <div><label for="blueBudget">Blue budget</label><input id="blueBudget" type="number" placeholder="campaign's"></div>
+        <div><label for="redBudget">Red budget</label><input id="redBudget" type="number" placeholder="campaign's"></div>
+      </div>
+      <div class="row">
+        <div><label for="munitions">Weapon stocks</label><select id="munitions"><option>unlimited</option><option>limited</option></select></div>
+        <div><label for="aircraft">Warehouse aircraft</label><select id="aircraft"><option>unlimited</option><option>limited</option></select></div>
+      </div>
+      <label class="ck"><input type="checkbox" id="inverted"> Swap the starting sides</label>
+      <label class="ck"><input type="checkbox" id="advancedIads" checked> Advanced IADS (untick for none)</label>
+      <label class="ck"><input type="checkbox" id="samRevetments" checked> SAM sites on the map's own revetments (Sinai; untick to leave them as Retribution lays them out)</label>
+      <label class="ck"><input type="checkbox" id="samTemplates" checked> SAM sites on the SAM template missions' drawn sites (Syria, Germany; untick to leave them as Retribution lays them out)</label>
+      <label class="ck"><input type="checkbox" id="noSquadronsStartFull"> Squadrons do not start full</label>
+      <label class="ck"><input type="checkbox" id="noCarrier"> No carrier</label>
+      <label class="ck"><input type="checkbox" id="noLha"> No LHA</label>
+      <label class="ck"><input type="checkbox" id="noLhaForward"> Leave each LHA where the campaign put it</label>
+      <label class="ck"><input type="checkbox" id="noBlueNavy"> No blue navy</label>
+      <label class="ck"><input type="checkbox" id="noRedNavy"> No red navy</label>
+      <label class="ck"><input type="checkbox" id="noLinks"> Do not link bases when there is no front line</label>
+      <label class="ck"><input type="checkbox" id="noFobPads"> No extra FOB helipads</label>
+      <label class="ck"><input type="checkbox" id="campaignPads"> Keep FOB pads as the campaign placed them</label>
+      <label class="ck"><input type="checkbox" id="noDefaultSecondary"> Squadrons keep only their primary task</label>
+    </details>
+    <label class="ck" style="margin-top:10px"><input type="checkbox" id="install" checked> <span>Copy the mission to <span id="installDir">Saved Games</span></span></label>
+  </section>
+  <div class="actions">
+    <button class="btn" id="bPreview" title="Map of the campaign, no mission written">Preview</button>
+    <button class="btn pri" id="bConvert" title="Write the mission and its map">Convert</button>
+    <button class="btn hide" id="bShow">Show map</button>
+    <button class="btn hide" id="bCancel">Cancel</button>
+  </div>
+</div>
+<div id="main">
+  <div id="bar">
+    <span id="state">Ready</span>
+    <span id="resinfo"></span>
+    <button class="btn small hide" id="bInstall">Copy to Saved Games</button>
+    <button class="btn small hide" id="bOpen">Open folder</button>
+    <div class="seg tabs"><button data-view="map" class="on">Map</button><button data-view="log">Log</button></div>
+  </div>
+  <div id="views">
+    <div id="idle">Pick a campaign, then Preview to see its map, or Convert to write the mission and its map.</div>
+    <iframe id="map" class="hide" title="Campaign map"></iframe>
+    <pre id="log" class="hide"></pre>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(path) {
+  const r = await fetch(path); const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText); return j;
+}
+async function post(path, body) {
+  const r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json','X-RC-App':'1'}, body:JSON.stringify(body || {})});
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText); return j;
+}
+const S = {src:'campaign', campaign:null, save:null, conv:null, info:null, campaigns:[], saves:[], conversions:[],
+           job:null, view:'map', hasMap:false, result:null, seeds:{}};
+const newSeed = () => Math.floor(Math.random() * 1e9);
+
+// ---- lists ------------------------------------------------------------------
+function renderCampaigns() {
+  const q = $('q').value.trim().toLowerCase();
+  const shown = S.campaigns.filter(c => !q || (c.id + ' ' + c.name + ' ' + c.theater).toLowerCase().includes(q));
+  $('campaigns').innerHTML = shown.length ? shown.map(c =>
+    `<div class="item${S.campaign === c.id ? ' on' : ''}" data-id="${esc(c.id)}"><div>${esc(c.name)}</div>
+     <div class="m">${esc(c.theater)}</div></div>`).join('')
+    : `<div class="empty">${S.info && !S.info.retributionFound ? 'No Retribution folder, so no campaigns.' : 'No campaign matches.'}</div>`;
+}
+function renderSaves() {
+  $('saves').innerHTML = S.saves.length ? S.saves.map(s =>
+    `<div class="item${S.save === s.path ? ' on' : ''}" data-path="${esc(s.path)}"><div>${esc(s.name)}</div>
+     <div class="m">${esc(s.modified.replace('T', ' '))} · ${esc(s.folder)}</div></div>`).join('')
+    : '<div class="empty">No saves in retmissionsave or Saved Games\\DCS\\Retribution\\Saves.</div>';
+}
+function renderConversions() {
+  $('conversions').innerHTML = S.conversions.length ? S.conversions.map(c =>
+    `<div class="item${S.conv === c.data ? ' on' : ''}" data-data="${esc(c.data)}"><div>${esc(c.campaign)}</div>
+     <div class="m">${esc(c.modified.replace('T', ' '))} · out\\${esc(c.folder)}${c.mission ? '' : ' · no mission'}</div></div>`).join('')
+    : '<div class="empty">Nothing converted yet.</div>';
+}
+async function refreshConversions() {
+  try { S.conversions = await api('/api/conversions'); renderConversions(); } catch (e) {}
+}
+
+$('campaigns').addEventListener('click', e => {
+  const it = e.target.closest('.item'); if (!it) return;
+  pickCampaign(it.dataset.id);
+});
+$('saves').addEventListener('click', e => {
+  const it = e.target.closest('.item'); if (!it) return;
+  S.save = it.dataset.path; $('savePath').value = ''; renderSaves(); seedFor('save:' + S.save); update();
+});
+$('savePath').addEventListener('input', () => { S.save = $('savePath').value.trim() || null; renderSaves(); update(); });
+$('conversions').addEventListener('click', e => {
+  const it = e.target.closest('.item'); if (!it) return;
+  S.conv = it.dataset.data; renderConversions(); update();
+});
+$('q').addEventListener('input', renderCampaigns);
+
+function seedFor(key) {
+  if (!(key in S.seeds)) S.seeds[key] = newSeed();
+  $('seed').value = S.seeds[key];
+}
+$('seed').addEventListener('input', () => {
+  const key = sourceKey(); if (key && $('seed').value) S.seeds[key] = +$('seed').value;
+});
+$('newSeed').addEventListener('click', () => {
+  const key = sourceKey(); const s = newSeed(); if (key) S.seeds[key] = s; $('seed').value = s;
+});
+const sourceKey = () => S.src === 'campaign' && S.campaign ? 'campaign:' + S.campaign
+                      : S.src === 'save' && S.save ? 'save:' + S.save : null;
+
+async function pickCampaign(id) {
+  S.campaign = id; renderCampaigns(); seedFor('campaign:' + id); update();
+  $('blue').value = ''; $('red').value = '';
+  $('blue').placeholder = $('red').placeholder = "campaign's own";
+  $('facHint').textContent = '';
+  try {
+    const d = await api('/api/campaign?id=' + encodeURIComponent(id));
+    if (S.campaign !== id) return;
+    $('blue').placeholder = d.blue || "campaign's own"; $('red').placeholder = d.red || "campaign's own";
+    $('facHint').textContent = 'Empty = the campaign\'s own factions' + (d.blue ? ` (${d.blue} against ${d.red}).` : '.');
+    $('style').options[0].textContent = d.style === 'ace_combat'
+      ? "campaign's own (Ace Combat" + (d.story ? ', with its story briefing)' : ')') : "campaign's own (normal)";
+    for (const side of ['blue', 'red']) {
+      const sel = $(side + 'Personality');
+      sel.options[0].textContent = d.personality && d.personality[side] ? `campaign's (${d.personality[side]})` : 'auto (best fit for the faction)';
+    }
+  } catch (e) { $('facHint').textContent = 'Could not read the campaign: ' + e.message; }
+}
+
+// ---- source tabs and buttons ------------------------------------------------
+$('srcTabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.src = b.dataset.src;
+  for (const x of $('srcTabs').children) x.classList.toggle('on', x === b);
+  $('srcCampaign').classList.toggle('hide', S.src !== 'campaign');
+  $('srcSave').classList.toggle('hide', S.src !== 'save');
+  $('srcConverted').classList.toggle('hide', S.src !== 'converted');
+  const key = sourceKey(); if (key) seedFor(key);
+  if (S.src === 'converted') refreshConversions();
+  update();
+});
+
+function update() {
+  const running = S.job && S.job.state === 'running';
+  const conv = S.src === 'converted';
+  const hasSource = S.src === 'campaign' ? !!S.campaign : S.src === 'save' ? !!S.save : !!S.conv;
+  $('optBox').classList.toggle('hide', conv);
+  $('facBox').classList.toggle('hide', S.src === 'save');
+  $('facHint').classList.toggle('hide', S.src !== 'campaign');
+  $('startDate').disabled = S.src === 'save';
+  $('bPreview').classList.toggle('hide', conv); $('bConvert').classList.toggle('hide', conv);
+  $('bShow').classList.toggle('hide', !conv);
+  $('bPreview').disabled = $('bConvert').disabled = $('bShow').disabled = running || !hasSource;
+  $('bCancel').classList.toggle('hide', !running);
+  $('install').closest('label').classList.toggle('hide', !(S.info && S.info.missionsFound));
+}
+
+function options() {
+  const o = {};
+  for (const id of ['blue', 'red', 'weather', 'splash', 'style', 'bluePersonality', 'redPersonality', 'startDate', 'munitions', 'aircraft'])
+    o[id] = $(id).value.trim();
+  for (const id of ['seed', 'blueBudget', 'redBudget']) o[id] = $(id).value === '' ? null : +$(id).value;
+  for (const id of ['sdb', 'inverted', 'advancedIads', 'samRevetments', 'samTemplates', 'noSquadronsStartFull', 'noCarrier', 'noLha', 'noLhaForward',
+                    'noBlueNavy', 'noRedNavy', 'noLinks', 'noFobPads', 'campaignPads', 'noDefaultSecondary', 'install'])
+    o[id] = $(id).checked;
+  if (!(S.info && S.info.missionsFound)) o.install = false;
+  return o;
+}
+
+async function run(mode) {
+  const source = S.src === 'campaign' ? {campaign: S.campaign} : {save: S.save};
+  try { follow(await post('/api/run', {mode, source, options: options()})); }
+  catch (e) { setState('err', e.message); }
+}
+$('bPreview').addEventListener('click', () => run('preview'));
+$('bConvert').addEventListener('click', () => run('convert'));
+$('bShow').addEventListener('click', async () => {
+  try { follow(await post('/api/show', {data: S.conv})); } catch (e) { setState('err', e.message); }
+});
+$('bCancel').addEventListener('click', async () => { if (S.job) try { await post(`/api/jobs/${S.job.id}/cancel`); } catch (e) {} });
+
+// ---- a run --------------------------------------------------------------------
+function setState(cls, text, info) {
+  $('state').className = cls; $('state').textContent = text; $('resinfo').textContent = info || '';
+}
+function show(view) {
+  S.view = view;
+  for (const b of document.querySelectorAll('#bar .tabs button')) b.classList.toggle('on', b.dataset.view === view);
+  $('map').classList.toggle('hide', view !== 'map' || !S.hasMap);
+  $('log').classList.toggle('hide', view !== 'log');
+  $('idle').classList.toggle('hide', view === 'log' || S.hasMap);
+}
+document.querySelector('#bar .tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.view); });
+
+function follow(job) {
+  S.job = job; S.result = null; $('log').textContent = '';
+  $('bInstall').classList.add('hide'); $('bOpen').classList.add('hide');
+  setState('', job.title + '…'); show('log'); update(); poll(0);
+}
+async function poll(from) {
+  const id = S.job.id; let j;
+  try { j = await api(`/api/jobs/${id}?from=${from}`); }
+  catch (e) { setTimeout(() => poll(from), 1500); return; }
+  if (!S.job || S.job.id !== id) return;
+  if (j.lines.length) {
+    const log = $('log'); const atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 30;
+    log.textContent += j.lines.join('\n') + '\n'; if (atEnd) log.scrollTop = log.scrollHeight;
+  }
+  S.job = j;
+  if (j.state === 'running') { setState('', `${j.title}… ${Math.round(j.seconds)} s`); setTimeout(() => poll(j.next), 700); return; }
+  update(); finished(j);
+}
+function finished(j) {
+  const r = j.result;
+  if (j.state === 'cancelled') return setState('warn', 'Cancelled');
+  if (j.state !== 'done' || !r) { setState('err', 'The run failed', 'The log shows why.'); return; }
+  S.result = r;
+  const warn = (r.warnings || []).length;
+  const parts = [];
+  if (r.mission) parts.push(r.installed ? 'Mission copied to ' + r.installed : 'Mission: ' + r.mission);
+  else if (j.kind === 'preview') parts.push('Preview only, no mission written');
+  if (warn) { parts.push(`${warn} warning${warn > 1 ? 's' : ''} (in the log)`);
+              $('log').textContent += '\nWarnings:\n' + r.warnings.map(w => '  ' + w).join('\n') + '\n'; }
+  if (!r.preview) parts.push('the map was not made (the log says why)');
+  setState('ok', (j.kind === 'convert' ? 'Converted ' : '') + (r.campaign || ''), parts.join(' · '));
+  $('bOpen').classList.toggle('hide', !r.outDir);
+  $('bInstall').classList.toggle('hide', !(r.mission && !r.installed && S.info && S.info.missionsFound));
+  const page = r.preview;
+  if (page) {
+    S.hasMap = true; $('map').src = '/preview?path=' + encodeURIComponent(page) + '&t=' + Date.now(); show('map');
+  }
+  refreshConversions();
+}
+$('bOpen').addEventListener('click', () => S.result && post('/api/open', {folder: S.result.outDir}).catch(e => setState('err', e.message)));
+$('bInstall').addEventListener('click', async () => {
+  try { const r = await post('/api/install', {mission: S.result.mission});
+        S.result.installed = r.installed; $('bInstall').classList.add('hide'); $('resinfo').textContent = 'Mission copied to ' + r.installed; }
+  catch (e) { setState('err', e.message); }
+});
+
+// ---- start ----------------------------------------------------------------------
+(async () => {
+  try {
+    const [info, campaigns, factions, saves] = await Promise.all([
+      api('/api/info'), api('/api/campaigns').catch(() => []), api('/api/factions').catch(() => []), api('/api/saves').catch(() => [])]);
+    S.info = info; S.campaigns = campaigns; S.saves = saves;
+    $('ver').textContent = 'Converter ' + info.version;
+    if (!info.retributionFound) {
+      $('noret').textContent = `No Retribution source folder at ${info.retribution}, so campaigns and saves can't be converted. Earlier conversions still show under Converted.`;
+      $('noret').classList.remove('hide');
+    }
+    $('weather').innerHTML = info.weather.map(w => `<option value="${esc(w.id)}">${esc(w.label)}</option>`).join('');
+    for (const side of ['blue', 'red'])
+      $(side + 'Personality').innerHTML = info.personalities.map(p => `<option value="${p}">${p === 'auto' ? 'auto (best fit for the faction)' : p.replace(/_/g, ' ')}</option>`).join('');
+    $('facList').innerHTML = factions.map(f => `<option value="${esc(f.name)}">${esc(f.country)}${f.note ? ' · ' + esc(f.note) : ''}</option>`).join('');
+    $('installDir').textContent = info.installDir;
+    $('sdbHint').textContent = info.sdbInstalled ? '(installed here)' : '';
+    renderCampaigns(); renderSaves(); await refreshConversions();
+    if (!info.retributionFound) $('srcTabs').querySelector('[data-src=converted]').click();
+  } catch (e) { setState('err', 'The app could not start: ' + e.message); }
+  update();
+})();
+</script>
+</body></html>

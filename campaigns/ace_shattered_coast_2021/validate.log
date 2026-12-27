@@ -1,0 +1,75 @@
+== ace_shattered_coast_2021.yaml
+Loading the Syria theater through Retribution...
+
+20 control points:
+  [red    ] Al Qusayr (AIRBASE) links: Rene Mouawad, Shayrat; medium_range_sams=1, short_range_sams=2, aaa=1, armor_groups=6, factories=1, ammunition_depots=1, missile_sites=1
+  [blue   ] Beirut-Rafic Hariri (AIRBASE) links: Kiryat Shmona, Rayak, Rene Mouawad; long_range_sams=1, medium_range_sams=1, short_range_sams=2, armor_groups=2, ammunition_depots=1, ships=1
+  [red    ] Damascus (AIRBASE) links: Al-Dumayr, Rayak, Sa'sa; long_range_sams=1, medium_range_sams=1, factories=1, ammunition_depots=1, missile_sites=2
+  [red    ] Al-Dumayr (AIRBASE) links: Damascus; long_range_sams=1, medium_range_sams=1, ewrs=1, ammunition_depots=1, missile_sites=1
+  [red    ] Hama (AIRBASE) links: Bassel Al-Assad, Shayrat; long_range_sams=1, medium_range_sams=1, ewrs=2
+  [blue   ] Kiryat Shmona (AIRBASE) links: Beirut-Rafic Hariri, Ramat David, Sa'sa; long_range_sams=1, medium_range_sams=1, short_range_sams=2, aaa=1, armor_groups=9, ammunition_depots=1
+  [red    ] Bassel Al-Assad (AIRBASE) links: Hama, Tartus; long_range_sams=1, medium_range_sams=1, missile_sites=1, coastal_defenses=2, ships=1
+  [red    ] Palmyra (AIRBASE) links: Tiyas; medium_range_sams=1, ewrs=1
+  [blue   ] Ramat David (AIRBASE) links: Kiryat Shmona; long_range_sams=1, medium_range_sams=1, ewrs=2, factories=1, ammunition_depots=1
+  [red    ] Rayak (AIRBASE) links: Beirut-Rafic Hariri, Damascus; long_range_sams=1, medium_range_sams=1, short_range_sams=1, aaa=1, ewrs=1, armor_groups=6
+  [blue   ] Rene Mouawad (AIRBASE) links: Al Qusayr, Beirut-Rafic Hariri, Tartus; medium_range_sams=2, short_range_sams=3, aaa=2, ewrs=1, armor_groups=11, ammunition_depots=1, ships=1
+  [red    ] Shayrat (AIRBASE) links: Al Qusayr, Hama, Tiyas; long_range_sams=2, medium_range_sams=1, ewrs=1, ammunition_depots=1, missile_sites=1
+  [red    ] Tiyas (AIRBASE) links: Palmyra, Shayrat; long_range_sams=1, medium_range_sams=1, ewrs=1
+  [blue   ] Akrotiri (AIRBASE) links: Larnaca, Paphos; long_range_sams=1, ammunition_depots=1, ships=1
+  [blue   ] Paphos (AIRBASE) links: Akrotiri; medium_range_sams=1, ewrs=1, ammunition_depots=1
+  [blue   ] Larnaca (AIRBASE) links: Akrotiri; long_range_sams=1, medium_range_sams=1, ewrs=2, factories=1, ammunition_depots=1
+  [red    ] VDS Marshal Kaval (AIRCRAFT_CARRIER_GROUP) links: -; no objectives
+  [red    ] Tartus (FOB) links: Bassel Al-Assad, Rene Mouawad; medium_range_sams=1, short_range_sams=1, aaa=1, armor_groups=6, coastal_defenses=1
+  [red    ] Sa'sa (FOB) links: Damascus, Kiryat Shmona; medium_range_sams=1, short_range_sams=2, aaa=1, ewrs=1, armor_groups=6
+  [blue   ] LRS Halcyon Dawn (AIRCRAFT_CARRIER_GROUP) links: -; ships=1
+
+Fronts at start (blue-red routes): [('Beirut-Rafic Hariri', 'Rayak'), ('Kiryat Shmona', "Sa'sa"), ('Rene Mouawad', 'Tartus'), ('Rene Mouawad', 'Al Qusayr')]
+
+Runways of the airfields with fixed-wing squadrons:
+  Al Qusayr                 3048 m  concrete (osm)
+  Beirut-Rafic Hariri       4023 m  concrete (osm)
+  Damascus                  3710 m  concrete (osm)
+  Al-Dumayr                 3124 m  ? (osm)
+  Hama                      2806 m  paved (DCS runway mesh) (osm)
+  Kiryat Shmona             1348 m  asphalt (osm)
+  Bassel Al-Assad           3200 m  asphalt (osm)
+  Palmyra                   3035 m  paved (DCS runway mesh) (osm)
+  Ramat David               3150 m  asphalt (osm)
+  Rayak                     2978 m  paved (DCS runway mesh) (osm)
+  Rene Mouawad              3000 m  concrete (osm)
+  Shayrat                   3176 m  asphalt (osm)
+  Tiyas                     3186 m  concrete (osm)
+  Akrotiri                  2745 m  asphalt (osm)
+  Paphos                    2699 m  asphalt (osm)
+  Larnaca                   3037 m  asphalt (osm)
+
+Route points vs DCS road network: 1448/1460 on DCS roads (<25 m of the road graph), 0 near (<150 m), 12 off
+WARNING: 12 route points are more than 150 m from any DCS road (3 routes: Beirut-Rafic Hariri - Rene Mouawad 8, Kiryat Shmona - Beirut-Rafic Hariri 1, Akrotiri - Larnaca 3): convoys drive On Road, so add a `via` on the right road and rerun roads.py (it lists them as OFF-ROAD)
+
+density (performance 2): 215 objectives on 18 bases (11.9/base), 94 more than 15 km from any base (44%), 16 objective types, 18 routes (4 fronts)
+WARNING: thin: 215 objectives (11.9/base); aim for 170+ and 18+/base at performance 2 (Falcon: 217, 22/base) - `layers.py plan`
+WARNING: red: 8 EWRs (aim 9+, about one per two SAM sites)
+WARNING: red: 24 armour groups (aim 31+: on the supply roads and at real army bases)
+
+Retribution checks: 0 errors, 4 warnings
+
+Running the converter: "C:\RetroCampaign\.venv\Scripts\python.exe" -m converter --campaign "C:\RetroCampaign\campaigns\ace_shattered_coast_2021\ace_shattered_coast_2021.yaml" --seed 1
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for A-10C Thunderbolt II (Suite 7) skipped: AGM-65D*2,AGM-65H*2,GBU-12*2,GBU-38*2,AIM-9*2,TGP,ECM,MK151*7
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+INFO ret2dcs: Retribution game ready in 7.0 s (turn 0)
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for A-10C Thunderbolt II (Suite 7) skipped: AGM-65D*2,AGM-65H*2,GBU-12*2,GBU-38*2,AIM-9*2,TGP,ECM,MK151*7
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+INFO ret2dcs: blue commander: airland, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: red commander: deep_battle, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: play style: Ace Combat (unlimited player weapons, ammo counter, story briefing)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\ace_shattered_coast_2021\RetroCampaign_Data.lua (1.0 MB, 11891 Lua constants)
+INFO ret2dcs: Loaded in Lua 5.1 and recounted: {'controlPoints': 20, 'frontLines': 4, 'objectives': 223, 'objectiveUnits': 1242, 'squadrons': 45, 'iadsNodes': 38, 'pendingGroundOrders': 353, 'dataFormat': 1}
+INFO ret2dcs: blue commander: airland (set with --blue-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: red commander: deep_battle (set with --red-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\ace_shattered_coast_2021\RetroCampaign_Syria_-_ACE_COMBAT_Shattered_Coast__2021_fiction.miz: {'optionsView': 'optview_allies', 'unlimitedWeapons': True, 'ownedAirbases': 16, 'limitedAircraftAirbases': 0, 'dynamicSpawnAirbases': 16, 'unitWarehouses': 4, 'dynamicFarps': 2, 'airwingWarehouseObjects': 18, 'groupsInMission': 351, 'scriptActions': 4, 'requiredModules': 0, 'sdbEnabler': 0, 'csarTemplates': 2, 'sizeMB': 2.01}
+(full converter output: C:\RetroCampaign\out\ace_shattered_coast_2021\convert_log.txt)
+Not about this campaign (this PC's Retribution / DCS install):
+   ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+CONVERTER OK

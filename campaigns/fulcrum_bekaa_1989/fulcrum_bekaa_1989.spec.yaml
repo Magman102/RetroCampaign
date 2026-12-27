@@ -1,0 +1,135 @@
+# Syria - Fulcrum Bekaa (1989): part of the Fulcrum pack (lightweight MiG-29A campaigns).
+# Player side = BLUE (the MiG-29A side). Generated, then hand-tuned: edit and rebuild.
+campaign:
+  id: fulcrum_bekaa_1989
+  name: Syria - Fulcrum Bekaa (1989)
+  theater: Syria
+  authors: Magman102 (Fulcrum pack)
+  start: 1989-06-14 11:15:00
+  performance: 0
+  budget: {blue: 2400, red: 1800}
+  income: {blue: 1.25, red: 0.9}
+  advanced_iads: false
+  settings:
+    restrict_weapons_by_date: true
+  personality: {blue: umbrella, red: air_offensive}
+  sources:
+  - https://en.wikipedia.org/wiki/Syrian_Air_Force
+  - https://en.wikipedia.org/wiki/Mikoyan_MiG-29
+  - https://en.wikipedia.org/wiki/Israeli_Air_Force
+  description: '<p><b>Fulcrum Bekaa - a lightweight MiG-29A campaign.</b> Alternative history, <b>14 June 1989,
+    11:15.</b> Syria''s brand-new MiG-29A regiment (delivered from 1987) is told to contest the Bekaa Valley, where
+    the Israeli Air Force has owned the sky since 1982. You fly the <b>MiG-29A</b> from <b>Al-Dumayr</b> or the
+    forward strip at <b>Rayak</b>: first-generation look-down radar, R-27R and R-73 against F-15C ''Baz'' and F-16
+    ''Netz''.</p><p><b>Blue (Syria):</b> MiG-29A and MiG-25PD at Al-Dumayr, MiG-23 and Su-22 at Sayqal, SA-5, SA-6
+    and SA-3 belts. <b>Red (Israel):</b> F-15C, F-16 and E-2C at Ramat David, F-4E at Rosh Pina, AH-1 at Kiryat
+    Shmona, Hawk and Chaparral. No AIM-120 and no Python-5: both sides fight with AIM-7M/R-27R and AIM-9/R-73. Front:
+    Joub Jannine - Khiam, over the Litani and the Lebanon border. Liberties: the 1989 setting and a Fulcrum duel
+    are hypothetical.</p>'
+factions:
+  blue: factions/syria_bekaa_1989.json
+  red: factions/israel_1989.json
+airfields:
+- airport: Al-Dumayr
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: MiG-29A Squadron
+      1st Squadron}
+  - {primary: TARCAP, secondary: air-to-air, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: MiG-29A
+      Squadron 2nd Squadron}
+  - {primary: Escort, secondary: air-to-air, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 12, name: MiG-29A
+      Squadron 3rd Squadron}
+  - {primary: BAI, secondary: air-to-ground, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 8, name: MiG-29A
+      Squadron Strike Flight}
+  - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-25PD Foxbat-E], size: 6, name: MiG-25PD Interceptors}
+- airport: Sayqal
+  side: blue
+  squadrons:
+  - {primary: BARCAP, secondary: any, aircraft: [MiG-23MLD Flogger-K], size: 10}
+  - {primary: Strike, secondary: air-to-ground, aircraft: [Su-22M4 Fitter-K], size: 10}
+  - {primary: CAS, secondary: any, aircraft: [Mi-24V Hind-E], size: 6}
+- airport: Rayak
+  side: blue
+  squadrons:
+  - {primary: TARCAP, secondary: any, aircraft: [MIG-29-FULCRUM, MiG-29A Fulcrum-A], size: 8, name: Rayak Forward
+      Detachment}
+  - {primary: CAS, secondary: any, aircraft: [Mi-8MTV2 Hip], size: 4}
+- airport: Ramat David
+  side: red
+  squadrons:
+  - {primary: BARCAP, secondary: air-to-air, aircraft: [F-15C Eagle], size: 12, name: Baz F-15C Squadron}
+  - {primary: Escort, secondary: air-to-air, aircraft: [F-15C Eagle], size: 8}
+  - {primary: BARCAP, secondary: any, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 12, name: Netz F-16 Squadron}
+  - {primary: AEW&C, aircraft: [E-2C Hawkeye], size: 2}
+- airport: Rosh Pina
+  side: red
+  squadrons:
+  - {primary: CAS, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 10, name: Kurnass F-4E Squadron}
+  - {primary: SEAD, secondary: air-to-ground, aircraft: [F-16A], size: 6}
+- airport: Kiryat Shmona
+  side: red
+  squadrons:
+  - {primary: CAS, secondary: any, aircraft: [AH-1W SuperCobra], size: 8}
+- airport: Megiddo
+  side: red
+  squadrons:
+  - {primary: Strike, secondary: air-to-ground, aircraft: [F-16A], size: 10}
+  - {primary: Refueling, aircraft: [KC-135 Stratotanker], size: 2}
+fobs:
+- {name: Joub Jannine, side: blue, at: [33.628, 35.768], pads: 4, pad_bearing: 0, squadrons: [{primary: CAS, secondary: any,
+      aircraft: [Mi-24V Hind-E], size: 6}]}
+- {name: Khiam, side: red, at: [33.33, 35.605], pads: 4, pad_bearing: 180, squadrons: [{primary: Air Assault, secondary: [
+        Transport], aircraft: [UH-1H Iroquois], size: 4}]}
+objectives:
+- {type: shorad, name: SYR SHORAD Al-Dumayr, side: blue, at: {near: Al-Dumayr, bearing: 324, km: 2.3}}
+- {type: aaa, name: SYR AAA Al-Dumayr, side: blue, at: {near: Al-Dumayr, bearing: 144, km: 1.7}}
+- {type: ewr, name: SYR EWR Al-Dumayr, side: blue, at: {near: Al-Dumayr, bearing: 94, km: 13}}
+- {type: merad, name: SYR SAM Al-Dumayr, side: blue, at: {near: Al-Dumayr, bearing: 279, km: 8}, system: SA-6}
+- {type: ammo, name: SYR Ammo Depot Al-Dumayr, side: blue, at: {near: Al-Dumayr, bearing: 44, km: 3.4}}
+- {type: strike, name: SYR Fuel Depot Al-Dumayr, side: blue, at: {near: Al-Dumayr, bearing: 104, km: 5.6}}
+- {type: lorad, name: SYR SAM-L Al-Dumayr, side: blue, at: {near: Al-Dumayr, bearing: 214, km: 11}, system: SA-5/S-200}
+- {type: shorad, name: SYR SHORAD Sayqal, side: blue, at: {near: Sayqal, bearing: 326, km: 2.3}}
+- {type: aaa, name: SYR AAA Sayqal, side: blue, at: {near: Sayqal, bearing: 146, km: 1.7}}
+- {type: factory, name: SYR Vehicle Works Sayqal, side: blue, at: {near: Sayqal, bearing: 66, km: 6.5}}
+- {type: motorpool, name: SYR Motor Pool Sayqal, side: blue, at: {near: Sayqal, bearing: 96, km: 4.6}}
+- {type: ammo, name: SYR Ammo Depot Sayqal, side: blue, at: {near: Sayqal, bearing: 36, km: 3.4}}
+- {type: ewr, name: SYR EWR Sayqal, side: blue, at: {near: Sayqal, bearing: 86, km: 12}}
+- {type: shorad, name: SYR SHORAD Rayak, side: blue, at: {near: Rayak, bearing: 272, km: 2.2}}
+- {type: aaa, name: SYR AAA Rayak, side: blue, at: {near: Rayak, bearing: 122, km: 1.6}}
+- {type: armor, name: SYR Armor Group Rayak, side: blue, at: {near: Rayak, bearing: 197, km: 5}}
+- {type: ammo, name: SYR Ammo Depot Rayak, side: blue, at: {near: Rayak, bearing: 2, km: 3.3}}
+- {type: merad, name: SYR SAM Rayak, side: blue, at: {near: Rayak, bearing: 247, km: 7}, system: SA-6}
+- {type: shorad, name: SYR SHORAD Joub Jannine, side: blue, at: {near: Joub Jannine, bearing: 265, km: 1.3}}
+- {type: aaa, name: SYR AAA Joub Jannine, side: blue, at: {near: Joub Jannine, bearing: 115, km: 1.3}}
+- {type: armor, name: SYR Armor Group Joub Jannine, side: blue, at: {near: Joub Jannine, bearing: 205, km: 2.2}}
+- {type: shorad, name: IAF SHORAD Ramat David, side: red, at: {near: Ramat David, bearing: 97, km: 2.3}}
+- {type: aaa, name: IAF AAA Ramat David, side: red, at: {near: Ramat David, bearing: 277, km: 1.7}}
+- {type: ewr, name: IAF EWR Ramat David, side: red, at: {near: Ramat David, bearing: 227, km: 13}}
+- {type: merad, name: IAF SAM Ramat David, side: red, at: {near: Ramat David, bearing: 52, km: 8}, system: Hawk}
+- {type: ammo, name: IAF Ammo Depot Ramat David, side: red, at: {near: Ramat David, bearing: 177, km: 3.4}}
+- {type: strike, name: IAF Fuel Depot Ramat David, side: red, at: {near: Ramat David, bearing: 237, km: 5.6}}
+- {type: shorad, name: IAF SHORAD Rosh Pina, side: red, at: {near: Rosh Pina, bearing: 74, km: 2.2}}
+- {type: aaa, name: IAF AAA Rosh Pina, side: red, at: {near: Rosh Pina, bearing: 284, km: 1.6}}
+- {type: armor, name: IAF Armor Group Rosh Pina, side: red, at: {near: Rosh Pina, bearing: 359, km: 5}}
+- {type: ammo, name: IAF Ammo Depot Rosh Pina, side: red, at: {near: Rosh Pina, bearing: 164, km: 3.3}}
+- {type: merad, name: IAF SAM Rosh Pina, side: red, at: {near: Rosh Pina, bearing: 49, km: 7}, system: Hawk}
+- {type: shorad, name: IAF SHORAD Kiryat Shmona, side: red, at: {near: Kiryat Shmona, bearing: 79, km: 2.2}}
+- {type: aaa, name: IAF AAA Kiryat Shmona, side: red, at: {near: Kiryat Shmona, bearing: 289, km: 1.6}}
+- {type: shorad, name: IAF SHORAD Megiddo, side: red, at: {near: Megiddo, bearing: 93, km: 2.3}}
+- {type: aaa, name: IAF AAA Megiddo, side: red, at: {near: Megiddo, bearing: 273, km: 1.7}}
+- {type: factory, name: IAF Vehicle Works Megiddo, side: red, at: {near: Megiddo, bearing: 193, km: 6.5}}
+- {type: motorpool, name: IAF Motor Pool Megiddo, side: red, at: {near: Megiddo, bearing: 223, km: 4.6}}
+- {type: ammo, name: IAF Ammo Depot Megiddo, side: red, at: {near: Megiddo, bearing: 163, km: 3.4}}
+- {type: ewr, name: IAF EWR Megiddo, side: red, at: {near: Megiddo, bearing: 213, km: 12}}
+- {type: shorad, name: IAF SHORAD Khiam, side: red, at: {near: Khiam, bearing: 84, km: 1.3}}
+- {type: aaa, name: IAF AAA Khiam, side: red, at: {near: Khiam, bearing: 294, km: 1.3}}
+- {type: armor, name: IAF Armor Group Khiam, side: red, at: {near: Khiam, bearing: 24, km: 2.2}}
+routes:
+- [Sayqal, Al-Dumayr]
+- [Al-Dumayr, Rayak]
+- [Rayak, Joub Jannine]
+- [Joub Jannine, Khiam]
+- [Khiam, Kiryat Shmona]
+- [Kiryat Shmona, Rosh Pina]
+- [Rosh Pina, Megiddo]
+- [Megiddo, Ramat David]

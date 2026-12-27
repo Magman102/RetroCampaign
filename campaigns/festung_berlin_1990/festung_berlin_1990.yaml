@@ -1,0 +1,506 @@
+---
+# Germany CW - Festung Berlin (October 1990)
+# Built by the retribution-campaign-maker skill from festung_berlin_1990.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://www.scramble.nl/orbats/east-germany/airforce
+# Source: https://en.wikipedia.org/wiki/Western_Group_of_Forces
+# Source: https://en.wikipedia.org/wiki/3rd_Shock_Army
+# Source: https://en.wikipedia.org/wiki/Air_Forces_of_the_National_People%27s_Army
+# Source: https://en.wikipedia.org/wiki/Berlin_Brigade
+name: Germany CW - Festung Berlin (October 1990)
+theater: GermanyCW
+authors: Magman102
+recommended_player_faction:
+  country: GDR
+  name: Warsaw Pact 1990 (GSFG + NVA)
+  authors: Magman102
+  description: '<p>Alternative-history Warsaw Pact forces in East Germany, October 1990: the NVA Luftstreitkraefte/Luftverteidigung
+    (JG-3 MiG-29 at Preschen, JG-9 MiG-23ML at Peenemuende, JBG-77 Su-22M4 at Laage, JG-1 MiG-21 at Holzdorf)
+    and the Soviet 16th Air Army of the Group of Soviet Forces in Germany (MiG-29, MiG-27K, Su-24M, Su-25,
+    Mi-24, A-50 in support). Ground forces: GSFG T-80B/T-72B tank divisions, NVA T-72/T-55 motor-rifle
+    divisions, Scud-B brigades, S-75/S-125/S-200/S-300 belts. Stand-ins: T-80UD for the T-80U/T-80BV,
+    Su-27 and MiG-25PD as PVO reinforcements from the USSR (not based in the GDR in 1990), Su-17M4/Su-22M4
+    for both export and Soviet Fitters. Long-range aviation bombers: Tu-22M3, Tu-95MS.</p>'
+  locales:
+  - de_DE
+  doctrine: coldwar
+  aircrafts:
+  - MIG-29-FULCRUM
+  - MiG-29A Fulcrum-A
+  - MiG-29S Fulcrum-C
+  - MiG-23ML Flogger-G
+  - MiG-23MLD Flogger-K
+  - MiG-21bis Fishbed-N
+  - Su-27 Flanker-B
+  - MiG-25PD Foxbat-E
+  - Su-24M Fencer-D
+  - Su-25 Frogfoot
+  - Su-17M4 Fitter-K
+  - Su-22M4 Fitter-K
+  - MiG-27K Flogger-J2
+  - L-39ZA Albatros
+  - Mi-24V Hind-E
+  - Mi-24P Hind-F
+  - Mi-8MTV2 Hip
+  - IL-76MD
+  - An-26B
+  - Tu-22M3 Backfire-C
+  - Tu-95MS Bear-H
+  awacs:
+  - A-50
+  tankers:
+  - IL-78M
+  frontline_units:
+  - MBT T-80B
+  - T-80UD
+  - T-72B with Kontakt-1 ERA
+  - T-55A
+  - BMP-1
+  - BMP-2
+  - BTR-80
+  - APC BTR-70
+  - BRDM-2
+  - MT-LB
+  - ZSU-23-4 Shilka
+  - SA-13 Gopher (9K35 Strela-10M3)
+  artillery_units:
+  - 2S1 Gvozdika
+  - 2S3 Akatsiya
+  - BM-21 Grad
+  - BM-27 Uragan
+  logistics_units:
+  - LUV UAZ-469 Jeep
+  - Truck Ural-375
+  - Truck KAMAZ 43101
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Infantry RPG
+  - Paratrooper AKS
+  - MANPADS SA-18 Igla "Grouse"
+  - Mortar 2B11 120mm
+  missiles:
+  - SSM SS-1C Scud-B
+  preset_groups:
+  - SA-2/S-75
+  - SA-3/S-125
+  - SA-5/S-200
+  - SA-6
+  - SA-11
+  - SA-10/S-300PS
+  - SA-9 SHORAD
+  - ZSU-23-4 AAA
+  air_defense_units:
+  - EWR 1L13
+  - EWR 55G6
+  - SAM SA-8 Osa "Gecko" TEL
+  - SA-9 Strela
+  - SA-13 Gopher (9K35 Strela-10M3)
+  - ZSU-23-4 Shilka
+  - ZSU-57-2 'Sparka'
+  - AAA ZU-23 Closed Emplacement
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: Mi-8MTV2 Hip
+recommended_enemy_faction:
+  country: USA
+  name: NATO Central Front 1990
+  authors: Magman102
+  description: '<p>NATO''s Central Army Group and Northern Army Group in West Germany, October 1990: USAFE
+    (36th TFW F-15C Bitburg, 50th TFW F-16C Hahn, 86th TFW F-16C Ramstein, 52nd TFW F-4G/F-16C Spangdahlem,
+    81st TFW A-10A forward operating locations), RAF Germany Harriers at Guetersloh, Luftwaffe Tornado
+    IDS and F-4F, NATO E-3A from Geilenkirchen, US Army V and VII Corps (M1, M2/M3 Bradley, AH-64A), I
+    (BR) Corps, Bundeswehr Leopard and Marder brigades, the Hawk belt and Patriot. Stand-ins: F-16CM Block
+    50 for the 1990 F-16C Block 25/30, F-4E for the F-4G Wild Weasel, AV-8B Night Attack for the Harrier
+    GR5/GR7, M1A2 for the M1/M1A1, M109A6 for the M109A2/A3, C-130 for the C-160 Transall. No AIM-120
+    (restricted by date) and no F-15E or F-111 (F-111 needs a mod). B-52H stands in for the B-52G; B-1B
+    (1986).</p>'
+  locales:
+  - en_US
+  doctrine: coldwar
+  aircrafts:
+  - F-15C Eagle
+  - F-16CM Fighting Falcon (Block 50)
+  - F-16A
+  - F-4E Phantom II
+  - F-4F Phantom II
+  - Mirage 2000C
+  - Tornado IDS
+  - A-10A Thunderbolt II
+  - AV-8B Harrier II Night Attack
+  - AH-64A Apache
+  - UH-1H Iroquois
+  - CH-47D
+  - C-130
+  - B-52H Stratofortress
+  - B-1B Lancer
+  awacs:
+  - E-3A
+  tankers:
+  - KC-135 Stratotanker
+  frontline_units:
+  - M1A2 Abrams
+  - Leopard 2
+  - Leopard 1A3
+  - Chieftain Mk.3
+  - M60A3 "Patton"
+  - M2A2 Bradley
+  - Marder 1A3
+  - FV510 Warrior
+  - M113
+  - TPz Fuchs
+  - M1045 HMMWV (BGM-71 TOW)
+  - Flakpanzer Gepard
+  - M163 Vulcan Air Defense System
+  artillery_units:
+  - M109A6 Paladin
+  - M270 Multiple Launch Rocket System
+  logistics_units:
+  - Truck M818 6x6
+  infantry_units:
+  - Infantry M249
+  - Infantry M4
+  - MANPADS Stinger
+  - Mortar 2B11 120mm
+  missiles: []
+  preset_groups:
+  - Hawk
+  - Patriot
+  - Roland
+  - Rapier
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - Flakpanzer Gepard
+  - M163 Vulcan Air Defense System
+  - M48 Chaparral
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: UH-1H Iroquois
+description: '<p><b>Play as the Warsaw Pact. An alternative history.</b> On 3 October 1990 the Pact struck
+  west. Berlin fell in the first days: Soviet and NVA troops took West Berlin''s airfields at Tegel, Tempelhof
+  and Gatow, and the Berlin Brigade is gone. Now it is <b>12 October</b>. NATO has stabilised the Fulda
+  and Hamburg axes, thrown the 3rd Shock Army back across the Elbe and retaken the Altmark. Its corps
+  now press towards the capital from Gardelegen, Mahlwinkel and Schoenebeck.</p> <p><b>Your job: hold
+  Berlin.</b> The city is the Pact''s prize and its air hub: JG-3 MiG-29s at Brand, PVO interceptors at
+  Werneuchen, Su-24s at Wittstock and the transports of Sperenberg all depend on the ring around it. Keep
+  NATO''s Tornados, F-4G Weasels and A-10s off your SAM belts, stop the armoured wedge on the A2, and
+  keep the Berlin airfields open.</p> <p>Fronts: Gardelegen-Stendal, Mahlwinkel-Genthin, Schoenebeck-Zerbst.
+  NATO commander: AirLand Battle. Pact commander: Deep Battle. No AIM-120 (weapons restricted by date).</p>
+  <p>Stand-ins: F-4E for the F-4G, AV-8B for the Harrier GR5, M1A2 for the M1A1, F-16CM Block 50 for the
+  Block 25/30, C-130 for the C-160. Hannover hosts the NATO AWACS and tankers, and the B-52H/B-1B bombers
+  fly from Wunstorf (E-3A normally flew from Geilenkirchen, off the map).</p>'
+miz: festung_berlin_1990.miz
+performance: 1
+version: '10.9'
+recommended_start_date: 1990-10-12 06:00:00
+recommended_player_money: 2000
+recommended_enemy_money: 2400
+recommended_player_income_multiplier: 1.0
+recommended_enemy_income_multiplier: 1.1
+advanced_iads: false
+settings:
+  restrict_weapons_by_date: true
+  max_frontline_width: 40
+retrocampaign_personality:
+  blue: deep_battle
+  red: airland
+ground_forces:
+  SAM-LR-Patriot-Braunschweig: Patriot
+  SAM-LR-Patriot-Hannover: Patriot
+  SAM-MR-Hawk-Wolfsburg: Hawk
+  SAM-MR-Hawk-Oebisfelde: Hawk
+  SAM-MR-Hawk-Gardelegen-West: Hawk
+  SAM-MR-Hawk-Helmstedt: Hawk
+  SAM-MR-Hawk-Mahlwinkel-West: Hawk
+  SAM-MR-Hawk-Fassberg: Hawk
+  SAM-SR-Roland-Gardelegen: Roland
+  SAM-SR-Roland-Mahlwinkel: Roland
+  SAM-SR-Rapier-Braunschweig: Rapier
+  SAM-SR-Roland-Fassberg: Roland
+  SAM-SR-Roland-Celle: Roland
+  SAM-SR-Roland-Wunstorf: Roland
+  SAM-SR-Roland-Hannover: Roland
+  SAM-LR-S-300-Karow: SA-10/S-300PS
+  SAM-LR-S-200-Doeberitz: SA-5/S-200
+  SAM-MR-Buk-Teltow: SA-11
+  SAM-MR-Buk-Hennigsdorf: SA-11
+  SAM-MR-S-125-Kladow: SA-3/S-125
+  SAM-MR-Kub-Mahlow: SA-6
+  SAM-MR-S-75-Brandenburg: SA-2/S-75
+  SAM-MR-Buk-Genthin-Ost: SA-11
+  SAM-MR-Buk-Stendal-Ost: SA-11
+  SAM-MR-Kub-Tangermuende: SA-6
+  SAM-MR-Kub-Zerbst-Ost: SA-6
+  SAM-MR-S-125-Rathenow: SA-3/S-125
+squadrons:
+  34:  # Brand
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: JG-3 Wladimir Komarow
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: JG-3 2. Staffel
+  31:  # Werneuchen
+  - primary: AEW&C
+    aircraft:
+    - A-50
+    size: 2
+  - primary: Refueling
+    aircraft:
+    - IL-78M
+    size: 2
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-25PD Foxbat-E
+    size: 8
+    name: PVO Bomber Interceptors
+  12:  # Finow
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-29S Fulcrum-C
+    size: 16
+    name: 787th Fighter Aviation Regiment
+  1:  # Wittstock
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-24M Fencer-D
+    size: 12
+  - primary: OCA/Runway
+    secondary: air-to-ground
+    aircraft:
+    - Su-24M Fencer-D
+    size: 8
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - Su-27 Flanker-B
+    size: 12
+    name: PVO Flanker Reinforcement Regiment
+  - primary: Strike
+    secondary:
+    - Anti-ship
+    aircraft:
+    - Tu-22M3 Backfire-C
+    size: 8
+    name: Long-Range Aviation Tu-22M3 Regiment
+  101:  # Sperenberg
+  - primary: Transport
+    aircraft:
+    - IL-76MD
+    size: 4
+    name: Sperenberg Transport Regiment
+  - primary: Transport
+    aircraft:
+    - An-26B
+    size: 4
+  26:  # Schonefeld
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-23ML Flogger-G
+    - MiG-23MLD Flogger-K
+    size: 12
+    name: JG-8 Hermann Matern
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 12
+  28:  # Tegel
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25 Frogfoot
+    size: 12
+    name: Berlin Assault Aviation Group
+  29:  # Tempelhof
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 8
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 6
+  14:  # Gatow
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24P Hind-F
+    size: 6
+  6:  # Briest
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - MiG-27K Flogger-J2
+    size: 12
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - Su-22M4 Fitter-K
+    - Su-17M4 Fitter-K
+    size: 8
+    name: JBG-77 (relocated)
+  27:  # Stendal
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25 Frogfoot
+    size: 12
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 6
+  4:  # Zerbst
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-23MLD Flogger-K
+    size: 12
+  112:  # Gardelegen
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-64A Apache
+    size: 8
+    name: V Corps Aviation Brigade
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 6
+  22:  # Mahlwinkel
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - AV-8B Harrier II Night Attack
+    size: 8
+    name: RAF Harrier Force (GR5 stand-in)
+  107:  # Braunschweig
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 12
+    name: 50th TFW
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 12
+    name: JBG-31 Boelcke
+  11:  # Fassberg
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 12
+    name: 52nd TFW Wild Weasels (F-4G stand-in)
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 12
+  8:  # Celle
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - A-10A Thunderbolt II
+    size: 16
+    name: 81st TFW
+  - primary: Transport
+    aircraft:
+    - CH-47D
+    size: 4
+  32:  # Wunstorf
+  - primary: DEAD
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 12
+    name: JBG-38 Friesland
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-4F Phantom II
+    size: 12
+    name: JG-71 Richthofen
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - B-52H Stratofortress
+    size: 8
+    name: 2nd Bomb Wing (B-52G stand-in)
+  - primary: OCA/Runway
+    secondary: air-to-ground
+    aircraft:
+    - B-1B Lancer
+    size: 6
+    name: 28th Bomb Wing
+  19:  # Hannover
+  - primary: AEW&C
+    aircraft:
+    - E-3A
+    size: 2
+    name: NATO AEW Force
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker
+    size: 2
+  - primary: Transport
+    aircraft:
+    - C-130
+    size: 4
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 12
+    name: 36th TFW (forward)
+  16:  # Gutersloh
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 12
+    name: 1st TFW (forward)
+  FOB Spandau:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 6
+  FOB Potsdam:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24P Hind-F
+    size: 6
+  FOB Helmstedt:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 4

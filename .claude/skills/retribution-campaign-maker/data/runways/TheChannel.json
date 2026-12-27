@@ -1,0 +1,86 @@
+{
+ "Abbeville Drucat": {
+  "ourairports": {
+   "airport": "Abbeville-Buigny Baie de Somme Airfield",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFOI",
+   "length_m": 1250,
+   "match_km": 0.0,
+   "ref": "02/20",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 23
+  }
+ },
+ "Biggin Hill": {
+  "ourairports": {
+   "airport": "London Biggin Hill Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EGKB",
+   "length_m": 1806,
+   "match_km": 0.4,
+   "ref": "03/21",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Detling": {},
+ "Headcorn": {
+  "ourairports": {
+   "airport": "Egerton Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "GB-0069",
+   "length_m": 340,
+   "match_km": 0.7,
+   "ref": "06/24",
+   "surface": "grass",
+   "surface_raw": "Grass"
+  }
+ },
+ "Manston": {
+  "ourairports": {
+   "airport": "Manston Airport",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "GB-1215",
+   "length_m": 2752,
+   "match_km": 0.0,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 61
+  }
+ },
+ "Merville Calonne": {
+  "ourairports": {
+   "airport": "Merville-Calonne Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFQT",
+   "length_m": 1840,
+   "match_km": 0.3,
+   "ref": "04/22",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Saint Omer Longuenesse": {
+  "ourairports": {
+   "airport": "Saint-Omer Wizernes Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LFQN",
+   "length_m": 640,
+   "match_km": 0.1,
+   "ref": "03/21",
+   "surface": "grass",
+   "surface_raw": "grass",
+   "width_m": 50
+  }
+ }
+}

@@ -1,0 +1,43 @@
+== fulcrum_bekaa_1989.yaml
+WARNING: blue faction 'Syria 1989 (Fulcrum Bekaa)': no AWACS (fine for nations without one, but no AEW&C flights)
+WARNING: blue faction 'Syria 1989 (Fulcrum Bekaa)': no tankers
+WARNING: red faction 'Israel 1989 (Fulcrum Bekaa)': F-16CM Fighting Falcon (Block 50) entered service in 1991, after the campaign starts (1989)
+WARNING: red faction 'Israel 1989 (Fulcrum Bekaa)': M109A6 Paladin entered service in 1994, after the campaign starts (1989)
+Loading the Syria theater through Retribution...
+
+9 control points:
+  [blue   ] Al-Dumayr (AIRBASE) links: Rayak, Sayqal; long_range_sams=1, medium_range_sams=1, short_range_sams=1, aaa=1, ewrs=1, ammunition_depots=1, strike_locations=1
+  [red    ] Kiryat Shmona (AIRBASE) links: Khiam, Rosh Pina; short_range_sams=1, aaa=1
+  [red    ] Megiddo (AIRBASE) links: Ramat David, Rosh Pina; short_range_sams=1, aaa=1, ewrs=1, factories=1, ammunition_depots=1, motorpools=1
+  [red    ] Ramat David (AIRBASE) links: Megiddo; medium_range_sams=1, short_range_sams=1, aaa=1, ewrs=1, ammunition_depots=1, strike_locations=1
+  [blue   ] Rayak (AIRBASE) links: Al-Dumayr, Joub Jannine; medium_range_sams=1, short_range_sams=1, aaa=1, armor_groups=1, ammunition_depots=1
+  [red    ] Rosh Pina (AIRBASE) links: Kiryat Shmona, Megiddo; medium_range_sams=1, short_range_sams=1, aaa=1, armor_groups=1, ammunition_depots=1
+  [blue   ] Sayqal (AIRBASE) links: Al-Dumayr; short_range_sams=1, aaa=1, ewrs=1, factories=1, ammunition_depots=1, motorpools=1
+  [red    ] Khiam (FOB) links: Joub Jannine, Kiryat Shmona; short_range_sams=1, aaa=1, armor_groups=1
+  [blue   ] Joub Jannine (FOB) links: Khiam, Rayak; short_range_sams=1, aaa=1, armor_groups=1
+
+Fronts at start (blue-red routes): [('Joub Jannine', 'Khiam')]
+WARNING: blue has no squadron with primary ['SEAD', 'Transport'] (they may still fly it as secondary)
+WARNING: red has no squadron with primary ['Transport'] (they may still fly it as secondary)
+
+Retribution checks: 0 errors, 6 warnings
+
+Running the converter: "C:\RetroCampaign\.venv\Scripts\python.exe" -m converter --campaign "C:\RetroCampaign\campaigns\fulcrum_bekaa_1989\fulcrum_bekaa_1989.yaml" --seed 1
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+Mission  : C:\RetroCampaign\out\fulcrum_bekaa_1989\RetroCampaign_Syria_-_Fulcrum_Bekaa__1989.miz
+A save from an earlier conversion of this campaign will be refused: this is a new world.
+INFO ret2dcs: Retribution game ready in 5.0 s (turn 0)
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+INFO ret2dcs: blue commander: umbrella, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: red commander: air_offensive, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\fulcrum_bekaa_1989\RetroCampaign_Data.lua (0.3 MB, 4077 Lua constants)
+INFO ret2dcs: Loaded in Lua 5.1 and recounted: {'controlPoints': 9, 'frontLines': 1, 'objectives': 45, 'objectiveUnits': 218, 'squadrons': 21, 'iadsNodes': 27, 'pendingGroundOrders': 110, 'dataFormat': 1}
+INFO ret2dcs: blue commander: umbrella (set with --blue-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: red commander: air_offensive (set with --red-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\fulcrum_bekaa_1989\RetroCampaign_Syria_-_Fulcrum_Bekaa__1989.miz: {'optionsView': 'optview_allies', 'ownedAirbases': 7, 'limitedAircraftAirbases': 0, 'dynamicSpawnAirbases': 7, 'unitWarehouses': 2, 'dynamicFarps': 2, 'airwingWarehouseObjects': 9, 'groupsInMission': 191, 'scriptActions': 3, 'requiredModules': 0, 'sdbEnabler': 0, 'csarTemplates': 2, 'sizeMB': 1.79}
+(full converter output: C:\RetroCampaign\out\fulcrum_bekaa_1989\convert_log.txt)
+Not about this campaign (this PC's Retribution / DCS install):
+   ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+CONVERTER OK

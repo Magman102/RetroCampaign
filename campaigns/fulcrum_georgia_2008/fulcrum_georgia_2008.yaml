@@ -1,0 +1,317 @@
+---
+# Caucasus - Fulcrum Georgia (2008 what-if)
+# Built by the retribution-campaign-maker skill from fulcrum_georgia_2008.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/Russo-Georgian_War
+# Source: https://en.wikipedia.org/wiki/Order_of_battle_of_the_Russo-Georgian_War
+name: Caucasus - Fulcrum Georgia (2008 what-if)
+theater: Caucasus
+authors: Magman102 (Fulcrum pack)
+recommended_player_faction:
+  country: Georgia
+  name: Georgia 2008 (Fulcrum what-if)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>Alternative-history Georgian Armed Forces, 8 August 2008, with a regiment of second-hand
+    MiG-29A ''Fulcrum'' (jets Georgia never actually had) beside the Su-25, L-39 and Mi-24 fleet and the
+    Buk-M1, Osa and S-125 air defence. Stand-ins: L-39ZA for the L-39C.</p>'
+  locales:
+  - ka_GE
+  aircrafts:
+  - MIG-29-FULCRUM
+  - MiG-29A Fulcrum-A
+  - Su-25 Frogfoot
+  - L-39ZA Albatros
+  - Mi-24V Hind-E
+  - Mi-24P Hind-F
+  - Mi-8MTV2 Hip
+  - UH-1H Iroquois
+  awacs: []
+  tankers: []
+  frontline_units:
+  - T-72B with Kontakt-1 ERA
+  - T-55A
+  - BMP-1
+  - BMP-2
+  - BTR-80
+  - APC BTR-70
+  - MT-LB
+  - Cobra
+  - SA-13 Gopher (9K35 Strela-10M3)
+  artillery_units:
+  - SpGH DANA
+  - 2S1 Gvozdika
+  - 2S3 Akatsiya
+  - BM-21 Grad
+  logistics_units:
+  - LUV UAZ-469 Jeep
+  - Truck Ural-375
+  - Truck KAMAZ 43101
+  infantry_units:
+  - Infantry M4 Georgia
+  - Infantry RPG
+  - MANPADS SA-18 Igla-S "Grouse"
+  preset_groups:
+  - SA-11
+  - SA-3/S-125
+  air_defense_units:
+  - EWR 1L13
+  - SAM SA-8 Osa "Gecko" TEL
+  - SA-13 Gopher (9K35 Strela-10M3)
+  - AAA ZU-23 Closed Emplacement
+  - ZU-23 on Ural-375
+  naval_units:
+  - FAC La Combattante IIa
+  missiles: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: MQ-9 Reaper
+  doctrine: modern
+recommended_enemy_faction:
+  country: Russia
+  name: Russia 2008 (Fulcrum what-if)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>Russian forces in the Russo-Georgian War, August 2008, with South Ossetian and Abkhaz
+    allies: 58th Army (T-72B, T-62M, BMP-1/2, BTR-80), VDV airborne (BMD-1), 4th Air and Air Defence Army
+    (Su-25, Su-24M, Su-27, MiG-29), long-range aviation Tu-22M3, A-50, and the Black Sea Fleet (Moskva,
+    Smetlivy-class stand-in, Mirazh-class stand-in, Ropucha landing ships). Stand-ins: Molniya for the
+    Nanuchka-class Mirazh, Rezky for the Krivak-class Ladny, Yak-52 as the JTAC aircraft.</p>'
+  locales:
+  - ru_RU
+  aircrafts:
+  - Su-25 Frogfoot
+  - Su-24M Fencer-D
+  - Su-27 Flanker-B
+  - MiG-29S Fulcrum-C
+  - Tu-22M3 Backfire-C
+  - L-39ZA Albatros
+  - Mi-24P Hind-F
+  - Mi-24V Hind-E
+  - Mi-8MTV2 Hip
+  - IL-76MD
+  awacs:
+  - A-50
+  tankers:
+  - IL-78M
+  frontline_units:
+  - T-72B with Kontakt-1 ERA
+  - MBT T-62M
+  - BMP-1
+  - BMP-2
+  - BMD-1
+  - BTR-80
+  - APC BTR-70
+  - BRDM-2
+  - MT-LB
+  - SA-19 Grison (2K22 Tunguska)
+  - ZSU-23-4 Shilka
+  artillery_units:
+  - 2S19 Msta-S
+  - 2S3 Akatsiya
+  - 2S1 Gvozdika
+  - BM-21 Grad
+  logistics_units:
+  - LUV UAZ-469 Jeep
+  - Truck Ural-375
+  - Truck KAMAZ 43101
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Paratrooper AKS
+  - Paratrooper RPG-16
+  - MANPADS SA-18 Igla "Grouse"
+  - Mortar 2B11 120mm
+  preset_groups:
+  - SA-11
+  - SA-6
+  - SA-10/S-300PS
+  - Russian Navy
+  air_defense_units:
+  - EWR 1L13
+  - EWR 55G6
+  - SAM SA-8 Osa "Gecko" TEL
+  - SA-13 Gopher (9K35 Strela-10M3)
+  - SA-19 Grison (2K22 Tunguska)
+  - ZSU-23-4 Shilka
+  - AAA ZU-23 Closed Emplacement
+  - ZU-23 on Ural-375
+  naval_units:
+  - Cruiser 1164 Moskva
+  - Frigate 1135M Rezky
+  - Corvette 1124.4 Grish
+  - Corvette 1241.1 Molniya
+  - LS Ropucha
+  missiles: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: Yak-52
+  doctrine: modern
+description: '<p><b>Fulcrum Georgia - a lightweight MiG-29A campaign.</b> What-if, <b>8 August 2008, 11:00.</b>
+  In this version of history Georgia bought a regiment of second-hand <b>MiG-29A</b> ''Fulcrums'' from
+  Ukraine and Poland. The Russian 58th Army pours through the Roki Tunnel and the Su-27, MiG-29S and Su-24M
+  of the 4th Air Army cross the Caucasus. You are the outnumbered defender: stop the strike packages,
+  protect Gori and the Kutaisi-Senaki corridor.</p><p><b>Blue (Georgia):</b> two MiG-29A regiments at
+  Vaziani and Kutaisi, Su-25 and L-39 for attack, Mi-24 and Buk-M1, Osa and S-125 air defence. <b>Red
+  (Russia):</b> Su-27 at Beslan, MiG-29S at Nalchik, Su-24M, Su-25 and an A-50 at Mozdok, an S-300PS at
+  Mozdok and Buk at Java. Fronts: Gori - Tskhinvali and Zugdidi - Ochamchire. Georgia never had any MiG-29:
+  this is a deliberately unfair fight, designed for the Fulcrum to shine.</p>'
+miz: fulcrum_georgia_2008.miz
+performance: 0
+version: '10.9'
+recommended_start_date: 2008-08-08 11:00:00
+recommended_player_money: 2200
+recommended_enemy_money: 2200
+recommended_player_income_multiplier: 1.2
+recommended_enemy_income_multiplier: 1.0
+advanced_iads: false
+settings:
+  restrict_weapons_by_date: true
+retrocampaign_personality:
+  blue: umbrella
+  red: air_offensive
+ground_forces:
+  GEO SAM Vaziani: SA-11
+  GEO SAM Vaziani 2: SA-3/S-125
+  GEO SAM Senaki-Kolkhi: SA-11
+  RUS SAM-L Mozdok: SA-10/S-300PS
+  RUS SAM Beslan: SA-11
+  RUS SAM Nalchik: SA-11
+squadrons:
+  31:  # Vaziani
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 10
+    name: Georgian Air Force 1st Fulcrum 1st Squadron
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 10
+    name: Georgian Air Force 1st Fulcrum 2nd Squadron
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 10
+    name: Georgian Air Force 1st Fulcrum 3rd Squadron
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 8
+    name: Georgian Air Force 1st Fulcrum Strike Flight
+  25:  # Kutaisi
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 10
+    name: Georgian Air Force 2nd Fulcrum
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25 Frogfoot
+    size: 8
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - L-39ZA Albatros
+    size: 6
+  23:  # Senaki-Kolkhi
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 6
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 6
+  28:  # Mozdok
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-24M Fencer-D
+    size: 10
+    name: Su-24M Strike Regiment
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25 Frogfoot
+    size: 10
+    name: 368th Assault Aviation Regiment
+  - primary: AEW&C
+    aircraft:
+    - A-50
+    size: 2
+  - primary: Refueling
+    aircraft:
+    - IL-78M
+    size: 2
+  32:  # Beslan
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - Su-27 Flanker-B
+    size: 12
+    name: 4th Air Army Flankers
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+  27:  # Nalchik
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-29S Fulcrum-C
+    size: 10
+    name: Russian 4th Army Fulcrum-C
+  21:  # Gudauta
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25 Frogfoot
+    size: 8
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24P Hind-F
+    size: 4
+  Gori:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24P Hind-F
+    size: 4
+  Zugdidi:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+  Tskhinvali:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 4
+  Java:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4

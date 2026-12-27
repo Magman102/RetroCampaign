@@ -1,0 +1,261 @@
+dcs_type,class,note
+A-10A,a10,USAF type
+A-10C,a10,USAF type
+A-10C_2,a10,USAF type
+A-20G,warbird,World War II / Korea propeller aircraft
+A-4E-C,a10,close air support / attack: as the A-10
+A-50,rc135,AEW&C / command and control: as the RC-135 (RAND's C2ISR figure)
+A-7E,a10,close air support / attack: as the A-10
+A400M_Atlas,c17,strategic airlift: as the C-17
+A6E,f15e,two-seat strike / multirole fighter: as the F-15E
+a_37_dragonfly,trainer,jet trainer / light attack
+AH-1W,helo_attack,attack helicopter
+AH-64A,helo_attack,attack helicopter
+AH-64D,helo_attack,attack helicopter
+AH-64D_BLK_II,helo_attack,attack helicopter
+AJS37,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+An-26B,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+An-30M,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+AV8BNA,a10,close air support / attack: as the A-10
+AWING,f16,fictional fighter (mod): as the F-16
+B-17G,warbird,World War II / Korea propeller aircraft
+B-1B,b1,USAF type
+B-52H,b52,USAF type
+B2_Spirit,b2,USAF type
+B_47,b52,heavy subsonic bomber / maritime patrol bomber: as the B-52
+B_58,b1,supersonic bomber: as the B-1
+Bf-109K-4,warbird,World War II / Korea propeller aircraft
+Bronco-OV-10A,trainer,jet trainer / light attack
+C-101CC,trainer,jet trainer / light attack
+C-130,c130j,USAF type
+C-130J-30,c130j,USAF type
+C-17A,c17,USAF type
+C-47,warbird,World War II / Korea propeller aircraft
+C2A_Greyhound,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+C5_Galaxy,c5,USAF type
+CH-47D,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+CH-47Fbl1,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+CH-53E,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+CH_B-21,b2,stealth bomber: as the B-2
+CH_JAS39C,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+CH_Ka52,helo_attack,attack helicopter
+CH_Ka52K,helo_attack,attack helicopter
+CH_Su-27P1M,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+CH_Tu-160M2,b1,supersonic bomber: as the B-1
+CLP_E7A,rc135,AEW&C / command and control: as the RC-135 (RAND's C2ISR figure)
+CORVETTE,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+E-2C,rc135,AEW&C / command and control: as the RC-135 (RAND's C2ISR figure)
+E-3A,rc135,AEW&C / command and control: as the RC-135 (RAND's C2ISR figure)
+EA-18G,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+EA_6B,f15e,two-seat strike / multirole fighter: as the F-15E
+F-100D,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+F-117A,f15e,precision strike (no USAF FTU since 2008): as the F-15E
+F-14A,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+F-14A-135-GR,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+F-14A-135-GR-Early,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+F-14A-95-GR,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+F-14B,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+F-14BU,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+F-15C,f15c,USAF type
+F-15D,f15c,USAF type
+F-15E,f15e,USAF type
+F-15ESE,f15e,USAF type
+F-16A,f16,USAF type
+F-16A MLU,f16,USAF type
+F-16C_50,f16,USAF type
+F-16D_50,f16,USAF type
+F-16D_50_NS,f16,USAF type
+F-16D_52,f16,USAF type
+F-16D_52_NS,f16,USAF type
+F-16D_Barak_30,f16,USAF type
+F-16D_Barak_40,f16,USAF type
+F-16I,f16,USAF type
+F-22A,f22,USAF type
+F-4E,f15e,two-seat strike / multirole fighter: as the F-15E
+F-4E-45MC,f15e,two-seat strike / multirole fighter: as the F-15E
+F-5E-3,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+F-5E-3_FC,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+F-86F Sabre,f16,"early jet fighter: a modern fighter pilot, as the F-16"
+F-86F_FC,f16,"early jet fighter: a modern fighter pilot, as the F-16"
+F111C,f15e,two-seat strike / multirole fighter: as the F-15E
+F4U-1D,warbird,World War II / Korea propeller aircraft
+F_A-18C,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+FA-18C_hornet,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+FA-18E,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+FA-18ET,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+FA-18F,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+FA-18FT,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+FAUCON,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+FW-190A8,warbird,World War II / Korea propeller aircraft
+FW-190D9,warbird,World War II / Korea propeller aircraft
+H-6J,b52,heavy subsonic bomber / maritime patrol bomber: as the B-52
+Hercules,c130j,USAF type
+HKP15B,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+HUNTER,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+I-16,warbird,World War II / Korea propeller aircraft
+IL-76MD,c17,strategic airlift: as the C-17
+IL-78M,kc135,jet tanker: as the KC-135
+J-11A,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+JAS39Gripen,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+JAS39Gripen_AG,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+JAS39Gripen_BVR,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+JF-17,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Ju-88A4,warbird,World War II / Korea propeller aircraft
+Ka-50,helo_attack,attack helicopter
+Ka-50_3,helo_attack,attack helicopter
+KC-135,kc135,USAF type
+KC130,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+KC130J,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+KC135MPRS,kc135,USAF type
+KC_10_Extender,kc135,jet tanker: as the KC-135
+KC_10_Extender_D,kc135,jet tanker: as the KC-135
+KJ-2000,rc135,AEW&C / command and control: as the RC-135 (RAND's C2ISR figure)
+L-39ZA,trainer,jet trainer / light attack
+M-2000C,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+MB-339A,trainer,jet trainer / light attack
+Mi-24P,helo_attack,attack helicopter
+Mi-24V,helo_attack,attack helicopter
+Mi-26,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+Mi-28N,helo_attack,attack helicopter
+Mi-8MT,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+MiG-15bis,f16,"early jet fighter: a modern fighter pilot, as the F-16"
+MiG-15bis_FC,f16,"early jet fighter: a modern fighter pilot, as the F-16"
+MiG-19P,f16,"early jet fighter: a modern fighter pilot, as the F-16"
+MiG-21Bis,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+MiG-23MLD,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+MiG-25PD,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+MiG-25RBT,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+MiG-27K,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+MiG-29 Fulcrum,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+MiG-29A,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+MiG-29G,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+MiG-29MU2,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+MiG-29S,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+MiG-31,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+MiG-31BM,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+Mirage 2000-5,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Mirage-F1B,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Mirage-F1BE,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Mirage-F1C-200,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Mirage-F1CE,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Mirage-F1CT,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Mirage-F1EE,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Mirage-F1EQ,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Mirage-F1M-CE,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Mirage-F1M-EE,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+MosquitoFBMkVI,warbird,World War II / Korea propeller aircraft
+MQ-9 Reaper,unmanned,remotely piloted
+naboo_starfighter,f16,fictional fighter (mod): as the F-16
+OH-58D,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+OH-6A,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+OH58D,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+P-47D-30,warbird,World War II / Korea propeller aircraft
+P-47D-30bl1,warbird,World War II / Korea propeller aircraft
+P-47D-40,warbird,World War II / Korea propeller aircraft
+P-51D,warbird,World War II / Korea propeller aircraft
+P-51D-30-NA,warbird,World War II / Korea propeller aircraft
+P3C_Orion,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+RQ-1A Predator,unmanned,remotely piloted
+S-3B,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+S-3B Tanker,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+SA342L,helo_attack,attack helicopter
+SA342M,helo_attack,attack helicopter
+SA342Minigun,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+SA342Mistral,helo_attack,attack helicopter
+SH-60B,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+sh2f,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+SK-60,trainer,jet trainer / light attack
+SpitfireLFMkIX,warbird,World War II / Korea propeller aircraft
+SpitfireLFMkIXCW,warbird,World War II / Korea propeller aircraft
+Su-17M4,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+Su-24M,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-24MR,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-24MU,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-25,a10,close air support / attack: as the A-10
+Su-25T,a10,close air support / attack: as the A-10
+Su-27,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+Su-30,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-30MKA,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-30MKA-AG,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-30MKI,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-30MKI-AG,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-30MKM,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-30MKM-AG,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-30SM,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-30SM-AG,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-33,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+Su-34,f15e,two-seat strike / multirole fighter: as the F-15E
+Su-35S,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+Su-35S-AG,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+Su-57,f22,5th-generation air superiority: as the F-22
+Su_15,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+Su_15TM,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+TIE,f16,fictional fighter (mod): as the F-16
+tie_bomber_2,f16,fictional fighter (mod): as the F-16
+TIE_INTER,f16,fictional fighter (mod): as the F-16
+Tornado GR4,f15e,two-seat strike / multirole fighter: as the F-15E
+Tornado IDS,f15e,two-seat strike / multirole fighter: as the F-15E
+Tornado_ADV,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+Tu-142,b52,heavy subsonic bomber / maritime patrol bomber: as the B-52
+Tu-16,b52,heavy subsonic bomber / maritime patrol bomber: as the B-52
+Tu-160,b1,supersonic bomber: as the B-1
+Tu-22M3,b1,supersonic bomber: as the B-1
+Tu-4K,warbird,World War II / Korea propeller aircraft
+Tu-95MS,b52,heavy subsonic bomber / maritime patrol bomber: as the B-52
+Tu_126,rc135,AEW&C / command and control: as the RC-135 (RAND's C2ISR figure)
+Tu_128M,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+tu_22D,b1,supersonic bomber: as the B-1
+tu_22KD,b1,supersonic bomber: as the B-1
+Tu_95K,b52,heavy subsonic bomber / maritime patrol bomber: as the B-52
+UH-1H,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+UH-60A,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+UH-60L,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+UH-60L_DAP,helo_attack,attack helicopter
+uh2a,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+uh2b,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+uh2c,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+V22_Osprey,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+VSN_A6A,f15e,two-seat strike / multirole fighter: as the F-15E
+VSN_F100,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+VSN_F104C,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+VSN_F104G,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+VSN_F104S,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+VSN_F104S_AG,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+VSN_F105D,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+VSN_F105G,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+VSN_F106A,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+VSN_F106B,f15c,heavy air-superiority / interceptor fighter: as the F-15C
+VSN_F35A,f35,F-35 (mod): as the F-35A
+VSN_F35A_AG,f35,F-35 (mod): as the F-35A
+VSN_F35B,f35,F-35 (mod): as the F-35A
+VSN_F35B_AG,f35,F-35 (mod): as the F-35A
+VSN_F35C,f35,F-35 (mod): as the F-35A
+VSN_F35C_AG,f35,F-35 (mod): as the F-35A
+VSN_F4B,f15e,two-seat strike / multirole fighter: as the F-15E
+VSN_F4C,f15e,two-seat strike / multirole fighter: as the F-15E
+VSN_F84G,f16,"early jet fighter: a modern fighter pilot, as the F-16"
+VSN_F9F,f16,"early jet fighter: a modern fighter pilot, as the F-16"
+VSN_MirageIIIC,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+VSN_MirageIIIC_AG,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+VSN_MirageIIIS,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+VSN_SEM,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+vwv_a1_skyraider,warbird,World War II / Korea propeller aircraft
+vwv_ad4_skyraider,warbird,World War II / Korea propeller aircraft
+vwv_ch46d,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+vwv_ch46d_late,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+vwv_crusader,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+vwv_crusader_np,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+vwv_ec-121,rc135,AEW&C / command and control: as the RC-135 (RAND's C2ISR figure)
+vwv_l-1049,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+vwv_mig17f,f16,"early jet fighter: a modern fighter pilot, as the F-16"
+vwv_mig21mf,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+vwv_o-1,primary,light propeller aircraft
+vwv_ra-5,f15e,two-seat strike / multirole fighter: as the F-15E
+vwv_rf101b,f16,single-seat multirole / light fighter: as the F-16 (US Navy and Marine fighters by their USAF equivalent)
+vwv_sh2f,helo_utility,utility / transport / scout helicopter (and the CV-22's helicopter track)
+WingLoong-I,unmanned,remotely piloted
+XWING,f16,fictional fighter (mod): as the F-16
+Yak-40,c130j,tactical airlift / turboprop / maritime patrol: as the C-130J
+Yak-52,primary,light propeller aircraft
+Yak_28,f15e,two-seat strike / multirole fighter: as the F-15E
+YWING,f16,fictional fighter (mod): as the F-16

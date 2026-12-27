@@ -1,0 +1,479 @@
+{
+ "Abbeville Drucat": {
+  "ourairports": {
+   "airport": "Abbeville-Buigny Baie de Somme Airfield",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFOI",
+   "length_m": 1250,
+   "match_km": 0.7,
+   "ref": "02/20",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 23
+  }
+ },
+ "Alderney": {
+  "ourairports": {
+   "airport": "Alderney Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EGJA",
+   "length_m": 877,
+   "match_km": 0.1,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 18
+  }
+ },
+ "Amiens-Glisy": {
+  "ourairports": {
+   "airport": "Amiens Glisy Airfield",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFAY",
+   "length_m": 1292,
+   "match_km": 0.3,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 25
+  }
+ },
+ "Avranches Le Val-Saint-Pere": {
+  "ourairports": {
+   "airport": "Avranches Le Val-Saint-P\u00e8re Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LFRW",
+   "length_m": 880,
+   "match_km": 1.5,
+   "ref": "03/21",
+   "surface": "grass",
+   "surface_raw": "GRS",
+   "width_m": 108
+  }
+ },
+ "Beauvais-Tille": {
+  "ourairports": {
+   "airport": "Beauvais-Till\u00e9 airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LFOB",
+   "length_m": 2430,
+   "match_km": 0.0,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Bembridg": {
+  "ourairports": {
+   "airport": "Bembridge Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EGHJ",
+   "length_m": 827,
+   "match_km": 0.1,
+   "ref": "12/30",
+   "surface": "concrete",
+   "surface_raw": "Concrete",
+   "width_m": 23
+  }
+ },
+ "Beny-sur-Mer": {},
+ "Bernay Saint Martin": {
+  "ourairports": {
+   "airport": "Bernay-Saint-Martin Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LFPD",
+   "length_m": 1200,
+   "match_km": 1.8,
+   "ref": "10/28",
+   "surface": "grass",
+   "surface_raw": "grass",
+   "width_m": 80
+  }
+ },
+ "Biggin Hill": {
+  "ourairports": {
+   "airport": "London Biggin Hill Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EGKB",
+   "length_m": 1806,
+   "match_km": 0.1,
+   "ref": "03/21",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Carpiquet": {
+  "ourairports": {
+   "airport": "Caen Carpiquet airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFRK",
+   "length_m": 1900,
+   "match_km": 0.2,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Cormeilles-en-Vexin": {
+  "ourairports": {
+   "airport": "Pontoise-Cormeilles Aerodrome",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFPT",
+   "length_m": 1689,
+   "match_km": 0.3,
+   "ref": "04/22",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 47
+  }
+ },
+ "Creil": {
+  "ourairports": {
+   "airport": "Creil Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFPC",
+   "length_m": 2399,
+   "match_km": 0.4,
+   "ref": "07/25",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 50
+  }
+ },
+ "Deanland": {
+  "ourairports": {
+   "airport": "Deanland Lewes Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EGKL",
+   "length_m": 457,
+   "match_km": 0.6,
+   "ref": "06/24",
+   "surface": "grass",
+   "surface_raw": "Grass",
+   "width_m": 27
+  }
+ },
+ "Deauville": {
+  "ourairports": {
+   "airport": "Deauville Normandie airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFRG",
+   "length_m": 2550,
+   "match_km": 0.2,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Detling": {},
+ "Dinan-Trelivan": {
+  "ourairports": {
+   "airport": "Dinan-Tr\u00e9livan Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LFEB",
+   "length_m": 830,
+   "match_km": 0.0,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Evreux": {
+  "ourairports": {
+   "airport": "\u00c9vreux-Fauville (BA 105) Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFOE",
+   "length_m": 2995,
+   "match_km": 0.7,
+   "ref": "04/22",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Farnborough": {
+  "ourairports": {
+   "airport": "Farnborough Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EGLF",
+   "length_m": 2440,
+   "match_km": 0.3,
+   "ref": "06/24",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Flers": {
+  "ourairports": {
+   "airport": "A\u00e9rodrome de Flers Saint-Paul",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LFOG",
+   "length_m": 721,
+   "match_km": 0.1,
+   "ref": "05/23",
+   "surface": "paved",
+   "surface_raw": "paved",
+   "width_m": 25
+  }
+ },
+ "Guernsey": {
+  "ourairports": {
+   "airport": "Guernsey Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EGJB",
+   "length_m": 1583,
+   "match_km": 0.3,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Guyancourt": {
+  "ourairports": {
+   "airport": "Toussus-le-Noble Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFPN",
+   "length_m": 1100,
+   "match_km": 1.6,
+   "ref": "07L/25R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Headcorn": {
+  "ourairports": {
+   "airport": "Egerton Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "GB-0069",
+   "length_m": 340,
+   "match_km": 0.7,
+   "ref": "06/24",
+   "surface": "grass",
+   "surface_raw": "Grass"
+  }
+ },
+ "Jersey": {
+  "ourairports": {
+   "airport": "Jersey Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EGJJ",
+   "length_m": 1705,
+   "match_km": 0.3,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Lashenden": {
+  "ourairports": {
+   "airport": "Headcorn Aerodrome",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EGKH",
+   "length_m": 1250,
+   "match_km": 0.2,
+   "ref": "10/28",
+   "surface": "grass",
+   "surface_raw": "Grass",
+   "width_m": 30
+  }
+ },
+ "Lessay": {
+  "ourairports": {
+   "airport": "Lessay Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LFOM",
+   "length_m": 1250,
+   "match_km": 0.0,
+   "ref": "06/24",
+   "surface": "grass",
+   "surface_raw": "grass",
+   "width_m": 80
+  }
+ },
+ "Lympne": {},
+ "Manston": {
+  "ourairports": {
+   "airport": "Manston Airport",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "GB-1215",
+   "length_m": 2752,
+   "match_km": 0.0,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 61
+  }
+ },
+ "Maupertus": {
+  "ourairports": {
+   "airport": "Cherbourg Manche airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFRC",
+   "length_m": 2440,
+   "match_km": 0.2,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Merville Calonne": {
+  "ourairports": {
+   "airport": "Merville-Calonne Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFQT",
+   "length_m": 1840,
+   "match_km": 0.4,
+   "ref": "04/22",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Northolt": {
+  "ourairports": {
+   "airport": "RAF Northolt",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EGWU",
+   "length_m": 1690,
+   "match_km": 0.1,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Odiham": {
+  "ourairports": {
+   "airport": "RAF Odiham",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EGVO",
+   "length_m": 1838,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 43
+  }
+ },
+ "Orly": {
+  "ourairports": {
+   "airport": "Paris-Orly Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LFPO",
+   "length_m": 3650,
+   "match_km": 0.5,
+   "ref": "06/24",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Rouen-Boos": {
+  "ourairports": {
+   "airport": "Rouen Vall\u00e9e de Seine Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFOP",
+   "length_m": 1700,
+   "match_km": 0.3,
+   "ref": "04/22",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Saint-Andre-de-lEure": {
+  "ourairports": {
+   "airport": "Saint-Andr\u00e9-de-l'Eure Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LFFD",
+   "length_m": 1100,
+   "match_km": 1.5,
+   "ref": "05/23",
+   "surface": "",
+   "surface_raw": "UNK"
+  }
+ },
+ "Saint-Aubin": {
+  "ourairports": {
+   "airport": "Dieppe-Saint-Aubin Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LFAB",
+   "length_m": 820,
+   "match_km": 0.1,
+   "ref": "13/31",
+   "surface": "",
+   "surface_raw": "UNK"
+  }
+ },
+ "Saint-Omer Wizernes": {
+  "ourairports": {
+   "airport": "Saint-Omer Wizernes Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LFQN",
+   "length_m": 640,
+   "match_km": 0.2,
+   "ref": "03/21",
+   "surface": "grass",
+   "surface_raw": "grass",
+   "width_m": 50
+  }
+ },
+ "Sainte-Laurent-sur-Mer": {},
+ "Villacoublay": {
+  "ourairports": {
+   "airport": "V\u00e9lizy-Villacoublay Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFPV",
+   "length_m": 1813,
+   "match_km": 0.8,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ }
+}

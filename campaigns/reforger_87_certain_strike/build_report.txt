@@ -1,0 +1,185 @@
+AIRFIELD Celle (id 8) blue
+AIRFIELD Fassberg (id 11) blue
+AIRFIELD Hildesheim (id 115) blue
+AIRFIELD Hannover (id 19) blue
+AIRFIELD Wunstorf (id 32) blue
+AIRFIELD Luneburg (id 89) blue
+AIRFIELD Gutersloh (id 16) blue
+AIRFIELD Norvenich (id 48) blue
+AIRFIELD Bremen (id 5) blue
+AIRFIELD Bitburg (id 200) blue
+AIRFIELD Spangdahlem (id 162) blue
+AIRFIELD Hahn (id 155) blue
+AIRFIELD Uelzen (id 102) red invert
+AIRFIELD Braunschweig (id 107) red invert
+AIRFIELD Gardelegen (id 112) red invert
+AIRFIELD Stendal (id 27) red
+AIRFIELD Mahlwinkel (id 22) red
+AIRFIELD Cochstedt (id 9) red
+AIRFIELD Parchim (id 84) red
+AIRFIELD Kothen (id 82) red
+AIRFIELD Zerbst (id 4) red
+AIRFIELD Wittstock (id 1) red
+AIRFIELD Larz (id 21) red
+AIRFIELD Neuruppin (id 24) red
+AIRFIELD Templin (id 15) red
+AIRFIELD Brand (id 34) red
+AIRFIELD Brandis (id 35) red
+AIRFIELD Merseburg (id 169) red
+AIRFIELD Finow (id 12) red
+AIRFIELD Allstedt (id 157) red
+AIRFIELD Laage (id 20) red
+AIRFIELD Neubrandenburg (id 23) red
+FOB Bergen-Hohne blue pads=4
+FOB Garlstedt blue pads=2
+FOB Gifhorn red pads=4
+FOB Wolfsburg red pads=2
+FOB Salzwedel red pads=2
+FOB Helmstedt red pads=2
+FOB Magdeburg red pads=4
+OFF-MAP RAF Brueggen blue
+OFF-MAP RAF Laarbruch blue
+OFF-MAP RAF Wildenrath blue
+OFF-MAP Wittmund-Jever blue
+OFF-MAP Hopsten blue
+OFF-MAP NAEW Geilenkirchen blue
+ARMOR     '1st Cav Div 2nd Bde Wienhausen' -> Celle (blue, 10.0 km)
+ARMOR     '2nd AD 1st Bde Eschede' -> Bergen-Hohne (blue, 20.1 km)
+SHORAD_WEST 'Gepard FlaRakBtl Celle' -> Celle (blue, 5.9 km)
+MERAD_WEST 'US Hawk Bn Celle' -> Celle (blue, 7.9 km) system=Hawk
+AMMO      'Celle Waffenlager' -> Celle (blue, 1.2 km)
+AAA       'Celle AAF Vulcan' -> Celle (blue, 1.2 km)
+MOTORPOOL 'Celle-Scheuen Staging Area' -> Celle (blue, 13.2 km)
+ARMOR     '7th Armoured Brigade Bergen-Hohne' -> Bergen-Hohne (blue, 1.9 km)
+AMMO      'Bergen-Hohne Depot' -> Bergen-Hohne (blue, 4.5 km)
+ARMOR     '2nd AD 3rd Bde (Fwd) Munster' -> Fassberg (blue, 10.3 km)
+ARMOR     'PzBrig 3 Unterluess' -> Fassberg (blue, 6.3 km)
+FACTORY   'Rheinmetall Unterluess' -> Fassberg (blue, 10.7 km)
+SHORAD_WEST 'Roland Fassberg' -> Fassberg (blue, 1.9 km)
+MERAD_WEST 'Hawk Munster-Nord' -> Fassberg (blue, 16.7 km) system=Hawk
+AMMO      'Munster Depot' -> Fassberg (blue, 7.2 km)
+ARMOR     'PzBrig 8 Lueneburg' -> Luneburg (blue, 0.5 km)
+ARMOR     '2nd AD Task Force Amelinghausen' -> Luneburg (blue, 16.7 km)
+SHORAD_WEST 'Gepard Lueneburg' -> Luneburg (blue, 5.4 km)
+AMMO      'Lueneburg Wendisch Evern Depot' -> Luneburg (blue, 5.6 km)
+ARMOR     'PzGrenBrig 1 Hildesheim' -> Hildesheim (blue, 7.3 km)
+ARMOR     '4th ID 1st Bde Sehnde' -> Hildesheim (blue, 15.2 km)
+AMMO      'Hildesheim Munitionslager' -> Hildesheim (blue, 3.8 km)
+MERAD_WEST 'Hawk Hildesheimer Wald' -> Hildesheim (blue, 9.0 km) system=Hawk
+SHORAD_WEST 'Roland Hildesheim' -> Hildesheim (blue, 3.2 km)
+COMMAND   '1. Panzerdivision HQ Hannover' -> Hannover (blue, 10.8 km)
+FACTORY   'Hanomag Hannover-Linden' -> Hannover (blue, 11.0 km)
+LORAD_WEST 'Patriot Wunstorf' -> Wunstorf (blue, 5.9 km) system=Patriot
+SHORAD_WEST 'Roland Wunstorf' -> Wunstorf (blue, 2.1 km)
+MOTORPOOL 'III Corps Assembly Area Lehrte' -> Hildesheim (blue, 22.1 km)
+STRIKE    'Hannover Hauptbahnhof Railhead' -> Hannover (blue, 9.3 km)
+EWR       'CRC Visselhoevede' -> Bergen-Hohne (blue, 34.2 km)
+EWR       'CRC Auenhausen' -> Gutersloh (blue, 69.6 km)
+SHORAD_WEST 'Rapier RAF Guetersloh' -> Gutersloh (blue, 1.8 km)
+ARMOR     '4th Armoured Brigade Muenster' -> Gutersloh (blue, 46.3 km)
+AMMO      'POMCUS Garlstedt' -> Garlstedt (blue, 1.0 km)
+STRIKE    'Bremerhaven Port of Entry' -> Garlstedt (blue, 35.0 km)
+SHORAD_WEST 'Roland Noervenich' -> Norvenich (blue, 2.2 km)
+SHORAD_WEST 'Rapier Bitburg' -> Bitburg (blue, 1.6 km)
+ARMOR     '21st MRD Uelzen' -> Uelzen (red, 5.3 km)
+ARMOR     '94th Gds MRD Bad Bevensen' -> Uelzen (red, 12.9 km)
+MERAD     'SA-6 Kub Uelzen' -> Uelzen (red, 10.4 km) system=SA-6
+SHORAD    'SA-8 Osa Uelzen' -> Uelzen (red, 2.7 km)
+AAA       'Shilka Uelzen' -> Uelzen (red, 1.2 km)
+AMMO      'Uelzen Forward Ammunition Point' -> Uelzen (red, 6.9 km)
+ARMOR     '47th Gds Tank Div Gifhorn' -> Gifhorn (red, 4.8 km)
+ARMOR     '12th Gds Tank Div Wolfsburg' -> Wolfsburg (red, 2.5 km)
+MERAD     'SA-11 Buk Wolfsburg' -> Wolfsburg (red, 12.8 km) system=SA-11
+SHORAD    'SA-8 Osa Gifhorn' -> Gifhorn (red, 3.1 km)
+AAA       'Shilka Gifhorn' -> Gifhorn (red, 3.1 km)
+STRIKE    'Volkswagenwerk Wolfsburg' -> Wolfsburg (red, 5.1 km)
+AMMO      'Gifhorn Ammunition Point' -> Gifhorn (red, 1.7 km)
+MOTORPOOL '3rd Shock Army Staging Vorsfelde' -> Wolfsburg (red, 9.7 km)
+ARMOR     '10th Gds Tank Div Braunschweig' -> Braunschweig (red, 6.0 km)
+ARMOR     '7th Gds Tank Div Helmstedt' -> Helmstedt (red, 3.1 km)
+MERAD     'SA-6 Kub Braunschweig' -> Braunschweig (red, 7.1 km) system=SA-6
+SHORAD    'SA-13 Braunschweig' -> Braunschweig (red, 2.3 km)
+STRIKE    'Salzgitter Steelworks' -> Braunschweig (red, 20.2 km)
+AMMO      'Helmstedt Ammunition Point' -> Helmstedt (red, 2.4 km)
+MISSILE   'Scud-B 112th Missile Brigade' -> Helmstedt (red, 20.5 km)
+ARMOR     '207th MRD Salzwedel' -> Salzwedel (red, 1.8 km)
+MERAD     'SA-11 Buk Salzwedel' -> Salzwedel (red, 7.6 km) system=SA-11
+AMMO      'Letzlinger Heide Depot' -> Gardelegen (red, 11.2 km)
+SHORAD    'SA-8 Gardelegen' -> Gardelegen (red, 2.3 km)
+EWR       'EWR Gardelegen' -> Gardelegen (red, 3.6 km)
+SHORAD    'SA-8 Stendal' -> Stendal (red, 2.6 km)
+AMMO      'Stendal Depot' -> Stendal (red, 3.5 km)
+COMMAND   '3rd Shock Army HQ Magdeburg' -> Magdeburg (red, 0.7 km)
+FACTORY   'SKET Schwermaschinenbau Magdeburg' -> Magdeburg (red, 6.6 km)
+FACTORY   'Traktorenwerk Schoenebeck' -> Magdeburg (red, 15.3 km)
+MERAD     'S-75 Magdeburg' -> Magdeburg (red, 9.6 km) system=SA-2/S-75
+SHORAD    'SA-13 Mahlwinkel' -> Mahlwinkel (red, 2.2 km)
+ARMOR     '3rd Shock Army Reserve Hillersleben' -> Magdeburg (red, 18.8 km)
+EWR       'Brocken Listening Post' -> Helmstedt (red, 54.7 km)
+MERAD     'S-125 Blankenburg' -> Cochstedt (red, 32.6 km) system=SA-3/S-125
+SHORAD    'SA-8 Koethen' -> Kothen (red, 2.5 km)
+SHORAD    'SA-8 Zerbst' -> Zerbst (red, 2.1 km)
+STRIKE    'Leuna-Werke' -> Merseburg (red, 6.9 km)
+STRIKE    'Buna-Werke Schkopau' -> Merseburg (red, 3.5 km)
+LORAD     'S-200 FRAG-511 Eckolstaedt' -> Allstedt (red, 36.4 km) system=SA-5/S-200
+AAA       'S-60 Merseburg' -> Merseburg (red, 1.7 km)
+COMMAND   '2nd Gds Tank Army HQ Fuerstenberg' -> Larz (red, 29.5 km)
+COMMAND   'GSFG HQ Wuensdorf' -> Brand (red, 24.1 km)
+LORAD     'S-200 FRAG-411 Badingen' -> Templin (red, 23.6 km) system=SA-5/S-200
+MERAD     'S-75 FRA-4132 Fehrbellin' -> Neuruppin (red, 14.7 km) system=SA-2/S-75
+MERAD     'S-125 FRA-133 Ziegendorf' -> Parchim (red, 11.5 km) system=SA-3/S-125
+EWR       'FuTB-43 Parchim' -> Parchim (red, 3.2 km)
+SHORAD    'SA-8 Wittstock' -> Wittstock (red, 1.8 km)
+SHORAD    'SA-8 Larz' -> Larz (red, 2.0 km)
+ARMOR     '12th Gds Tank Div rear Neuruppin' -> Neuruppin (red, 2.6 km)
+EWR       'EWR Brand' -> Brand (red, 2.9 km)
+SHORAD    'SA-8 Brandis' -> Brandis (red, 1.8 km)
+LORAD     'S-200 FRAG-431 Prangendorf' -> Laage (red, 9.2 km) system=SA-5/S-200
+MERAD     'S-125 FRA-4322 Barth' -> Laage (red, 54.0 km) system=SA-3/S-125
+AAA       'ZU-23 Laage' -> Laage (red, 1.9 km)
+SHORAD    'SA-9 Neubrandenburg' -> Neubrandenburg (red, 1.8 km)
+EWR       'FuTB-23 Pragsdorf' -> Neubrandenburg (red, 5.1 km)
+ROUTE Luneburg - Uelzen (25 km, 9 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Fassberg - Uelzen (18 km, 8 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Celle - Gifhorn (39 km, 12 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Hildesheim - Braunschweig (45 km, 15 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Hannover - Celle (25 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hannover - Hildesheim (36 km, 12 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hannover - Wunstorf (15 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Celle - Bergen-Hohne (20 km, 8 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Bergen-Hohne - Fassberg (28 km, 14 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Wunstorf - Gutersloh (113 km, 28 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Garlstedt - Bremen (21 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Bremen - Bergen-Hohne (89 km, 28 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Uelzen - Salzwedel (44 km, 14 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Gifhorn - Wolfsburg (9 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Braunschweig - Helmstedt (28 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Wolfsburg - Gardelegen (41 km, 19 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Salzwedel - Gardelegen (33 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Gardelegen - Stendal (32 km, 12 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Helmstedt - Magdeburg (41 km, 11 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Magdeburg - Mahlwinkel (34 km, 14 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Magdeburg - Cochstedt (34 km, 13 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Magdeburg - Zerbst (36 km, 13 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Zerbst - Kothen (30 km, 16 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Kothen - Merseburg (42 km, 16 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Merseburg - Allstedt (32 km, 12 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Merseburg - Brandis (63 km, 20 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Stendal - Wittstock (103 km, 37 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Wittstock - Larz (22 km, 8 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Wittstock - Neuruppin (42 km, 13 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Wittstock - Parchim (61 km, 15 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Neuruppin - Templin (64 km, 20 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Templin - Finow (27 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Larz - Neubrandenburg (58 km, 18 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Parchim - Laage (67 km, 26 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Zerbst - Brand (159 km, 49 waypoints, OSM roads, 2 convoy spawns)
+CTLD ZONE Celle CTLD
+CTLD ZONE Fassberg CTLD
+CTLD ZONE Hildesheim CTLD
+CTLD ZONE Uelzen CTLD
+CTLD ZONE Braunschweig CTLD
+CTLD ZONE Bergen-Hohne CTLD
+CTLD ZONE Gifhorn CTLD
+
+WARNING: CRC Auenhausen is 70 km from its nearest base Gutersloh

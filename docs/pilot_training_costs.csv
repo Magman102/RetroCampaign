@@ -1,0 +1,21 @@
+key,name,amount,currency,year,basis,checked,source,notes
+f22,F-22A fighter pilot,10897000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (Mattock, Asch, Hosek, Boito, 2019), Table S.1 p. xii and Table 3.5 p. 16: total cost of training a basic qualified pilot, FY2018 dollars, F-22 10,897,000",IFS + T-6 + T-38 + IFF + F-22 FTU
+f35,F-35A fighter pilot,10167000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: F-35A basic 10,167,000 (FY2018); a transition pilot from another fighter costs 9,467,000",IFS + T-6 + T-38 + IFF + F-35A FTU
+f15c,F-15C air superiority pilot,9200000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: F-15C 9,200,000 (FY2018)",IFS + T-6 + T-38 + IFF + F-15C FTU
+f15e,F-15E strike fighter pilot,5580000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: F-15E 5,580,000 (FY2018)",IFS + T-6 + T-38 + IFF + F-15E FTU
+f16,F-16 multirole fighter pilot,5618000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: F-16 5,618,000 (FY2018)",IFS + T-6 + T-38 + IFF + F-16 FTU
+a10,A-10 attack pilot,5961000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: A-10 5,961,000 (FY2018)",IFS + T-6 + T-38 + IFF + A-10 FTU
+b1,B-1 bomber pilot,7338000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: B-1 7,338,000 (FY2018)",IFS + T-6 + T-38 + B-1 FTU
+b2,B-2 bomber pilot,9891000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: B-2 9,891,000 (FY2018)",IFS + T-6 + T-38 + B-2 FTU
+b52,B-52 bomber pilot,9688000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: B-52 9,688,000 (FY2018)",IFS + T-6 + T-38 + B-52 FTU
+c130j,C-130J tactical airlift pilot,2474000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: C-130J 2,474,000 (FY2018)",IFS + T-6 + T-1 + C-130J FTU
+c17,C-17 strategic airlift pilot,1097000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: C-17 1,097,000 (FY2018)",IFS + T-6 + T-1 + C-17 FTU
+c5,C-5 strategic airlift pilot,1397000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: C-5 1,397,000 (FY2018)",IFS + T-6 + T-1 + C-5 FTU
+kc135,KC-135 tanker pilot,1196000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: KC-135 1,196,000 (FY2018)",IFS + T-6 + T-1 + KC-135 FTU
+rc135,RC-135 C2ISR pilot,5447000,USD,2018,basic qualified pilot,page,"RAND RR-2415 (2019), Table S.1 p. xii: RC-135 5,447,000 (FY2018); p. 16: C2ISR pilots about $5.4 million",IFS + T-6 + T-1 + RC-135 FTU; used for every AEW&C and command-and-control aircraft
+trainer,Jet trainer / light attack pilot,1950000,USD,2018,undergraduate + IFF,derived,"RAND RR-2415 (2019), Table 3.5 p. 16 (FY2018 thousands): IFS 19 + T-6 370 + T-38 1,232 + IFF 329 = 1,950: a fighter-track pilot with no fighter FTU",
+primary,Light propeller aircraft pilot,389000,USD,2018,primary training,derived,"RAND RR-2415 (2019), Table 3.5 p. 16 (FY2018 thousands): IFS 19 + T-6 primary 370 = 389",
+warbird,Warbird pilot (no modern equivalent),1950000,USD,2018,undergraduate + IFF,derived,"As `trainer`: RAND RR-2415 (2019), Table 3.5 p. 16, IFS + T-6 + T-38 + IFF = 1,950 (FY2018 thousands). The USAF trains no pilot on these types; a modern pilot trained to fly fighters without a type FTU",
+helo_utility,Utility / transport helicopter pilot,1500000,USD,2024,estimate,estimate,"Estimate: Army flight school about $1.1 million per aviator (Military Times / Defense News 2025-06-05: about $1.5 billion a year for about 1,350 aviators; https://www.militarytimes.com/land/2025/06/05/back-to-basics-army-revamps-flight-school-after-deadly-crashes/), where USAF helicopter pilots also train, plus IFS and a type qualification course estimated at $0.4 million",RAND gives no helicopter figure
+helo_attack,Attack helicopter pilot,2000000,USD,2024,estimate,estimate,"Estimate: as `helo_utility` ($1.5 million) plus an attack-helicopter qualification course (AH-64-type gunnery and sensor training) estimated at $0.5 million",RAND gives no helicopter figure
+unmanned,Unmanned aircraft (no aircrew),0,USD,2024,none,derived,"Remotely piloted: no aircrew ejects, so no rescue is possible",

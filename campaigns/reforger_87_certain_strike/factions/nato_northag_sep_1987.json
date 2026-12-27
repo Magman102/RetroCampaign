@@ -1,0 +1,79 @@
+{
+  "country": "Combined Joint Task Forces Blue",
+  "name": "NATO NORTHAG + REFORGER (Sep 1987)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p>NATO Northern Army Group and 2nd Allied Tactical Air Force in September 1987, reinforced by US III Corps flown in from Fort Hood for REFORGER 87 'Certain Strike'. US Army: 1st Cavalry Division, 2nd Armored Division (with 3rd Bde 'Forward' from Garlstedt), 4th Infantry Division (Mech), 6th Cavalry Brigade (Air Combat) with the first AH-64A Apaches in Europe. Bundeswehr 1. Panzerdivision (Hannover), British 1st (BR) Corps, Dutch and Belgian corps. Air: RAF Germany Tornado GR1 and Phantom FGR.2, Luftwaffe Tornado and F-4F, USAFE F-15C, F-16C, F-4G/E and A-10A, NATO E-3A. Hawk, Patriot, Roland, Rapier and Gepard air defence.</p><p>Stand-ins: M1A2 for the M1/M1IP Abrams, M2A2 for the M2 Bradley, M109A6 for the M109A2/A3, Marder 1A3 for the Marder 1A1, Leopard 1A3 for the Leopard 1A1A2, Chieftain Mk.3 for Chieftain Mk.10/11 and Challenger 1, AH-1W for the Army AH-1S/F Cobra, F-16A for the F-16C Block 25/30, F-4E for the F-4G Wild Weasel, Tornado IDS for the RAF Tornado GR1, CH-47D for the Chinook HC.1, C-130 for the C-160 Transall, AN/FPS-117 for NATO NADGE radars, Infantry M4 for M16-armed infantry. Not in DCS: Harrier GR3, Jaguar GR1, Lynx AH.1, Puma HC.1, PAH-1 (Bo 105P), Nike Hercules.</p>",
+  "locales": ["en_US", "de_DE", "en_GB"],
+  "aircrafts": [
+    "F-15C Eagle",
+    "F-16A",
+    "F-4E Phantom II",
+    "F-4F Phantom II",
+    "Phantom FGR.2",
+    "Tornado IDS",
+    "A-10A Thunderbolt II",
+    "AH-64A Apache",
+    "AH-1W SuperCobra",
+    "UH-60A",
+    "UH-1D Iroquois",
+    "UH-1H Iroquois",
+    "CH-47D",
+    "Gazelle AH.1",
+    "C-130"
+  ],
+  "awacs": ["E-3A"],
+  "tankers": ["KC-135 Stratotanker"],
+  "frontline_units": [
+    "M1A2 Abrams",
+    "M2A2 Bradley",
+    "M60A3 \"Patton\"",
+    "M113",
+    "Leopard 2",
+    "Leopard 1A3",
+    "Marder 1A3",
+    "TPz Fuchs",
+    "Chieftain Mk.3",
+    "FV510 Warrior",
+    "Scout FV107 Scimitar [CH]",
+    "M1045 HMMWV (BGM-71 TOW)",
+    "M163 Vulcan Air Defense System",
+    "M48 Chaparral",
+    "Flakpanzer Gepard"
+  ],
+  "artillery_units": [
+    "M109A6 Paladin",
+    "M270 Multiple Launch Rocket System"
+  ],
+  "logistics_units": [
+    "Truck M818 6x6",
+    "Truck Land Rover 101 FC",
+    "Truck Bedford"
+  ],
+  "infantry_units": [
+    "Infantry M4",
+    "Infantry M249",
+    "MANPADS Stinger"
+  ],
+  "missiles": [],
+  "preset_groups": [
+    "Hawk",
+    "Patriot",
+    "Roland",
+    "Rapier"
+  ],
+  "naval_units": [],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "M163 Vulcan Air Defense System",
+    "M48 Chaparral",
+    "Flakpanzer Gepard",
+    "Roland 2 (Marder Chassis)"
+  ],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "MQ-9 Reaper",
+  "doctrine": "coldwar",
+  "unrestricted_satnav": false
+}

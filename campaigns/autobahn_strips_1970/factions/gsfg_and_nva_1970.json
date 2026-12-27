@@ -1,0 +1,58 @@
+{
+  "country": "GDR",
+  "name": "GSFG and NVA 1970",
+  "authors": "Magman102",
+  "description": "<p>The Group of Soviet Forces in Germany and the East German NVA, summer 1970: MiG-21 regiments, Fitter fighter-bombers, MiG-15 ground attack, the S-75 belt, the first SA-6 Kub regiments, Shilka, Strela-1 and Scud-B (no S-125: the NVA got it in December 1971).</p><p>Stand-ins: Su-17M4 for the Su-7B (no Su-7 in DCS), MiG-21bis for the MiG-21PFM/SM, Mi-8MTV2 for the Mi-8T, An-26B for the An-24/An-26, 2S1 for the 1970 howitzers, EWR 1L13 for the P-14/P-35 radars, S-75 for the SA-4 Krug army brigades.</p>",
+  "locales": [
+    "de_DE"
+  ],
+  "doctrine": "coldwar",
+  "aircrafts": [
+    "MiG-21bis Fishbed-N",
+    "Su-17M4 Fitter-K",
+    "MiG-15bis Fagot",
+    "Mi-8MTV2 Hip",
+    "An-26B"
+  ],
+  "awacs": [],
+  "tankers": [],
+  "frontline_units": [
+    "T-55A",
+    "BMP-1",
+    "APC BTR-60",
+    "BRDM-2",
+    "ZSU-23-4 Shilka"
+  ],
+  "artillery_units": [
+    "2S1 Gvozdika",
+    "BM-21 Grad"
+  ],
+  "logistics_units": [
+    "Truck Ural-375"
+  ],
+  "infantry_units": [
+    "Infantry AK-74 Rus",
+    "Infantry RPG"
+  ],
+  "missiles": [
+    "SSM SS-1C Scud-B"
+  ],
+  "preset_groups": [
+    "SA-2/S-75",
+    "SA-6",
+    "SA-9 SHORAD",
+    "ZSU-23-4 AAA"
+  ],
+  "air_defense_units": [
+    "EWR 1L13",
+    "SA-9 Strela",
+    "ZSU-23-4 Shilka",
+    "S-60 57mm"
+  ],
+  "naval_units": [],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "Mi-8MTV2 Hip"
+}

@@ -1,0 +1,274 @@
+CHECKS    placement: NO DCS map source (no surface5, no RasterCharts) + Retribution landmap; routes: none (no DCS map source)
+AIRFIELD Zollschen (id 137) blue
+AIRFIELD Thurland (id 136) blue
+AIRFIELD Merseburg (id 169) blue
+AIRFIELD Allstedt (id 157) blue
+AIRFIELD Perwenitz (id 125) red
+AIRFIELD Holzdorf (id 118) red
+AIRFIELD Sperenberg (id 101) red
+CLEAR     FOB FOB Bitterfeld compound (landmap)
+FOB FOB Bitterfeld blue pads=6
+PADS FOB Bitterfeld: centre 51.620319, 12.334284 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+CLEAR     FOB FOB Rosslau compound (landmap)
+FOB FOB Rosslau red pads=4
+PADS FOB Rosslau: centre 51.885323, 12.244308 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+CLEAR     FOB FOB Wittenberg compound (landmap)
+FOB FOB Wittenberg red pads=4
+PADS FOB Wittenberg: centre 51.866308, 12.650311 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+CLEAR     FOB FOB Treuenbrietzen compound (landmap)
+FOB FOB Treuenbrietzen red pads=6
+PADS FOB Treuenbrietzen: centre 52.097301, 12.877335 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+CLEAR     FOB FOB Potsdam compound (landmap)
+FOB FOB Potsdam red pads=4
+PADS FOB Potsdam: centre 52.400295, 13.064367 (300 m at 90 deg, default), clear of towns/woods/water (landmap only), 0% open ground, landmap clear
+MERAD_WEST 'SAM-Hawk-Zollschen' -> Zollschen (blue, 3.0 km) system=Hawk
+MERAD_WEST 'SAM-Hawk-Thurland' -> Thurland (blue, 4.0 km) system=Hawk
+MERAD_WEST 'SAM-Hawk-Merseburg' -> Merseburg (blue, 5.0 km) system=Hawk
+MOVED     SAM-Hawk-Allstedt: 300 m to [51.36214, 11.51621] (Retribution landmap town/forest/water)
+MERAD_WEST 'SAM-Hawk-Allstedt' -> Allstedt (blue, 5.3 km) system=Hawk
+MERAD_WEST 'SAM-Hawk-Halle' -> Merseburg (blue, 18.7 km) system=Hawk
+MERAD_WEST 'SAM-Hawk-Leipzig' -> Zollschen (blue, 27.9 km) system=Hawk
+MERAD_WEST 'SAM-Hawk-Bitterfeld' -> FOB Bitterfeld (blue, 8.0 km) system=Hawk
+MERAD_WEST 'SAM-Hawk-Eilenburg' -> FOB Bitterfeld (blue, 27.5 km) system=Hawk
+MERAD_WEST 'SAM-Hawk-Dahlener-Heide' -> FOB Bitterfeld (blue, 41.3 km) system=Hawk
+MERAD_WEST 'SAM-Hawk-Eisleben' -> Allstedt (blue, 18.2 km) system=Hawk
+SHORAD_WEST 'SAM-SR-Chaparral-Zollschen' -> Zollschen (blue, 1.5 km)
+SHORAD_WEST 'SAM-SR-Chaparral-Thurland' -> Thurland (blue, 1.5 km)
+SHORAD_WEST 'SAM-SR-Chaparral-Merseburg' -> Merseburg (blue, 2.5 km)
+MOVED     SAM-SR-Chaparral-Allstedt: 600 m to [51.39140, 11.40568] (Retribution landmap town/forest/water)
+SHORAD_WEST 'SAM-SR-Chaparral-Allstedt' -> Allstedt (blue, 3.1 km)
+SHORAD_WEST 'SAM-SR-Chaparral-Bitterfeld' -> FOB Bitterfeld (blue, 2.0 km)
+AAA       'AAA-Vulcan-Zollschen' -> Zollschen (blue, 1.5 km)
+AAA       'AAA-Vulcan-Thurland' -> Thurland (blue, 1.5 km)
+AAA       'AAA-Vulcan-Merseburg' -> Merseburg (blue, 2.0 km)
+MOVED     AAA-Vulcan-Allstedt: 200 m to [51.39888, 11.45705] (Retribution landmap town/forest/water)
+AAA       'AAA-Vulcan-Allstedt' -> Allstedt (blue, 2.2 km)
+AAA       'AAA-Vulcan-Bitterfeld' -> FOB Bitterfeld (blue, 2.0 km)
+EWR       'EWR-NATO-Petersberg' -> Thurland (blue, 20.3 km)
+MOVED     EWR-NATO-Kyffhaeuser: 1300 m to [51.42436, 11.10890] (Retribution landmap town/forest/water)
+EWR       'EWR-NATO-Kyffhaeuser' -> Allstedt (blue, 24.1 km)
+MOVED     EWR-NATO-Rochlitzer-Berg: 250 m to [51.04222, 12.76960] (Retribution landmap town/forest/water)
+EWR       'EWR-NATO-Rochlitzer-Berg' -> Zollschen (blue, 53.3 km)
+COMMAND   'IADS-CC-Halle' -> Merseburg (blue, 8.5 km)
+COMMS     'IADS-COMMS-Halle' -> Merseburg (blue, 12.2 km)
+COMMS     'IADS-COMMS-Leipzig' -> Zollschen (blue, 22.9 km)
+POWER     'IADS-POWER-Lippendorf' -> Zollschen (blue, 21.3 km)
+POWER     'IADS-POWER-Deuben' -> Zollschen (blue, 17.6 km)
+ARMOR     'ARM-3AD-Halle' -> Merseburg (blue, 13.0 km)
+ARMOR     'ARM-3AD-Leipzig' -> Zollschen (blue, 20.9 km)
+ARMOR     'ARM-8ID-Merseburg' -> Merseburg (blue, 5.0 km)
+MOVED     ARM-11ACR-Bitterfeld: 100 m to [51.64592, 12.38777] (Retribution landmap town/forest/water)
+ARMOR     'ARM-11ACR-Bitterfeld' -> FOB Bitterfeld (blue, 5.0 km)
+ARMOR     'ARM-11ACR-Thurland' -> Thurland (blue, 4.0 km)
+ARMOR     'ARM-PzBrig-Delitzsch' -> FOB Bitterfeld (blue, 10.1 km)
+ARMOR     'ARM-Naumburg' -> Zollschen (blue, 23.0 km)
+ARMOR     'ARM-Eisleben' -> Allstedt (blue, 17.5 km)
+ARMOR     'ARM-Zollschen-Guard' -> Zollschen (blue, 4.0 km)
+AMMO      'AMMO-Zollschen-Strip' -> Zollschen (blue, 2.5 km)
+AMMO      'AMMO-Thurland-Strip' -> Thurland (blue, 2.5 km)
+AMMO      'AMMO-Merseburg' -> Merseburg (blue, 3.0 km)
+AMMO      'AMMO-Allstedt' -> Allstedt (blue, 3.0 km)
+AMMO      'AMMO-Bitterfeld' -> FOB Bitterfeld (blue, 3.0 km)
+AMMO      'AMMO-Halle' -> Merseburg (blue, 12.1 km)
+MOTORPOOL 'MP-Merseburg' -> Merseburg (blue, 5.0 km)
+MOVED     MP-Bitterfeld: 600 m to [51.65232, 12.29982] (Retribution landmap town/forest/water)
+MOTORPOOL 'MP-Bitterfeld' -> FOB Bitterfeld (blue, 4.2 km)
+MOTORPOOL 'MP-Allstedt' -> Allstedt (blue, 6.0 km)
+MOTORPOOL 'MP-Leipzig' -> Zollschen (blue, 17.2 km)
+STRIKE    'Leipzig Rail Yard' -> Zollschen (blue, 22.4 km)
+STRIKE    'Halle Rail Yard' -> Merseburg (blue, 12.7 km)
+STRIKE    'Saale Bridge Halle' -> Merseburg (blue, 14.1 km)
+STRIKE    'Schkeuditz Motorway Junction' -> Zollschen (blue, 16.8 km)
+STRIKE    'Merseburg POL Depot' -> Merseburg (blue, 2.5 km)
+MOVED     Allstedt Weapons Storage: 450 m to [51.40122, 11.42918] (Retribution landmap town/forest/water)
+STRIKE    'Allstedt Weapons Storage' -> Allstedt (blue, 2.6 km)
+STRIKE    'Zollschen Strip Fuel Point' -> Zollschen (blue, 1.2 km)
+STRIKE    'Thurland Strip Fuel Point' -> Thurland (blue, 1.2 km)
+MERAD     'SAM-S-75-Rosslau' -> FOB Rosslau (red, 10.0 km) system=SA-2/S-75
+MERAD     'SAM-Kub-Woerlitz' -> FOB Rosslau (red, 14.3 km) system=SA-6
+MERAD     'SAM-Kub-Wittenberg' -> FOB Wittenberg (red, 3.6 km) system=SA-6
+MERAD     'SAM-Kub-Pretzsch' -> FOB Wittenberg (red, 17.2 km) system=SA-6
+MERAD     'SAM-S-75-Zahna' -> FOB Wittenberg (red, 12.0 km) system=SA-2/S-75
+MERAD     'SAM-S-75-Torgau' -> Holzdorf (red, 23.1 km) system=SA-2/S-75
+MERAD     'SAM-S-75-Holzdorf' -> Holzdorf (red, 5.0 km) system=SA-2/S-75
+MERAD     'SAM-S-75-Treuenbrietzen' -> FOB Treuenbrietzen (red, 8.0 km) system=SA-2/S-75
+MERAD     'SAM-S-75-Zossen' -> Sperenberg (red, 12.1 km) system=SA-2/S-75
+MOVED     SAM-S-75-Ludwigsfelde: 1300 m to [52.29362, 13.21411] (Retribution landmap town/forest/water)
+MERAD     'SAM-S-75-Ludwigsfelde' -> FOB Potsdam (red, 15.9 km) system=SA-2/S-75
+MOVED     SAM-S-75-Potsdam: 700 m to [52.35388, 12.98223] (Retribution landmap town/forest/water)
+MERAD     'SAM-S-75-Potsdam' -> FOB Potsdam (red, 7.4 km) system=SA-2/S-75
+MERAD     'SAM-S-75-Kremmen' -> Perwenitz (red, 11.5 km) system=SA-2/S-75
+SHORAD    'SAM-SR-Strela-Perwenitz' -> Perwenitz (red, 1.5 km) system=SA-9 SHORAD
+MOVED     SAM-SR-Strela-Holzdorf: 400 m to [51.77243, 13.21013] (Retribution landmap town/forest/water)
+SHORAD    'SAM-SR-Strela-Holzdorf' -> Holzdorf (red, 2.8 km) system=SA-9 SHORAD
+SHORAD    'SAM-SR-Strela-Sperenberg' -> Sperenberg (red, 1.2 km) system=SA-9 SHORAD
+SHORAD    'SAM-SR-Strela-Treuenbrietzen' -> FOB Treuenbrietzen (red, 2.0 km) system=SA-9 SHORAD
+SHORAD    'SAM-SR-Strela-Wittenberg' -> FOB Wittenberg (red, 3.0 km) system=SA-9 SHORAD
+SHORAD    'SAM-SR-Strela-Rosslau' -> FOB Rosslau (red, 3.0 km) system=SA-9 SHORAD
+AAA       'AAA-Shilka-Rosslau' -> FOB Rosslau (red, 2.0 km) system=ZSU-23-4 AAA
+AAA       'AAA-Shilka-Wittenberg' -> FOB Wittenberg (red, 2.0 km) system=ZSU-23-4 AAA
+MOVED     AAA-Shilka-Treuenbrietzen: 450 m to [52.08359, 12.86544] (Retribution landmap town/forest/water)
+AAA       'AAA-Shilka-Treuenbrietzen' -> FOB Treuenbrietzen (red, 1.6 km) system=ZSU-23-4 AAA
+AAA       'AAA-Shilka-Potsdam' -> FOB Potsdam (red, 2.0 km) system=ZSU-23-4 AAA
+AAA       'AAA-Shilka-Holzdorf' -> Holzdorf (red, 2.0 km) system=ZSU-23-4 AAA
+AAA       'AAA-S-60-Vockerode' -> FOB Rosslau (red, 9.9 km)
+AAA       'AAA-S-60-Wuensdorf' -> Sperenberg (red, 11.2 km)
+MOVED     EWR-Pact-Hagelberg: 350 m to [52.13811, 12.46940] (Retribution landmap town/forest/water)
+EWR       'EWR-Pact-Hagelberg' -> FOB Treuenbrietzen (red, 28.1 km)
+EWR       'EWR-Pact-Golmberg' -> Sperenberg (red, 18.0 km)
+MOVED     EWR-Pact-Mueggelberge: 1300 m to [52.42984, 13.61980] (Retribution landmap town/forest/water)
+EWR       'EWR-Pact-Mueggelberge' -> FOB Potsdam (red, 38.3 km)
+COMMAND   'IADS-CC-Wuensdorf' -> Sperenberg (red, 11.7 km)
+MOVED     IADS-COMMS-Berlin: 300 m to [52.22864, 13.40377] (Retribution landmap town/forest/water)
+COMMS     'IADS-COMMS-Berlin' -> Sperenberg (red, 12.2 km)
+COMMS     'IADS-COMMS-Jueterbog' -> FOB Treuenbrietzen (red, 20.0 km)
+SCENERY   'IADS-POWER-Vockerode': no buildings - no power building within 500 m (scenery.py find ... to look)
+SCENERY   'IADS-POWER-Vockerode': no buildings yet, placeholder 'power' instead
+POWER     'IADS-POWER-Vockerode' -> FOB Rosslau (red, 9.0 km)
+POWER     'IADS-POWER-Klingenberg' -> FOB Potsdam (red, 31.0 km)
+MISSILE   'Scud-B Site Lehnin' -> FOB Potsdam (red, 24.0 km)
+MOVED     Scud-B Site Baruth: 350 m to [52.05289, 13.24802] (Retribution landmap town/forest/water)
+MISSILE   'Scud-B Site Baruth' -> Sperenberg (red, 10.2 km)
+STRIKE    'Elbe Bridge Wittenberg' -> FOB Wittenberg (red, 0.8 km)
+STRIKE    'Elbe Bridge Rosslau (A9)' -> FOB Rosslau (red, 1.6 km)
+STRIKE    'Wittenberg Rail Yard' -> FOB Wittenberg (red, 1.3 km)
+STRIKE    'Juterbog Rail Yard' -> FOB Treuenbrietzen (red, 18.6 km)
+STRIKE    'Potsdam Rail Yard' -> FOB Potsdam (red, 1.3 km)
+MOVED     Michendorf Motorway Junction: 300 m to [52.30267, 13.02952] (Retribution landmap town/forest/water)
+STRIKE    'Michendorf Motorway Junction' -> FOB Potsdam (red, 11.1 km)
+MOVED     Sperenberg POL Depot: 850 m to [52.11951, 13.27166] (Retribution landmap town/forest/water)
+STRIKE    'Sperenberg POL Depot' -> Sperenberg (red, 3.1 km)
+STRIKE    'Holzdorf Weapons Storage' -> Holzdorf (red, 2.0 km)
+MOVED     Perwenitz Strip Fuel Point: 1050 m to [52.68053, 13.00088] (Retribution landmap town/forest/water)
+STRIKE    'Perwenitz Strip Fuel Point' -> Perwenitz (red, 0.7 km)
+FACTORY   'Piesteritz Nitrogen Works' -> FOB Wittenberg (red, 3.7 km)
+FACTORY   'Ludwigsfelde IFA Truck Works' -> FOB Potsdam (red, 18.2 km)
+FACTORY   'Brandenburg Steel Works' -> FOB Potsdam (red, 36.2 km)
+AMMO      'AMMO-Rosslau' -> FOB Rosslau (red, 3.0 km)
+AMMO      'AMMO-Wittenberg' -> FOB Wittenberg (red, 3.0 km)
+AMMO      'AMMO-Treuenbrietzen' -> FOB Treuenbrietzen (red, 3.0 km)
+AMMO      'AMMO-Potsdam' -> FOB Potsdam (red, 3.0 km)
+AMMO      'AMMO-Altes-Lager' -> FOB Treuenbrietzen (red, 14.4 km)
+AMMO      'AMMO-Perwenitz-Strip' -> Perwenitz (red, 2.5 km)
+MOTORPOOL 'MP-Rosslau' -> FOB Rosslau (red, 5.0 km)
+MOTORPOOL 'MP-Wittenberg' -> FOB Wittenberg (red, 5.0 km)
+MOTORPOOL 'MP-Treuenbrietzen' -> FOB Treuenbrietzen (red, 5.0 km)
+MOVED     MP-Potsdam: 400 m to [52.35292, 13.04332] (Retribution landmap town/forest/water)
+MOTORPOOL 'MP-Potsdam' -> FOB Potsdam (red, 5.4 km)
+MOVED     ARM-Rosslau: 1450 m to [51.94081, 12.18528] (Retribution landmap town/forest/water)
+ARMOR     'ARM-Rosslau' -> FOB Rosslau (red, 7.3 km)
+ARMOR     'ARM-1GTA-Wittenberg' -> FOB Wittenberg (red, 6.0 km)
+ARMOR     'ARM-Coswig' -> FOB Rosslau (red, 13.1 km)
+MOVED     ARM-NVA-Treuenbrietzen: 700 m to [52.04763, 12.92698] (Retribution landmap town/forest/water)
+ARMOR     'ARM-NVA-Treuenbrietzen' -> FOB Treuenbrietzen (red, 6.6 km)
+ARMOR     'ARM-Jueterbog' -> FOB Treuenbrietzen (red, 17.8 km)
+ARMOR     'ARM-Wuensdorf-Garrison' -> Sperenberg (red, 9.6 km)
+MOVED     ARM-Potsdam: 1150 m to [52.38216, 13.01089] (Retribution landmap town/forest/water)
+ARMOR     'ARM-Potsdam' -> FOB Potsdam (red, 3.9 km)
+ARMOR     'ARM-Perwenitz-Guard' -> Perwenitz (red, 3.0 km)
+ARMOR     'ARM-Holzdorf' -> Holzdorf (red, 4.0 km)
+ARMOR     'ARM-Belzig' -> FOB Treuenbrietzen (red, 17.8 km)
+ARMOR     'Pact Armour FOB Treuenbrietzen-FOB Potsdam' -> FOB Treuenbrietzen (red, 4.3 km)
+ARMOR     'Pact Armour FOB Potsdam-FOB Treuenbrietzen' -> FOB Potsdam (red, 5.5 km)
+ARMOR     'Pact Armour Sperenberg-FOB Potsdam' -> Sperenberg (red, 4.9 km)
+ARMOR     'Pact Armour FOB Potsdam-Sperenberg' -> FOB Potsdam (red, 2.2 km)
+ARMOR     'Pact Armour Holzdorf-FOB Wittenberg' -> Holzdorf (red, 1.8 km)
+ARMOR     'Pact Armour FOB Wittenberg-Holzdorf' -> FOB Wittenberg (red, 4.4 km)
+ARMOR     'Pact Armour FOB Treuenbrietzen-FOB Potsdam 2' -> FOB Treuenbrietzen (red, 4.9 km)
+ARMOR     'Pact Armour Sperenberg-FOB Potsdam 2' -> Sperenberg (red, 4.7 km)
+ARMOR     'Pact Armour FOB Potsdam-Sperenberg 2' -> FOB Potsdam (red, 2.9 km)
+ARMOR     'Pact Armour Holzdorf-FOB Wittenberg 2' -> Holzdorf (red, 2.8 km)
+ARMOR     'Pact Armour FOB Wittenberg-Holzdorf 2' -> FOB Wittenberg (red, 5.0 km)
+ARMOR     'NATO Armour Merseburg-Allstedt' -> Merseburg (blue, 3.7 km)
+ARMOR     'NATO Armour Allstedt-Merseburg' -> Allstedt (blue, 4.1 km)
+ARMOR     'NATO Armour Zollschen-Merseburg' -> Zollschen (blue, 3.9 km)
+ARMOR     'NATO Armour Merseburg-Zollschen' -> Merseburg (blue, 2.5 km)
+ARMOR     'NATO Armour Merseburg-Allstedt 2' -> Merseburg (blue, 4.4 km)
+ARMOR     'NATO Armour Allstedt-Merseburg 2' -> Allstedt (blue, 4.7 km)
+MERAD_WEST 'SAM-Hawk-Wettin' -> Thurland (blue, 29.8 km) system=Hawk
+SHORAD_WEST 'NATO SHORAD Belt Thurland-FOB Rosslau' -> Thurland (blue, 9.5 km)
+SHORAD_WEST 'NATO SHORAD Belt Thurland-FOB Rosslau 2' -> Thurland (blue, 8.6 km)
+MERAD_WEST 'SAM-Hawk-Loebnitz' -> FOB Bitterfeld (blue, 8.1 km) system=Hawk
+SHORAD_WEST 'NATO SHORAD Belt FOB Bitterfeld-FOB Wittenberg' -> Thurland (blue, 10.4 km)
+SHORAD_WEST 'NATO SHORAD Belt FOB Bitterfeld-FOB Wittenberg 2' -> FOB Bitterfeld (blue, 12.7 km)
+SHORAD    'Pact SHORAD Belt FOB Rosslau-Thurland' -> FOB Rosslau (red, 8.8 km)
+SHORAD    'Pact SHORAD Belt FOB Rosslau-Thurland 2' -> FOB Rosslau (red, 9.2 km)
+SHORAD    'Pact SHORAD Belt FOB Wittenberg-FOB Bitterfeld' -> FOB Wittenberg (red, 13.4 km)
+SHORAD    'Pact SHORAD Belt FOB Wittenberg-FOB Bitterfeld 2' -> FOB Wittenberg (red, 12.6 km)
+EWR       'NATO EWR Zollschen' -> Zollschen (blue, 12.1 km)
+EWR       'NATO EWR Merseburg' -> Allstedt (blue, 15.2 km)
+EWR       'Pact EWR Holzdorf' -> Holzdorf (red, 12.1 km)
+EWR       'Pact EWR Sperenberg' -> FOB Treuenbrietzen (red, 19.1 km)
+AIRFIELD TARGETS 0 at 0 of 7 airfields (auto; scenery.py airfield lists what each could have)
+SCENERY   'Leuna Works' (factory, 6 buildings: INDUSTRIAL_BALTIC_03, INDUSTRIAL_BALTIC_05, INDUSTRIAL_BALTIC_06, INDUSTRIAL_BALTIC_07) -> Merseburg (blue, 6.8 km)
+SCENERY   'Buna Works Schkopau' (factory, 6 buildings: INDUSTRIAL_BALTIC_02, INDUSTRIAL_BALTIC_03, INDUSTRIAL_BALTIC_04, INDUSTRIAL_BALTIC_06) -> Merseburg (blue, 3.0 km)
+SCENERY   'NATO Power Zollschen' (power, 4 buildings: POWER_HUB) -> Zollschen (blue, 7.7 km)
+SCENERY   'NATO Fuel Merseburg' (fuel, 6 buildings: FUEL_STORAGE) -> Merseburg (blue, 0.8 km)
+SCENERY   'NATO HQ Merseburg' (commandcenter, 1 buildings: KDP_01) -> Merseburg (blue, 1.3 km)
+SCENERY   'NATO Fuel Allstedt' (fuel, 3 buildings: FUEL_STORAGE) -> Allstedt (blue, 0.7 km)
+SCENERY   'NATO HQ Allstedt' (commandcenter, 1 buildings: KDP_01) -> Allstedt (blue, 0.5 km)
+SCENERY   'Pact Power Perwenitz' (power, 8 buildings: POWER_HUB) -> Perwenitz (red, 12.9 km)
+SCENERY   'Pact HQ Perwenitz' (commandcenter, 1 buildings: MILITARY_BUILDING_04) -> Perwenitz (red, 2.6 km)
+SCENERY   'Pact Fuel Holzdorf' (fuel, 1 buildings: FUEL_STORAGE) -> Holzdorf (red, 0.9 km)
+SCENERY   'Pact HQ Holzdorf' (commandcenter, 1 buildings: KDP_USSR) -> Holzdorf (red, 0.6 km)
+SCENERY   'Pact Fuel Sperenberg' (fuel, 2 buildings: FUEL_STORAGE) -> Sperenberg (red, 1.2 km)
+SCENERY   'Pact HQ Sperenberg' (commandcenter, 4 buildings: KDP, KDP_USSR, MILITARY_BUILDING_02, MILITARY_BUILDING_03) -> Sperenberg (red, 0.7 km)
+SCENERY   'NATO Power S of FOB Bitterfeld' (power, 8 buildings: POWER_HUB) -> FOB Bitterfeld (blue, 23.1 km)
+SCENERY   'NATO Depot W of Thurland' (ware, 8 buildings: HANGAR_COVERED_02_GREEN) -> Thurland (blue, 16.6 km)
+SCENERY   'NATO Fuel Depot E of Zollschen 2' (fuel, 2 buildings: FUEL_STORAGE) -> Zollschen (blue, 21.5 km)
+SCENERY   'NATO HQ/Barracks S of Allstedt' (commandcenter, 3 buildings: KASERNE_GDR_02, MILITARY_BUILDING_01, MILITARY_BUILDING_04) -> Allstedt (blue, 15.8 km)
+SCENERY   'NATO Industry NE of Zollschen' (factory, 8 buildings: INDUSTRIAL_BALTIC_03, INDUSTRIAL_BALTIC_04, INDUSTRIAL_BALTIC_05, INDUSTRIAL_BALTIC_06, INDUSTRIAL_BALTIC_07) -> Zollschen (blue, 16.4 km)
+SCENERY   'NATO Power N of Merseburg' (power, 1 buildings: BOILER_HOUSE) -> Merseburg (blue, 18.0 km)
+SCENERY   'NATO Industry E of Merseburg' (factory, 8 buildings: INDUSTRIAL_BALTIC_02, INDUSTRIAL_BALTIC_03, INDUSTRIAL_BALTIC_04, INDUSTRIAL_BALTIC_05, INDUSTRIAL_BALTIC_07) -> Merseburg (blue, 15.9 km)
+SCENERY   'NATO Industry NE of Merseburg' (factory, 8 buildings: INDUSTRIAL_BALTIC_02, INDUSTRIAL_BALTIC_04, INDUSTRIAL_BALTIC_05, INDUSTRIAL_BALTIC_06) -> Merseburg (blue, 17.5 km)
+SCENERY   'Pact Fuel Depot NE of FOB Potsdam' (fuel, 8 buildings: OILGAS_REFINERY_03) -> FOB Potsdam (red, 19.7 km)
+SCENERY   'Pact Comms E of FOB Potsdam' (comms, 2 buildings: AIRBASE_ANTENNA_01, VOR_DME) -> FOB Potsdam (red, 25.0 km)
+SCENERY   'Pact Ammo Bunkers E of Perwenitz' (ammo, 8 buildings: BUNKER_SMALL) -> Perwenitz (red, 18.9 km)
+SCENERY   'Pact Depot E of Sperenberg' (ware, 8 buildings: HANGAR_COVERED_02_GREEN, TANKCOVER2) -> Sperenberg (red, 32.1 km)
+SCENERY   'Pact Garrison HQ NW of FOB Rosslau 2' (commandcenter, 8 buildings: BARRACK_BIG, BARRACK_SMALL, MILITARY_BUILDING_01, MILITARY_BUILDING_03, MILITARY_BUILDING_04) -> FOB Rosslau (red, 33.2 km)
+SCENERY   'Pact Power SE of FOB Potsdam' (power, 8 buildings: POWER_HUB) -> FOB Potsdam (red, 16.6 km)
+SCENERY   'Pact Fuel Depot W of FOB Potsdam' (fuel, 8 buildings: OILGAS_REFINERY_03) -> FOB Potsdam (red, 36.0 km)
+SCENERY   'Pact Ammo Bunkers E of FOB Potsdam' (ammo, 8 buildings: BUNKER_SMALL) -> FOB Potsdam (red, 30.6 km)
+RUNWAY    Zollschen: ? m, surface ? (no data; DCS no runway mesh)
+RUNWAY    Thurland: 1769 m, surface ? (osm; DCS no runway mesh)
+RUNWAY    Merseburg: ? m, surface ? (no data; DCS no runway mesh)
+RUNWAY    Allstedt: ? m, surface ? (no data; DCS no runway mesh)
+RUNWAY    Perwenitz: 3291 m, surface ? (osm; DCS no runway mesh)
+RUNWAY    Holzdorf: 2571 m, asphalt (osm; DCS no runway mesh)
+RUNWAY    Sperenberg: 2550 m, concrete (osm; DCS no runway mesh)
+ROUTE Thurland - FOB Rosslau (21 km, 2 waypoints, hints only, 0 convoy spawns)  <- FRONT
+ROUTE FOB Bitterfeld - FOB Wittenberg (35 km, 2 waypoints, hints only, 0 convoy spawns)  <- FRONT
+ROUTE Allstedt - Merseburg (33 km, 12 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)
+ROUTE Merseburg - Zollschen (18 km, 8 waypoints, OSM roads, 1 straight gap(s), 1 convoy spawns)
+ROUTE Zollschen - Thurland (49 km, 2 waypoints, hints only, 0 convoy spawns)
+ROUTE Zollschen - FOB Bitterfeld (43 km, 2 waypoints, hints only, 0 convoy spawns)
+ROUTE Thurland - FOB Bitterfeld (12 km, 2 waypoints, hints only, 0 convoy spawns)
+ROUTE FOB Rosslau - FOB Wittenberg (28 km, 2 waypoints, hints only, 0 convoy spawns)
+ROUTE FOB Rosslau - FOB Treuenbrietzen (50 km, 2 waypoints, hints only, 0 convoy spawns)
+ROUTE FOB Wittenberg - FOB Treuenbrietzen (30 km, 2 waypoints, hints only, 0 convoy spawns)
+ROUTE FOB Wittenberg - Holzdorf (32 km, 12 waypoints, OSM roads, 2 straight gap(s), 2 convoy spawns)
+ROUTE Holzdorf - Sperenberg (42 km, 2 waypoints, hints only, 0 convoy spawns)
+ROUTE FOB Treuenbrietzen - Sperenberg (30 km, 2 waypoints, hints only, 0 convoy spawns)
+ROUTE FOB Treuenbrietzen - FOB Potsdam (42 km, 18 waypoints, OSM roads, 2 straight gap(s), 2 convoy spawns)
+ROUTE Sperenberg - FOB Potsdam (40 km, 17 waypoints, OSM roads, 2 straight gap(s), 2 convoy spawns)
+ROUTE FOB Potsdam - Perwenitz (31 km, 2 waypoints, hints only, 0 convoy spawns)
+CTLD ZONE FOB Bitterfeld CTLD
+CTLD ZONE FOB Rosslau CTLD
+CTLD ZONE FOB Wittenberg CTLD
+CTLD ZONE FOB Treuenbrietzen CTLD
+CTLD ZONE FOB Potsdam CTLD
+
+WARNING: FOB Bitterfeld pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: FOB Rosslau pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: FOB Wittenberg pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: FOB Treuenbrietzen pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: FOB Potsdam pads: no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm
+WARNING: RUNWAY Zollschen: runway length unknown (runways.py osm/lua/set); F-4E-45MC Phantom II needs 2000 m
+WARNING: RUNWAY Zollschen: runway length unknown (runways.py osm/lua/set); F-104G Starfighter needs 1500 m
+WARNING: RUNWAY Merseburg: runway length unknown (runways.py osm/lua/set); F-4E-45MC Phantom II needs 2000 m
+WARNING: RUNWAY Merseburg: runway length unknown (runways.py osm/lua/set); F-4E-45MC Phantom II needs 2000 m
+WARNING: RUNWAY Merseburg: runway length unknown (runways.py osm/lua/set); F-4E-45MC Phantom II needs 2000 m
+WARNING: RUNWAY Merseburg: runway length unknown (runways.py osm/lua/set); C-130 needs 1000 m
+WARNING: RUNWAY Allstedt: runway length unknown (runways.py osm/lua/set); F-104G Starfighter needs 1500 m
+WARNING: RUNWAY Allstedt: runway length unknown (runways.py osm/lua/set); F-104G Starfighter needs 1500 m
+WARNING: RUNWAY Allstedt: runway length unknown (runways.py osm/lua/set); KC-135 Stratotanker needs 2400 m

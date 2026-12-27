@@ -1,0 +1,62 @@
+{
+  "country": "Egypt",
+  "name": "Egypt (Oct 1973)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p>Egyptian Armed Forces at Operation Badr, 6 October 1973: Soviet-built MiG-21, MiG-19, Su-20 and Tu-16 air arm, the SA-2/SA-3/SA-6 air-defence belt west of the Suez Canal, T-55/T-62/BMP-1 equipped infantry divisions. Stand-ins: MiG-21bis for the MiG-21MF, Su-17M4 for the Su-7BMK/Su-20, Mi-8MTV2 for the Mi-8T, EWR 1L13 for the P-12/P-15 radars, Igla for the SA-7, Grad for the BM-21 and D-30 artillery. Not in DCS (so absent): MiG-17, Su-7, Il-28, Il-14, An-12, Mi-6, Osa/Komar missile boats, Romeo submarines.</p>",
+  "locales": [
+    "ar_EG"
+  ],
+  "aircrafts": [
+    "MiG-21bis Fishbed-N",
+    "MiG-19P Farmer-B",
+    "MiG-15bis Fagot",
+    "Su-17M4 Fitter-K",
+    "Tu-16 Badger",
+    "Mi-8MTV2 Hip"
+  ],
+  "awacs": [],
+  "tankers": [],
+  "frontline_units": [
+    "T-55A",
+    "T-62",
+    "PT-76",
+    "BMP-1",
+    "APC BTR-60",
+    "ATGM AT-3 Sagger 9P133",
+    "ZSU-23-4 Shilka"
+  ],
+  "artillery_units": [
+    "BM-21 Grad"
+  ],
+  "logistics_units": [
+    "Truck Ural-375",
+    "Truck GAZ-66",
+    "LUV UAZ-469 Jeep"
+  ],
+  "infantry_units": [
+    "Infantry AK-74 Rus",
+    "Infantry RPG",
+    "MANPADS SA-18 Igla \"Grouse\""
+  ],
+  "preset_groups": [
+    "SA-2/S-75",
+    "SA-3/S-125",
+    "SA-6"
+  ],
+  "air_defense_units": [
+    "EWR 1L13",
+    "ZSU-23-4 Shilka",
+    "ZSU-57-2 'Sparka'",
+    "S-60 57mm",
+    "AAA KS-19 100mm",
+    "ZU-23 on Ural-375"
+  ],
+  "naval_units": [],
+  "missiles": [],
+  "requirements": {},
+  "has_jtac": false,
+  "doctrine": "coldwar",
+  "building_set": "default",
+  "unrestricted_satnav": false,
+  "weapons_introduction_year_overrides": {}
+}

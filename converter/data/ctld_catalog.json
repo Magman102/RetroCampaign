@@ -1,0 +1,712 @@
+{
+ "blue": [
+  {
+   "name": "Squad 8",
+   "templates": [
+    "CTLD_TROOPS_ATS"
+   ],
+   "method": "AddTroopsCargo",
+   "type": "TROOPS",
+   "number": 8,
+   "mass": 80,
+   "subCategory": null
+  },
+  {
+   "name": "Platoon 16",
+   "templates": [
+    "CTLD_TROOPS_Platon16"
+   ],
+   "method": "AddTroopsCargo",
+   "type": "TROOPS",
+   "number": 16,
+   "mass": 80,
+   "subCategory": null
+  },
+  {
+   "name": "Platoon 32",
+   "templates": [
+    "CTLD_TROOPS_Platon1"
+   ],
+   "method": "AddTroopsCargo",
+   "type": "TROOPS",
+   "number": 32,
+   "mass": 80,
+   "subCategory": null
+  },
+  {
+   "name": "Mortar Squad",
+   "templates": [
+    "CTLD_TROOPS_MRS"
+   ],
+   "method": "AddTroopsCargo",
+   "type": "TROOPS",
+   "number": 6,
+   "mass": 80,
+   "subCategory": null
+  },
+  {
+   "name": "Engineer soldier",
+   "templates": [
+    "CTLD_TROOPS_Engineers"
+   ],
+   "method": "AddTroopsCargo",
+   "type": "ENGINEERS",
+   "number": 1,
+   "mass": 80,
+   "subCategory": null
+  },
+  {
+   "name": "Zone Spy",
+   "templates": [
+    "CTLD_TROOPS_SPY"
+   ],
+   "method": "AddTroopsCargo",
+   "type": "TROOPS",
+   "number": 1,
+   "mass": 80,
+   "subCategory": null
+  },
+  {
+   "name": "Demolition Team",
+   "templates": [
+    "CTLD_TROOPS_DEMO"
+   ],
+   "method": "AddTroopsCargo",
+   "type": "TROOPS",
+   "number": 2,
+   "mass": 80,
+   "subCategory": null
+  },
+  {
+   "name": "Anti-Air Soldiers",
+   "templates": [
+    "CTLD_TROOPS_AA"
+   ],
+   "method": "AddTroopsCargo",
+   "type": "TROOPS",
+   "number": 5,
+   "mass": 80,
+   "subCategory": null
+  },
+  {
+   "name": "Mephisto",
+   "templates": [
+    "CTLD_CARGO_Mephisto"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 1500,
+   "subCategory": "ANTI TANK"
+  },
+  {
+   "name": "Humvee",
+   "templates": [
+    "CTLD_CARGO_HMMWV"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 1000,
+   "subCategory": "ANTI TANK"
+  },
+  {
+   "name": "Bradly",
+   "templates": [
+    "CTLD_CARGO_Bradly"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 1500,
+   "subCategory": "ANTI TANK"
+  },
+  {
+   "name": "L118",
+   "templates": [
+    "CTLD_CARGO_L118"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "VEHICLE",
+   "number": 1,
+   "mass": 700,
+   "subCategory": "Support"
+  },
+  {
+   "name": "Ammo Truck",
+   "templates": [
+    "CTLD_CARGO_AmmoTruck"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 800,
+   "subCategory": "Support"
+  },
+  {
+   "name": "Humvee scout",
+   "templates": [
+    "CTLD_CARGO_Scout"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 1000,
+   "subCategory": "Support"
+  },
+  {
+   "name": "HAWK System",
+   "templates": [
+    "CTLD_CARGO_HAWKSite"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 4,
+   "mass": 1900,
+   "subCategory": "SAM/AAA"
+  },
+  {
+   "name": "Hawk TR Add-on",
+   "templates": [
+    "CTLD_CARGO_HAWKSite_TR"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 1,
+   "mass": 1500,
+   "subCategory": "SAM Addon"
+  },
+  {
+   "name": "Hawk SR Add-on",
+   "templates": [
+    "CTLD_CARGO_HAWKSite_SR"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 1,
+   "mass": 1500,
+   "subCategory": "SAM Addon"
+  },
+  {
+   "name": "Hawk LN Add-on",
+   "templates": [
+    "CTLD_CARGO_HAWKSite_LN"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 1,
+   "mass": 1500,
+   "subCategory": "SAM Addon"
+  },
+  {
+   "name": "NASAMS System",
+   "templates": [
+    "CTLD_CARGO_NasamsSite"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 4,
+   "mass": 1900,
+   "subCategory": "SAM/AAA"
+  },
+  {
+   "name": "NASAMS C2 Add-on",
+   "templates": [
+    "CTLD_CARGO_NasamsSite_C2"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 1,
+   "mass": 1500,
+   "subCategory": "SAM Addon"
+  },
+  {
+   "name": "NASAMS SR Add-on",
+   "templates": [
+    "CTLD_CARGO_NasamsSite_SR"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 1,
+   "mass": 1500,
+   "subCategory": "SAM Addon"
+  },
+  {
+   "name": "NASAMS LN Add-on",
+   "templates": [
+    "CTLD_CARGO_NasamsSite_LN"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 1,
+   "mass": 1500,
+   "subCategory": "SAM Addon"
+  },
+  {
+   "name": "IRIS T STR Add-on",
+   "templates": [
+    "CTLD_CARGO_IRISTSLM_STR"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 1,
+   "mass": 2500,
+   "subCategory": "SAM Addon"
+  },
+  {
+   "name": "IRIS T LN Add-on",
+   "templates": [
+    "CTLD_CARGO_IRISTSLM-LN"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 1,
+   "mass": 3500,
+   "subCategory": "SAM Addon"
+  },
+  {
+   "name": "IRIS T C2 Add-on",
+   "templates": [
+    "CTLD_CARGO_IRISTSLM_C2"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 1,
+   "mass": 1900,
+   "subCategory": "SAM Addon"
+  },
+  {
+   "name": "IRIS T System",
+   "templates": [
+    "CTLD_CARGO_IRISTSLM_System"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 3,
+   "mass": 2800,
+   "subCategory": "SAM/AAA"
+  },
+  {
+   "name": "C-RAM",
+   "templates": [
+    "CTLD_CARGO_CRAM"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 2,
+   "mass": 1000,
+   "subCategory": "SAM/AAA"
+  },
+  {
+   "name": "HIMARS GMLRRS HE GUIDED",
+   "templates": [
+    "CTLD_CARGO_GMLRS_HE"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 3500,
+   "subCategory": "Support"
+  },
+  {
+   "name": "Linebacker",
+   "templates": [
+    "CTLD_CARGO_Linebacker"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 1500,
+   "subCategory": "SAM/AAA"
+  },
+  {
+   "name": "Vulcan",
+   "templates": [
+    "CTLD_CARGO_Vulcan"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 1500,
+   "subCategory": "SAM/AAA"
+  }
+ ],
+ "red": [
+  {
+   "name": "Squad 4 AK47",
+   "templates": [
+    "CTLD_TROOPS_RED_Squad_4"
+   ],
+   "method": "AddTroopsCargo",
+   "type": "TROOPS",
+   "number": 4,
+   "mass": 80,
+   "subCategory": null
+  },
+  {
+   "name": "Squad 8 AK47",
+   "templates": [
+    "CTLD_TROOPS_RED_Squad_8"
+   ],
+   "method": "AddTroopsCargo",
+   "type": "TROOPS",
+   "number": 8,
+   "mass": 80,
+   "subCategory": null
+  },
+  {
+   "name": "Scout BRDM 2",
+   "templates": [
+    "CTLD_CARGO_RED_Scout"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 500,
+   "subCategory": "Support"
+  },
+  {
+   "name": "Ammo Truck",
+   "templates": [
+    "CTLD_CARGO_RED_AmmoTruck"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 500,
+   "subCategory": "Support"
+  },
+  {
+   "name": "Arty SPH 253 Akatsia 8 NM",
+   "templates": [
+    "CTLD_CARGO_RED_ARTY_Akatsia"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 2500,
+   "subCategory": "ARTY"
+  },
+  {
+   "name": "Truck with ZU-23",
+   "templates": [
+    "CTLD_CARGO_RED_ZU_23"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 1000,
+   "subCategory": "SAM/AAA"
+  },
+  {
+   "name": "Arty SPM 259 Nona 3 NM",
+   "templates": [
+    "CTLD_CARGO_RED_ARTY_Nona"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 2000,
+   "subCategory": "ARTY"
+  },
+  {
+   "name": "ATGM AT-3 SAGGER",
+   "templates": [
+    "CTLD_CARGO_RED_AT_3"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 500,
+   "subCategory": "ANTI TANK"
+  },
+  {
+   "name": "Kord 12.7 MM",
+   "templates": [
+    "CTLD_CARGO_RED_Kord"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 500,
+   "subCategory": "LIGHT ARMOR"
+  },
+  {
+   "name": "MLRS LC 80 MM 2.2 NM",
+   "templates": [
+    "CTLD_CARGO_RED_ARTY_BBM1"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 2500,
+   "subCategory": "ARTY"
+  },
+  {
+   "name": "MRAP M-ATV",
+   "templates": [
+    "CTLD_CARGO_RED_MRAP"
+   ],
+   "method": "AddCratesCargo",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 1000,
+   "subCategory": "LIGHT ARMOR"
+  },
+  {
+   "name": "Tor M2",
+   "templates": [
+    "Red SAM SHORAD Tor M2"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "FOB",
+   "number": 2,
+   "mass": 3000,
+   "subCategory": "SAM/AAA"
+  },
+  {
+   "name": "SA-8",
+   "templates": [
+    "CTLD_CARGO_RED_SA_8"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "VEHICLE",
+   "number": 2,
+   "mass": 2000,
+   "subCategory": "SAM/AAA"
+  },
+  {
+   "name": "SA-3 SAM system",
+   "templates": [
+    "CTLD_CARGO_RED_SA_3"
+   ],
+   "method": "AddCratesCargoNoMove",
+   "type": "VEHICLE",
+   "number": 4,
+   "mass": 4000,
+   "subCategory": "SAM/AAA"
+  }
+ ],
+ "templates": {
+  "CTLD_TROOPS_ATS": [
+   "Soldier M249",
+   "Soldier M249",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Soldier M249",
+   "Soldier M249",
+   "Paratrooper RPG-16"
+  ],
+  "CTLD_TROOPS_Platon16": [
+   "Soldier M249",
+   "Soldier M249",
+   "Soldier M249",
+   "Soldier M4",
+   "Soldier M4",
+   "Soldier M4",
+   "Soldier stinger",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper AKS-74"
+  ],
+  "CTLD_TROOPS_Platon1": [
+   "Soldier M249",
+   "Soldier M249",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Paratrooper RPG-16",
+   "Soldier M249",
+   "Soldier M249",
+   "Soldier M249",
+   "Soldier M249",
+   "Soldier M249",
+   "Soldier M4",
+   "Soldier M4",
+   "Soldier M4",
+   "Soldier M4",
+   "Soldier M4",
+   "Soldier M4",
+   "Soldier M4",
+   "Soldier stinger",
+   "Soldier stinger"
+  ],
+  "CTLD_TROOPS_MRS": [
+   "JTAC",
+   "2B11 mortar",
+   "2B11 mortar",
+   "2B11 mortar",
+   "2B11 mortar",
+   "2B11 mortar"
+  ],
+  "CTLD_TROOPS_Engineers": [
+   "Soldier M4"
+  ],
+  "CTLD_TROOPS_SPY": [
+   "Soldier M4"
+  ],
+  "CTLD_TROOPS_DEMO": [
+   "Soldier M4",
+   "Soldier M4"
+  ],
+  "CTLD_TROOPS_AA": [
+   "Soldier stinger",
+   "Stinger comm",
+   "Soldier stinger",
+   "Soldier stinger",
+   "Soldier stinger"
+  ],
+  "CTLD_CARGO_Mephisto": [
+   "VAB_Mephisto"
+  ],
+  "CTLD_CARGO_HMMWV": [
+   "M1045 HMMWV TOW"
+  ],
+  "CTLD_CARGO_Bradly": [
+   "M-2 Bradley"
+  ],
+  "CTLD_CARGO_L118": [
+   "L118_Unit",
+   "JTAC"
+  ],
+  "CTLD_CARGO_AmmoTruck": [
+   "M 818"
+  ],
+  "CTLD_CARGO_Scout": [
+   "M1043 HMMWV Armament"
+  ],
+  "CTLD_CARGO_HAWKSite": [
+   "Hawk tr",
+   "Hawk sr",
+   "Hawk pcp",
+   "Hawk ln",
+   "Hawk ln",
+   "Hawk cwar"
+  ],
+  "CTLD_CARGO_HAWKSite_TR": [
+   "Hawk tr"
+  ],
+  "CTLD_CARGO_HAWKSite_SR": [
+   "Hawk sr"
+  ],
+  "CTLD_CARGO_HAWKSite_LN": [
+   "Hawk ln"
+  ],
+  "CTLD_CARGO_NasamsSite": [
+   "NASAMS_Command_Post",
+   "NASAMS_LN_C",
+   "NASAMS_LN_C",
+   "NASAMS_Radar_MPQ64F1"
+  ],
+  "CTLD_CARGO_NasamsSite_C2": [
+   "NASAMS_Command_Post"
+  ],
+  "CTLD_CARGO_NasamsSite_SR": [
+   "NASAMS_Radar_MPQ64F1"
+  ],
+  "CTLD_CARGO_NasamsSite_LN": [
+   "NASAMS_LN_C"
+  ],
+  "CTLD_CARGO_IRISTSLM_STR": [
+   "CHAP_IRISTSLM_STR"
+  ],
+  "CTLD_CARGO_IRISTSLM-LN": [
+   "CHAP_IRISTSLM_LN"
+  ],
+  "CTLD_CARGO_IRISTSLM_C2": [
+   "CHAP_IRISTSLM_CP"
+  ],
+  "CTLD_CARGO_IRISTSLM_System": [
+   "CHAP_IRISTSLM_STR",
+   "CHAP_IRISTSLM_LN",
+   "CHAP_IRISTSLM_CP"
+  ],
+  "CTLD_CARGO_CRAM": [
+   "HEMTT_C-RAM_Phalanx"
+  ],
+  "CTLD_CARGO_GMLRS_HE": [
+   "CHAP_M142_GMLRS_M31"
+  ],
+  "CTLD_CARGO_Linebacker": [
+   "M6 Linebacker"
+  ],
+  "CTLD_CARGO_Vulcan": [
+   "Vulcan"
+  ],
+  "CTLD_TROOPS_RED_Squad_4": [
+   "Infantry AK",
+   "Infantry AK",
+   "Infantry AK",
+   "Infantry AK"
+  ],
+  "CTLD_TROOPS_RED_Squad_8": [
+   "Infantry AK",
+   "Infantry AK",
+   "Infantry AK",
+   "Infantry AK",
+   "Infantry AK",
+   "Infantry AK",
+   "Infantry AK",
+   "Infantry AK"
+  ],
+  "CTLD_CARGO_RED_Scout": [
+   "BRDM-2"
+  ],
+  "CTLD_CARGO_RED_AmmoTruck": [
+   "Ural-4320T"
+  ],
+  "CTLD_CARGO_RED_ARTY_Akatsia": [
+   "SAU Akatsia"
+  ],
+  "CTLD_CARGO_RED_ZU_23": [
+   "Ural-375 ZU-23"
+  ],
+  "CTLD_CARGO_RED_ARTY_Nona": [
+   "SAU 2-C9"
+  ],
+  "CTLD_CARGO_RED_AT_3": [
+   "BRDM-2_malyutka"
+  ],
+  "CTLD_CARGO_RED_Kord": [
+   "HL_KORD"
+  ],
+  "CTLD_CARGO_RED_ARTY_BBM1": [
+   "tt_B8M1"
+  ],
+  "CTLD_CARGO_RED_MRAP": [
+   "CHAP_MATV"
+  ],
+  "Red SAM SHORAD Tor M2": [
+   "CHAP_TorM2"
+  ],
+  "CTLD_CARGO_RED_SA_8": [
+   "Osa 9A33 ln"
+  ],
+  "CTLD_CARGO_RED_SA_3": [
+   "snr s-125 tr",
+   "5p73 s-125 ln",
+   "5p73 s-125 ln",
+   "p-19 s-125 sr",
+   "ZiL-131 APA-80"
+  ]
+ }
+}

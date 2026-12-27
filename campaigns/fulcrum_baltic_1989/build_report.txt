@@ -1,0 +1,58 @@
+AIRFIELD Laage (id 20) blue
+AIRFIELD Tutow (id 30) blue
+AIRFIELD Parchim (id 84) blue
+AIRFIELD Hamburg (id 17) red
+AIRFIELD Lubeck (id 81) red
+AIRFIELD Kiel (id 42) red
+AIRFIELD Uetersen (id 86) red
+FOB Schwerin blue pads=6
+FOB Ratzeburg red pads=4
+SHORAD    'SOV SHORAD Laage' -> Laage (blue, 2.3 km)
+AAA       'SOV AAA Laage' -> Laage (blue, 1.7 km)
+EWR       'SOV EWR Laage' -> Laage (blue, 13.0 km)
+MERAD     'SOV SAM Laage' -> Laage (blue, 8.0 km) system=SA-6
+AMMO      'SOV Ammo Depot Laage' -> Laage (blue, 3.4 km)
+STRIKE    'SOV Fuel Depot Laage' -> Laage (blue, 5.6 km)
+LORAD     'SOV SAM-L Laage' -> Laage (blue, 12.0 km) system=SA-10/S-300PS
+SHORAD    'SOV SHORAD Tutow' -> Tutow (blue, 2.2 km)
+AAA       'SOV AAA Tutow' -> Tutow (blue, 1.6 km)
+SHORAD    'SOV SHORAD Parchim' -> Parchim (blue, 2.3 km)
+AAA       'SOV AAA Parchim' -> Parchim (blue, 1.7 km)
+FACTORY   'SOV Vehicle Works Parchim' -> Parchim (blue, 6.5 km)
+MOTORPOOL 'SOV Motor Pool Parchim' -> Parchim (blue, 4.6 km)
+AMMO      'SOV Ammo Depot Parchim' -> Parchim (blue, 3.4 km)
+EWR       'SOV EWR Parchim' -> Parchim (blue, 12.0 km)
+SHORAD    'SOV SHORAD Schwerin' -> Schwerin (blue, 1.3 km)
+AAA       'SOV AAA Schwerin' -> Schwerin (blue, 1.3 km)
+ARMOR     'SOV Armor Group Schwerin' -> Schwerin (blue, 2.2 km)
+SHORAD    'NATO SHORAD Hamburg' -> Hamburg (red, 2.3 km)
+AAA       'NATO AAA Hamburg' -> Hamburg (red, 1.7 km)
+EWR       'NATO EWR Hamburg' -> Uetersen (red, 5.7 km)
+MERAD     'NATO SAM Hamburg' -> Hamburg (red, 8.0 km) system=Hawk
+AMMO      'NATO Ammo Depot Hamburg' -> Hamburg (red, 3.4 km)
+STRIKE    'NATO Fuel Depot Hamburg' -> Hamburg (red, 5.6 km)
+SHORAD    'NATO SHORAD Lubeck' -> Lubeck (red, 2.2 km)
+AAA       'NATO AAA Lubeck' -> Lubeck (red, 1.6 km)
+ARMOR     'NATO Armor Group Lubeck' -> Lubeck (red, 5.0 km)
+AMMO      'NATO Ammo Depot Lubeck' -> Lubeck (red, 3.3 km)
+MERAD     'NATO SAM Lubeck' -> Ratzeburg (red, 6.5 km) system=Hawk
+SHORAD    'NATO SHORAD Kiel' -> Kiel (red, 2.3 km)
+AAA       'NATO AAA Kiel' -> Kiel (red, 1.7 km)
+FACTORY   'NATO Vehicle Works Kiel' -> Kiel (red, 6.5 km)
+MOTORPOOL 'NATO Motor Pool Kiel' -> Kiel (red, 4.6 km)
+AMMO      'NATO Ammo Depot Kiel' -> Kiel (red, 3.4 km)
+EWR       'NATO EWR Kiel' -> Kiel (red, 12.0 km)
+SHORAD    'NATO SHORAD Uetersen' -> Uetersen (red, 2.2 km)
+AAA       'NATO AAA Uetersen' -> Uetersen (red, 1.6 km)
+SHORAD    'NATO SHORAD Ratzeburg' -> Ratzeburg (red, 1.3 km)
+AAA       'NATO AAA Ratzeburg' -> Ratzeburg (red, 1.3 km)
+ARMOR     'NATO Armor Group Ratzeburg' -> Ratzeburg (red, 2.2 km)
+ROUTE Laage - Tutow (110 km, 30 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Laage - Parchim (67 km, 25 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Parchim - Schwerin (35 km, 12 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Schwerin - Lubeck (60 km, 19 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Schwerin - Ratzeburg (37 km, 12 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Lubeck - Hamburg (67 km, 19 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Lubeck - Kiel (87 km, 36 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hamburg - Uetersen (14 km, 9 waypoints, OSM roads, 2 convoy spawns)
+

@@ -1,0 +1,317 @@
+---
+# Caucasus - Fulcrum Black Sea (1989)
+# Built by the retribution-campaign-maker skill from fulcrum_black_sea_1989.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/Montreux_Convention_Regarding_the_Regime_of_the_Straits
+# Source: https://en.wikipedia.org/wiki/Mikoyan_MiG-29
+# Source: https://en.wikipedia.org/wiki/USS_Forrestal
+name: Caucasus - Fulcrum Black Sea (1989)
+theater: Caucasus
+authors: Magman102 (Fulcrum pack)
+recommended_player_faction:
+  country: USSR
+  name: USSR Transcaucasus (Fulcrum Black Sea 1989)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>Alternative-history Soviet Air Forces in the Georgian SSR, summer 1989: a MiG-29A regiment
+    at Senaki, MiG-23MLD and Su-24M at Kutaisi, Su-25 and Mi-24 for the ground war, SA-6, SA-3 and S-300PS
+    belts, A-50 and Il-78M as plausible reinforcements.</p>'
+  locales:
+  - ru_RU
+  doctrine: coldwar
+  aircrafts:
+  - MIG-29-FULCRUM
+  - MiG-29A Fulcrum-A
+  - MiG-23MLD Flogger-K
+  - MiG-21bis Fishbed-N
+  - MiG-27K Flogger-J2
+  - Su-24M Fencer-D
+  - Su-25 Frogfoot
+  - Mi-24V Hind-E
+  - Mi-8MTV2 Hip
+  - IL-76MD
+  awacs:
+  - A-50
+  tankers:
+  - IL-78M
+  frontline_units:
+  - MBT T-80B
+  - T-72B with Kontakt-1 ERA
+  - BMP-1
+  - BMP-2
+  - BTR-80
+  - APC BTR-70
+  - BRDM-2
+  - MT-LB
+  - ZSU-23-4 Shilka
+  - SA-13 Gopher (9K35 Strela-10M3)
+  artillery_units:
+  - 2S1 Gvozdika
+  - 2S3 Akatsiya
+  - BM-21 Grad
+  - BM-27 Uragan
+  logistics_units:
+  - LUV UAZ-469 Jeep
+  - Truck Ural-375
+  - Truck KAMAZ 43101
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Infantry RPG
+  - Paratrooper AKS
+  - MANPADS SA-18 Igla "Grouse"
+  - Mortar 2B11 120mm
+  missiles:
+  - SSM SS-1C Scud-B
+  preset_groups:
+  - SA-2/S-75
+  - SA-3/S-125
+  - SA-6
+  - SA-10/S-300PS
+  air_defense_units:
+  - EWR 1L13
+  - EWR 55G6
+  - SAM SA-8 Osa "Gecko" TEL
+  - SA-9 Strela
+  - SA-13 Gopher (9K35 Strela-10M3)
+  - ZSU-23-4 Shilka
+  - ZSU-57-2 'Sparka'
+  - AAA ZU-23 Closed Emplacement
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: Mi-8MTV2 Hip
+recommended_enemy_faction:
+  country: USA
+  name: NATO Black Sea Task Force (Fulcrum Black Sea 1989)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>An alternative-history NATO task force that has seized Batumi and Kobuleti: the carrier
+    Forrestal''s F-14A Tomcat and F/A-18C (stand-in for the air wing) in the Black Sea, Turkish and USAFE
+    F-16C, F-4E and F-15C ashore, E-3A and KC-135. No AIM-120 (restricted by date). Stand-ins: F-16CM
+    Block 50 (dated 1991 in Retribution) for the F-16C Block 25/30, F-4E for the F-4G Wild Weasel, M1A2
+    for the M1/M1A1, M109A6 for the M109A2, AV-8B NA for the Harrier GR5.</p>'
+  locales:
+  - en_US
+  doctrine: coldwar
+  aircrafts:
+  - F-14A Tomcat (Block 135-GR Late)
+  - F/A-18C Hornet (Lot 20)
+  - F-16CM Fighting Falcon (Block 50)
+  - F-15C Eagle
+  - F-4E Phantom II
+  - A-10A Thunderbolt II
+  - A-6E Intruder
+  - E-2C Hawkeye
+  - S-3B Viking
+  - AH-64A Apache
+  - UH-60A
+  - UH-1H Iroquois
+  - C-130
+  awacs:
+  - E-2C Hawkeye
+  - E-3A
+  tankers:
+  - KC-135 Stratotanker
+  - S-3B Tanker
+  frontline_units:
+  - M1A2 Abrams
+  - Leopard 2
+  - Leopard 1A3
+  - Chieftain Mk.3
+  - M60A3 "Patton"
+  - M2A2 Bradley
+  - Marder 1A3
+  - FV510 Warrior
+  - M113
+  - TPz Fuchs
+  - M1045 HMMWV (BGM-71 TOW)
+  - Flakpanzer Gepard
+  - M163 Vulcan Air Defense System
+  artillery_units:
+  - M109A6 Paladin
+  - M270 Multiple Launch Rocket System
+  logistics_units:
+  - Truck M818 6x6
+  infantry_units:
+  - Infantry M249
+  - Infantry M4
+  - MANPADS Stinger
+  - Mortar 2B11 120mm
+  missiles: []
+  preset_groups:
+  - Hawk
+  - Rapier
+  - Roland
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - Flakpanzer Gepard
+  - M163 Vulcan Air Defense System
+  - M48 Chaparral
+  naval_units:
+  - CV-59 Forrestal
+  - CG Ticonderoga
+  - FFG Oliver Hazard Perry
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: UH-1H Iroquois
+description: '<p><b>Fulcrum Black Sea - a lightweight MiG-29A campaign.</b> Alternative history, <b>9
+  June 1989, 11:30.</b> A NATO task force has seized <b>Batumi</b> and <b>Kobuleti</b> in a coup de main
+  and parked a carrier battle group off the coast. The Soviet 34th Air Army answers from <b>Senaki</b>.
+  You fly the <b>MiG-29A</b>: F-14 Tomcats, F-15 Eagles and F-16 Vipers over the Black Sea against a regiment
+  of Fulcrums that would never have been this lucky.</p><p><b>Blue (USSR):</b> three MiG-29A squadrons
+  plus a strike flight and an A-50 at Senaki, Su-24M and MiG-23 at Kutaisi, Mi-24 at Sukhumi. <b>Red (NATO
+  Black Sea Task Force):</b> F-16C, F-15C, F-4E, E-3A at Kobuleti, A-10 at Batumi, the carrier Forrestal
+  (F-14A, F/A-18C, E-2C), AH-64 at Poti. Fronts: Senaki - Poti and Samtredia - Kobuleti. No AIM-120 (restricted
+  by date).</p><p>Pure fiction; the carrier stands in for a task force that could not enter the Black
+  Sea under the Montreux Convention.</p>'
+miz: fulcrum_black_sea_1989.miz
+performance: 0
+version: '10.9'
+recommended_start_date: 1989-06-09 11:30:00
+recommended_player_money: 2400
+recommended_enemy_money: 1800
+recommended_player_income_multiplier: 1.25
+recommended_enemy_income_multiplier: 0.9
+advanced_iads: false
+settings:
+  restrict_weapons_by_date: true
+retrocampaign_personality:
+  blue: preemptive
+  red: air_offensive
+ground_forces:
+  SOV SAM Senaki-Kolkhi: SA-6
+  SOV SAM-L Senaki-Kolkhi: SA-10/S-300PS
+  NATO SAM Kobuleti: Hawk
+carriers:
+  NATO Task Force CV:
+    preferred_name: CV-59 Forrestal
+    preferred_type: CV-59 Forrestal
+squadrons:
+  23:  # Senaki-Kolkhi
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: Senaki MiG-29A 1st Squadron
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: Senaki MiG-29A 2nd Squadron
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: Senaki MiG-29A 3rd Squadron
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 8
+    name: Senaki MiG-29A Strike Flight
+  - primary: AEW&C
+    aircraft:
+    - A-50
+    size: 2
+  25:  # Kutaisi
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-24M Fencer-D
+    size: 10
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-23MLD Flogger-K
+    size: 10
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25 Frogfoot
+    size: 8
+  20:  # Sukhumi-Babushara
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 6
+  24:  # Kobuleti
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 12
+    name: Task Force Viper
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 8
+    name: Task Force Eagle
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 8
+  - primary: AEW&C
+    aircraft:
+    - E-3A
+    size: 2
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker
+    size: 2
+  22:  # Batumi
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - A-10A Thunderbolt II
+    size: 6
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-60A
+    size: 4
+  Samtredia:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+  Poti:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-64A Apache
+    size: 6
+  NATO Task Force CV:
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-14A Tomcat (Block 135-GR Late)
+    size: 12
+    name: Tomcat Squadron
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - F/A-18C Hornet (Lot 20)
+    size: 12
+    name: Hornet Squadron
+  - primary: AEW&C
+    aircraft:
+    - E-2C Hawkeye
+    size: 2
+  - primary: Refueling
+    aircraft:
+    - S-3B Tanker
+    size: 2

@@ -1,0 +1,82 @@
+{
+  "country": "Russia",
+  "name": "Russia (Aug 2008)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p>Russian forces in the Russo-Georgian War, August 2008, with South Ossetian and Abkhaz allies: 58th Army (T-72B, T-62M, BMP-1/2, BTR-80), VDV airborne (BMD-1), 4th Air and Air Defence Army (Su-25, Su-24M, Su-27, MiG-29), long-range aviation Tu-22M3, A-50, and the Black Sea Fleet (Moskva, Smetlivy-class stand-in, Mirazh-class stand-in, Ropucha landing ships). Stand-ins: Molniya for the Nanuchka-class Mirazh, Rezky for the Krivak-class Ladny, Yak-52 as the JTAC aircraft.</p>",
+  "locales": ["ru_RU"],
+  "aircrafts": [
+    "Su-25 Frogfoot",
+    "Su-24M Fencer-D",
+    "Su-27 Flanker-B",
+    "MiG-29S Fulcrum-C",
+    "Tu-22M3 Backfire-C",
+    "L-39ZA Albatros",
+    "Mi-24P Hind-F",
+    "Mi-24V Hind-E",
+    "Mi-8MTV2 Hip",
+    "IL-76MD"
+  ],
+  "awacs": ["A-50"],
+  "tankers": ["IL-78M"],
+  "frontline_units": [
+    "T-72B with Kontakt-1 ERA",
+    "MBT T-62M",
+    "BMP-1",
+    "BMP-2",
+    "BMD-1",
+    "BTR-80",
+    "APC BTR-70",
+    "BRDM-2",
+    "MT-LB",
+    "SA-19 Grison (2K22 Tunguska)",
+    "ZSU-23-4 Shilka"
+  ],
+  "artillery_units": [
+    "2S19 Msta-S",
+    "2S3 Akatsiya",
+    "2S1 Gvozdika",
+    "BM-21 Grad"
+  ],
+  "logistics_units": [
+    "LUV UAZ-469 Jeep",
+    "Truck Ural-375",
+    "Truck KAMAZ 43101"
+  ],
+  "infantry_units": [
+    "Infantry AK-74 Rus",
+    "Paratrooper AKS",
+    "Paratrooper RPG-16",
+    "MANPADS SA-18 Igla \"Grouse\"",
+    "Mortar 2B11 120mm"
+  ],
+  "preset_groups": [
+    "SA-11",
+    "SA-6",
+    "SA-10/S-300PS",
+    "Russian Navy"
+  ],
+  "air_defense_units": [
+    "EWR 1L13",
+    "EWR 55G6",
+    "SAM SA-8 Osa \"Gecko\" TEL",
+    "SA-13 Gopher (9K35 Strela-10M3)",
+    "SA-19 Grison (2K22 Tunguska)",
+    "ZSU-23-4 Shilka",
+    "AAA ZU-23 Closed Emplacement",
+    "ZU-23 on Ural-375"
+  ],
+  "naval_units": [
+    "Cruiser 1164 Moskva",
+    "Frigate 1135M Rezky",
+    "Corvette 1124.4 Grish",
+    "Corvette 1241.1 Molniya",
+    "LS Ropucha"
+  ],
+  "missiles": [],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "Yak-52",
+  "doctrine": "modern"
+}

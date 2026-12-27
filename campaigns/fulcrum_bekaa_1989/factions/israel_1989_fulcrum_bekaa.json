@@ -1,0 +1,56 @@
+{
+  "country": "Israel",
+  "name": "Israel 1989 (Fulcrum Bekaa)",
+  "authors": "Magman102 (Fulcrum pack)",
+  "description": "<p>The Israeli Air Force and Army, summer 1989: F-15C 'Baz' and F-16A/C 'Netz', F-4E 'Kurnass', E-2C Hawkeye and KC-135 (707 stand-in), Hawk and Chaparral air defence, M60A3 and M113 on the northern border. No AIM-120 (restricted by date): AIM-7M and AIM-9L/M. Stand-ins: F-16CM Block 50 for the F-16C Block 30, AH-1W for the AH-1S.</p>",
+  "locales": [
+    "he_IL"
+  ],
+  "doctrine": "modern",
+  "aircrafts": [
+    "F-15C Eagle",
+    "F-16A",
+    "F-16CM Fighting Falcon (Block 50)",
+    "F-4E Phantom II",
+    "AH-1W SuperCobra",
+    "UH-1H Iroquois",
+    "C-130"
+  ],
+  "awacs": [
+    "E-2C Hawkeye"
+  ],
+  "tankers": [
+    "KC-135 Stratotanker"
+  ],
+  "frontline_units": [
+    "M113",
+    "M60A3 \"Patton\"",
+    "M163 Vulcan Air Defense System"
+  ],
+  "artillery_units": [
+    "M109A6 Paladin",
+    "M270 Multiple Launch Rocket System"
+  ],
+  "logistics_units": [
+    "Truck M818 6x6"
+  ],
+  "infantry_units": [
+    "Infantry M249",
+    "Infantry M4"
+  ],
+  "missiles": [],
+  "preset_groups": [
+    "Hawk"
+  ],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "M163 Vulcan Air Defense System",
+    "M48 Chaparral"
+  ],
+  "naval_units": [],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "MQ-9 Reaper"
+}

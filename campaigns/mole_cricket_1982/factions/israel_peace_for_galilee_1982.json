@@ -1,0 +1,63 @@
+{
+  "country": "Israel",
+  "name": "Israel (Peace for Galilee, June 1982)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p>Israeli Air Force and Northern Command during Operation Peace for Galilee and Mole Cricket 19, June 1982: F-15 Baz and F-16A Netz fighters, F-4E Kurnass Phantoms for SEAD, A-4 Ayit Skyhawks, the E-2C Hawkeye, Cobra and Bell helicopters, I-Hawk batteries and the armoured divisions that pushed into the Bekaa. Needs the A-4E-C community mod. Stand-ins: F-16CM Block 50 for the F-16A in the air-to-ground role (owner's pick; the 2007 jet is anachronistic, its AIM-120 is removed by the weapon date rule), Merkava Mk IV for the Merkava Mk 1 (first combat in June 1982), M60A3 for the Magach, M2A1 half-track for the M3, M109A6 for the M109, AH-1W for the AH-1S Tzefa, UH-1H for the Bell 205/212, CH-53E for the CH-53D Yasur, KC-130 for the KC-130H, EWR AN/FPS-117 for the IAF ground radars, MQ-9 for the Scout RPV (JTAC). Not in DCS, so absent: Kfir C2/C7, Boeing 707 ELINT/ECM, Arava jammers, Scout and Mastiff RPVs, Samson and Delilah decoys, Ze'ev and Keres ground-launched missiles.</p>",
+  "locales": [
+    "he_IL"
+  ],
+  "aircrafts": [
+    "F-15C Eagle",
+    "F-16A",
+    "F-16CM Fighting Falcon (Block 50)",
+    "F-4E-45MC Phantom II",
+    "A-4E Skyhawk",
+    "AH-1W SuperCobra",
+    "UH-1H Iroquois",
+    "CH-53E",
+    "C-130"
+  ],
+  "awacs": [
+    "E-2C Hawkeye"
+  ],
+  "tankers": [
+    "KC-130"
+  ],
+  "frontline_units": [
+    "Merkava Mk IV",
+    "M60A3 \"Patton\"",
+    "M113",
+    "M2A1 Half-Track"
+  ],
+  "artillery_units": [
+    "M109A6 Paladin",
+    "FH M2A1 105mm"
+  ],
+  "logistics_units": [
+    "Truck M818 6x6",
+    "Truck GMC \"Jimmy\" 6x6 Truck"
+  ],
+  "infantry_units": [
+    "Infantry M4"
+  ],
+  "preset_groups": [
+    "Hawk"
+  ],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "M48 Chaparral",
+    "M163 Vulcan Air Defense System",
+    "Bofors 40 mm Gun"
+  ],
+  "naval_units": [],
+  "missiles": [],
+  "requirements": {
+    "A-4E-C community mod": "https://github.com/heclak/community-a4e-c"
+  },
+  "has_jtac": true,
+  "jtac_unit": "MQ-9 Reaper",
+  "doctrine": "coldwar",
+  "building_set": "default",
+  "unrestricted_satnav": false,
+  "weapons_introduction_year_overrides": {}
+}

@@ -1,0 +1,403 @@
+[
+ {
+  "fob": "FOB Bitterfeld",
+  "side": "blue",
+  "pads": 6,
+  "lat": 51.62031868312799,
+  "lon": 12.334283835548122,
+  "heading": 90.0,
+  "how": "default",
+  "osm_clear": true,
+  "chart_clear": true,
+  "source": "landmap only",
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm",
+  "campaign_pads": [
+   [
+    51.619939,
+    12.334082
+   ],
+   [
+    51.620299,
+    12.334013
+   ],
+   [
+    51.620659,
+    12.333943
+   ],
+   [
+    51.620339,
+    12.334555
+   ],
+   [
+    51.619979,
+    12.334624
+   ],
+   [
+    51.620699,
+    12.334486
+   ]
+  ],
+  "converter_pads": [
+   [
+    51.619939,
+    12.334082
+   ],
+   [
+    51.620299,
+    12.334013
+   ],
+   [
+    51.620659,
+    12.333943
+   ],
+   [
+    51.620339,
+    12.334555
+   ],
+   [
+    51.619979,
+    12.334624
+   ],
+   [
+    51.620699,
+    12.334486
+   ]
+  ],
+  "footprint": [
+   [
+    51.61978319313484,
+    12.335023877982277
+   ],
+   [
+    51.62094762722113,
+    12.334800394380654
+   ],
+   [
+    51.620854167618944,
+    12.333543775343616
+   ],
+   [
+    51.619689737410255,
+    12.33376729035999
+   ]
+  ]
+ },
+ {
+  "fob": "FOB Rosslau",
+  "side": "red",
+  "pads": 4,
+  "lat": 51.88532312727524,
+  "lon": 12.244307943158422,
+  "heading": 90.0,
+  "how": "default",
+  "osm_clear": true,
+  "chart_clear": true,
+  "source": "landmap only",
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm",
+  "campaign_pads": [
+   [
+    51.885123,
+    12.24407
+   ],
+   [
+    51.885483,
+    12.244
+   ],
+   [
+    51.885164,
+    12.244616
+   ],
+   [
+    51.885524,
+    12.244546
+   ]
+  ],
+  "converter_pads": [
+   [
+    51.884943,
+    12.244106
+   ],
+   [
+    51.885303,
+    12.244035
+   ],
+   [
+    51.885663,
+    12.243965
+   ],
+   [
+    51.885344,
+    12.244581
+   ],
+   [
+    51.884984,
+    12.244651
+   ],
+   [
+    51.885703,
+    12.24451
+   ]
+  ],
+  "footprint": [
+   [
+    51.884788455396794,
+    12.245053750157611
+   ],
+   [
+    51.885952556632475,
+    12.24482580922716
+   ],
+   [
+    51.88585779358573,
+    12.24356211811048
+   ],
+   [
+    51.88469369628946,
+    12.243790090910224
+   ]
+  ]
+ },
+ {
+  "fob": "FOB Wittenberg",
+  "side": "red",
+  "pads": 4,
+  "lat": 51.866308176850026,
+  "lon": 12.650310724159699,
+  "heading": 90.0,
+  "how": "default",
+  "osm_clear": true,
+  "chart_clear": true,
+  "source": "landmap only",
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm",
+  "campaign_pads": [
+   [
+    51.866109,
+    12.650071
+   ],
+   [
+    51.866469,
+    12.650004
+   ],
+   [
+    51.866148,
+    12.650617
+   ],
+   [
+    51.866508,
+    12.65055
+   ]
+  ],
+  "converter_pads": [
+   [
+    51.865928,
+    12.650105
+   ],
+   [
+    51.866289,
+    12.650038
+   ],
+   [
+    51.866649,
+    12.649971
+   ],
+   [
+    51.866328,
+    12.650584
+   ],
+   [
+    51.865967,
+    12.650651
+   ],
+   [
+    51.866688,
+    12.650517
+   ]
+  ],
+  "footprint": [
+   [
+    51.86577068916252,
+    12.651051617711186
+   ],
+   [
+    51.86693603651446,
+    12.650834318988414
+   ],
+   [
+    51.8668456590674,
+    12.649569812604737
+   ],
+   [
+    51.86568031547595,
+    12.649787143300783
+   ]
+  ]
+ },
+ {
+  "fob": "FOB Treuenbrietzen",
+  "side": "red",
+  "pads": 6,
+  "lat": 52.097300791809275,
+  "lon": 12.877335444147562,
+  "heading": 90.0,
+  "how": "default",
+  "osm_clear": true,
+  "chart_clear": true,
+  "source": "landmap only",
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm",
+  "campaign_pads": [
+   [
+    52.096921,
+    12.877127
+   ],
+   [
+    52.097282,
+    12.877061
+   ],
+   [
+    52.097642,
+    12.876995
+   ],
+   [
+    52.09732,
+    12.87761
+   ],
+   [
+    52.096959,
+    12.877676
+   ],
+   [
+    52.09768,
+    12.877544
+   ]
+  ],
+  "converter_pads": [
+   [
+    52.096921,
+    12.877127
+   ],
+   [
+    52.097282,
+    12.877061
+   ],
+   [
+    52.097642,
+    12.876995
+   ],
+   [
+    52.09732,
+    12.87761
+   ],
+   [
+    52.096959,
+    12.877676
+   ],
+   [
+    52.09768,
+    12.877544
+   ]
+  ],
+  "footprint": [
+   [
+    52.09676190915177,
+    12.878077909452694
+   ],
+   [
+    52.097927879909584,
+    12.8778647182889
+   ],
+   [
+    52.09783966901076,
+    12.876592960612914
+   ],
+   [
+    52.09667370193272,
+    12.876806184258605
+   ]
+  ]
+ },
+ {
+  "fob": "FOB Potsdam",
+  "side": "red",
+  "pads": 4,
+  "lat": 52.400295103679724,
+  "lon": 13.064367093713816,
+  "heading": 90.0,
+  "how": "default",
+  "osm_clear": true,
+  "chart_clear": true,
+  "source": "landmap only",
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no DCS charts for this map and OSM off: pads at the old 300 m / 90 deg spot, unchecked for towns and woods (landmap only); set pad_at or rebuild with campaign.use_osm",
+  "campaign_pads": [
+   [
+    52.400096,
+    13.064123
+   ],
+   [
+    52.400457,
+    13.064058
+   ],
+   [
+    52.400133,
+    13.064676
+   ],
+   [
+    52.400494,
+    13.064611
+   ]
+  ],
+  "converter_pads": [
+   [
+    52.399916,
+    13.064156
+   ],
+   [
+    52.400276,
+    13.064091
+   ],
+   [
+    52.400637,
+    13.064025
+   ],
+   [
+    52.400314,
+    13.064644
+   ],
+   [
+    52.399953,
+    13.064709
+   ],
+   [
+    52.400674,
+    13.064579
+   ]
+  ],
+  "footprint": [
+   [
+    52.39975514782082,
+    13.065112904317994
+   ],
+   [
+    52.400921596141565,
+    13.064902306374815
+   ],
+   [
+    52.40083505407531,
+    13.063621264570424
+   ],
+   [
+    52.399668609376214,
+    13.063831895638383
+   ]
+  ]
+ }
+]

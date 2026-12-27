@@ -1,0 +1,75 @@
+{
+  "country": "USA",
+  "name": "NATO Schleswig-Holstein (Fulcrum Baltic 1989)",
+  "authors": "Magman102 (Fulcrum pack)",
+  "description": "<p>NATO's northern flank in Schleswig-Holstein, summer 1989: Luftwaffe and Marineflieger F-4F and Tornado IDS, Danish and Dutch F-16A, USAFE F-15C and A-10A reinforcements, E-3A and KC-135. No AIM-120 (restricted by date). Stand-ins: F-16CM Block 50 (dated 1991 in Retribution) for the F-16C Block 25/30, F-4E for the F-4G Wild Weasel, M1A2 for the M1/M1A1, M109A6 for the M109A2, AV-8B NA for the Harrier GR5.</p>",
+  "locales": [
+    "en_US"
+  ],
+  "doctrine": "coldwar",
+  "aircrafts": [
+    "F-15C Eagle",
+    "F-16CM Fighting Falcon (Block 50)",
+    "F-16A",
+    "F-4E Phantom II",
+    "F-4F Phantom II",
+    "Tornado IDS",
+    "A-10A Thunderbolt II",
+    "AH-64A Apache",
+    "UH-1H Iroquois",
+    "CH-47D",
+    "C-130"
+  ],
+  "awacs": [
+    "E-3A"
+  ],
+  "tankers": [
+    "KC-135 Stratotanker"
+  ],
+  "frontline_units": [
+    "M1A2 Abrams",
+    "Leopard 2",
+    "Leopard 1A3",
+    "Chieftain Mk.3",
+    "M60A3 \"Patton\"",
+    "M2A2 Bradley",
+    "Marder 1A3",
+    "FV510 Warrior",
+    "M113",
+    "TPz Fuchs",
+    "M1045 HMMWV (BGM-71 TOW)",
+    "Flakpanzer Gepard",
+    "M163 Vulcan Air Defense System"
+  ],
+  "artillery_units": [
+    "M109A6 Paladin",
+    "M270 Multiple Launch Rocket System"
+  ],
+  "logistics_units": [
+    "Truck M818 6x6"
+  ],
+  "infantry_units": [
+    "Infantry M249",
+    "Infantry M4",
+    "MANPADS Stinger",
+    "Mortar 2B11 120mm"
+  ],
+  "missiles": [],
+  "preset_groups": [
+    "Hawk",
+    "Roland",
+    "Rapier"
+  ],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "Flakpanzer Gepard",
+    "M163 Vulcan Air Defense System",
+    "M48 Chaparral"
+  ],
+  "naval_units": [],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "UH-1H Iroquois"
+}

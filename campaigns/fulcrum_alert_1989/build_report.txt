@@ -1,0 +1,58 @@
+AIRFIELD Wittstock (id 1) blue
+AIRFIELD Stendal (id 27) blue
+AIRFIELD Gardelegen (id 112) blue
+AIRFIELD Wunstorf (id 32) red
+AIRFIELD Celle (id 8) red
+AIRFIELD Fassberg (id 11) red
+FOB Salzwedel blue pads=4
+FOB Wolfsburg red pads=4
+SHORAD    'SOV SHORAD Wittstock' -> Wittstock (blue, 2.3 km)
+AAA       'SOV AAA Wittstock' -> Wittstock (blue, 1.7 km)
+EWR       'SOV EWR Wittstock' -> Wittstock (blue, 13.0 km)
+MERAD     'SOV SAM Wittstock' -> Wittstock (blue, 8.0 km) system=SA-6
+AMMO      'SOV Ammo Depot Wittstock' -> Wittstock (blue, 3.4 km)
+STRIKE    'SOV Fuel Depot Wittstock' -> Wittstock (blue, 5.6 km)
+LORAD     'SOV SAM-L Wittstock' -> Wittstock (blue, 11.0 km) system=SA-10/S-300PS
+SHORAD    'SOV SHORAD Stendal' -> Stendal (blue, 2.3 km)
+AAA       'SOV AAA Stendal' -> Stendal (blue, 1.7 km)
+FACTORY   'SOV Vehicle Works Stendal' -> Stendal (blue, 6.5 km)
+MOTORPOOL 'SOV Motor Pool Stendal' -> Stendal (blue, 4.6 km)
+AMMO      'SOV Ammo Depot Stendal' -> Stendal (blue, 3.4 km)
+EWR       'SOV EWR Stendal' -> Stendal (blue, 12.0 km)
+SHORAD    'SOV SHORAD Gardelegen' -> Gardelegen (blue, 2.2 km)
+AAA       'SOV AAA Gardelegen' -> Gardelegen (blue, 1.6 km)
+ARMOR     'SOV Armor Group Gardelegen' -> Gardelegen (blue, 5.0 km)
+AMMO      'SOV Ammo Depot Gardelegen' -> Gardelegen (blue, 3.3 km)
+MERAD     'SOV SAM Gardelegen' -> Gardelegen (blue, 7.0 km) system=SA-6
+SHORAD    'SOV SHORAD Salzwedel' -> Salzwedel (blue, 1.3 km)
+AAA       'SOV AAA Salzwedel' -> Salzwedel (blue, 1.3 km)
+ARMOR     'SOV Armor Group Salzwedel' -> Salzwedel (blue, 2.2 km)
+SHORAD    'NATO SHORAD Wunstorf' -> Wunstorf (red, 2.3 km)
+AAA       'NATO AAA Wunstorf' -> Wunstorf (red, 1.7 km)
+EWR       'NATO EWR Wunstorf' -> Wunstorf (red, 13.0 km)
+MERAD     'NATO SAM Wunstorf' -> Wunstorf (red, 8.0 km) system=Hawk
+AMMO      'NATO Ammo Depot Wunstorf' -> Wunstorf (red, 3.4 km)
+STRIKE    'NATO Fuel Depot Wunstorf' -> Wunstorf (red, 5.6 km)
+SHORAD    'NATO SHORAD Celle' -> Celle (red, 2.2 km)
+AAA       'NATO AAA Celle' -> Celle (red, 1.6 km)
+ARMOR     'NATO Armor Group Celle' -> Celle (red, 5.0 km)
+AMMO      'NATO Ammo Depot Celle' -> Celle (red, 3.3 km)
+MERAD     'NATO SAM Celle' -> Celle (red, 7.0 km) system=Hawk
+SHORAD    'NATO SHORAD Fassberg' -> Fassberg (red, 2.3 km)
+AAA       'NATO AAA Fassberg' -> Fassberg (red, 1.7 km)
+FACTORY   'NATO Vehicle Works Fassberg' -> Fassberg (red, 6.5 km)
+MOTORPOOL 'NATO Motor Pool Fassberg' -> Fassberg (red, 4.6 km)
+AMMO      'NATO Ammo Depot Fassberg' -> Fassberg (red, 3.4 km)
+EWR       'NATO EWR Fassberg' -> Fassberg (red, 12.0 km)
+SHORAD    'NATO SHORAD Wolfsburg' -> Wolfsburg (red, 1.3 km)
+AAA       'NATO AAA Wolfsburg' -> Wolfsburg (red, 1.3 km)
+ARMOR     'NATO Armor Group Wolfsburg' -> Wolfsburg (red, 2.2 km)
+ROUTE Wittstock - Stendal (103 km, 37 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Stendal - Gardelegen (32 km, 12 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Gardelegen - Salzwedel (33 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Gardelegen - Wolfsburg (37 km, 17 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Salzwedel - Fassberg (67 km, 22 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Wolfsburg - Celle (58 km, 18 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Celle - Fassberg (49 km, 21 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Celle - Wunstorf (48 km, 17 waypoints, OSM roads, 2 convoy spawns)
+

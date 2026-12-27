@@ -1,0 +1,90 @@
+{
+  "country": "Combined Joint Task Forces Red",
+  "name": "Varkeshi Dominion 2021 (Ace Combat fiction)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p><b>FICTION - Ace Combat style.</b> The Varkeshi Dominion Air and Naval Forces in the Sarnic War of 2021: a desert power rebuilt after the Ulysses impact, flying Flankers of every kind (Su-27, Su-30, J-11A, carrier Su-33s off the VDS Marshal Kaval), Fulcrums, Foxhounds, Fullbacks and Backfire bombers, behind S-300, Buk and Tor belts, Scud batteries and Silkworm coastal sites. The ARCLIGHT battery at Tiyas is lore, played by an S-300 site. Countries and units are invented; the aircraft are stock DCS.</p>",
+  "locales": [
+    "ru_RU"
+  ],
+  "aircrafts": [
+    "Su-27 Flanker-B",
+    "Su-30 Flanker-C",
+    "J-11A Flanker-L",
+    "Su-33 Flanker-D",
+    "MiG-29S Fulcrum-C",
+    "MIG-29-FULCRUM",
+    "MiG-31 Foxhound",
+    "Su-34 Fullback",
+    "Su-24M Fencer-D",
+    "Su-25T Frogfoot",
+    "Tu-22M3 Backfire-C",
+    "Ka-50 Hokum III",
+    "Mi-24P Hind-F",
+    "Mi-28N Havoc",
+    "Mi-8MTV2 Hip",
+    "IL-76MD"
+  ],
+  "awacs": [
+    "A-50"
+  ],
+  "tankers": [
+    "IL-78M"
+  ],
+  "frontline_units": [
+    "T-90A",
+    "T-72B3 model 2011",
+    "BMP-3",
+    "BMP-2",
+    "BTR-82A",
+    "BTR-80",
+    "SA-19 Grison (2K22 Tunguska)"
+  ],
+  "artillery_units": [
+    "2S19 Msta-S",
+    "BM-27 Uragan"
+  ],
+  "logistics_units": [
+    "LUV UAZ-469 Jeep",
+    "Truck Ural-375"
+  ],
+  "infantry_units": [
+    "Infantry AK-74 Rus",
+    "MANPADS SA-18 Igla \"Grouse\"",
+    "Mortar 2B11 120mm",
+    "Paratrooper RPG-16"
+  ],
+  "missiles": [
+    "SSM SS-1C Scud-B"
+  ],
+  "preset_groups": [
+    "SA-10/S-300PS",
+    "SA-11",
+    "SA-6",
+    "SA-15 SHORAD",
+    "SA-19 SHORAD",
+    "Silkworm",
+    "Russian Navy"
+  ],
+  "naval_units": [
+    "Frigate 1135M Rezky",
+    "Corvette 1241.1 Molniya",
+    "Cruiser 1164 Moskva",
+    "CV 1143.5 Admiral Kuznetsov"
+  ],
+  "air_defense_units": [
+    "EWR 1L13",
+    "EWR 55G6",
+    "SA-15 Tor",
+    "SA-19 Grison (2K22 Tunguska)",
+    "SAM SA-8 Osa \"Gecko\" TEL",
+    "ZSU-23-4 Shilka",
+    "AAA ZU-23 Closed Emplacement"
+  ],
+  "requirements": {},
+  "carrier_names": [
+    "VDS Marshal Kaval"
+  ],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "Yak-52"
+}

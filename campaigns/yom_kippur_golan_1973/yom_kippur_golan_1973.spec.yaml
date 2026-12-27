@@ -1,0 +1,278 @@
+# Yom Kippur War, Golan front, 6 October 1973 14:00 (Syrian offensive H-hour).
+# SAM/radar positions are approximate belt positions; snap them to the DCS emplacements
+# with the scenery dump (see SAM_EMPLACEMENTS.md).
+campaign:
+  id: yom_kippur_golan_1973
+  name: "Syria - Yom Kippur War, Golan (October 1973)"
+  theater: Syria
+  authors: retribution-campaign-maker
+  start: 1973-10-06 14:00:00
+  performance: 2
+  budget: {blue: 1300, red: 1800}
+  income: {blue: 1.0, red: 1.0}
+  advanced_iads: false
+  settings:
+    restrict_weapons_by_date: true
+  personality: {red: preemptive}
+  sources:
+    - https://en.wikipedia.org/wiki/Yom_Kippur_War
+    - https://en.wikipedia.org/wiki/Golan_Heights_in_the_Yom_Kippur_War
+    - https://en.wikipedia.org/wiki/Battle_of_the_Valley_of_Tears
+    - https://en.wikipedia.org/wiki/Syrian_Air_Force
+    - https://www.jewishvirtuallibrary.org/israel-air-force-in-the-yom-kippur-war
+  description: >-
+    <p><b>6 October 1973, 14:00.</b> Syria attacks the Golan Heights with three infantry
+    divisions (5th, 7th, 9th) and the 1st and 3rd Armoured Divisions behind them: about 1,400
+    tanks against roughly 180 Israeli tanks of the 188th Barak and 7th Armoured Brigades.
+    Syrian Su-20s and MiG-21s hit Israeli positions and the Mount Hermon outpost, Mi-8
+    commandos are lifted onto Hermon, and the SA-2/3/6 belt covers the whole plateau.</p>
+    <p><b>Blue (Israel, player):</b> F-4E Phantoms and A-4E Skyhawks (needs the A-4E-C mod),
+    I-Hawk, Chaparral and Bofors, thin armour at Nafah, Quneitra and Rafid. No Mirage III in
+    stock DCS, so the Phantom carries the air-superiority role. <b>Red (Syria):</b> MiG-21,
+    Su-20 and Mi-8 squadrons, the SAM belt, the first-line divisions and the armoured reserve.</p>
+    <p>Fronts: Hermon - Beit Jinn, Quneitra - Khan Arnabeh, Nafah - Tel Faris and Rafid -
+    Tel Hara. Jordan, Iraq and Egypt are off this campaign (see the Sinai campaign for the
+    southern front). Unit-to-base assignments and SAM positions are approximate.</p>
+
+factions:
+  blue: factions/israel_golan_oct_1973.json
+  red: factions/syria_oct_1973.json
+
+airfields:
+  # ---- Israel
+  - airport: Rosh Pina
+    side: blue
+    squadrons:
+      - {primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 6}
+      - {primary: CAS, secondary: any, aircraft: [A-4E Skyhawk], size: 8}
+  - airport: Kiryat Shmona
+    side: blue
+    squadrons:
+      - {primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 4}
+  - airport: Ramat David
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-4E Phantom II], size: 12, name: "201 Squadron"}
+      - {primary: CAS, secondary: any, aircraft: [A-4E Skyhawk], size: 14, name: "110 Squadron"}
+      - {primary: BAI, secondary: air-to-ground, aircraft: [A-4E Skyhawk], size: 12, name: "115 Squadron"}
+  - airport: Megiddo
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [A-4E Skyhawk], size: 10}
+  - airport: Eyn Shemer
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [A-4E Skyhawk], size: 8}
+  - airport: Haifa
+    side: blue
+    squadrons:
+      - {primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 4}
+  - airport: Hatzor
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-4E Phantom II], size: 12}
+      - {primary: CAS, secondary: any, aircraft: [A-4E Skyhawk], size: 12, name: "116 Squadron"}
+  - airport: Tel Nof
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-4E Phantom II], size: 14, name: "119 Squadron (Bats)"}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 12, name: "107 Squadron"}
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [F-4E Phantom II], size: 8, name: "69 Squadron (Hammers)"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [CH-53E], size: 6, name: "114 Squadron"}
+      - {primary: Transport, aircraft: [C-130], size: 4, name: "120 Squadron"}
+  # ---- Syria
+  - airport: Damascus
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 16}
+      - {primary: Transport, aircraft: [Mi-8MTV2 Hip], size: 4}
+  - airport: Mezzeh
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 14}
+  - airport: Marj Ruhayyil
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Su-17M4 Fitter-K], size: 12, name: "Su-20 squadron"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 10, name: "Commando helicopter group"}
+  - airport: Khalkhalah
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 14}
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 8}
+  - airport: Tha'lah
+    side: red
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 10}
+  - airport: Al-Dumayr
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [MiG-21bis Fishbed-N], size: 14}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 10}
+  - airport: An Nasiriyah
+    side: red
+    squadrons:
+      - {primary: TARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 12}
+  - airport: Sayqal
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [MiG-21bis Fishbed-N], size: 12}
+  - airport: Shayrat
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Su-17M4 Fitter-K], size: 10}
+  - airport: Hama
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: any, aircraft: [MiG-21bis Fishbed-N], size: 10}
+
+fobs:
+  # Israel, Golan
+  - {name: Hermon, side: blue, at: [33.310, 35.750], pads: 2, ctld: true,
+     squadrons: [{primary: Air Assault, aircraft: [UH-1H Iroquois], size: 4}]}
+  - {name: Quneitra, side: blue, at: [33.125, 35.825], pads: 2, ctld: true}
+  - {name: Nafah, side: blue, at: [33.000, 35.800], pads: 2, ctld: true,
+     squadrons: [{primary: Air Assault, aircraft: [UH-1H Iroquois], size: 4}]}
+  - {name: Rafid, side: blue, at: [32.930, 35.870], pads: 2, ctld: true}
+  # Syria, behind the cease-fire line
+  - {name: Beit Jinn, side: red, at: [33.340, 35.900], pads: 2, ctld: true,
+     squadrons: [{primary: Air Assault, aircraft: [Mi-8MTV2 Hip], size: 6}]}
+  - {name: Khan Arnabeh, side: red, at: [33.140, 35.940], pads: 2, ctld: true}
+  - {name: Tel Faris, side: red, at: [33.060, 36.040], pads: 2, ctld: true,
+     squadrons: [{primary: Air Assault, aircraft: [Mi-8MTV2 Hip], size: 6}]}
+  - {name: Tel Hara, side: red, at: [32.830, 36.150], pads: 2, ctld: true}
+
+objectives:
+  # ================= SYRIA ====================
+  - {type: merad, name: "SYR SA-6 Khan Arnabeh", side: red, at: [33.120, 36.000], system: SA-6}
+  - {type: merad, name: "SYR SA-6 Tel Faris", side: red, at: [33.050, 36.100], system: SA-6}
+  - {type: merad, name: "SYR SA-6 Tel Hara", side: red, at: [32.880, 36.130], system: SA-6}
+  - {type: merad, name: "SYR SA-6 Kanaker", side: red, at: [33.260, 36.100], system: SA-6}
+  - {type: merad, name: "SYR SA-6 Hermon", side: red, at: [33.380, 35.980], system: SA-6}
+  - {type: merad, name: "SYR SA-2 Kiswah", side: red, at: [33.350, 36.220], system: SA-2/S-75}
+  - {type: merad, name: "SYR SA-3 Mezzeh", side: red, at: [33.500, 36.170], system: SA-3/S-125}
+  - {type: merad, name: "SYR SA-2 Damascus North", side: red, at: [33.600, 36.400], system: SA-2/S-75}
+  - {type: merad, name: "SYR SA-3 Damascus Airport", side: red, at: [33.450, 36.590], system: SA-3/S-125}
+  - {type: merad, name: "SYR SA-2 Marj Ruhayyil", side: red, at: [33.320, 36.400], system: SA-2/S-75}
+  - {type: merad, name: "SYR SA-3 Khalkhalah", side: red, at: [33.110, 36.500], system: SA-3/S-125}
+  - {type: merad, name: "SYR SA-2 Thalah", side: red, at: [32.730, 36.380], system: SA-2/S-75}
+  - {type: merad, name: "SYR SA-3 Dumayr", side: red, at: [33.650, 36.800], system: SA-3/S-125}
+  - {type: merad, name: "SYR SA-2 Sayqal", side: red, at: [33.700, 37.150], system: SA-2/S-75}
+  - {type: merad, name: "SYR SA-3 An Nasiriyah", side: red, at: [33.950, 36.850], system: SA-3/S-125}
+  - {type: merad, name: "SYR SA-2 Shayrat", side: red, at: [34.520, 36.880], system: SA-2/S-75}
+  - {type: merad, name: "SYR SA-2 Hama", side: red, at: [35.150, 36.720], system: SA-2/S-75}
+  - {type: shorad, name: "SYR ZSU-23 Khan Arnabeh", side: red, at: [33.150, 35.980]}
+  - {type: shorad, name: "SYR ZSU-23 Tel Faris", side: red, at: [33.070, 36.070]}
+  - {type: shorad, name: "SYR ZSU-23 Tel Hara", side: red, at: [32.850, 36.170]}
+  - {type: shorad, name: "SYR ZSU-23 Marj Ruhayyil", side: red, at: [33.270, 36.430]}
+  - {type: shorad, name: "SYR ZSU-23 Khalkhalah", side: red, at: [33.050, 36.520]}
+  - {type: shorad, name: "SYR ZSU-23 Mezzeh", side: red, at: [33.490, 36.210]}
+  - {type: shorad, name: "SYR ZSU-23 Dumayr", side: red, at: [33.580, 36.730]}
+  - {type: aaa, name: "SYR S-60 Damascus", side: red, at: [33.520, 36.300]}
+  - {type: aaa, name: "SYR KS-19 Damascus Airport", side: red, at: [33.400, 36.560]}
+  - {type: aaa, name: "SYR S-60 Tha'lah", side: red, at: [32.690, 36.450]}
+  - {type: aaa, name: "SYR S-60 Beit Jinn", side: red, at: [33.320, 35.930]}
+  - {type: ewr, name: "SYR EWR Jabal Sheikh", side: red, at: [33.400, 35.880]}
+  - {type: ewr, name: "SYR EWR Kiswah", side: red, at: [33.330, 36.190]}
+  - {type: ewr, name: "SYR EWR Damascus", side: red, at: [33.500, 36.330]}
+  - {type: ewr, name: "SYR EWR Dumayr", side: red, at: [33.620, 36.700]}
+  - {type: ewr, name: "SYR EWR Hama", side: red, at: [35.050, 36.680]}
+  - {type: armor, name: "SYR 9th Infantry Division", side: red, at: [33.140, 36.020]}
+  - {type: armor, name: "SYR 7th Infantry Division", side: red, at: [33.250, 36.070]}
+  - {type: armor, name: "SYR 5th Infantry Division", side: red, at: [32.860, 36.120]}
+  - {type: armor, name: "SYR 1st Armoured Division", side: red, at: [33.200, 36.200]}
+  - {type: armor, name: "SYR 3rd Armoured Division", side: red, at: [33.100, 36.250]}
+  - {type: armor, name: "SYR Republican Guard", side: red, at: [33.480, 36.350]}
+  - {type: armor, name: "SYR Hermon Commandos", side: red, at: [33.350, 35.940]}
+  - {type: factory, name: "SYR Barzeh Industrial", side: red, at: [33.550, 36.320]}
+  - {type: factory, name: "SYR Adra Industrial City", side: red, at: [33.610, 36.520]}
+  - {type: ammo, name: "SYR Kiswah Depot", side: red, at: [33.330, 36.230]}
+  - {type: ammo, name: "SYR Khalkhalah Depot", side: red, at: [33.070, 36.570]}
+  - {type: ammo, name: "SYR Dumayr Depot", side: red, at: [33.600, 36.760]}
+  - {type: ammo, name: "SYR Kanaker Depot", side: red, at: [33.270, 36.090]}
+  - {type: motorpool, name: "SYR Khan Arnabeh Staging Area", side: red, at: {near: Khan Arnabeh, bearing: 70, km: 4.5}}
+  - {type: motorpool, name: "SYR Tel Faris Staging Area", side: red, at: {near: Tel Faris, bearing: 90, km: 4.5}}
+  - {type: motorpool, name: "SYR Tel Hara Staging Area", side: red, at: {near: Tel Hara, bearing: 110, km: 4.5}}
+  - {type: strike, name: "SYR Kiswah Rail Yard", side: red, at: [33.360, 36.250]}
+  - {type: strike, name: "SYR Damascus Fuel Depot", side: red, at: [33.480, 36.480]}
+  - {type: command, name: "SYR General Staff Damascus", side: red, at: [33.510, 36.290]}
+  - {type: comms, name: "SYR Damascus Radio", side: red, at: [33.560, 36.280]}
+  - {type: power, name: "SYR Dumayr Power Station", side: red, at: [33.640, 36.690]}
+  # ================= ISRAEL ====================
+  - {type: merad, name: "IDF Hawk Nafah", side: blue, at: [32.980, 35.750], system: Hawk}
+  - {type: merad, name: "IDF Hawk Rosh Pina", side: blue, at: [32.990, 35.540], system: Hawk}
+  - {type: merad, name: "IDF Hawk Hermon", side: blue, at: [33.300, 35.720], system: Hawk}
+  - {type: merad, name: "IDF Hawk Ramat David", side: blue, at: [32.690, 35.160], system: Hawk}
+  - {type: merad, name: "IDF Hawk Megiddo", side: blue, at: [32.610, 35.280], system: Hawk}
+  - {type: merad, name: "IDF Hawk Haifa", side: blue, at: [32.800, 35.000], system: Hawk}
+  - {type: merad, name: "IDF Hawk Hatzor", side: blue, at: [31.780, 34.700], system: Hawk}
+  - {type: merad, name: "IDF Hawk Tel Nof", side: blue, at: [31.860, 34.800], system: Hawk}
+  - {type: shorad, name: "IDF Chaparral Quneitra", side: blue, at: [33.110, 35.800]}
+  - {type: shorad, name: "IDF Chaparral Nafah", side: blue, at: [32.990, 35.770]}
+  - {type: shorad, name: "IDF Chaparral Rosh Pina", side: blue, at: [32.980, 35.600]}
+  - {type: shorad, name: "IDF Chaparral Kiryat Shmona", side: blue, at: [33.220, 35.570]}
+  - {type: shorad, name: "IDF Chaparral Ramat David", side: blue, at: [32.640, 35.200]}
+  - {type: shorad, name: "IDF Chaparral Hatzor", side: blue, at: [31.740, 34.700]}
+  - {type: shorad, name: "IDF Chaparral Tel Nof", side: blue, at: [31.820, 34.790]}
+  - {type: aaa, name: "IDF Bofors Rafid", side: blue, at: [32.920, 35.850]}
+  - {type: aaa, name: "IDF Bofors Hermon", side: blue, at: [33.290, 35.740]}
+  - {type: aaa, name: "IDF Bofors Eyn Shemer", side: blue, at: [32.470, 35.040]}
+  - {type: ewr, name: "IDF Radar Meron", side: blue, at: [32.990, 35.410]}
+  - {type: ewr, name: "IDF Radar Carmel", side: blue, at: [32.730, 35.050]}
+  - {type: ewr, name: "IDF Radar Golan", side: blue, at: [33.050, 35.780]}
+  - {type: ewr, name: "IDF Radar Hatzor", side: blue, at: [31.720, 34.690]}
+  - {type: armor, name: "IDF 188th Barak Brigade", side: blue, at: [33.100, 35.820]}
+  - {type: armor, name: "IDF 7th Armoured Brigade", side: blue, at: [32.990, 35.780]}
+  - {type: armor, name: "IDF Rafid Garrison", side: blue, at: [32.930, 35.880]}
+  - {type: armor, name: "IDF Hermon Garrison", side: blue, at: [33.280, 35.740]}
+  - {type: armor, name: "IDF 36th Division Reserve", side: blue, at: [32.900, 35.700]}
+  - {type: factory, name: "IDF Ramat Hasharon Works", side: blue, at: [32.150, 34.840]}
+  - {type: factory, name: "IDF Kishon Industrial Haifa", side: blue, at: [32.790, 35.050]}
+  - {type: ammo, name: "IDF Nafah Depot", side: blue, at: [32.990, 35.760]}
+  - {type: ammo, name: "IDF Rosh Pina Depot", side: blue, at: [32.960, 35.560]}
+  - {type: ammo, name: "IDF Tel Nof Depot", side: blue, at: [31.800, 34.780]}
+  - {type: ammo, name: "IDF Ramat David Depot", side: blue, at: [32.650, 35.180]}
+  - {type: motorpool, name: "IDF Quneitra Motor Pool", side: blue, at: {near: Quneitra, bearing: 270, km: 4.5}}
+  - {type: motorpool, name: "IDF Hermon Motor Pool", side: blue, at: {near: Hermon, bearing: 270, km: 4.5}}
+  - {type: motorpool, name: "IDF Rafid Motor Pool", side: blue, at: {near: Rafid, bearing: 250, km: 4.5}}
+  - {type: strike, name: "IDF Haifa Port", side: blue, at: [32.820, 35.000]}
+  - {type: strike, name: "IDF Haifa Refinery", side: blue, at: [32.800, 35.030]}
+  - {type: command, name: "IDF Northern Command Safed", side: blue, at: [32.960, 35.500]}
+  - {type: comms, name: "IDF Meron Comms", side: blue, at: [32.995, 35.430]}
+  - {type: power, name: "IDF Haifa Power Station", side: blue, at: [32.820, 35.030]}
+
+routes:
+  # fronts
+  - [Hermon, Beit Jinn]
+  - [Quneitra, Khan Arnabeh]
+  - [Nafah, Tel Faris]
+  - [Rafid, Tel Hara]
+  # Israel rear
+  - [Kiryat Shmona, Hermon]
+  - [Nafah, Quneitra]
+  - [Rosh Pina, Nafah]
+  - [Nafah, Rafid]
+  - [Kiryat Shmona, Rosh Pina]
+  - [Rosh Pina, Ramat David]
+  - [Ramat David, Megiddo]
+  - [Ramat David, Haifa]
+  - [Megiddo, Eyn Shemer]
+  - [Eyn Shemer, Tel Nof]
+  - [Tel Nof, Hatzor]
+  # Syria rear
+  - [Beit Jinn, Khan Arnabeh]
+  - [Khan Arnabeh, Marj Ruhayyil]
+  - [Tel Faris, Khalkhalah]
+  - [Tel Hara, Tha'lah]
+  - [Marj Ruhayyil, Damascus]
+  - [Marj Ruhayyil, Mezzeh]
+  - [Damascus, Mezzeh]
+  - [Damascus, Khalkhalah]
+  - [Khalkhalah, Tha'lah]
+  - [Damascus, Al-Dumayr]
+  - [Al-Dumayr, Sayqal]
+  - [Al-Dumayr, An Nasiriyah]
+  - [An Nasiriyah, Shayrat]
+  - [Shayrat, Hama]
+
+shipping_lanes: []

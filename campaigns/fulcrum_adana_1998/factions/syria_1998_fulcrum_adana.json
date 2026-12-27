@@ -1,0 +1,71 @@
+{
+  "country": "Syria",
+  "name": "Syria 1998 (Fulcrum Adana)",
+  "authors": "Magman102 (Fulcrum pack)",
+  "description": "<p>The Syrian Arab Air Force in July 1998: MiG-29A and MiG-23MLD regiments moved to the northern fields at Aleppo and Minakh, MiG-21bis and Su-22M4 for strike, Mi-24 and Mi-8 helicopters. SA-2, SA-3, SA-6 belts. Alternative history: a Turkish-Syrian war after the Adana ultimatum.</p>",
+  "locales": [
+    "ar_SA"
+  ],
+  "doctrine": "modern",
+  "aircrafts": [
+    "MIG-29-FULCRUM",
+    "MiG-29A Fulcrum-A",
+    "MiG-23MLD Flogger-K",
+    "MiG-21bis Fishbed-N",
+    "MiG-25PD Foxbat-E",
+    "Su-22M4 Fitter-K",
+    "Mi-24V Hind-E",
+    "Mi-8MTV2 Hip"
+  ],
+  "awacs": [],
+  "tankers": [],
+  "frontline_units": [
+    "T-72B with Kontakt-1 ERA",
+    "T-55A",
+    "BMP-1",
+    "BMP-2",
+    "MT-LB",
+    "BTR-80",
+    "ZSU-23-4 Shilka",
+    "ZSU-57-2 'Sparka'",
+    "SA-13 Gopher (9K35 Strela-10M3)"
+  ],
+  "artillery_units": [
+    "BM-21 Grad",
+    "2S1 Gvozdika"
+  ],
+  "logistics_units": [
+    "LUV UAZ-469 Jeep",
+    "Truck Ural-375"
+  ],
+  "infantry_units": [
+    "Infantry AK-74 Rus",
+    "Paratrooper AKS",
+    "Paratrooper RPG-16",
+    "MANPADS SA-18 Igla \"Grouse\""
+  ],
+  "missiles": [
+    "SSM SS-1C Scud-B"
+  ],
+  "preset_groups": [
+    "SA-2/S-75",
+    "SA-3/S-125",
+    "SA-6",
+    "SA-5/S-200"
+  ],
+  "air_defense_units": [
+    "EWR 1L13",
+    "SAM SA-8 Osa \"Gecko\" TEL",
+    "SA-9 Strela",
+    "SA-13 Gopher (9K35 Strela-10M3)",
+    "ZSU-23-4 Shilka",
+    "AAA ZU-23 Closed Emplacement",
+    "ZU-23 on Ural-375"
+  ],
+  "naval_units": [],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "Mi-8MTV2 Hip"
+}

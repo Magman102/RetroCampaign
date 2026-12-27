@@ -1,0 +1,52 @@
+{
+  "country": "Israel",
+  "name": "Israel (Northern Command, Oct 1973)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p>Israel Defense Forces, Northern Command, on Yom Kippur 1973: Heatblur F-4E Phantom (Kurnass) and A-4 Skyhawk (Ayit) squadrons, I-Hawk batteries, Chaparral and Bofors guns, the 188th Barak and 7th Armoured Brigades on the Golan with M3 half-tracks and M113s. Needs the A-4E-C community mod. Stand-ins: M60A3 for the Centurion (Sho't) and M60 (Magach), Sherman III for the M50/M51 Super Sherman, M2A1 half-track for the M3, FH M2A1 (M101) 105 mm for the towed and self-propelled guns (the DCS M109 is the 1994 M109A6), AN/FPS-117 for the TPS radars, UH-1H for the Bell 205, CH-53E for the CH-53D. Not in DCS, so absent: Mirage IIIC, Nesher, Super Mystere, Ouragan, Vautour, Super Frelon.</p>",
+  "locales": [
+    "he_IL"
+  ],
+  "aircrafts": [
+    "F-4E-45MC Phantom II",
+    "A-4E Skyhawk",
+    "UH-1H Iroquois",
+    "CH-53E",
+    "C-130"
+  ],
+  "awacs": [],
+  "tankers": [],
+  "frontline_units": [
+    "M60A3 \"Patton\"",
+    "Sherman III",
+    "M2A1 Half-Track",
+    "M113"
+  ],
+  "artillery_units": [
+    "FH M2A1 105mm"
+  ],
+  "logistics_units": [
+    "Truck M818 6x6",
+    "Truck GMC \"Jimmy\" 6x6 Truck"
+  ],
+  "infantry_units": [
+    "Infantry M4"
+  ],
+  "preset_groups": [
+    "Hawk"
+  ],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "M48 Chaparral",
+    "Bofors 40 mm Gun"
+  ],
+  "naval_units": [],
+  "missiles": [],
+  "requirements": {
+    "A-4E-C community mod": "https://github.com/heclak/community-a4e-c"
+  },
+  "has_jtac": false,
+  "doctrine": "coldwar",
+  "building_set": "default",
+  "unrestricted_satnav": false,
+  "weapons_introduction_year_overrides": {}
+}

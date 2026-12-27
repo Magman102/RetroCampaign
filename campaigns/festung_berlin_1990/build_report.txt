@@ -1,0 +1,165 @@
+AIRFIELD Brand (id 34) blue
+AIRFIELD Werneuchen (id 31) blue
+AIRFIELD Finow (id 12) blue
+AIRFIELD Wittstock (id 1) blue
+AIRFIELD Sperenberg (id 101) blue
+AIRFIELD Schonefeld (id 26) blue
+AIRFIELD Tegel (id 28) blue
+AIRFIELD Tempelhof (id 29) blue
+AIRFIELD Gatow (id 14) blue
+AIRFIELD Briest (id 6) blue
+AIRFIELD Stendal (id 27) blue
+AIRFIELD Zerbst (id 4) blue
+AIRFIELD Gardelegen (id 112) red
+AIRFIELD Mahlwinkel (id 22) red
+AIRFIELD Braunschweig (id 107) red
+AIRFIELD Fassberg (id 11) red
+AIRFIELD Celle (id 8) red
+AIRFIELD Wunstorf (id 32) red
+AIRFIELD Hannover (id 19) red
+AIRFIELD Gutersloh (id 16) red
+FOB FOB Spandau blue pads=4
+FOB FOB Karlshorst blue pads=4
+FOB FOB Potsdam blue pads=4
+FOB FOB Genthin blue pads=4
+FOB FOB Helmstedt red pads=4
+FOB FOB Schoenebeck red pads=4
+LORAD_WEST 'SAM-LR-Patriot-Braunschweig' -> Braunschweig (red, 12.3 km) system=Patriot
+LORAD_WEST 'SAM-LR-Patriot-Hannover' -> Celle (red, 21.5 km) system=Patriot
+MERAD_WEST 'SAM-MR-Hawk-Wolfsburg' -> Braunschweig (red, 16.0 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Oebisfelde' -> Gardelegen (red, 18.6 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Gardelegen-West' -> Gardelegen (red, 13.6 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Helmstedt' -> FOB Helmstedt (red, 6.9 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Mahlwinkel-West' -> Mahlwinkel (red, 15.5 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Fassberg' -> Fassberg (red, 11.4 km) system=Hawk
+SHORAD_WEST 'SAM-SR-Roland-Gardelegen' -> Gardelegen (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Mahlwinkel' -> Mahlwinkel (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Rapier-Braunschweig' -> Braunschweig (red, 2.5 km) system=Rapier
+SHORAD_WEST 'SAM-SR-Roland-Fassberg' -> Fassberg (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Celle' -> Celle (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Wunstorf' -> Wunstorf (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Hannover' -> Hannover (red, 2.5 km) system=Roland
+AAA       'AAA-Gepard-Helmstedt' -> FOB Helmstedt (red, 2.0 km)
+AAA       'AAA-Gepard-Schoenebeck' -> FOB Schoenebeck (red, 2.0 km)
+AAA       'AAA-Vulcan-Gardelegen' -> Gardelegen (red, 1.5 km)
+EWR       'EWR-NATO-Wolfsburg' -> FOB Helmstedt (red, 15.6 km)
+EWR       'EWR-NATO-Ohre' -> Gardelegen (red, 31.7 km)
+EWR       'EWR-NATO-Luechow' -> Gardelegen (red, 51.2 km)
+ARMOR     'ARM-V-Corps-3AD-Gardelegen' -> Gardelegen (red, 5.0 km)
+ARMOR     'ARM-1AD-Mahlwinkel' -> Mahlwinkel (red, 6.0 km)
+ARMOR     'ARM-8ID-Helmstedt' -> FOB Helmstedt (red, 5.0 km)
+ARMOR     'ARM-1UK-Armoured-Div-Schoenebeck' -> FOB Schoenebeck (red, 5.0 km)
+ARMOR     'ARM-PzBrig-Fassberg' -> Fassberg (red, 6.0 km)
+FACTORY   'Volkswagen Wolfsburg (NATO Repair Depot)' -> Braunschweig (red, 20.4 km)
+FACTORY   'Salzgitter Steelworks' -> Braunschweig (red, 20.9 km)
+AMMO      'AMMO-Gardelegen' -> Gardelegen (red, 3.0 km)
+AMMO      'AMMO-Helmstedt' -> FOB Helmstedt (red, 3.0 km)
+AMMO      'AMMO-Schoenebeck' -> FOB Schoenebeck (red, 3.0 km)
+AMMO      'AMMO-Braunschweig' -> Braunschweig (red, 3.0 km)
+AMMO      'AMMO-Celle' -> Celle (red, 3.0 km)
+MOTORPOOL 'MP-Gardelegen' -> Gardelegen (red, 5.0 km)
+MOTORPOOL 'MP-Mahlwinkel' -> Mahlwinkel (red, 5.0 km)
+MOTORPOOL 'MP-Braunschweig' -> Braunschweig (red, 5.0 km)
+STRIKE    'Helmstedt Autobahn Staging' -> FOB Helmstedt (red, 2.8 km)
+STRIKE    'Wolfsburg Rail Yard' -> Braunschweig (red, 21.2 km)
+STRIKE    'Fassberg POL Depot' -> Fassberg (red, 2.5 km)
+STRIKE    'Braunschweig POL Depot' -> Braunschweig (red, 2.5 km)
+LORAD     'SAM-LR-S-300-Karow' -> Tegel (blue, 15.6 km) system=SA-10/S-300PS
+LORAD     'SAM-LR-S-200-Doeberitz' -> Gatow (blue, 8.9 km) system=SA-5/S-200
+MERAD     'SAM-MR-Buk-Teltow' -> Gatow (blue, 12.2 km) system=SA-11
+MERAD     'SAM-MR-Buk-Hennigsdorf' -> FOB Spandau (blue, 11.7 km) system=SA-11
+MERAD     'SAM-MR-S-125-Kladow' -> Gatow (blue, 4.4 km) system=SA-3/S-125
+MERAD     'SAM-MR-Kub-Mahlow' -> Schonefeld (blue, 9.2 km) system=SA-6
+MERAD     'SAM-MR-S-75-Brandenburg' -> Briest (blue, 11.9 km) system=SA-2/S-75
+MERAD     'SAM-MR-Buk-Genthin-Ost' -> Briest (blue, 8.9 km) system=SA-11
+MERAD     'SAM-MR-Buk-Stendal-Ost' -> Stendal (blue, 12.3 km) system=SA-11
+MERAD     'SAM-MR-Kub-Tangermuende' -> Stendal (blue, 13.4 km) system=SA-6
+MERAD     'SAM-MR-Kub-Zerbst-Ost' -> Zerbst (blue, 10.7 km) system=SA-6
+MERAD     'SAM-MR-S-125-Rathenow' -> Briest (blue, 19.7 km) system=SA-3/S-125
+SHORAD    'SAM-SR-Osa-Tegel' -> Tegel (blue, 2.0 km)
+SHORAD    'SAM-SR-Osa-Tempelhof' -> Tempelhof (blue, 1.5 km)
+SHORAD    'SAM-SR-Osa-Gatow' -> Gatow (blue, 1.5 km)
+SHORAD    'SAM-SR-Osa-Schonefeld' -> Schonefeld (blue, 2.0 km)
+SHORAD    'SAM-SR-Strela-Briest' -> Briest (blue, 2.5 km)
+SHORAD    'SAM-SR-Strela-Stendal' -> Stendal (blue, 2.5 km)
+SHORAD    'SAM-SR-Strela-Zerbst' -> Zerbst (blue, 2.5 km)
+SHORAD    'SAM-SR-Osa-Brand' -> Brand (blue, 2.5 km)
+SHORAD    'SAM-SR-Osa-Werneuchen' -> Werneuchen (blue, 2.5 km)
+SHORAD    'SAM-SR-Osa-Sperenberg' -> Sperenberg (blue, 2.5 km)
+SHORAD    'SAM-SR-Strela-Wittstock' -> Wittstock (blue, 2.5 km)
+SHORAD    'SAM-SR-Strela-Finow' -> Finow (blue, 2.5 km)
+AAA       'AAA-Shilka-Spandau' -> FOB Spandau (blue, 2.0 km)
+AAA       'AAA-Shilka-Karlshorst' -> FOB Karlshorst (blue, 2.0 km)
+AAA       'AAA-Shilka-Potsdam' -> FOB Potsdam (blue, 2.0 km)
+AAA       'AAA-Shilka-Genthin' -> FOB Genthin (blue, 2.0 km)
+AAA       'AAA-Shilka-Tegel' -> Tegel (blue, 1.5 km)
+EWR       'EWR-Pact-Teufelsberg' -> FOB Spandau (blue, 6.6 km)
+EWR       'EWR-Pact-Mueggelberge' -> Schonefeld (blue, 7.2 km)
+EWR       'EWR-Pact-Rathenow' -> Briest (blue, 24.9 km)
+EWR       'EWR-Pact-Flaeming' -> Zerbst (blue, 38.7 km)
+COMMAND   'Karlshorst GSFG Berlin HQ' -> FOB Karlshorst (blue, 1.4 km)
+STRIKE    'GSFG HQ Wuensdorf' -> Sperenberg (blue, 11.7 km)
+FACTORY   'Henningsdorf Steelworks' -> Tegel (blue, 10.7 km)
+FACTORY   'Ludwigsfelde Truck Plant' -> FOB Potsdam (blue, 15.5 km)
+MISSILE   'GSFG Scud Brigade Luckenwalde' -> Sperenberg (blue, 10.1 km)
+STRIKE    'Spandau Rail Yard' -> FOB Spandau (blue, 1.3 km)
+STRIKE    'Havel Bridge Brandenburg' -> Briest (blue, 7.8 km)
+STRIKE    'Berlin Ostbahnhof Rail Hub' -> Tempelhof (blue, 4.8 km)
+STRIKE    'Schwarze Pumpe POL Depot' -> Werneuchen (blue, 2.5 km)
+AMMO      'AMMO-Spandau' -> FOB Spandau (blue, 3.0 km)
+AMMO      'AMMO-Karlshorst' -> FOB Karlshorst (blue, 3.0 km)
+AMMO      'AMMO-Potsdam' -> FOB Potsdam (blue, 3.0 km)
+AMMO      'AMMO-Genthin' -> FOB Genthin (blue, 3.0 km)
+AMMO      'AMMO-Stendal' -> Stendal (blue, 3.0 km)
+AMMO      'AMMO-Brand' -> Brand (blue, 3.0 km)
+MOTORPOOL 'MP-Genthin-Staging' -> FOB Genthin (blue, 5.0 km)
+MOTORPOOL 'MP-Stendal-Staging' -> Stendal (blue, 5.0 km)
+MOTORPOOL 'MP-Sperenberg-Staging' -> Sperenberg (blue, 5.0 km)
+ARMOR     'ARM-3rd-Shock-Army-Genthin' -> FOB Genthin (blue, 6.0 km)
+ARMOR     'ARM-3rd-Shock-Army-Stendal' -> Stendal (blue, 6.0 km)
+ARMOR     'ARM-8th-Guards-Army-Zerbst' -> Zerbst (blue, 6.0 km)
+ARMOR     'ARM-6th-Guards-MRB-Karlshorst' -> FOB Karlshorst (blue, 5.0 km)
+ARMOR     'ARM-NVA-Dzerzhinsky-Regiment-Berlin' -> FOB Karlshorst (blue, 10.3 km)
+ARMOR     'ARM-2nd-Guards-Tank-Army-Potsdam' -> FOB Potsdam (blue, 6.0 km)
+ARMOR     'ARM-20th-Guards-Army-Briest' -> Briest (blue, 6.0 km)
+ROUTE Gardelegen - Stendal (32 km, 12 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Mahlwinkel - FOB Genthin (21 km, 9 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE FOB Schoenebeck - Zerbst (27 km, 12 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Braunschweig - FOB Helmstedt (28 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Helmstedt - Mahlwinkel (73 km, 22 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Braunschweig - Gardelegen (63 km, 29 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Schoenebeck - Mahlwinkel (62 km, 22 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Celle - Braunschweig (47 km, 13 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Celle - Fassberg (49 km, 21 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Fassberg - Gardelegen (108 km, 33 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Celle - Hannover (25 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hannover - Wunstorf (15 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Wunstorf - Gutersloh (113 km, 28 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Stendal - FOB Genthin (31 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Genthin - Briest (14 km, 4 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Zerbst - FOB Genthin (47 km, 20 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Briest - FOB Potsdam (53 km, 22 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Potsdam - Gatow (9 km, 3 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Gatow - FOB Spandau (4 km, 3 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Spandau - Tegel (2 km, 2 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tegel - Tempelhof (9 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tempelhof - FOB Karlshorst (7 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Karlshorst - Schonefeld (5 km, 3 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Potsdam - Sperenberg (38 km, 16 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Schonefeld - Sperenberg (44 km, 18 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Schonefeld - Brand (41 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Karlshorst - Werneuchen (19 km, 8 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Werneuchen - Finow (37 km, 11 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tegel - Finow (49 km, 15 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tegel - Wittstock (98 km, 28 waypoints, OSM roads, 2 convoy spawns)
+CTLD ZONE Tegel CTLD
+CTLD ZONE Tempelhof CTLD
+CTLD ZONE Gatow CTLD
+CTLD ZONE Gardelegen CTLD
+CTLD ZONE FOB Spandau CTLD
+CTLD ZONE FOB Karlshorst CTLD
+CTLD ZONE FOB Potsdam CTLD
+CTLD ZONE FOB Genthin CTLD
+CTLD ZONE FOB Helmstedt CTLD
+CTLD ZONE FOB Schoenebeck CTLD
+

@@ -1,0 +1,96 @@
+== herbststurm_1990.yaml
+WARNING: red faction 'NATO Central Front 1990': F-16CM Fighting Falcon (Block 50) entered service in 1991, after the campaign starts (1990)
+WARNING: red faction 'NATO Central Front 1990': M1A2 Abrams entered service in 1992, after the campaign starts (1990)
+WARNING: red faction 'NATO Central Front 1990': M109A6 Paladin entered service in 1994, after the campaign starts (1990)
+ERROR root: Unable to load faction : resources\factions\modern_nato_stock.json
+Traceback (most recent call last):
+  File "C:\RetroCampaign\dcs-retribution-dev\game\factions\factionloader.py", line 52, in load_factions
+    data = json.load(fdata)
+           ^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Loading the GermanyCW theater through Retribution...
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+Traceback (most recent call last):
+  File "C:\RetroCampaign\.venv\Lib\site-packages\dcs\unittype.py", line 154, in load_payloads
+    FlyingType._payload_cache[payload_path]
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: WindowsPath('D:/DCS World/CoreMods/aircraft/F-100D/UnitPayloads/F-100D.lua')
+
+38 control points:
+  [blue   ] Wittstock (AIRBASE) links: FOB Hennigsdorf, Parchim; short_range_sams=1, ewrs=1
+  [blue   ] Altes Lager (AIRBASE) links: Holzdorf, Sperenberg; aaa=1, strike_locations=1
+  [blue   ] Zerbst (AIRBASE) links: FOB Marienborn, Holzdorf, Kothen; medium_range_sams=2, short_range_sams=1, strike_locations=1, missile_sites=1
+  [red    ] Gatow (AIRBASE) links: FOB Potsdam, Tempelhof; short_range_sams=1, armor_groups=1
+  [red    ] Gutersloh (AIRBASE) links: Wunstorf; short_range_sams=1, ewrs=1
+  [red    ] Hannover (AIRBASE) links: FOB Bad Hersfeld, FOB Helmstedt, Wunstorf; long_range_sams=1, medium_range_sams=1, short_range_sams=1, ewrs=1, armor_groups=1, strike_locations=1, motorpools=1, iads_connection_node=1, iads_power_source=1
+  [blue   ] Laage (AIRBASE) links: Parchim, Peenemunde; short_range_sams=1
+  [blue   ] Peenemunde (AIRBASE) links: Laage; aaa=1
+  [red    ] Tegel (AIRBASE) links: FOB Hennigsdorf, Tempelhof; medium_range_sams=1, aaa=1, armor_groups=1
+  [red    ] Tempelhof (AIRBASE) links: FOB Berlin-Ost, Gatow, Tegel; short_range_sams=1, armor_groups=1, ammunition_depots=1
+  [blue   ] Werneuchen (AIRBASE) links: FOB Berlin-Ost, FOB Hennigsdorf; long_range_sams=1, short_range_sams=1, factories=1, strike_locations=1
+  [red    ] Wunstorf (AIRBASE) links: Gutersloh, Hannover; short_range_sams=1, strike_locations=1
+  [blue   ] Kothen (AIRBASE) links: Merseburg, Zerbst; aaa=1
+  [blue   ] Parchim (AIRBASE) links: Laage, Wittstock; aaa=1, missile_sites=1
+  [blue   ] Sperenberg (AIRBASE) links: Altes Lager, FOB Berlin-Ost, FOB Potsdam; aaa=1, ammunition_depots=1, iads_command_center=1
+  [blue   ] Holzdorf (AIRBASE) links: Altes Lager, Zerbst; short_range_sams=1
+  [red    ] Hahn (AIRBASE) links: Frankfurt, Spangdahlem; short_range_sams=1
+  [red    ] Sembach (AIRBASE) links: Frankfurt, Ramstein; aaa=1, factories=1
+  [blue   ] Allstedt (AIRBASE) links: FOB Wartha, Merseburg; aaa=1, ewrs=1, strike_locations=1
+  [red    ] Giebelstadt (AIRBASE) links: FOB Hof, Frankfurt; medium_range_sams=1, aaa=1, ewrs=1, armor_groups=1, motorpools=1, iads_connection_node=1, iads_power_source=1
+  [red    ] Spangdahlem (AIRBASE) links: Bitburg, Hahn; aaa=1
+  [red    ] Frankfurt (AIRBASE) links: Fulda, Giebelstadt, Hahn, Sembach; long_range_sams=1, short_range_sams=1, armor_groups=1, ammunition_depots=1, strike_locations=4, iads_power_source=1
+  [red    ] Ramstein (AIRBASE) links: Sembach; long_range_sams=1, short_range_sams=1, strike_locations=1, iads_command_center=1, iads_connection_node=1, iads_power_source=1
+  [red    ] Fulda (AIRBASE) links: FOB Bad Hersfeld, FOB Meiningen, Frankfurt; medium_range_sams=1, aaa=1, ewrs=1, armor_groups=1, ammunition_depots=1, motorpools=1, iads_connection_node=1
+  [blue   ] Merseburg (AIRBASE) links: Allstedt, FOB Plauen, Kothen; medium_range_sams=2, short_range_sams=1, strike_locations=1
+  [red    ] Bitburg (AIRBASE) links: Spangdahlem; short_range_sams=1
+  [red    ] Wittmundhafen (OFF_MAP) links: -; no objectives
+  [red    ] Geilenkirchen (OFF_MAP) links: -; no objectives
+  [red    ] FOB Helmstedt (FOB) links: FOB Marienborn, Hannover; medium_range_sams=1, aaa=1, armor_groups=2, ammunition_depots=2
+  [red    ] FOB Bad Hersfeld (FOB) links: FOB Wartha, Fulda, Hannover; medium_range_sams=2, aaa=1, armor_groups=1, ammunition_depots=1, strike_locations=1
+  [red    ] FOB Hof (FOB) links: FOB Plauen, Giebelstadt; medium_range_sams=1, aaa=1, ewrs=1, armor_groups=1, ammunition_depots=1
+  [blue   ] FOB Marienborn (FOB) links: FOB Helmstedt, Zerbst; medium_range_sams=1, aaa=1, armor_groups=1, ammunition_depots=1, strike_locations=1, motorpools=1
+  [blue   ] FOB Wartha (FOB) links: Allstedt, FOB Bad Hersfeld, FOB Meiningen; medium_range_sams=1, aaa=1, ewrs=1, armor_groups=1, ammunition_depots=1
+  [blue   ] FOB Meiningen (FOB) links: FOB Wartha, Fulda; medium_range_sams=1, aaa=1, armor_groups=1, ammunition_depots=1, motorpools=1
+  [blue   ] FOB Plauen (FOB) links: FOB Hof, Merseburg; medium_range_sams=1, aaa=1, ewrs=1, armor_groups=1, ammunition_depots=1, motorpools=1
+  [blue   ] FOB Berlin-Ost (FOB) links: Sperenberg, Tempelhof, Werneuchen; aaa=1, armor_groups=1, ammunition_depots=1
+  [blue   ] FOB Hennigsdorf (FOB) links: Tegel, Werneuchen, Wittstock; long_range_sams=1, medium_range_sams=1, armor_groups=1
+  [blue   ] FOB Potsdam (FOB) links: Gatow, Sperenberg; armor_groups=1
+
+Fronts at start (blue-red routes): [('FOB Marienborn', 'FOB Helmstedt'), ('FOB Wartha', 'FOB Bad Hersfeld'), ('FOB Meiningen', 'Fulda'), ('FOB Plauen', 'FOB Hof'), ('FOB Berlin-Ost', 'Tempelhof'), ('FOB Hennigsdorf', 'Tegel'), ('FOB Potsdam', 'Gatow')]
+
+Retribution checks: 0 errors, 3 warnings
+
+Running the converter: "C:\RetroCampaign\.venv\Scripts\python.exe" -m converter --campaign "C:\RetroCampaign\campaigns\herbststurm_1990\herbststurm_1990.yaml" --seed 1
+ERROR root: Unable to load faction : resources\factions\modern_nato_stock.json
+Traceback (most recent call last):
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+WARNING root: Incompatible loadout for Tornado IDS skipped: STRIKE
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+INFO ret2dcs: Retribution game ready in 9.1 s (turn 0)
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+WARNING root: Incompatible loadout for Tornado IDS skipped: STRIKE
+INFO ret2dcs: Wrote C:\RetroCampaign\out\herbststurm_1990\RetroCampaign_Data.lua (0.9 MB, 9879 Lua constants)
+INFO ret2dcs: Loaded in Lua 5.1 and recounted: {'controlPoints': 38, 'frontLines': 7, 'objectives': 140, 'objectiveUnits': 787, 'squadrons': 45, 'iadsNodes': 16, 'pendingGroundOrders': 310, 'dataFormat': 1}
+INFO ret2dcs: blue commander: deep_battle for Warsaw Pact 1990 (GSFG + NVA) (Warsaw Pact (gdr): Soviet deep operations); --blue-personality overrides it
+INFO ret2dcs: red commander: airland for NATO Central Front 1990 (US forces (usa): AirLand Battle / air power); --red-personality overrides it
+INFO ret2dcs: Wrote C:\RetroCampaign\out\herbststurm_1990\RetroCampaign_Germany_CW_-_Herbststurm_1990.miz: {'optionsView': 'optview_allies', 'ownedAirbases': 26, 'limitedAircraftAirbases': 0, 'dynamicSpawnAirbases': 26, 'unitWarehouses': 10, 'dynamicFarps': 10, 'airwingWarehouseObjects': 36, 'groupsInMission': 363, 'scriptActions': 3, 'requiredModules': 0, 'sdbEnabler': 0, 'csarTemplates': 2, 'sizeMB': 1.86}
+(full converter output: C:\RetroCampaign\out\herbststurm_1990\convert_log.txt)
+Not about this campaign (this PC's Retribution / DCS install):
+   ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+   ERROR root: Unable to load faction : resources\factions\modern_nato_stock.json
+CONVERTER OK

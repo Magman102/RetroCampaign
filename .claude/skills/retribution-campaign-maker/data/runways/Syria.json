@@ -1,0 +1,1246 @@
+{
+ "Abu al-Duhur": {
+  "osm": {
+   "length_m": 2979,
+   "osm_way": 130717260,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Abu ad Duhur Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OS57",
+   "length_m": 2990,
+   "match_km": 0.0,
+   "ref": "09/27",
+   "surface": "concrete",
+   "surface_raw": "PEM",
+   "width_m": 41
+  }
+ },
+ "Adana Sakirpasa": {
+  "osm": {
+   "length_m": 2735,
+   "osm_way": 15800341,
+   "ref": "05/23",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Adana \u015eakirpa\u015fa Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LTAF",
+   "length_m": 2750,
+   "match_km": 0.0,
+   "ref": "05/23",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Adiyaman": {
+  "osm": {
+   "length_m": 2486,
+   "osm_way": 16187327,
+   "ref": "04/22",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Ad\u0131yaman Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LTCP",
+   "length_m": 2485,
+   "match_km": 0.0,
+   "ref": "04/22",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Akrotiri": {
+  "osm": {
+   "length_m": 2745,
+   "osm_way": 241914590,
+   "ref": "10/28",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "RAF Akrotiri",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LCRA",
+   "length_m": 2744,
+   "match_km": 0.0,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 61
+  }
+ },
+ "Al Qusayr": {
+  "osm": {
+   "length_m": 3048,
+   "osm_way": 95897209,
+   "ref": "10/28",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Al Qusayr Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OS70",
+   "length_m": 3048,
+   "match_km": 0.1,
+   "ref": "10/28",
+   "surface": "concrete",
+   "surface_raw": "PEM",
+   "width_m": 45
+  }
+ },
+ "Al-Dumayr": {
+  "osm": {
+   "length_m": 3124,
+   "osm_way": 30303602,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Dumayr Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS61",
+   "length_m": 3150,
+   "match_km": 0.0,
+   "ref": "06L/24R",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Aleppo": {
+  "osm": {
+   "length_m": 2910,
+   "osm_way": 112299470,
+   "ref": "09L/27R",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Aleppo International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OSAP",
+   "length_m": 2910,
+   "match_km": 0.2,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "An Nasiriyah": {
+  "osm": {
+   "length_m": 2978,
+   "osm_way": 102584197,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "An Nasiriyah Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OS64",
+   "length_m": 3000,
+   "match_km": 0.1,
+   "ref": "04/22",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 44
+  }
+ },
+ "Bassel Al-Assad": {
+  "osm": {
+   "length_m": 3200,
+   "osm_way": 96926799,
+   "ref": "17R/35L",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Latakia International Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OSLK",
+   "length_m": 3000,
+   "match_km": 0.3,
+   "ref": "17R/35L",
+   "surface": "concrete",
+   "surface_raw": "Concrete",
+   "width_m": 45
+  }
+ },
+ "Beirut-Rafic Hariri": {
+  "osm": {
+   "length_m": 4023,
+   "osm_way": 515917550,
+   "ref": "03/21",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Beirut Rafic Hariri International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OLBA",
+   "length_m": 3800,
+   "match_km": 0.7,
+   "ref": "03/21",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Ben Gurion": {
+  "osm": {
+   "length_m": 4062,
+   "osm_way": 325209257,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Ben Gurion International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LLBG",
+   "length_m": 4062,
+   "match_km": 0.7,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Chukurova": {
+  "ourairports": {
+   "airport": "\u00c7ukurova International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LTDB",
+   "length_m": 3500,
+   "match_km": 0.2,
+   "ref": "03L/21R",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 60
+  }
+ },
+ "Damascus": {
+  "osm": {
+   "length_m": 3710,
+   "osm_way": 8160471,
+   "ref": "05L/23R",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Damascus International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OSDI",
+   "length_m": 3600,
+   "match_km": 1.2,
+   "ref": "05R/23L",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Deir ez-Zor": {
+  "osm": {
+   "length_m": 3109,
+   "osm_way": 30565930,
+   "ref": "10/28",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Deir ez-Zor Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OSDZ",
+   "length_m": 3000,
+   "match_km": 0.0,
+   "ref": "10L/28R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Diyarbakir": {
+  "osm": {
+   "length_m": 3677,
+   "osm_way": 16185677,
+   "ref": "16L/34R",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Diyarbak\u0131r Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LTCC",
+   "length_m": 3549,
+   "match_km": 0.2,
+   "ref": "16L/34R",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Ercan": {
+  "ourairports": {
+   "airport": "Ercan International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LCEN",
+   "length_m": 3200,
+   "match_km": 0.3,
+   "ref": "11R/29L",
+   "surface": "",
+   "surface_raw": "",
+   "width_m": 45
+  }
+ },
+ "Eyn Shemer": {
+  "osm": {
+   "length_m": 1301,
+   "osm_way": 184701988,
+   "ref": "10/28",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Ein Shemer Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LLES",
+   "length_m": 1216,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "concrete",
+   "surface_raw": "PEM",
+   "width_m": 30
+  }
+ },
+ "Gaziantep": {
+  "osm": {
+   "length_m": 3000,
+   "osm_way": 35210151,
+   "ref": "10/28",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Gaziantep O\u011fuzeli International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LTAJ",
+   "length_m": 3000,
+   "match_km": 0.1,
+   "ref": "10L/28R",
+   "surface": "concrete",
+   "surface_raw": "PEM",
+   "width_m": 48
+  }
+ },
+ "Gazipasa": {
+  "ourairports": {
+   "airport": "Gazipa\u015fa-Alanya Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LTFG",
+   "length_m": 2350,
+   "match_km": 0.1,
+   "ref": "08/26",
+   "surface": "concrete",
+   "surface_raw": "CONC",
+   "width_m": 45
+  }
+ },
+ "Gecitkale": {
+  "osm": {
+   "length_m": 2850,
+   "osm_way": 241868298,
+   "ref": "09/27",
+   "status": "active",
+   "surface": "concrete"
+  }
+ },
+ "H4": {
+  "ourairports": {
+   "airport": "H4 Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OJHR",
+   "length_m": 2504,
+   "match_km": 0.0,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Haifa": {
+  "osm": {
+   "length_m": 1318,
+   "osm_way": 48359034,
+   "ref": "16/34",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Uri Michaeli Haifa International Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LLHA",
+   "length_m": 1318,
+   "match_km": 0.1,
+   "ref": "15/33",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Hama": {
+  "osm": {
+   "length_m": 2806,
+   "osm_way": 94912456,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Hamah Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS58",
+   "length_m": 2783,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 46
+  }
+ },
+ "Hatay": {
+  "osm": {
+   "length_m": 2992,
+   "osm_way": 54842643,
+   "ref": "04/22",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Hatay Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LTDA",
+   "length_m": 2082,
+   "match_km": 0.2,
+   "ref": "04/22",
+   "surface": "concrete",
+   "surface_raw": "Concrete",
+   "width_m": 45
+  }
+ },
+ "Hatzerim": {
+  "osm": {
+   "length_m": 3157,
+   "osm_way": 130238556,
+   "ref": "10R/28L",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Hatzerim Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LLHB",
+   "length_m": 2943,
+   "match_km": 0.8,
+   "ref": "10R/28L",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 34
+  }
+ },
+ "Hatzor": {
+  "osm": {
+   "length_m": 2786,
+   "osm_way": 203437935,
+   "ref": "11L/29R",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Hatzor Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LLHS",
+   "length_m": 2451,
+   "match_km": 0.3,
+   "ref": "11R/29L",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Herzliya": {
+  "osm": {
+   "length_m": 903,
+   "osm_way": 32044391,
+   "ref": "10/28",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Herzliya Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LLHZ",
+   "length_m": 903,
+   "match_km": 0.0,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "Asphalt",
+   "width_m": 18
+  }
+ },
+ "Incirlik": {
+  "manual": {
+   "length_m": 3048,
+   "note": "OSM 'beton;asfalt' (concrete+asphalt), 10,000 ft runway 05/23",
+   "surface": "concrete"
+  },
+  "osm": {
+   "length_m": 3048,
+   "osm_way": 15800453,
+   "ref": "05/23",
+   "status": "active",
+   "surface": "beton;asfalt"
+  },
+  "ourairports": {
+   "airport": "\u0130ncirlik Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LTAG",
+   "length_m": 3048,
+   "match_km": 0.0,
+   "ref": "05/23",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Jirah": {
+  "osm": {
+   "length_m": 3095,
+   "osm_way": 23015723,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Jirah Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS62",
+   "length_m": 3103,
+   "match_km": 0.0,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 40
+  }
+ },
+ "Kahramanmaras": {
+  "osm": {
+   "length_m": 2300,
+   "osm_way": 15733929,
+   "ref": "07/25",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Kahramanmara\u015f Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LTCN",
+   "length_m": 2300,
+   "match_km": 0.1,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Kedem": {
+  "ourairports": {
+   "airport": "Hatzerim Northwest Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LL1A",
+   "length_m": 1891,
+   "match_km": 0.0,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Khalkhalah": {
+  "osm": {
+   "length_m": 3304,
+   "osm_way": 24896869,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Khalkhalah Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OS69",
+   "length_m": 3046,
+   "match_km": 1.3,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "King Abdullah II": {
+  "ourairports": {
+   "airport": "King Abdullah II Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "JO-0001",
+   "length_m": 2320,
+   "match_km": 0.0,
+   "ref": "13/31",
+   "surface": "asphalt",
+   "surface_raw": "Asphalt",
+   "width_m": 32
+  }
+ },
+ "King Hussein Air College": {
+  "ourairports": {
+   "airport": "King Hussein Air College",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OJMF",
+   "length_m": 2993,
+   "match_km": 0.1,
+   "ref": "13/31",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Kiryat Shmona": {
+  "osm": {
+   "length_m": 1348,
+   "osm_way": 35210841,
+   "ref": "03/21",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Kiryat Shmona Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LLKS",
+   "length_m": 1348,
+   "match_km": 0.1,
+   "ref": "03/21",
+   "surface": "concrete",
+   "surface_raw": "concrete",
+   "width_m": 30
+  }
+ },
+ "Konya": {
+  "osm": {
+   "length_m": 3350,
+   "osm_way": 25920259,
+   "ref": "01R/19L",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Konya Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LTAN",
+   "length_m": 3350,
+   "match_km": 0.1,
+   "ref": "01L/19R",
+   "surface": "concrete",
+   "surface_raw": "PEM",
+   "width_m": 45
+  }
+ },
+ "Kuweires": {
+  "osm": {
+   "length_m": 2405,
+   "osm_way": 131119074,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Rasm Al-Abboud Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS66",
+   "length_m": 2531,
+   "match_km": 0.2,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Larnaca": {
+  "osm": {
+   "length_m": 3037,
+   "osm_way": 295714676,
+   "ref": "04/22",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Larnaca International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LCLK",
+   "length_m": 2994,
+   "match_km": 0.3,
+   "ref": "04/22",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Marj Ruhayyil": {
+  "osm": {
+   "length_m": 3003,
+   "osm_way": 95678643,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Marj Ruhayyil Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS63",
+   "length_m": 2993,
+   "match_km": 0.3,
+   "ref": "06L/24R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Marj as Sultan North": {
+  "osm": {
+   "length_m": 206,
+   "osm_way": 566456435,
+   "ref": "09/27",
+   "status": "active",
+   "surface": "paved"
+  }
+ },
+ "Marj as Sultan South": {
+  "osm": {
+   "length_m": 206,
+   "osm_way": 566456435,
+   "ref": "09/27",
+   "status": "active",
+   "surface": "paved"
+  }
+ },
+ "Marka": {
+  "ourairports": {
+   "airport": "Marka International (Amman Civil) Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OJAM",
+   "length_m": 3275,
+   "match_km": 0.0,
+   "ref": "06/24",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Megiddo": {
+  "osm": {
+   "length_m": 2317,
+   "osm_way": 34857495,
+   "ref": "09/27",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Megiddo Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LLMG",
+   "length_m": 2128,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 24
+  }
+ },
+ "Mezzeh": {
+  "osm": {
+   "length_m": 2779,
+   "osm_way": 25843643,
+   "ref": "06/24",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Mezzeh Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS67",
+   "length_m": 2780,
+   "match_km": 0.1,
+   "ref": "06/24",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Minakh": {
+  "osm": {
+   "length_m": 1481,
+   "osm_way": 131119070,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Minaq Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS71",
+   "length_m": 1504,
+   "match_km": 0.0,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 40
+  }
+ },
+ "Muwaffaq Salti": {
+  "ourairports": {
+   "airport": "Muwaffaq Salti Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OJMS",
+   "length_m": 2980,
+   "match_km": 0.9,
+   "ref": "13/31",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Nevatim": {
+  "ourairports": {
+   "airport": "Nevatim Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LLNV",
+   "length_m": 3350,
+   "match_km": 0.0,
+   "ref": "08C/26C",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Palmachim": {
+  "ourairports": {
+   "airport": "Palmahim Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LL59",
+   "length_m": 2403,
+   "match_km": 0.6,
+   "ref": "03/21",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Palmyra": {
+  "osm": {
+   "length_m": 3035,
+   "osm_way": 1453979397,
+   "ref": "08/26",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Palmyra Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OSPR",
+   "length_m": 2880,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Paphos": {
+  "osm": {
+   "length_m": 2699,
+   "osm_way": 4747186,
+   "ref": "11/29",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Paphos International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LCPH",
+   "length_m": 2700,
+   "match_km": 0.1,
+   "ref": "11/29",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Prince Hassan": {
+  "ourairports": {
+   "airport": "Prince Hassan Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OJHF",
+   "length_m": 2988,
+   "match_km": 0.0,
+   "ref": "13/31",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 43
+  }
+ },
+ "Qabr as Sitt": {
+  "osm": {
+   "length_m": 302,
+   "osm_way": 156472017,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  }
+ },
+ "Ramat David": {
+  "osm": {
+   "length_m": 3150,
+   "osm_way": 193609938,
+   "ref": "11/29",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Ramat David Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LLRD",
+   "length_m": 2606,
+   "match_km": 0.5,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 44
+  }
+ },
+ "Rayak": {
+  "osm": {
+   "length_m": 2978,
+   "osm_way": 23880576,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Rayak Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OLRA",
+   "length_m": 2969,
+   "match_km": 0.1,
+   "ref": "04/22",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Rene Mouawad": {
+  "osm": {
+   "length_m": 3000,
+   "osm_way": 5051104,
+   "ref": "06/24",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Rene Mouawad Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OLKA",
+   "length_m": 3000,
+   "match_km": 0.0,
+   "ref": "06/24",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Rosh Pina": {
+  "osm": {
+   "length_m": 1114,
+   "osm_way": 34714052,
+   "ref": "05/23",
+   "status": "disused",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Rosh Pina Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LLIB",
+   "length_m": 1105,
+   "match_km": 0.2,
+   "ref": "15/33",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Sanliurfa": {
+  "osm": {
+   "length_m": 4000,
+   "osm_way": 27878157,
+   "ref": "04/22",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "\u015eanl\u0131urfa GAP Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LTCS",
+   "length_m": 4000,
+   "match_km": 0.4,
+   "ref": "04/22",
+   "surface": "asphalt",
+   "surface_raw": "Asphalt",
+   "width_m": 45
+  }
+ },
+ "Sayqal": {
+  "osm": {
+   "length_m": 3062,
+   "osm_way": 131124278,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Saiqal Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS68",
+   "length_m": 2993,
+   "match_km": 0.4,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Shayrat": {
+  "osm": {
+   "length_m": 3176,
+   "osm_way": 130809548,
+   "ref": "11/29",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Shayrat Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS65",
+   "length_m": 3002,
+   "match_km": 0.1,
+   "ref": "11/29",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Tabqa": {
+  "manual": {
+   "length_m": 2975,
+   "note": "DCS runway mesh paved; OSM marks the war-damaged strip disused/dirt",
+   "surface": "asphalt"
+  },
+  "osm": {
+   "length_m": 2975,
+   "osm_way": 326466897,
+   "ref": "",
+   "status": "disused",
+   "surface": "dirt"
+  },
+  "ourairports": {
+   "airport": "Al Tabqah Airbase",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "SY-0035",
+   "length_m": 3000,
+   "match_km": 0.0,
+   "ref": "09/27",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 40
+  }
+ },
+ "Taftanaz": {
+  "osm": {
+   "length_m": 1200,
+   "osm_way": 102589057,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  }
+ },
+ "Tel Nof": {
+  "osm": {
+   "length_m": 3193,
+   "osm_way": 292231603,
+   "ref": "15R/33L",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Tel Nof Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LLEK",
+   "length_m": 2402,
+   "match_km": 1.0,
+   "ref": "18/36",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Teyman": {
+  "ourairports": {
+   "airport": "Beersheba (Teyman) Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "LLBS",
+   "length_m": 1031,
+   "match_km": 0.0,
+   "ref": "14/32",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 21
+  }
+ },
+ "Tha'lah": {
+  "ourairports": {
+   "airport": "As Suwayda West Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS60",
+   "length_m": 3008,
+   "match_km": 0.2,
+   "ref": "05L/23R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Tiyas": {
+  "osm": {
+   "length_m": 3186,
+   "osm_way": 1453274210,
+   "ref": "",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Tiyas Air Base",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OS72",
+   "length_m": 3206,
+   "match_km": 0.0,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Wujah Al Hajar": {
+  "ourairports": {
+   "airport": "Wujah Al Hajar Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "Z19O",
+   "length_m": 1829,
+   "match_km": 0.0,
+   "ref": "05/23",
+   "surface": "concrete",
+   "surface_raw": "Concrete"
+  }
+ },
+ "Zarqa": {
+  "ourairports": {
+   "airport": "Zarqa Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OJ38",
+   "length_m": 1264,
+   "match_km": 0.1,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 24
+  }
+ }
+}

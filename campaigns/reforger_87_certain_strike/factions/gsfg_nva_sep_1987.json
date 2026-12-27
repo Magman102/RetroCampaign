@@ -1,0 +1,91 @@
+{
+  "country": "USSR",
+  "name": "GSFG + NVA (Sep 1987)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p>Group of Soviet Forces in Germany in September 1987: 3rd Shock Army (Magdeburg) and 2nd Guards Tank Army (Fürstenberg) facing NORTHAG, the 16th Air Army (Wünsdorf), and the East German NVA air force (LSK/LV) and air defence. 1987 types per regiment from 16va.be: MiG-29 only at Wittstock (33 IAP, from Jan 1986); MiG-23M/ML/MLD in the other fighter regiments; MiG-27K/D, Su-17M3/M4, Su-24M and Su-25 for strike; Mi-24P/V army helicopter regiments; MiG-25RB reconnaissance. NVA: MiG-21, MiG-23ML, Su-22M4. T-80B tank divisions, BMP-1/2, BTR-70, 2S1/2S3, BM-21/BM-27, Scud-B. Air defence: SA-6 Kub, SA-11 Buk, SA-8, SA-13, Shilka; NVA S-75, S-125 and S-200 belts.</p><p>Stand-ins: MiG-23ML for the MiG-23M (Flogger-B), Su-17M4 for the Su-17M3, MiG-21bis for NVA MiG-21MF/M, MiG-25RBT for the MiG-25RB variants, Mi-8MTV2 for the Mi-8T/MT, T-72B for the NVA T-72M, Igla for Strela-2/3 MANPADS. Not in DCS: SA-4 Krug, T-64B (stock), Mi-6.</p>",
+  "locales": [
+    "ru_RU",
+    "de_DE"
+  ],
+  "aircrafts": [
+    "MiG-29A Fulcrum-A",
+    "MiG-23MLD Flogger-K",
+    "MiG-23ML Flogger-G",
+    "MiG-25PD Foxbat-E",
+    "MiG-25RBT Foxbat-B",
+    "MiG-21bis Fishbed-N",
+    "MiG-27K Flogger-J2",
+    "Su-17M4 Fitter-K",
+    "Su-22M4 Fitter-K",
+    "Su-24M Fencer-D",
+    "Su-25 Frogfoot",
+    "Mi-24P Hind-F",
+    "Mi-24V Hind-E",
+    "Mi-8MTV2 Hip",
+    "An-26B",
+    "IL-76MD"
+  ],
+  "awacs": [],
+  "tankers": [],
+  "frontline_units": [
+    "MBT T-80B",
+    "T-72B with Kontakt-1 ERA",
+    "MBT T-62M",
+    "BMP-2",
+    "BMP-1",
+    "APC BTR-70",
+    "APC BTR-60",
+    "BRDM-2",
+    "MT-LB",
+    "ZSU-23-4 Shilka",
+    "SA-13 Gopher (9K35 Strela-10M3)",
+    "SA-9 Strela"
+  ],
+  "artillery_units": [
+    "2S1 Gvozdika",
+    "2S3 Akatsiya",
+    "BM-21 Grad",
+    "BM-27 Uragan"
+  ],
+  "logistics_units": [
+    "Truck Ural-375",
+    "Truck KAMAZ 43101",
+    "Truck GAZ-66",
+    "LUV UAZ-469 Jeep"
+  ],
+  "infantry_units": [
+    "Infantry AK-74 Rus",
+    "Infantry RPG",
+    "MANPADS SA-18 Igla \"Grouse\""
+  ],
+  "missiles": [
+    "SSM SS-1C Scud-B"
+  ],
+  "preset_groups": [
+    "SA-6",
+    "SA-11",
+    "SA-2/S-75",
+    "SA-3/S-125",
+    "SA-5/S-200",
+    "ZSU-23-4 AAA"
+  ],
+  "naval_units": [],
+  "air_defense_units": [
+    "EWR 1L13",
+    "EWR 55G6",
+    "SAM SA-8 Osa \"Gecko\" TEL",
+    "SA-13 Gopher (9K35 Strela-10M3)",
+    "SA-9 Strela",
+    "ZSU-23-4 Shilka",
+    "ZSU-57-2 'Sparka'",
+    "AAA ZU-23 Closed Emplacement",
+    "S-60 57mm"
+  ],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "Mi-8MTV2 Hip",
+  "doctrine": "coldwar",
+  "unrestricted_satnav": false
+}

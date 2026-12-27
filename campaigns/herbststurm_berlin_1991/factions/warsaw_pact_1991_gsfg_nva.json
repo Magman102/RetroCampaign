@@ -1,0 +1,98 @@
+{
+  "country": "GDR",
+  "name": "Warsaw Pact 1991 (GSFG + NVA)",
+  "authors": "Magman102",
+  "description": "<p>Alternative-history Warsaw Pact forces holding the Berlin line, March 1991, after five months of war: the NVA Luftstreitkraefte/Luftverteidigung (JG-3 MiG-29 at Preschen, JG-9 MiG-23ML at Peenemuende, JBG-77 Su-22M4 at Laage, JG-1 MiG-21 at Holzdorf) and the Soviet 16th Air Army of the Group of Soviet Forces in Germany (MiG-29, MiG-27K, Su-24M, Su-25, Mi-24, A-50 in support). Ground forces: GSFG T-80B/T-72B tank divisions, NVA T-72/T-55 motor-rifle divisions, Scud-B brigades, S-75/S-125/S-200/S-300 belts. Stand-ins: T-80UD for the T-80U/T-80BV, Su-27 and MiG-25PD as PVO reinforcements from the USSR (not based in the GDR in 1990), Su-17M4/Su-22M4 for both export and Soviet Fitters.</p>",
+  "locales": [
+    "de_DE"
+  ],
+  "doctrine": "coldwar",
+  "aircrafts": [
+    "MIG-29-FULCRUM",
+    "MiG-29A Fulcrum-A",
+    "MiG-29S Fulcrum-C",
+    "MiG-23ML Flogger-G",
+    "MiG-23MLD Flogger-K",
+    "MiG-21bis Fishbed-N",
+    "Su-27 Flanker-B",
+    "MiG-25PD Foxbat-E",
+    "Su-24M Fencer-D",
+    "Su-25 Frogfoot",
+    "Su-17M4 Fitter-K",
+    "Su-22M4 Fitter-K",
+    "MiG-27K Flogger-J2",
+    "L-39ZA Albatros",
+    "Mi-24V Hind-E",
+    "Mi-24P Hind-F",
+    "Mi-8MTV2 Hip",
+    "IL-76MD",
+    "An-26B"
+  ],
+  "awacs": [
+    "A-50"
+  ],
+  "tankers": [
+    "IL-78M"
+  ],
+  "frontline_units": [
+    "MBT T-80B",
+    "T-80UD",
+    "T-72B with Kontakt-1 ERA",
+    "T-55A",
+    "BMP-1",
+    "BMP-2",
+    "BTR-80",
+    "APC BTR-70",
+    "BRDM-2",
+    "MT-LB",
+    "ZSU-23-4 Shilka",
+    "SA-13 Gopher (9K35 Strela-10M3)"
+  ],
+  "artillery_units": [
+    "2S1 Gvozdika",
+    "2S3 Akatsiya",
+    "BM-21 Grad",
+    "BM-27 Uragan"
+  ],
+  "logistics_units": [
+    "LUV UAZ-469 Jeep",
+    "Truck Ural-375",
+    "Truck KAMAZ 43101"
+  ],
+  "infantry_units": [
+    "Infantry AK-74 Rus",
+    "Infantry RPG",
+    "Paratrooper AKS",
+    "MANPADS SA-18 Igla \"Grouse\"",
+    "Mortar 2B11 120mm"
+  ],
+  "missiles": [
+    "SSM SS-1C Scud-B"
+  ],
+  "preset_groups": [
+    "SA-2/S-75",
+    "SA-3/S-125",
+    "SA-5/S-200",
+    "SA-6",
+    "SA-11",
+    "SA-10/S-300PS",
+    "SA-9 SHORAD",
+    "ZSU-23-4 AAA"
+  ],
+  "air_defense_units": [
+    "EWR 1L13",
+    "EWR 55G6",
+    "SAM SA-8 Osa \"Gecko\" TEL",
+    "SA-9 Strela",
+    "SA-13 Gopher (9K35 Strela-10M3)",
+    "ZSU-23-4 Shilka",
+    "ZSU-57-2 'Sparka'",
+    "AAA ZU-23 Closed Emplacement"
+  ],
+  "naval_units": [],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "Mi-8MTV2 Hip"
+}

@@ -1,0 +1,95 @@
+AIRFIELD Vaziani (id 31) blue
+AIRFIELD Tbilisi-Lochini (id 29) blue
+AIRFIELD Soganlug (id 30) blue
+AIRFIELD Kutaisi (id 25) blue
+AIRFIELD Senaki-Kolkhi (id 23) blue
+AIRFIELD Kobuleti (id 24) blue
+AIRFIELD Batumi (id 22) blue
+AIRFIELD Mozdok (id 28) red
+AIRFIELD Mineralnye Vody (id 26) red
+AIRFIELD Krymsk (id 15) red
+AIRFIELD Beslan (id 32) red
+AIRFIELD Nalchik (id 27) red
+AIRFIELD Gudauta (id 21) red
+AIRFIELD Sukhumi-Babushara (id 20) red
+AIRFIELD Sochi-Adler (id 18) red
+FOB Gori blue pads=2
+FOB Zugdidi blue pads=2
+FOB Poti blue pads=1
+FOB Upper Kodori blue pads=1
+FOB Tskhinvali red pads=2
+FOB Java red pads=2
+FOB Roki Tunnel red pads=1
+FOB Ochamchire red pads=2
+MERAD     'GEO Buk-M1 Kareli' -> Gori (blue, 16.3 km) system=SA-11
+MERAD     'GEO Buk-M1 Mukhrani' -> Gori (blue, 40.7 km) system=SA-11
+MERAD     'GEO S-125 Tbilisi' -> Tbilisi-Lochini (blue, 7.0 km) system=SA-3/S-125
+SHORAD    'GEO Osa Gori' -> Gori (blue, 5.2 km)
+SHORAD    'GEO Osa Senaki' -> Senaki-Kolkhi (blue, 2.8 km)
+EWR       'GEO 36D6 Gori' -> Gori (blue, 3.5 km)
+EWR       'GEO Radar Shavnabada' -> Soganlug (blue, 5.1 km)
+EWR       'GEO Radar Kopitnari' -> Kutaisi (blue, 2.1 km)
+AAA       'GEO ZU-23 Vaziani' -> Vaziani (blue, 1.6 km)
+ARMOR     'GEO 4th Brigade' -> Gori (blue, 5.3 km)
+ARMOR     'GEO 2nd Brigade Senaki' -> Senaki-Kolkhi (blue, 2.8 km)
+ARMOR     'GEO Zugdidi Garrison' -> Zugdidi (blue, 2.5 km)
+FACTORY   'Tbilisi Aircraft Manufacturing' -> Soganlug (blue, 6.1 km)
+FACTORY   'Kutaisi Automotive Plant' -> Kutaisi (blue, 15.2 km)
+AMMO      'Gori Military Base' -> Gori (blue, 1.3 km)
+AMMO      'Senaki Military Base' -> Senaki-Kolkhi (blue, 3.5 km)
+AMMO      'Vaziani Military Base' -> Vaziani (blue, 1.8 km)
+MOTORPOOL 'Gori Motor Pool' -> Gori (blue, 3.6 km)
+STRIKE    'Poti Port' -> Poti (blue, 2.2 km)
+COMMAND   'Georgian MoD Tbilisi' -> Soganlug (blue, 11.7 km)
+COMMS     'Tbilisi TV Tower' -> Soganlug (blue, 13.9 km)
+POWER     'Enguri Dam' -> Zugdidi (blue, 30.9 km)
+SHIP      'GEO Navy Poti' -> Poti (blue, 10.9 km)
+MERAD     'RUS Buk Java' -> Java (red, 2.7 km) system=SA-11
+SHORAD    'RUS Tunguska Roki' -> Roki Tunnel (red, 2.8 km)
+SHORAD    'RUS Osa Tskhinvali' -> Tskhinvali (red, 3.1 km)
+LORAD     'RUS S-300PS Mozdok' -> Mozdok (red, 5.2 km) system=SA-10/S-300PS
+EWR       'RUS EWR Beslan' -> Beslan (red, 4.7 km)
+EWR       'RUS EWR Mozdok' -> Mozdok (red, 4.2 km)
+EWR       'RUS EWR Gudauta' -> Gudauta (red, 5.8 km)
+AAA       'ABK ZU-23 Sukhumi' -> Sukhumi-Babushara (red, 1.6 km)
+ARMOR     'RUS Peacekeepers Tskhinvali' -> Tskhinvali (red, 2.0 km)
+ARMOR     'RUS 58th Army Java' -> Java (red, 1.4 km)
+ARMOR     'RUS VDV Ochamchire' -> Ochamchire (red, 2.1 km)
+FACTORY   'Vladikavkaz Industrial' -> Beslan (red, 20.4 km)
+FACTORY   'Gudauta Depot Works' -> Gudauta (red, 5.0 km)
+AMMO      'Java Ammunition Point' -> Java (red, 1.1 km)
+AMMO      'Tskhinvali Ammunition Point' -> Tskhinvali (red, 1.1 km)
+AMMO      'Gudauta 7th Base Depot' -> Gudauta (red, 1.7 km)
+AMMO      'Beslan Depot' -> Beslan (red, 2.8 km)
+MOTORPOOL 'Java Staging Area' -> Java (red, 3.6 km)
+COMMAND   '58th Army HQ Vladikavkaz' -> Beslan (red, 21.8 km)
+SHIP      'Black Sea Fleet Ochamchire' -> Ochamchire (red, 13.6 km)
+SHIP      'Black Sea Fleet Sochi' -> Sochi-Adler (red, 8.9 km)
+ROUTE Gori - Tskhinvali (31 km, 16 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)  <- FRONT
+ROUTE Zugdidi - Ochamchire (40 km, 15 waypoints, OSM roads, 1 straight gap(s), 2 convoy spawns)  <- FRONT
+ROUTE Upper Kodori - Sukhumi-Babushara (46 km, 13 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Gori - Tbilisi-Lochini (116 km, 40 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tbilisi-Lochini - Vaziani (9 km, 4 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tbilisi-Lochini - Soganlug (4 km, 4 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Gori - Kutaisi (152 km, 56 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Kutaisi - Senaki-Kolkhi (36 km, 13 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Senaki-Kolkhi - Poti (33 km, 8 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Senaki-Kolkhi - Zugdidi (40 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Poti - Kobuleti (26 km, 10 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Kobuleti - Batumi (48 km, 20 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tskhinvali - Java (14 km, 8 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Java - Roki Tunnel (22 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Roki Tunnel - Beslan (124 km, 46 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Beslan - Mozdok (84 km, 30 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Beslan - Nalchik (91 km, 23 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Nalchik - Mineralnye Vody (98 km, 27 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Ochamchire - Sukhumi-Babushara (29 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Sukhumi-Babushara - Gudauta (60 km, 25 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Gudauta - Sochi-Adler (64 km, 22 waypoints, OSM roads, 2 convoy spawns)
+LANE Sochi-Adler - Ochamchire
+CTLD ZONE Gori CTLD
+CTLD ZONE Zugdidi CTLD
+CTLD ZONE Upper Kodori CTLD
+CTLD ZONE Tskhinvali CTLD
+CTLD ZONE Ochamchire CTLD
+

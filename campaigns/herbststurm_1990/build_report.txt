@@ -1,0 +1,225 @@
+AIRFIELD Holzdorf (id 118) blue
+AIRFIELD Wittstock (id 1) blue
+AIRFIELD Parchim (id 84) blue
+AIRFIELD Zerbst (id 4) blue
+AIRFIELD Kothen (id 82) blue
+AIRFIELD Altes Lager (id 2) blue
+AIRFIELD Allstedt (id 157) blue
+AIRFIELD Merseburg (id 169) blue
+AIRFIELD Laage (id 20) blue
+AIRFIELD Peenemunde (id 25) blue
+AIRFIELD Werneuchen (id 31) blue
+AIRFIELD Sperenberg (id 101) blue
+AIRFIELD Hannover (id 19) red
+AIRFIELD Wunstorf (id 32) red
+AIRFIELD Gutersloh (id 16) red
+AIRFIELD Fulda (id 166) red
+AIRFIELD Giebelstadt (id 159) red
+AIRFIELD Frankfurt (id 163) red
+AIRFIELD Hahn (id 155) red
+AIRFIELD Ramstein (id 165) red
+AIRFIELD Bitburg (id 200) red
+AIRFIELD Spangdahlem (id 162) red
+AIRFIELD Sembach (id 156) red
+AIRFIELD Tempelhof (id 29) red
+AIRFIELD Tegel (id 28) red
+AIRFIELD Gatow (id 14) red
+FOB FOB Marienborn blue pads=4
+FOB FOB Wartha blue pads=4
+FOB FOB Meiningen blue pads=6
+FOB FOB Plauen blue pads=4
+FOB FOB Berlin-Ost blue pads=4
+FOB FOB Hennigsdorf blue pads=2
+FOB FOB Potsdam blue pads=2
+FOB FOB Helmstedt red pads=4
+FOB FOB Bad Hersfeld red pads=4
+FOB FOB Hof red pads=4
+OFF-MAP Wittmundhafen red
+OFF-MAP Geilenkirchen red
+MERAD_WEST 'SAM-MR-Hawk-Wolfsburg' -> FOB Helmstedt (red, 29.3 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Hannover-Ost' -> Hannover (red, 28.5 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Kassel' -> FOB Bad Hersfeld (red, 44.2 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Hersfeld' -> FOB Bad Hersfeld (red, 14.8 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Fulda-1' -> Fulda (red, 17.1 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Schweinfurt' -> Giebelstadt (red, 39.9 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Hof' -> FOB Hof (red, 28.9 km) system=Hawk
+MERAD_WEST 'SAM-MR-Hawk-Berlin' -> Tegel (red, 6.5 km) system=Hawk
+LORAD_WEST 'SAM-LR-Patriot-Frankfurt' -> Frankfurt (red, 14.8 km) system=Patriot
+LORAD_WEST 'SAM-LR-Patriot-Ramstein' -> Ramstein (red, 20.9 km) system=Patriot
+LORAD_WEST 'SAM-LR-Patriot-Hannover' -> Hannover (red, 18.8 km) system=Patriot
+SHORAD_WEST 'SAM-SR-Roland-Hannover' -> Hannover (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Rapier-Gutersloh' -> Gutersloh (red, 2.5 km) system=Rapier
+SHORAD_WEST 'SAM-SR-Roland-Wunstorf' -> Wunstorf (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Frankfurt' -> Frankfurt (red, 3.0 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Ramstein' -> Ramstein (red, 3.0 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Bitburg' -> Bitburg (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Hahn' -> Hahn (red, 2.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Roland-Tempelhof' -> Tempelhof (red, 1.5 km) system=Roland
+SHORAD_WEST 'SAM-SR-Rapier-Gatow' -> Gatow (red, 1.5 km) system=Rapier
+AAA       'AAA-Gepard-Helmstedt' -> FOB Helmstedt (red, 2.0 km)
+AAA       'AAA-Gepard-Bad-Hersfeld' -> FOB Bad Hersfeld (red, 2.0 km)
+AAA       'AAA-Vulcan-Fulda' -> Fulda (red, 2.0 km)
+AAA       'AAA-Vulcan-Hof' -> FOB Hof (red, 2.0 km)
+AAA       'AAA-Vulcan-Sembach' -> Sembach (red, 2.0 km)
+AAA       'AAA-Vulcan-Spangdahlem' -> Spangdahlem (red, 2.0 km)
+AAA       'AAA-Vulcan-Giebelstadt' -> Giebelstadt (red, 2.0 km)
+AAA       'AAA-Gepard-Tegel' -> Tegel (red, 1.5 km)
+EWR       'EWR-NATO-Wasserkuppe' -> Fulda (red, 21.6 km)
+EWR       'EWR-NATO-Doebraberg' -> FOB Hof (red, 19.4 km)
+EWR       'EWR-NATO-Visselhoevede' -> Hannover (red, 61.5 km)
+EWR       'EWR-NATO-Erndtebrueck' -> Gutersloh (red, 103.7 km)
+EWR       'EWR-NATO-Lauda' -> Giebelstadt (red, 21.2 km)
+COMMAND   'IADS-CC-Ramstein' -> Ramstein (red, 7.4 km)
+COMMS     'IADS-COMMS-Ramstein' -> Ramstein (red, 5.2 km)
+POWER     'IADS-POWER-Ramstein' -> Ramstein (red, 5.1 km)
+COMMS     'IADS-COMMS-North' -> Hannover (red, 16.4 km)
+POWER     'IADS-POWER-North' -> Hannover (red, 28.1 km)
+COMMS     'IADS-COMMS-Centre' -> Fulda (red, 20.8 km)
+POWER     'IADS-POWER-Centre' -> Frankfurt (red, 27.0 km)
+COMMS     'IADS-COMMS-South' -> Giebelstadt (red, 6.4 km)
+POWER     'IADS-POWER-South' -> Giebelstadt (red, 16.1 km)
+ARMOR     'ARM-1BR-Corps-Helmstedt' -> FOB Helmstedt (red, 6.0 km)
+ARMOR     'ARM-Panzerbrigade-Braunschweig' -> FOB Helmstedt (red, 28.5 km)
+ARMOR     'ARM-11ACR-Fulda' -> Fulda (red, 6.0 km)
+ARMOR     'ARM-11ACR-Hersfeld' -> FOB Bad Hersfeld (red, 5.0 km)
+ARMOR     'ARM-2ACR-Hof' -> FOB Hof (red, 5.0 km)
+ARMOR     'ARM-3ID-Wuerzburg' -> Giebelstadt (red, 14.8 km)
+ARMOR     'ARM-3AD-Frankfurt' -> Frankfurt (red, 15.6 km)
+ARMOR     'ARM-1BR-Armd-Div-Hannover' -> Hannover (red, 11.4 km)
+ARMOR     'ARM-US-Berlin-Brigade' -> Tempelhof (red, 8.3 km)
+ARMOR     'ARM-UK-Berlin-Infantry-Bde' -> Gatow (red, 5.4 km)
+ARMOR     'ARM-FFB-Quartier-Napoleon' -> Tegel (red, 2.3 km)
+FACTORY   'Kaiserslautern Army Depot' -> Sembach (red, 8.8 km)
+AMMO      'POMCUS-Site-Braunschweig' -> FOB Helmstedt (red, 38.5 km)
+AMMO      'POMCUS-Site-Hersfeld' -> FOB Bad Hersfeld (red, 7.1 km)
+AMMO      'POMCUS-Site-Fulda' -> Fulda (red, 9.0 km)
+AMMO      'AMMO-Hof' -> FOB Hof (red, 3.0 km)
+AMMO      'AMMO-Helmstedt' -> FOB Helmstedt (red, 3.0 km)
+AMMO      'AMMO-Berlin-Brigade' -> Tempelhof (red, 5.8 km)
+AMMO      'AMMO-Frankfurt' -> Frankfurt (red, 4.0 km)
+MOTORPOOL 'MP-Fulda-Downs-Barracks' -> Fulda (red, 4.0 km)
+MOTORPOOL 'MP-Hannover' -> Hannover (red, 5.0 km)
+MOTORPOOL 'MP-Giebelstadt' -> Giebelstadt (red, 5.0 km)
+STRIKE    'Point Alpha Observation Post' -> FOB Bad Hersfeld (red, 24.4 km)
+STRIKE    'Weser Bridgehead Hameln' -> Wunstorf (red, 39.8 km)
+STRIKE    'Rhine Bridgehead Mainz' -> Frankfurt (red, 20.5 km)
+STRIKE    'Main Bridgehead Hanau' -> Frankfurt (red, 27.7 km)
+STRIKE    'Frankfurt Rail Yard' -> Frankfurt (red, 7.6 km)
+STRIKE    'Hannover Rail Yard' -> Hannover (red, 9.0 km)
+STRIKE    'Ramstein POL Depot' -> Ramstein (red, 2.5 km)
+STRIKE    'V Corps HQ Frankfurt' -> Frankfurt (red, 11.8 km)
+LORAD     'SAM-LR-S-300-Ladeburg' -> Werneuchen (blue, 16.7 km) system=SA-10/S-300PS
+LORAD     'SAM-LR-S-200-Badingen' -> FOB Hennigsdorf (blue, 35.7 km) system=SA-5/S-200
+MERAD     'SAM-MR-S-125-Magdeburg-Nord' -> Zerbst (blue, 37.9 km) system=SA-3/S-125
+MERAD     'SAM-MR-S-75-Magdeburg-Ost' -> Zerbst (blue, 22.2 km) system=SA-2/S-75
+MERAD     'SAM-MR-S-125-Leipzig-West' -> Merseburg (blue, 21.9 km) system=SA-3/S-125
+MERAD     'SAM-MR-S-75-Leipzig-Ost' -> Merseburg (blue, 39.2 km) system=SA-2/S-75
+MERAD     'SAM-MR-S-125-Berlin-Nord' -> FOB Hennigsdorf (blue, 16.0 km) system=SA-3/S-125
+MERAD     'SAM-MR-Kub-Marienborn' -> FOB Marienborn (blue, 12.0 km) system=SA-6
+MERAD     'SAM-MR-Buk-Eisenach' -> FOB Wartha (blue, 15.0 km) system=SA-11
+MERAD     'SAM-MR-Buk-Meiningen' -> FOB Meiningen (blue, 12.0 km) system=SA-11
+MERAD     'SAM-MR-Kub-Plauen' -> FOB Plauen (blue, 10.0 km) system=SA-6
+SHORAD    'SAM-SR-Strela-Holzdorf' -> Holzdorf (blue, 2.5 km)
+SHORAD    'SAM-SR-Osa-Wittstock' -> Wittstock (blue, 2.5 km)
+SHORAD    'SAM-SR-Osa-Zerbst' -> Zerbst (blue, 2.5 km)
+SHORAD    'SAM-SR-Strela-Merseburg' -> Merseburg (blue, 2.5 km)
+SHORAD    'SAM-SR-Osa-Werneuchen' -> Werneuchen (blue, 2.5 km)
+SHORAD    'SAM-SR-Strela-Laage' -> Laage (blue, 2.5 km)
+AAA       'AAA-Shilka-Kothen' -> Kothen (blue, 2.0 km)
+AAA       'AAA-Shilka-Allstedt' -> Allstedt (blue, 2.0 km)
+AAA       'AAA-Shilka-Altes-Lager' -> Altes Lager (blue, 2.0 km)
+AAA       'AAA-Shilka-Parchim' -> Parchim (blue, 2.0 km)
+AAA       'AAA-Shilka-Peenemunde' -> Peenemunde (blue, 2.0 km)
+AAA       'AAA-Shilka-Sperenberg' -> Sperenberg (blue, 2.0 km)
+AAA       'AAA-Shilka-Marienborn' -> FOB Marienborn (blue, 2.0 km)
+AAA       'AAA-Shilka-Wartha' -> FOB Wartha (blue, 2.0 km)
+AAA       'AAA-Shilka-Meiningen' -> FOB Meiningen (blue, 2.0 km)
+AAA       'AAA-Shilka-Plauen' -> FOB Plauen (blue, 2.0 km)
+AAA       'AAA-Shilka-Berlin-Ost' -> FOB Berlin-Ost (blue, 2.0 km)
+EWR       'EWR-Pact-Inselsberg' -> FOB Wartha (blue, 25.0 km)
+EWR       'EWR-Pact-Harz-Ost' -> Allstedt (blue, 41.3 km)
+EWR       'EWR-Pact-Wittstock' -> Wittstock (blue, 9.8 km)
+EWR       'EWR-Pact-Fichtelberg-Vorland' -> FOB Plauen (blue, 25.9 km)
+COMMAND   'GSFG HQ Wuensdorf' -> Sperenberg (blue, 11.7 km)
+FACTORY   'Werneuchen Rear Depot Works' -> Werneuchen (blue, 4.0 km)
+MISSILE   'NVA 5th Rocket Brigade Demen' -> Parchim (blue, 23.7 km)
+MISSILE   'GSFG Scud Brigade Altengrabow' -> Zerbst (blue, 22.7 km)
+STRIKE    'Elbe Bridge Magdeburg' -> Zerbst (blue, 36.5 km)
+STRIKE    'Elbe Bridge Wittenberg' -> Altes Lager (blue, 28.1 km)
+STRIKE    'Leipzig Rail Yard' -> Merseburg (blue, 31.5 km)
+STRIKE    'Werneuchen POL Depot' -> Werneuchen (blue, 2.5 km)
+STRIKE    '3rd Shock Army HQ Magdeburg' -> FOB Marienborn (blue, 35.5 km)
+STRIKE    '8th Guards Army HQ Nohra' -> Allstedt (blue, 45.8 km)
+AMMO      'AMMO-Marienborn' -> FOB Marienborn (blue, 3.0 km)
+AMMO      'AMMO-Wartha' -> FOB Wartha (blue, 3.0 km)
+AMMO      'AMMO-Meiningen' -> FOB Meiningen (blue, 3.0 km)
+AMMO      'AMMO-Plauen' -> FOB Plauen (blue, 3.0 km)
+AMMO      'AMMO-Berlin-Ost' -> FOB Berlin-Ost (blue, 3.0 km)
+AMMO      'AMMO-Wuensdorf' -> Sperenberg (blue, 8.0 km)
+MOTORPOOL 'MP-Marienborn-Staging' -> FOB Marienborn (blue, 5.0 km)
+MOTORPOOL 'MP-Meiningen-Staging' -> FOB Meiningen (blue, 5.0 km)
+MOTORPOOL 'MP-Plauen-Staging' -> FOB Plauen (blue, 5.0 km)
+ARMOR     'ARM-3rd-Shock-Army-Marienborn' -> FOB Marienborn (blue, 7.0 km)
+ARMOR     'ARM-8th-Guards-Army-Eisenach' -> FOB Wartha (blue, 6.0 km)
+ARMOR     'ARM-8th-Guards-Army-Meiningen' -> FOB Meiningen (blue, 6.0 km)
+ARMOR     'ARM-1st-Guards-Tank-Army-Plauen' -> FOB Plauen (blue, 6.0 km)
+ARMOR     'ARM-NVA-1st-MSD-Berlin' -> FOB Berlin-Ost (blue, 4.0 km)
+ARMOR     'ARM-6th-Gds-MRB-Potsdam' -> FOB Potsdam (blue, 4.0 km)
+ARMOR     'ARM-20th-Guards-Army-Hennigsdorf' -> FOB Hennigsdorf (blue, 4.0 km)
+ROUTE FOB Marienborn - FOB Helmstedt (2 km, 3 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE FOB Wartha - FOB Bad Hersfeld (36 km, 15 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE FOB Meiningen - Fulda (62 km, 31 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE FOB Plauen - FOB Hof (21 km, 9 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE FOB Berlin-Ost - Tempelhof (5 km, 3 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE FOB Hennigsdorf - Tegel (5 km, 3 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE FOB Potsdam - Gatow (6 km, 4 waypoints, OSM roads, 2 convoy spawns)  <- FRONT
+ROUTE Tegel - Tempelhof (9 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Tempelhof - Gatow (15 km, 9 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Helmstedt - Hannover (91 km, 20 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hannover - Wunstorf (15 km, 7 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Wunstorf - Gutersloh (113 km, 28 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hannover - FOB Bad Hersfeld (228 km, 68 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Bad Hersfeld - Fulda (40 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Fulda - Frankfurt (105 km, 38 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Hof - Giebelstadt (199 km, 64 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Giebelstadt - Frankfurt (123 km, 35 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Frankfurt - Hahn (104 km, 33 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Frankfurt - Sembach (85 km, 26 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Sembach - Ramstein (15 km, 5 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Hahn - Spangdahlem (51 km, 25 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Spangdahlem - Bitburg (7 km, 6 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Marienborn - Zerbst (85 km, 28 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Wartha - FOB Meiningen (54 km, 28 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Wartha - Allstedt (145 km, 46 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Plauen - Merseburg (127 km, 42 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Allstedt - Merseburg (34 km, 12 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Merseburg - Kothen (42 km, 19 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Kothen - Zerbst (30 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Zerbst - Holzdorf (81 km, 33 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Holzdorf - Altes Lager (29 km, 11 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Altes Lager - Sperenberg (40 km, 22 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Sperenberg - FOB Potsdam (40 km, 20 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Sperenberg - FOB Berlin-Ost (57 km, 22 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Berlin-Ost - Werneuchen (20 km, 11 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Werneuchen - FOB Hennigsdorf (45 km, 17 waypoints, OSM roads, 2 convoy spawns)
+ROUTE FOB Hennigsdorf - Wittstock (89 km, 23 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Wittstock - Parchim (61 km, 15 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Parchim - Laage (67 km, 26 waypoints, OSM roads, 2 convoy spawns)
+ROUTE Laage - Peenemunde (147 km, 41 waypoints, OSM roads, 2 convoy spawns)
+CTLD ZONE Fulda CTLD
+CTLD ZONE Tempelhof CTLD
+CTLD ZONE Tegel CTLD
+CTLD ZONE Gatow CTLD
+CTLD ZONE FOB Marienborn CTLD
+CTLD ZONE FOB Wartha CTLD
+CTLD ZONE FOB Meiningen CTLD
+CTLD ZONE FOB Plauen CTLD
+CTLD ZONE FOB Berlin-Ost CTLD
+CTLD ZONE FOB Hennigsdorf CTLD
+CTLD ZONE FOB Potsdam CTLD
+CTLD ZONE FOB Helmstedt CTLD
+CTLD ZONE FOB Bad Hersfeld CTLD
+CTLD ZONE FOB Hof CTLD
+
+WARNING: EWR-NATO-Visselhoevede is 61 km from its nearest base Hannover
+WARNING: EWR-NATO-Erndtebrueck is 104 km from its nearest base Gutersloh

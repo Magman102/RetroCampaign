@@ -1,0 +1,324 @@
+{
+ "Abu Dhabi Intl": {
+  "ourairports": {
+   "airport": "Zayed International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OMAA",
+   "length_m": 4106,
+   "match_km": 1.5,
+   "ref": "13R/31L",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 60
+  }
+ },
+ "Abu Musa Island": {
+  "ourairports": {
+   "airport": "Abu Musa Island Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OIBA",
+   "length_m": 2986,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Al Ain Intl": {
+  "ourairports": {
+   "airport": "Al Ain International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OMAL",
+   "length_m": 4000,
+   "match_km": 0.0,
+   "ref": "01/19",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Al Dhafra AFB": {
+  "ourairports": {
+   "airport": "Al Dhafra Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OMAM",
+   "length_m": 3661,
+   "match_km": 0.0,
+   "ref": "13L/31R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Al Maktoum Intl": {
+  "ourairports": {
+   "airport": "Al Maktoum International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OMDW",
+   "length_m": 4500,
+   "match_km": 0.2,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASPH",
+   "width_m": 60
+  }
+ },
+ "Al Minhad AFB": {
+  "ourairports": {
+   "airport": "Al Minhad Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OMDM",
+   "length_m": 3953,
+   "match_km": 0.0,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Al-Bateen": {
+  "ourairports": {
+   "airport": "Al Bateen Executive Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OMAD",
+   "length_m": 3200,
+   "match_km": 0.2,
+   "ref": "13/31",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Bandar Abbas Intl": {
+  "ourairports": {
+   "airport": "Bandar Abbas International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OIKB",
+   "length_m": 3660,
+   "match_km": 0.1,
+   "ref": "03R/21L",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Bandar Lengeh": {
+  "ourairports": {
+   "airport": "Bandar Lengeh International Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OIBL",
+   "length_m": 2500,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Dubai Intl": {
+  "ourairports": {
+   "airport": "Dubai International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OMDB",
+   "length_m": 4447,
+   "match_km": 0.4,
+   "ref": "12R/30L",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 60
+  }
+ },
+ "Fujairah Intl": {
+  "ourairports": {
+   "airport": "Fujairah International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OMFJ",
+   "length_m": 3050,
+   "match_km": 0.3,
+   "ref": "11R/29L",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Havadarya": {
+  "ourairports": {
+   "airport": "Havadarya Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "OIKP",
+   "length_m": 2598,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 35
+  }
+ },
+ "Jiroft": {
+  "ourairports": {
+   "airport": "Jiroft Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OIKJ",
+   "length_m": 2206,
+   "match_km": 0.0,
+   "ref": "13/31",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Kerman": {
+  "ourairports": {
+   "airport": "Ayatollah Hashemi Rafsanjani International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OIKK",
+   "length_m": 3851,
+   "match_km": 0.3,
+   "ref": "16L/34R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Khasab": {
+  "ourairports": {
+   "airport": "Khasab Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OOKB",
+   "length_m": 2500,
+   "match_km": 0.1,
+   "ref": "01/19",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 23
+  }
+ },
+ "Kish Intl": {
+  "ourairports": {
+   "airport": "Kish International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OIBK",
+   "length_m": 3659,
+   "match_km": 0.3,
+   "ref": "09R/27L",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Lar": {
+  "ourairports": {
+   "airport": "Lar Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OISL",
+   "length_m": 3169,
+   "match_km": 0.0,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Lavan Island": {
+  "ourairports": {
+   "airport": "Lavan Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OIBV",
+   "length_m": 2077,
+   "match_km": 0.1,
+   "ref": "11/29",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Qeshm Island": {
+  "ourairports": {
+   "airport": "Qeshm International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OIKQ",
+   "length_m": 4226,
+   "match_km": 0.0,
+   "ref": "05/23",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Ras Al Khaimah Intl": {
+  "ourairports": {
+   "airport": "Ras Al Khaimah International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OMRK",
+   "length_m": 3760,
+   "match_km": 0.0,
+   "ref": "16/34",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Sharjah Intl": {
+  "ourairports": {
+   "airport": "Sharjah International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OMSJ",
+   "length_m": 4060,
+   "match_km": 0.3,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 60
+  }
+ },
+ "Shiraz Intl": {
+  "ourairports": {
+   "airport": "Shiraz Shahid Dastghaib International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "OISS",
+   "length_m": 4372,
+   "match_km": 0.2,
+   "ref": "11L/29R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Sirri Island": {
+  "ourairports": {
+   "airport": "Siri Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "OIBS",
+   "length_m": 2544,
+   "match_km": 0.1,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 53
+  }
+ }
+}

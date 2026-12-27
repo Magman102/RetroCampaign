@@ -1,0 +1,117 @@
+{
+  "country": "Combined Joint Task Forces Blue",
+  "name": "Modern NATO Stock",
+  "authors": "Magman102",
+  "description": "<p>Modern NATO, stock DCS units only.</p>",
+  "locales": [
+    "en_US"
+  ],
+  "aircrafts": [
+    "A-10C Thunderbolt II (Suite 7)",
+    "AH-64D Apache Longbow",
+    "AH-64D Apache Longbow (AI)",
+    "AV-8B Harrier II Night Attack",
+    "B-1B Lancer",
+    "B-52H Stratofortress",
+    "C-130J-30",
+    "C-17A",
+    "CH-47F Block I",
+    "CH-53E",
+    "F-15C Eagle",
+    "F-15E Strike Eagle",
+    "F-15E Strike Eagle (Suite 4+)",
+    "F-16CM Fighting Falcon (Block 50)",
+    "F/A-18C Hornet (Lot 20)",
+    "Mirage 2000-5",
+    "SA 342M Gazelle",
+    "SA 342M Gazelle Mistral",
+    "SH-60B Seahawk",
+    "Tornado IDS",
+    "UH-60A"
+  ],
+  "awacs": [
+    "E-2D Advanced Hawkeye",
+    "E-3A"
+  ],
+  "tankers": [
+    "KC-130",
+    "KC-135 Stratotanker",
+    "KC-135 Stratotanker MPRS"
+  ],
+  "frontline_units": [
+    "APC MRAP M-ATV [CH]",
+    "APC MRAP MaxxPro",
+    "FV4034 Challenger 2",
+    "FV510 Warrior",
+    "IFV M1130 Stryker CV [CH]",
+    "LAV-25",
+    "Leclerc Séries 2",
+    "Leopard 2A5",
+    "M1043 HMMWV (M2 HMG)",
+    "M1045 HMMWV (BGM-71 TOW)",
+    "M1126 Stryker ICV (M2 HMG)",
+    "M1128 Stryker Mobile Gun System",
+    "M1134 Stryker ATGM (BGM-71 TOW)",
+    "M1A2 Abrams",
+    "M2A2 Bradley",
+    "M6 Linebacker",
+    "MBT M1A2C SEP v3 Abrams",
+    "Marder 1A3"
+  ],
+  "artillery_units": [
+    "M109A6 Paladin",
+    "M270 Multiple Launch Rocket System",
+    "MLRS M142 HIMARS ATACMS CM [CH]",
+    "MLRS M142 HIMARS ATACMS HE [CH]",
+    "MLRS M142 HIMARS GMLRS CM [CH]",
+    "MLRS M142 HIMARS GMLRS HE [CH]"
+  ],
+  "logistics_units": [
+    "Truck M1083 A1P2 MTV [CH]",
+    "Truck M818 6x6"
+  ],
+  "infantry_units": [
+    "Infantry M249",
+    "Infantry M4",
+    "MANPADS Stinger"
+  ],
+  "missiles": [],
+  "preset_groups": [
+    "IRIS-T SLM",
+    "NASAMS AIM-120C",
+    "Patriot"
+  ],
+  "naval_units": [
+    "CG Ticonderoga",
+    "CVN-74 John C. Stennis",
+    "DDG Arleigh Burke IIa",
+    "FFG Oliver Hazard Perry",
+    "LHA-1 Tarawa"
+  ],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "Flakpanzer Gepard",
+    "HEMTT C-RAM Phalanx",
+    "M1097 Heavy HMMWV Avenger",
+    "M6 Linebacker"
+  ],
+  "requirements": {},
+  "has_jtac": true,
+  "jtac_unit": "MQ-9 Reaper",
+  "cargo_ship": "Bulker Handy Wind",
+  "doctrine": "modern",
+  "carrier_names": [
+    "CVN-71 Theodore Roosevelt",
+    "CVN-72 Abraham Lincoln",
+    "CVN-73 George Washington",
+    "CVN-74 John C. Stennis",
+    "CVN-75 Harry S. Truman"
+  ],
+  "helicopter_carrier_names": [
+    "LHA-1 Tarawa",
+    "LHA-2 Saipan",
+    "LHA-3 Belleau Wood",
+    "LHA-4 Nassau",
+    "LHA-5 Peleliu"
+  ]
+}

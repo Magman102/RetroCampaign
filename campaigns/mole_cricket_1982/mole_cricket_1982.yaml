@@ -1,0 +1,602 @@
+---
+# Syria - Mole Cricket 19: Bekaa Valley (June 1982)
+# Built by the retribution-campaign-maker skill from mole_cricket_1982.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/Operation_Mole_Cricket_19
+# Source: US Air Command and Staff College, The Bekaa Valley air battle 1982 (DTIC ADA192545)
+# Source: https://www.airandspaceforces.com/article/0602bekaa/
+# Source: https://theaviationgeekclub.com/operation-drugstore-when-iaf-fighters-shot-down-88-syrian-aircraft-during-air-battles-over-the-bekaa-valley/
+# Source: https://www.warsofisrael.com/en/battles/operation-mole-cricket-19-1982/
+# Source: https://en.wikipedia.org/wiki/69_Squadron_(Israel)
+# Source: https://en.wikipedia.org/wiki/105_Squadron_(Israel)
+# Source: https://en.wikipedia.org/wiki/List_of_Israeli_Air_Force_aircraft_squadrons
+# Source: https://en.wikipedia.org/wiki/Battle_of_Sultan_Yacoub
+# Source: https://en.wikipedia.org/wiki/1982_Lebanon_War
+name: 'Syria - Mole Cricket 19: Bekaa Valley (June 1982)'
+theater: Syria
+authors: retribution-campaign-maker
+recommended_player_faction:
+  country: Israel
+  name: Israel (Peace for Galilee, June 1982)
+  authors: retribution-campaign-maker
+  description: '<p>Israeli Air Force and Northern Command during Operation Peace for Galilee and Mole
+    Cricket 19, June 1982: F-15 Baz and F-16A Netz fighters, F-4E Kurnass Phantoms for SEAD, A-4 Ayit
+    Skyhawks, the E-2C Hawkeye, Cobra and Bell helicopters, I-Hawk batteries and the armoured divisions
+    that pushed into the Bekaa. Needs the A-4E-C community mod. Stand-ins: F-16CM Block 50 for the F-16A
+    in the air-to-ground role (owner''s pick; the 2007 jet is anachronistic, its AIM-120 is removed by
+    the weapon date rule), Merkava Mk IV for the Merkava Mk 1 (first combat in June 1982), M60A3 for the
+    Magach, M2A1 half-track for the M3, M109A6 for the M109, AH-1W for the AH-1S Tzefa, UH-1H for the
+    Bell 205/212, CH-53E for the CH-53D Yasur, KC-130 for the KC-130H, EWR AN/FPS-117 for the IAF ground
+    radars, MQ-9 for the Scout RPV (JTAC). Not in DCS, so absent: Kfir C2/C7, Boeing 707 ELINT/ECM, Arava
+    jammers, Scout and Mastiff RPVs, Samson and Delilah decoys, Ze''ev and Keres ground-launched missiles.</p>'
+  locales:
+  - he_IL
+  aircrafts:
+  - F-15C Eagle
+  - F-16A
+  - F-16CM Fighting Falcon (Block 50)
+  - F-4E-45MC Phantom II
+  - A-4E Skyhawk
+  - AH-1W SuperCobra
+  - UH-1H Iroquois
+  - CH-53E
+  - C-130
+  awacs:
+  - E-2C Hawkeye
+  tankers:
+  - KC-130
+  frontline_units:
+  - Merkava Mk IV
+  - M60A3 "Patton"
+  - M113
+  - M2A1 Half-Track
+  artillery_units:
+  - M109A6 Paladin
+  - FH M2A1 105mm
+  logistics_units:
+  - Truck M818 6x6
+  - Truck GMC "Jimmy" 6x6 Truck
+  infantry_units:
+  - Infantry M4
+  preset_groups:
+  - Hawk
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - M48 Chaparral
+  - M163 Vulcan Air Defense System
+  - Bofors 40 mm Gun
+  naval_units: []
+  missiles: []
+  requirements:
+    A-4E-C community mod: https://github.com/heclak/community-a4e-c
+  has_jtac: true
+  jtac_unit: MQ-9 Reaper
+  doctrine: coldwar
+  building_set: default
+  unrestricted_satnav: false
+  weapons_introduction_year_overrides: {}
+recommended_enemy_faction:
+  country: Syria
+  name: Syria (Bekaa, June 1982)
+  authors: retribution-campaign-maker
+  description: '<p>Syrian Arab Air Force and the Syrian forces in Lebanon, June 1982: MiG-21 and MiG-23
+    fighters, MiG-23BN, Su-20/22 and MiG-25, Gazelle anti-tank helicopters, the SA-6/SA-2/SA-3 brigades
+    in the Bekaa Valley and around Damascus, and the 1st Armoured Division with the 58th Mechanised and
+    47th Armoured Brigades. Stock DCS only. Stand-ins: MiG-21bis for the MiG-21MF/bis, MiG-23MLD for the
+    MiG-23MF/MS and the MiG-23BN, Su-17M4 for the Su-20/Su-22M, SA 342L Gazelle for the HOT Gazelle, Mi-8MTV2
+    for the Mi-8T, T-62M for the T-62, T-72B for the T-72 Ural, EWR 1L13 for the P-12/P-15 radars. Not
+    in DCS, so absent: the SA-7 (stock MANPADS are later types), the Mi-25.</p>'
+  locales:
+  - ar_SY
+  aircrafts:
+  - MiG-21bis Fishbed-N
+  - MiG-23MLD Flogger-K
+  - MiG-25PD Foxbat-E
+  - Su-17M4 Fitter-K
+  - SA 342L Gazelle
+  - Mi-8MTV2 Hip
+  awacs: []
+  tankers: []
+  frontline_units:
+  - T-55A
+  - MBT T-62M
+  - T-72B with Kontakt-1 ERA
+  - BMP-1
+  - BRDM-2
+  - ATGM AT-3 Sagger 9P133
+  - APC BTR-60
+  artillery_units:
+  - BM-21 Grad
+  logistics_units:
+  - Truck Ural-375
+  - Truck GAZ-66
+  - LUV UAZ-469 Jeep
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Infantry RPG
+  preset_groups:
+  - SA-2/S-75
+  - SA-3/S-125
+  - SA-6
+  - SA-9 SHORAD
+  - ZSU-23-4 AAA
+  air_defense_units:
+  - EWR 1L13
+  - ZSU-23-4 Shilka
+  - ZSU-57-2 'Sparka'
+  - S-60 57mm
+  - ZU-23 on Ural-375
+  - SA-9 Strela
+  naval_units: []
+  missiles: []
+  requirements: {}
+  has_jtac: false
+  doctrine: coldwar
+  building_set: default
+  unrestricted_satnav: false
+  weapons_introduction_year_overrides: {}
+description: '<p><b>Operation Mole Cricket 19, 9 June 1982, 14:00.</b> Three days into Operation Peace
+  for Galilee, the Israeli cabinet clears the Air Force to destroy the Syrian air defences in Lebanon''s
+  Bekaa Valley. Since the Zahle crisis of April 1981 Syria has dug SA-6, SA-2 and SA-3 batteries into
+  the valley floor, linked to radars on the ridges, with the 1st Armoured Division under the umbrella.
+  Ground forces have stalled at Jezzine and Ein Zhalta. RPVs and decoys go in first, then F-4E Phantoms
+  with Shrike and Standard missiles, A-4s and F-16s with bombs, while F-15s and F-16s meet the MiG-21s
+  and MiG-23s the Syrians send in wave after wave, steered by the E-2C.</p> <p><b>The fronts:</b> the
+  valley floor from Hasbaya to Joub Jannine, then Sultan Yacoub and Chtaura; and the Beirut-Damascus highway
+  from Ein Zhalta to Ain Dara. Break the SAM belt, win the sky over the valley, then push the armour north
+  before the ceasefire.</p> <p><b>Blue (Israel, player):</b> F-4E Kurnass (69 Squadron at Ramat David,
+  201 and 105 at Hatzor, 119 at Tel Nof, 107 at Hatzerim), A-4 Ayit (needs the A-4E-C mod), F-16A Netz
+  of 117 Squadron on air-to-air with Sparrows, an F-16C squadron for air-to-ground (a stand-in: the real
+  F-16As bombed the launchers), F-15C Baz of 133 Squadron, the E-2C of 192 Squadron, Cobras and CH-53s.
+  <b>Red (Syria):</b> MiG-21 and MiG-23 squadrons from Khalkhalah, Al-Dumayr, An Nasiriyah and Sayqal,
+  Su-20s, MiG-25s, Gazelles with HOT at Rayak and Mezzeh, the Bekaa SAM brigades, the Damascus SAM ring
+  and the 1st Armoured Division. Pick "Syria (Bekaa, June 1982, rookie MiG-21s)" as the red faction in
+  the converter for two extra MiG-21 squadrons with every MiG-21 at Average skill.</p> <p>Liberties: the
+  valley has 10 SA-6, 2 SA-2 and 2 SA-3 batteries (the real 19 included five more SA-6s that arrived from
+  the Golan on 8 June); no Kfir, Boeing 707 jammer, Scout or Mastiff RPVs or Samson and Delilah decoys
+  in DCS (the MQ-9 JTAC stands in for the Scout); battery, radar and brigade positions are approximate.</p>'
+miz: mole_cricket_1982.miz
+performance: 2
+version: '10.9'
+recommended_start_date: 1982-06-09 14:00:00
+recommended_player_money: 1600
+recommended_enemy_money: 2000
+recommended_player_income_multiplier: 1.0
+recommended_enemy_income_multiplier: 1.0
+advanced_iads: true
+iads_config:
+- SYR SA-6 Kefraya:
+  - SYR Bekaa Air Defence HQ
+  - SYR Comms Jebel Kneisseh
+  - SYR Power Qabb Elias
+- SYR SA-6 Kamed el Lawz:
+  - SYR Bekaa Air Defence HQ
+  - SYR Comms Jebel Kneisseh
+  - SYR Power Qabb Elias
+- SYR SA-6 Ghazze:
+  - SYR Bekaa Air Defence HQ
+  - SYR Comms Jebel Kneisseh
+  - SYR Power Qabb Elias
+- SYR SA-6 Qabb Elias:
+  - SYR Bekaa Air Defence HQ
+  - SYR Comms Jebel Kneisseh
+  - SYR Power Qabb Elias
+- SYR SA-6 Bar Elias:
+  - SYR Bekaa Air Defence HQ
+  - SYR Comms Jebel Kneisseh
+  - SYR Power Qabb Elias
+- SYR SA-3 Mansoura:
+  - SYR Bekaa Air Defence HQ
+  - SYR Comms Jebel Kneisseh
+  - SYR Power Qabb Elias
+- SYR EWR Jebel Kneisseh:
+  - SYR Bekaa Air Defence HQ
+  - SYR Comms Jebel Kneisseh
+- SYR SA-6 Saadnayel:
+  - SYR SAM Brigade CP Rayak
+  - SYR Comms Masnaa
+  - SYR Power Rayak
+- SYR SA-6 Ablah:
+  - SYR SAM Brigade CP Rayak
+  - SYR Comms Masnaa
+  - SYR Power Rayak
+- SYR SA-6 Rayak South:
+  - SYR SAM Brigade CP Rayak
+  - SYR Comms Masnaa
+  - SYR Power Rayak
+- SYR SA-6 Anjar:
+  - SYR SAM Brigade CP Rayak
+  - SYR Comms Masnaa
+  - SYR Power Rayak
+- SYR SA-6 Hawsh Moussa:
+  - SYR SAM Brigade CP Rayak
+  - SYR Comms Masnaa
+  - SYR Power Rayak
+- SYR SA-2 Rayak:
+  - SYR SAM Brigade CP Rayak
+  - SYR Comms Masnaa
+  - SYR Power Rayak
+- SYR SA-2 Kfar Zabad:
+  - SYR SAM Brigade CP Rayak
+  - SYR Comms Masnaa
+  - SYR Power Rayak
+- SYR SA-3 Zahle:
+  - SYR SAM Brigade CP Rayak
+  - SYR Comms Masnaa
+  - SYR Power Rayak
+- SYR EWR Anti-Lebanon:
+  - SYR SAM Brigade CP Rayak
+  - SYR Comms Masnaa
+- SYR EWR Baalbek:
+  - SYR SAM Brigade CP Rayak
+  - SYR Comms Masnaa
+- SYR SA-2 Damascus West:
+  - SYR Air Defence Command Damascus
+  - SYR Power Damascus
+- SYR SA-3 Damascus South:
+  - SYR Air Defence Command Damascus
+  - SYR Power Damascus
+- SYR SA-2 Dumayr:
+  - SYR Air Defence Command Damascus
+  - SYR Power Damascus
+- SYR SA-3 Damascus North:
+  - SYR Air Defence Command Damascus
+  - SYR Power Damascus
+- SYR SA-6 Khalkhalah:
+  - SYR Air Defence Command Damascus
+  - SYR Power Damascus
+- SYR EWR Damascus:
+  - SYR Air Defence Command Damascus
+  - SYR Power Damascus
+- SYR EWR Khalkhalah:
+  - SYR Air Defence Command Damascus
+  - SYR Power Damascus
+- IAF EWR Mount Meron:
+  - IDF Northern Command HQ
+  - IAF Comms Mount Meron
+- IDF EWR Mount Hermon:
+  - IDF Northern Command HQ
+  - IAF Comms Mount Meron
+- IAF I-Hawk Rosh Pina:
+  - IDF Northern Command HQ
+  - IAF Comms Mount Meron
+- IAF I-Hawk Kiryat Shmona:
+  - IDF Northern Command HQ
+  - IAF Comms Mount Meron
+- IDF Hawk Hasbaya-Joub Jannine:
+  - IDF Northern Command HQ
+- IDF Hawk Ramat David:
+  - IAF Comms Mount Meron
+- IDF EWR Ramat David:
+  - IAF Comms Mount Meron
+- IDF Hawk Rosh Pina:
+  - IAF Comms Mount Meron
+- IDF EWR Rosh Pina:
+  - IDF Northern Command HQ
+- IDF EWR Kiryat Shmona:
+  - IDF Northern Command HQ
+- SYR EWR Rayak:
+  - SYR Power Rayak
+  - SYR Air Defence Command Damascus
+- SYR SA-2 Mezzeh:
+  - SYR Power Damascus
+  - SYR Air Defence Command Damascus
+- SYR EWR Mezzeh:
+  - SYR Power Damascus
+  - SYR Air Defence Command Damascus
+- SYR EWR Al-Dumayr:
+  - SYR Power Rayak
+  - SYR Air Defence Command Damascus
+- SYR EWR Marj Ruhayyil:
+  - SYR Power Damascus
+  - SYR Air Defence Command Damascus
+settings:
+  restrict_weapons_by_date: true
+  a4_skyhawk: true
+retrocampaign_personality:
+  red: umbrella
+retrocampaign_payloads:
+  F-16A:
+    BARCAP:
+      1: '{AIM-9L}'
+      2: '{AIM-9L}'
+      3: '{8D399DDA-FF81-4F14-904D-099B34FE7918}'
+      4: '{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}'
+      6: '{6D21ECEA-F85B-4E8D-9D51-31DC9B8AA4EF}'
+      7: '{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}'
+      8: '{8D399DDA-FF81-4F14-904D-099B34FE7918}'
+      9: '{AIM-9L}'
+      10: '{AIM-9L}'
+    TARCAP:
+      1: '{AIM-9L}'
+      2: '{AIM-9L}'
+      3: '{8D399DDA-FF81-4F14-904D-099B34FE7918}'
+      4: '{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}'
+      6: '{6D21ECEA-F85B-4E8D-9D51-31DC9B8AA4EF}'
+      7: '{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}'
+      8: '{8D399DDA-FF81-4F14-904D-099B34FE7918}'
+      9: '{AIM-9L}'
+      10: '{AIM-9L}'
+    ESCORT:
+      1: '{AIM-9L}'
+      2: '{AIM-9L}'
+      3: '{8D399DDA-FF81-4F14-904D-099B34FE7918}'
+      4: '{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}'
+      6: '{6D21ECEA-F85B-4E8D-9D51-31DC9B8AA4EF}'
+      7: '{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}'
+      8: '{8D399DDA-FF81-4F14-904D-099B34FE7918}'
+      9: '{AIM-9L}'
+      10: '{AIM-9L}'
+    SWEEP:
+      1: '{AIM-9L}'
+      2: '{AIM-9L}'
+      3: '{8D399DDA-FF81-4F14-904D-099B34FE7918}'
+      4: '{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}'
+      6: '{6D21ECEA-F85B-4E8D-9D51-31DC9B8AA4EF}'
+      7: '{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}'
+      8: '{8D399DDA-FF81-4F14-904D-099B34FE7918}'
+      9: '{AIM-9L}'
+      10: '{AIM-9L}'
+    INTERCEPTION:
+      1: '{AIM-9L}'
+      2: '{AIM-9L}'
+      3: '{8D399DDA-FF81-4F14-904D-099B34FE7918}'
+      4: '{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}'
+      6: '{6D21ECEA-F85B-4E8D-9D51-31DC9B8AA4EF}'
+      7: '{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}'
+      8: '{8D399DDA-FF81-4F14-904D-099B34FE7918}'
+      9: '{AIM-9L}'
+      10: '{AIM-9L}'
+retrocampaign_fixed_sites:
+- SYR SA-6 Kefraya
+- SYR SA-6 Kamed el Lawz
+- SYR SA-6 Ghazze
+- SYR SA-6 Qabb Elias
+- SYR SA-6 Bar Elias
+- SYR SA-3 Mansoura
+- SYR SA-6 Saadnayel
+- SYR SA-6 Ablah
+- SYR SA-6 Rayak South
+- SYR SA-6 Anjar
+- SYR SA-6 Hawsh Moussa
+- SYR SA-2 Rayak
+- SYR SA-2 Kfar Zabad
+- SYR SA-3 Zahle
+ground_forces:
+  SYR SA-6 Kefraya: SA-6
+  SYR SA-6 Kamed el Lawz: SA-6
+  SYR SA-6 Ghazze: SA-6
+  SYR SA-6 Qabb Elias: SA-6
+  SYR SA-6 Bar Elias: SA-6
+  SYR SA-3 Mansoura: SA-3/S-125
+  SYR SA-6 Saadnayel: SA-6
+  SYR SA-6 Ablah: SA-6
+  SYR SA-6 Rayak South: SA-6
+  SYR SA-6 Anjar: SA-6
+  SYR SA-6 Hawsh Moussa: SA-6
+  SYR SA-2 Rayak: SA-2/S-75
+  SYR SA-2 Kfar Zabad: SA-2/S-75
+  SYR SA-3 Zahle: SA-3/S-125
+  SYR SA-9 Joub Jannine: SA-9 SHORAD
+  SYR SA-9 Chtaura: SA-9 SHORAD
+  SYR SA-9 Ain Dara: SA-9 SHORAD
+  SYR ZSU-23-4 Sultan Yacoub: ZSU-23-4 AAA
+  SYR ZSU-23-4 Masnaa: ZSU-23-4 AAA
+  SYR SA-2 Damascus West: SA-2/S-75
+  SYR SA-3 Damascus South: SA-3/S-125
+  SYR SA-2 Dumayr: SA-2/S-75
+  SYR SA-3 Damascus North: SA-3/S-125
+  SYR SA-6 Khalkhalah: SA-6
+  IAF I-Hawk Rosh Pina: Hawk
+  IAF I-Hawk Kiryat Shmona: Hawk
+  IAF I-Hawk Ramat David: Hawk
+  IDF Hawk Hasbaya-Joub Jannine: Hawk
+  SYR SA-9 SHORAD Joub Jannine-Hasbaya: SA-9 SHORAD
+  SYR SA-9 SHORAD Joub Jannine-Hasbaya 2: SA-9 SHORAD
+  SYR SA-9 SHORAD Ain Dara-Ein Zhalta: SA-9 SHORAD
+  IDF Hawk Ramat David: Hawk
+  IDF Hawk Tel Nof: Hawk
+  IDF Hawk Hatzor: Hawk
+  IDF Hawk Hatzerim: Hawk
+  IDF Hawk Rosh Pina: Hawk
+  SYR SA-2 Mezzeh: SA-2/S-75
+squadrons:
+  30:  # Ramat David
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-16A
+    size: 16
+    name: 117 Squadron (First Jet)
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 12
+    name: 110 Squadron (Knights of the North)
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 12
+    name: 69 Squadron (Hammers)
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - A-4E Skyhawk
+    size: 12
+    name: 109 Squadron (Valley)
+  220:  # Tel Nof
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 16
+    name: 133 Squadron (Twin Tail Knights)
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 12
+    name: 106 Squadron (Edge of the Spear)
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 12
+    name: 119 Squadron (Bat)
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - A-4E Skyhawk
+    size: 12
+    name: 116 Squadron (Defenders of the South)
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - CH-53E
+    size: 6
+    name: 114 Squadron (Night Leaders)
+  - primary: Refueling
+    aircraft:
+    - KC-130
+    size: 2
+    name: 131 Squadron (Yellow Bird)
+  222:  # Hatzor
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 12
+    name: 201 Squadron (The One)
+  - primary: DEAD
+    secondary: any
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 12
+    name: 105 Squadron (Scorpion)
+  81:  # Hatzerim
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 12
+    name: 107 Squadron (Knights of the Orange Tail)
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - A-4E Skyhawk
+    size: 12
+    name: 102 Squadron (Flying Tiger)
+  - primary: AEW&C
+    aircraft:
+    - E-2C Hawkeye
+    size: 2
+    name: 192 Squadron (Eye of the Storm)
+  34:  # Rosh Pina
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-1W SuperCobra
+    size: 8
+    name: Cobra squadron (AH-1S Tzefa)
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 6
+    name: Bell 212 detachment
+  32:  # Rayak
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - SA 342L Gazelle
+    size: 6
+    name: Gazelle HOT detachment
+  25:  # Mezzeh
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - SA 342L Gazelle
+    size: 8
+    name: Gazelle anti-tank squadron
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 6
+    name: Commando helicopter group
+  18:  # Khalkhalah
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 12
+    name: MiG-21 squadron A
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 12
+    name: MiG-21 squadron B
+  9:  # Al-Dumayr
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-23MLD Flogger-K
+    size: 12
+    name: MiG-23MS/MF squadron
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 12
+    name: MiG-21 squadron C
+  4:  # An Nasiriyah
+  - primary: Fighter sweep
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 12
+    name: MiG-21 squadron D
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-25PD Foxbat-E
+    size: 6
+    name: MiG-25P flight
+  35:  # Sayqal
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - MiG-23MLD Flogger-K
+    size: 12
+    name: MiG-23BN squadron
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-23MLD Flogger-K
+    size: 12
+    name: MiG-23MF squadron
+  23:  # Marj Ruhayyil
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 12
+    name: Su-20/22 squadron
+  Hasbaya:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-1W SuperCobra
+    size: 4
+  Chtaura:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4

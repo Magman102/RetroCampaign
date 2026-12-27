@@ -1,0 +1,412 @@
+# Operation Mole Cricket 19, the Bekaa Valley, 9 June 1982 14:00 (the real H-hour).
+# Two fronts: the valley floor (Hasbaya - Joub Jannine, then Sultan Yacoub and Chtaura) and the
+# Beirut-Damascus highway (Ein Zhalta - Ain Dara). Owner's picks (2026-12-19): Israel blue,
+# F-16A air-to-air with Sparrows, F-16C for air-to-ground, 5 of the 15 valley SA-6s left out
+# (the five that came from the Golan on 8 June), MiG-21 rookies as a second Syrian faction.
+# SAM positions are approximate (the batteries were dug in around Zahle, Chtaura, Rayak and
+# the lake for a year); the valley is crowded on purpose (19 batteries in about 40 x 15 km),
+# and the 14 valley batteries are `fixed: true` so the converter's SAM-template move keeps them there.
+campaign:
+  id: mole_cricket_1982
+  name: "Syria - Mole Cricket 19: Bekaa Valley (June 1982)"
+  theater: Syria
+  authors: retribution-campaign-maker
+  start: 1982-06-09 14:00:00
+  performance: 2
+  budget: {blue: 1600, red: 2000}
+  income: {blue: 1.0, red: 1.0}
+  advanced_iads: true
+  min_standoff_nm: 15
+  settings:
+    restrict_weapons_by_date: true
+    a4_skyhawk: true
+  personality: {red: umbrella}
+  payloads:
+    F-16A:
+      BARCAP: &f16a_sparrow {1: "{AIM-9L}", 2: "{AIM-9L}", 3: "{8D399DDA-FF81-4F14-904D-099B34FE7918}", 4: "{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}", 6: "{6D21ECEA-F85B-4E8D-9D51-31DC9B8AA4EF}", 7: "{F376DBEE-4CAE-41BA-ADD9-B2910AC95DEC}", 8: "{8D399DDA-FF81-4F14-904D-099B34FE7918}", 9: "{AIM-9L}", 10: "{AIM-9L}"}
+      TARCAP: *f16a_sparrow
+      ESCORT: *f16a_sparrow
+      SWEEP: *f16a_sparrow
+      INTERCEPTION: *f16a_sparrow
+  sources:
+    - https://en.wikipedia.org/wiki/Operation_Mole_Cricket_19
+    - "US Air Command and Staff College, The Bekaa Valley air battle 1982 (DTIC ADA192545)"
+    - https://www.airandspaceforces.com/article/0602bekaa/
+    - https://theaviationgeekclub.com/operation-drugstore-when-iaf-fighters-shot-down-88-syrian-aircraft-during-air-battles-over-the-bekaa-valley/
+    - https://www.warsofisrael.com/en/battles/operation-mole-cricket-19-1982/
+    - https://en.wikipedia.org/wiki/69_Squadron_(Israel)
+    - https://en.wikipedia.org/wiki/105_Squadron_(Israel)
+    - https://en.wikipedia.org/wiki/List_of_Israeli_Air_Force_aircraft_squadrons
+    - https://en.wikipedia.org/wiki/Battle_of_Sultan_Yacoub
+    - https://en.wikipedia.org/wiki/1982_Lebanon_War
+  description: >-
+    <p><b>Operation Mole Cricket 19, 9 June 1982, 14:00.</b> Three days into Operation Peace
+    for Galilee, the Israeli cabinet clears the Air Force to destroy the Syrian air defences
+    in Lebanon's Bekaa Valley. Since the Zahle crisis of April 1981 Syria has dug SA-6, SA-2
+    and SA-3 batteries into the valley floor, linked to radars on the ridges, with the 1st
+    Armoured Division under the umbrella. Ground forces have stalled at Jezzine and Ein
+    Zhalta. RPVs and decoys go in first, then F-4E Phantoms with Shrike and Standard
+    missiles, A-4s and F-16s with bombs, while F-15s and F-16s meet the MiG-21s and MiG-23s
+    the Syrians send in wave after wave, steered by the E-2C.</p>
+    <p><b>The fronts:</b> the valley floor from Hasbaya to Joub Jannine, then Sultan Yacoub
+    and Chtaura; and the Beirut-Damascus highway from Ein Zhalta to Ain Dara. Break the SAM
+    belt, win the sky over the valley, then push the armour north before the ceasefire.</p>
+    <p><b>Blue (Israel, player):</b> F-4E Kurnass (69 Squadron at Ramat David, 201 and 105
+    at Hatzor, 119 at Tel Nof, 107 at Hatzerim), A-4 Ayit (needs the A-4E-C mod), F-16A Netz
+    of 117 Squadron on air-to-air with Sparrows, an F-16C squadron for air-to-ground (a
+    stand-in: the real F-16As bombed the launchers), F-15C Baz of 133 Squadron, the E-2C of
+    192 Squadron, Cobras and CH-53s. <b>Red (Syria):</b> MiG-21 and MiG-23 squadrons from
+    Khalkhalah, Al-Dumayr, An Nasiriyah and Sayqal, Su-20s, MiG-25s, Gazelles with HOT at
+    Rayak and Mezzeh, the Bekaa SAM brigades, the Damascus SAM ring and the 1st Armoured
+    Division. Pick "Syria (Bekaa, June 1982, rookie MiG-21s)" as the red faction in the
+    converter for two extra MiG-21 squadrons with every MiG-21 at Average skill.</p>
+    <p>Liberties: the valley has 10 SA-6, 2 SA-2 and 2 SA-3 batteries (the real 19 included
+    five more SA-6s that arrived from the Golan on 8 June); no Kfir, Boeing 707 jammer,
+    Scout or Mastiff RPVs or Samson and Delilah decoys in DCS (the MQ-9 JTAC stands in for
+    the Scout); battery, radar and brigade positions are approximate.</p>
+
+factions:
+  blue: factions/israel_peace_for_galilee_1982.json
+  red: factions/syria_bekaa_1982.json
+
+airfields:
+  # ---- Israel
+  - airport: Ramat David
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-16A], size: 16, name: "117 Squadron (First Jet)"}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [F-16CM Fighting Falcon (Block 50)], size: 12, name: "110 Squadron (Knights of the North)"}
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [F-4E-45MC Phantom II], size: 12, name: "69 Squadron (Hammers)"}
+      - {primary: CAS, secondary: air-to-ground, aircraft: [A-4E Skyhawk], size: 12, name: "109 Squadron (Valley)"}
+  - airport: Tel Nof
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-15C Eagle], size: 16, name: "133 Squadron (Twin Tail Knights)"}
+      - {primary: Escort, secondary: air-to-air, aircraft: [F-15C Eagle], size: 12, name: "106 Squadron (Edge of the Spear)"}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [F-4E-45MC Phantom II], size: 12, name: "119 Squadron (Bat)"}
+      - {primary: BAI, secondary: air-to-ground, aircraft: [A-4E Skyhawk], size: 12, name: "116 Squadron (Defenders of the South)"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [CH-53E], size: 6, name: "114 Squadron (Night Leaders)"}
+      - {primary: Refueling, aircraft: [KC-130], size: 2, name: "131 Squadron (Yellow Bird)"}
+  - airport: Hatzor
+    side: blue
+    squadrons:
+      - {primary: SEAD, secondary: air-to-ground, aircraft: [F-4E-45MC Phantom II], size: 12, name: "201 Squadron (The One)"}
+      - {primary: DEAD, secondary: any, aircraft: [F-4E-45MC Phantom II], size: 12, name: "105 Squadron (Scorpion)"}
+  - airport: Hatzerim
+    side: blue
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [F-4E-45MC Phantom II], size: 12, name: "107 Squadron (Knights of the Orange Tail)"}
+      - {primary: CAS, secondary: air-to-ground, aircraft: [A-4E Skyhawk], size: 12, name: "102 Squadron (Flying Tiger)"}
+      - {primary: AEW&C, aircraft: [E-2C Hawkeye], size: 2, name: "192 Squadron (Eye of the Storm)"}
+  - airport: Rosh Pina
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [AH-1W SuperCobra], size: 8, name: "Cobra squadron (AH-1S Tzefa)"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [UH-1H Iroquois], size: 6, name: "Bell 212 detachment"}
+  - airport: Kiryat Shmona
+    side: blue
+  # ---- Syria
+  - airport: Rayak
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [SA 342L Gazelle], size: 6, name: "Gazelle HOT detachment"}
+  - airport: Mezzeh
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [SA 342L Gazelle], size: 8, name: "Gazelle anti-tank squadron"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 6, name: "Commando helicopter group"}
+  - airport: Khalkhalah
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 12, name: "MiG-21 squadron A"}
+      - {primary: TARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 12, name: "MiG-21 squadron B"}
+  - airport: Al-Dumayr
+    side: red
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-23MLD Flogger-K], size: 12, name: "MiG-23MS/MF squadron"}
+      - {primary: Escort, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 12, name: "MiG-21 squadron C"}
+  - airport: An Nasiriyah
+    side: red
+    squadrons:
+      - {primary: Fighter sweep, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 12, name: "MiG-21 squadron D"}
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-25PD Foxbat-E], size: 6, name: "MiG-25P flight"}
+  - airport: Sayqal
+    side: red
+    squadrons:
+      - {primary: Strike, secondary: air-to-ground, aircraft: [MiG-23MLD Flogger-K], size: 12, name: "MiG-23BN squadron"}
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-23MLD Flogger-K], size: 12, name: "MiG-23MF squadron"}
+  - airport: Marj Ruhayyil
+    side: red
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 12, name: "Su-20/22 squadron"}
+
+fobs:
+  # Israel in Lebanon on 9 June
+  - {name: Marjayoun, side: blue, at: [33.3615, 35.6027], pads: 4, military: true, ctld: true}
+  - {name: Hasbaya, side: blue, at: [33.4183, 35.6776], pads: 4, ctld: true,
+     squadrons: [{primary: CAS, secondary: any, aircraft: [AH-1W SuperCobra], size: 4}]}
+  - {name: Jezzine, side: blue, at: [33.5450, 35.5900], pads: 4, ctld: true}
+  - {name: Ein Zhalta, side: blue, at: [33.7350, 35.7050], pads: 4, ctld: true}
+  # Syria in Lebanon
+  - {name: Joub Jannine, side: red, at: [33.6250, 35.7950], pads: 4, ctld: true}
+  - {name: Ain Dara, side: red, at: [33.8075, 35.7432], pads: 4, ctld: true}
+  - {name: Chtaura, side: red, at: [33.8182, 35.8599], pads: 4, military: true, ctld: true,
+     squadrons: [{primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 4}]}
+  - {name: Masnaa, side: red, at: [33.6950, 35.9850], pads: 4, military: true, ctld: true}
+
+objectives:
+  # ---- Syria: the Bekaa SAM belt (10 SA-6 after the trim, 2 SA-2, 2 SA-3) -----------------
+  # South sector: Bekaa SAM brigade HQ Chtaura, comms Jebel Kneisseh, power Qabb Elias
+  - {type: command, name: "SYR Bekaa Air Defence HQ", side: red, at: [33.8300, 35.8450]}
+  - {type: comms, name: "SYR Comms Jebel Kneisseh", side: red, at: [33.8350, 35.8000]}
+  - {type: power, name: "SYR Power Qabb Elias", side: red, at: [33.7900, 35.8500]}
+  - {type: merad, name: "SYR SA-6 Kefraya", side: red, at: [33.6550, 35.8350], fixed: true, system: SA-6, iads: ["SYR Bekaa Air Defence HQ", "SYR Comms Jebel Kneisseh", "SYR Power Qabb Elias"]}
+  - {type: merad, name: "SYR SA-6 Kamed el Lawz", side: red, at: [33.6200, 35.8450], fixed: true, system: SA-6, iads: ["SYR Bekaa Air Defence HQ", "SYR Comms Jebel Kneisseh", "SYR Power Qabb Elias"]}
+  - {type: merad, name: "SYR SA-6 Ghazze", side: red, at: [33.6800, 35.8750], fixed: true, system: SA-6, iads: ["SYR Bekaa Air Defence HQ", "SYR Comms Jebel Kneisseh", "SYR Power Qabb Elias"]}
+  - {type: merad, name: "SYR SA-6 Qabb Elias", side: red, at: [33.7750, 35.8300], fixed: true, system: SA-6, iads: ["SYR Bekaa Air Defence HQ", "SYR Comms Jebel Kneisseh", "SYR Power Qabb Elias"]}
+  - {type: merad, name: "SYR SA-6 Bar Elias", side: red, at: [33.7550, 35.8850], fixed: true, system: SA-6, iads: ["SYR Bekaa Air Defence HQ", "SYR Comms Jebel Kneisseh", "SYR Power Qabb Elias"]}
+  - {type: merad, name: "SYR SA-3 Mansoura", side: red, at: [33.7150, 35.8750], fixed: true, system: SA-3/S-125, iads: ["SYR Bekaa Air Defence HQ", "SYR Comms Jebel Kneisseh", "SYR Power Qabb Elias"]}
+  - {type: ewr, name: "SYR EWR Jebel Kneisseh", side: red, at: [33.8450, 35.7850], iads: ["SYR Bekaa Air Defence HQ", "SYR Comms Jebel Kneisseh"]}
+  # North sector: SAM brigade command Rayak, comms Masnaa, power Rayak
+  - {type: command, name: "SYR SAM Brigade CP Rayak", side: red, at: [33.8700, 36.0150]}
+  - {type: comms, name: "SYR Comms Masnaa", side: red, at: [33.7100, 36.0100]}
+  - {type: power, name: "SYR Power Rayak", side: red, at: [33.8450, 36.0400]}
+  - {type: merad, name: "SYR SA-6 Saadnayel", side: red, at: [33.8250, 35.8950], fixed: true, system: SA-6, iads: ["SYR SAM Brigade CP Rayak", "SYR Comms Masnaa", "SYR Power Rayak"]}
+  - {type: merad, name: "SYR SA-6 Ablah", side: red, at: [33.8750, 35.9550], fixed: true, system: SA-6, iads: ["SYR SAM Brigade CP Rayak", "SYR Comms Masnaa", "SYR Power Rayak"]}
+  - {type: merad, name: "SYR SA-6 Rayak South", side: red, at: [33.8150, 35.9900], fixed: true, system: SA-6, iads: ["SYR SAM Brigade CP Rayak", "SYR Comms Masnaa", "SYR Power Rayak"]}
+  - {type: merad, name: "SYR SA-6 Anjar", side: red, at: [33.7150, 35.9450], fixed: true, system: SA-6, iads: ["SYR SAM Brigade CP Rayak", "SYR Comms Masnaa", "SYR Power Rayak"]}
+  - {type: merad, name: "SYR SA-6 Hawsh Moussa", side: red, at: [33.7500, 35.9800], fixed: true, system: SA-6, iads: ["SYR SAM Brigade CP Rayak", "SYR Comms Masnaa", "SYR Power Rayak"]}
+  - {type: merad, name: "SYR SA-2 Rayak", side: red, at: [33.8850, 36.0700], fixed: true, system: SA-2/S-75, iads: ["SYR SAM Brigade CP Rayak", "SYR Comms Masnaa", "SYR Power Rayak"]}
+  - {type: merad, name: "SYR SA-2 Kfar Zabad", side: red, at: [33.7850, 36.0350], fixed: true, system: SA-2/S-75, iads: ["SYR SAM Brigade CP Rayak", "SYR Comms Masnaa", "SYR Power Rayak"]}
+  - {type: merad, name: "SYR SA-3 Zahle", side: red, at: [33.8050, 35.9350], fixed: true, system: SA-3/S-125, iads: ["SYR SAM Brigade CP Rayak", "SYR Comms Masnaa", "SYR Power Rayak"]}
+  - {type: ewr, name: "SYR EWR Anti-Lebanon", side: red, at: [33.7300, 36.0600], iads: ["SYR SAM Brigade CP Rayak", "SYR Comms Masnaa"]}
+  - {type: ewr, name: "SYR EWR Baalbek", side: red, at: [33.9900, 36.1200], iads: ["SYR SAM Brigade CP Rayak", "SYR Comms Masnaa"]}
+  # Valley point defence and guns
+  - {type: shorad, name: "SYR SA-9 Joub Jannine", side: red, at: {near: Joub Jannine, bearing: 30, km: 2.5}, system: SA-9 SHORAD}
+  - {type: shorad, name: "SYR SA-9 Chtaura", side: red, at: {near: Chtaura, bearing: 120, km: 2.5}, system: SA-9 SHORAD}
+  - {type: shorad, name: "SYR SA-9 Ain Dara", side: red, at: {near: Ain Dara, bearing: 60, km: 2.5}, system: SA-9 SHORAD}
+  - {type: aaa, name: "SYR ZSU-23-4 Sultan Yacoub", side: red, at: [33.6450, 35.8550], system: ZSU-23-4 AAA}
+  - {type: aaa, name: "SYR ZSU-23-4 Masnaa", side: red, at: {near: Masnaa, bearing: 300, km: 2.0}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "SYR AAA Rayak", side: red, at: {near: Rayak, bearing: 200, km: 1.8}}
+  - {type: aaa, name: "SYR AAA Kefraya", side: red, at: [33.6700, 35.8150]}
+  # ---- Syria: Damascus and the Golan (rear SAM ring and radars) ------------------------------
+  - {type: command, name: "SYR Air Defence Command Damascus", side: red, at: {near: Mezzeh, bearing: 60, km: 6}}
+  - {type: power, name: "SYR Power Damascus", side: red, at: {near: Mezzeh, bearing: 120, km: 7}}
+  - {type: merad, name: "SYR SA-2 Damascus West", side: red, at: {near: Mezzeh, bearing: 290, km: 12}, system: SA-2/S-75, iads: ["SYR Air Defence Command Damascus", "SYR Power Damascus"]}
+  - {type: merad, name: "SYR SA-3 Damascus South", side: red, at: {near: Mezzeh, bearing: 190, km: 13}, system: SA-3/S-125, iads: ["SYR Air Defence Command Damascus", "SYR Power Damascus"]}
+  - {type: merad, name: "SYR SA-2 Dumayr", side: red, at: {near: Al-Dumayr, bearing: 250, km: 12}, system: SA-2/S-75, iads: ["SYR Air Defence Command Damascus", "SYR Power Damascus"]}
+  - {type: merad, name: "SYR SA-3 Damascus North", side: red, at: {near: Mezzeh, bearing: 20, km: 14}, system: SA-3/S-125, iads: ["SYR Air Defence Command Damascus", "SYR Power Damascus"]}
+  - {type: merad, name: "SYR SA-6 Khalkhalah", side: red, at: {near: Khalkhalah, bearing: 260, km: 12}, system: SA-6, iads: ["SYR Air Defence Command Damascus", "SYR Power Damascus"]}
+  - {type: ewr, name: "SYR EWR Damascus", side: red, at: {near: Mezzeh, bearing: 240, km: 10}, iads: ["SYR Air Defence Command Damascus", "SYR Power Damascus"]}
+  - {type: ewr, name: "SYR EWR Khalkhalah", side: red, at: {near: Khalkhalah, bearing: 300, km: 15}, iads: ["SYR Air Defence Command Damascus", "SYR Power Damascus"]}
+  # ---- Syria: ground forces, depots, industry ------------------------------------------------
+  - {type: armor, name: "SYR 1st Armoured Div Sultan Yacoub", side: red, at: [33.6350, 35.8350], max_shift_m: 600}
+  - {type: armor, name: "SYR 1st Armoured Div Kamed el Lawz", side: red, at: [33.6100, 35.8100], max_shift_m: 600}
+  - {type: armor, name: "SYR 47th Armoured Bde Baalbek", side: red, at: [34.0400, 36.2000], max_shift_m: 800}
+  - {type: armor, name: "SYR 58th Mech Bde Ain Dara", side: red, at: {near: Ain Dara, bearing: 90, km: 3}, max_shift_m: 600}
+  - {type: motorpool, name: "SYR 47th Armoured Bde Park", side: red, at: [34.0200, 36.1600]}
+  - {type: ammo, name: "SYR Ammo Depot Chtaura", side: red, at: {near: Chtaura, bearing: 40, km: 3.5}}
+  - {type: ammo, name: "SYR Ammo Depot Masnaa", side: red, at: {near: Masnaa, bearing: 80, km: 3.5}}
+  - {type: strike, name: "SYR Fuel Depot Rayak", side: red, at: {near: Rayak, bearing: 80, km: 3}}
+  - {type: factory, name: "SYR Military Workshops Damascus", side: red, at: {near: Mezzeh, bearing: 250, km: 6}}
+  - {type: motorpool, name: "SYR Motor Pool Mezzeh", side: red, at: {near: Mezzeh, bearing: 160, km: 5}}
+
+  # ---- Israel ----------------------------------------------------------------------------------
+  - {type: command, name: "IDF Northern Command HQ", side: blue, at: {near: Rosh Pina, bearing: 20, km: 4}}
+  - {type: comms, name: "IAF Comms Mount Meron", side: blue, at: [32.9900, 35.4050]}
+  - {type: ewr, name: "IAF EWR Mount Meron", side: blue, at: [32.9950, 35.4200], iads: ["IDF Northern Command HQ", "IAF Comms Mount Meron"]}
+  - {type: ewr, name: "IDF EWR Mount Hermon", side: blue, at: [33.3050, 35.7700], iads: ["IDF Northern Command HQ", "IAF Comms Mount Meron"]}
+  - {type: merad_west, name: "IAF I-Hawk Rosh Pina", side: blue, at: {near: Rosh Pina, bearing: 300, km: 6}, system: Hawk, iads: ["IDF Northern Command HQ", "IAF Comms Mount Meron"]}
+  - {type: merad_west, name: "IAF I-Hawk Kiryat Shmona", side: blue, at: {near: Kiryat Shmona, bearing: 200, km: 7}, system: Hawk, iads: ["IDF Northern Command HQ", "IAF Comms Mount Meron"]}
+  - {type: merad_west, name: "IAF I-Hawk Ramat David", side: blue, at: {near: Ramat David, bearing: 60, km: 8}, system: Hawk}
+  - {type: armor, name: "IDF 252nd Division Hasbaya", side: blue, at: {near: Hasbaya, bearing: 20, km: 3}, max_shift_m: 600}
+  - {type: armor, name: "IDF 90th Division Kawkaba", side: blue, at: {near: Hasbaya, bearing: 330, km: 5}, max_shift_m: 600}
+  - {type: armor, name: "IDF 162nd Division Ein Zhalta", side: blue, at: {near: Ein Zhalta, bearing: 220, km: 3}, max_shift_m: 600}
+  - {type: armor, name: "IDF Bekaa Forces Jezzine", side: blue, at: {near: Jezzine, bearing: 60, km: 3}, max_shift_m: 600}
+  - {type: ammo, name: "IDF Ammo Depot Marjayoun", side: blue, at: {near: Marjayoun, bearing: 200, km: 3.5}}
+  - {type: ammo, name: "IDF Ammo Depot Kiryat Shmona", side: blue, at: {near: Kiryat Shmona, bearing: 160, km: 4}}
+  - {type: factory, name: "IDF Northern Workshops", side: blue, at: {near: Rosh Pina, bearing: 200, km: 6}}
+  - {type: motorpool, name: "IDF Motor Pool Rosh Pina", side: blue, at: {near: Rosh Pina, bearing: 120, km: 5}}
+
+  # ---- layers.py plan: roads / blue
+  - {type: armor, name: IDF Armour Hasbaya-Joub Jannine, side: blue, at: [33.43267, 35.69324], heading: 15, max_shift_m: 300}   # armour beside the Hasbaya-Joub Jannine road, 5 of 43 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Hasbaya 3.1 km
+  - {type: armor, name: IDF Armour Marjayoun-Jezzine, side: blue, at: [33.38945, 35.60336], heading: 342, max_shift_m: 300}   # armour beside the Marjayoun-Jezzine road, 5 of 44 km (base exit; open ground 280 m off the road, +0.4 km along): the front reaches it along this road; nearest base Marjayoun 3.3 km
+  - {type: armor, name: IDF Armour Jezzine-Marjayoun, side: blue, at: [33.48583, 35.64141], heading: 165, max_shift_m: 300}   # armour beside the Jezzine-Marjayoun road, 8 of 44 km (base exit; open ground 280 m off the road, +2.5 km along): the front reaches it along this road; nearest base Jezzine 8.1 km
+  - {type: armor, name: IDF Armour Rosh Pina-Kiryat Shmona, side: blue, at: [33.01665, 35.55809], heading: 353, max_shift_m: 300}   # armour beside the Rosh Pina-Kiryat Shmona road, 5 of 32 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Rosh Pina 3.9 km
+  - {type: armor, name: IDF Armour Kiryat Shmona-Rosh Pina, side: blue, at: [33.19087, 35.56566], heading: 188, max_shift_m: 300}   # armour beside the Kiryat Shmona-Rosh Pina road, 5 of 32 km (base exit; open ground 100 m off the road, +1.2 km along): the front reaches it along this road; nearest base Kiryat Shmona 3.9 km
+  - {type: armor, name: IDF Armour Kiryat Shmona-Marjayoun, side: blue, at: [33.25739, 35.59596], heading: 1, max_shift_m: 300}   # armour beside the Kiryat Shmona-Marjayoun road, 5 of 21 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Kiryat Shmona 4.6 km
+  - {type: armor, name: IDF Armour Marjayoun-Kiryat Shmona, side: blue, at: [33.32942, 35.57021], heading: 227, max_shift_m: 300}   # armour beside the Marjayoun-Kiryat Shmona road, 5 of 21 km (base exit; open ground 280 m off the road, +0.4 km along): the front reaches it along this road; nearest base Marjayoun 4.4 km
+  - {type: armor, name: IDF Armour Hasbaya-Marjayoun, side: blue, at: [33.40038, 35.65658], heading: 232, max_shift_m: 300}   # armour beside the Hasbaya-Marjayoun road, 5 of 14 km (base exit; open ground 180 m off the road): the front reaches it along this road; nearest base Hasbaya 4.1 km
+  - {type: armor, name: IDF Armour Marjayoun-Hasbaya, side: blue, at: [33.37123, 35.63280], heading: 71, max_shift_m: 300}   # armour beside the Marjayoun-Hasbaya road, 5 of 14 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Marjayoun 3.3 km
+  - {type: armor, name: IDF Armour Hasbaya-Joub Jannine 2, side: blue, at: [33.46876, 35.73948], heading: 33, max_shift_m: 300}   # armour beside the Hasbaya-Joub Jannine road, 13 of 43 km (forward; open ground 100 m off the road): the front reaches it along this road; nearest base Hasbaya 7.9 km
+  - {type: armor, name: IDF Armour Hasbaya-Joub Jannine 3, side: blue, at: [33.43722, 35.70005], heading: 23, max_shift_m: 300}   # armour beside the Hasbaya-Joub Jannine road, 6 of 43 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Hasbaya 3.6 km
+  - {type: armor, name: IDF Armour Hasbaya-Joub Jannine 4, side: blue, at: [33.48022, 35.74795], heading: 41, max_shift_m: 300}   # armour beside the Hasbaya-Joub Jannine road, 14 of 43 km (forward; open ground 100 m off the road, +0.8 km along): the front reaches it along this road; nearest base Hasbaya 9.4 km
+  - {type: armor, name: IDF Armour Hasbaya-Joub Jannine 5, side: blue, at: [33.44373, 35.70386], heading: 48, max_shift_m: 300}   # armour beside the Hasbaya-Joub Jannine road, 7 of 43 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Hasbaya 4.3 km
+  - {type: armor, name: IDF Armour Marjayoun-Jezzine 2, side: blue, at: [33.39871, 35.59582], heading: 308, max_shift_m: 300}   # armour beside the Marjayoun-Jezzine road, 7 of 44 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Marjayoun 4.3 km
+  # ---- layers.py plan: roads / red
+  - {type: armor, name: SYR Armour Joub Jannine-Hasbaya, side: red, at: [33.62007, 35.83491], heading: 143, max_shift_m: 300}   # armour beside the Joub Jannine-Hasbaya road, 5 of 43 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Joub Jannine 3.7 km
+  - {type: armor, name: SYR Armour Mezzeh-Masnaa, side: red, at: [33.49404, 36.17394], heading: 292, max_shift_m: 300}   # armour beside the Mezzeh-Masnaa road, 5 of 42 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Mezzeh 5.0 km
+  - {type: armor, name: SYR Armour Joub Jannine-Chtaura, side: red, at: [33.66111, 35.82090], heading: 35, max_shift_m: 300}   # armour beside the Joub Jannine-Chtaura road, 5 of 26 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Joub Jannine 4.7 km
+  - {type: armor, name: SYR Armour Chtaura-Joub Jannine, side: red, at: [33.78753, 35.88419], heading: 139, max_shift_m: 300}   # armour beside the Chtaura-Joub Jannine road, 5 of 26 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Chtaura 3.8 km
+  - {type: armor, name: SYR Armour Masnaa-Chtaura, side: red, at: [33.70768, 35.92065], heading: 358, max_shift_m: 300}   # armour beside the Masnaa-Chtaura road, 5 of 22 km (base exit; open ground 180 m off the road, +2.5 km along): the front reaches it along this road; nearest base Masnaa 6.1 km
+  - {type: armor, name: SYR Armour Chtaura-Masnaa, side: red, at: [33.78205, 35.88982], heading: 139, max_shift_m: 300}   # armour beside the Chtaura-Masnaa road, 6 of 22 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Chtaura 4.6 km
+  - {type: armor, name: SYR Armour Ain Dara-Chtaura, side: red, at: [33.80739, 35.74281], heading: 40, max_shift_m: 300}   # armour beside the Ain Dara-Chtaura road, 5 of 17 km (base exit; open ground 100 m off the road, -1.2 km along): the front reaches it along this road; nearest base Ain Dara 2.5 km
+  - {type: armor, name: SYR Armour Chtaura-Rayak, side: red, at: [33.83172, 35.90931], heading: 62, max_shift_m: 300}   # armour beside the Chtaura-Rayak road, 5 of 15 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Chtaura 4.9 km
+  - {type: armor, name: SYR Armour Rayak-Chtaura, side: red, at: [33.86253, 35.95305], heading: 228, max_shift_m: 300}   # armour beside the Rayak-Chtaura road, 5 of 15 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Rayak 3.4 km
+  - {type: armor, name: SYR Armour Joub Jannine-Hasbaya 2, side: red, at: [33.56516, 35.82562], heading: 182, max_shift_m: 300}   # armour beside the Joub Jannine-Hasbaya road, 13 of 43 km (forward; open ground 100 m off the road): the front reaches it along this road; nearest base Joub Jannine 7.2 km
+  - {type: armor, name: SYR Armour Joub Jannine-Hasbaya 3, side: red, at: [33.61564, 35.84103], heading: 116, max_shift_m: 300}   # armour beside the Joub Jannine-Hasbaya road, 6 of 43 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Joub Jannine 4.4 km
+  - {type: armor, name: SYR Armour Joub Jannine-Hasbaya 4, side: red, at: [33.55813, 35.82310], heading: 180, max_shift_m: 300}   # armour beside the Joub Jannine-Hasbaya road, 14 of 43 km (forward; open ground 180 m off the road): the front reaches it along this road; nearest base Joub Jannine 7.8 km
+  - {type: armor, name: SYR Armour Joub Jannine-Hasbaya 5, side: red, at: [33.61539, 35.85006], heading: 104, max_shift_m: 300}   # armour beside the Joub Jannine-Hasbaya road, 7 of 43 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Joub Jannine 5.2 km
+  - {type: armor, name: SYR Armour Mezzeh-Masnaa 2, side: red, at: [33.49578, 36.16644], heading: 278, max_shift_m: 300}   # armour beside the Mezzeh-Masnaa road, 6 of 42 km (base exit; open ground 100 m off the road): the front reaches it along this road; nearest base Mezzeh 5.7 km
+  # ---- layers.py plan: front belt / blue
+  - {type: merad_west, name: IDF Hawk Hasbaya-Joub Jannine, side: blue, at: [33.45013, 35.71668], system: Hawk, iads: ["IDF Northern Command HQ"]}   # medium-range SAM on the front axis; nearest base Hasbaya 5.2 km
+  - {type: shorad_west, name: IDF SHORAD Hasbaya-Joub Jannine, side: blue, at: [33.49231, 35.65604]}   # short-range air defence covering the belt; nearest base Jezzine 8.5 km
+  - {type: shorad_west, name: IDF SHORAD Ein Zhalta-Ain Dara, side: blue, at: [33.76993, 35.63863]}   # short-range air defence covering the belt; nearest base Ein Zhalta 7.3 km
+  - {type: shorad_west, name: IDF SHORAD Ein Zhalta-Ain Dara 2, side: blue, at: [33.73307, 35.78337]}   # short-range air defence covering the belt; nearest base Ein Zhalta 7.3 km
+  # ---- layers.py plan: front belt / red
+  - {type: shorad, name: SYR SA-9 SHORAD Joub Jannine-Hasbaya, side: red, at: [33.53912, 35.82799], system: SA-9 SHORAD}   # short-range air defence covering the belt; nearest base Joub Jannine 10.0 km
+  - {type: shorad, name: SYR SA-9 SHORAD Joub Jannine-Hasbaya 2, side: red, at: [33.60909, 35.70002], system: SA-9 SHORAD}   # short-range air defence covering the belt; nearest base Joub Jannine 9.0 km
+  - {type: aaa, name: SYR AAA Joub Jannine-Hasbaya, side: red, at: [33.58715, 35.75572]}   # AAA on the supply road; nearest base Joub Jannine 5.5 km
+  - {type: shorad, name: SYR SA-9 SHORAD Ain Dara-Ein Zhalta, side: red, at: [33.75402, 35.79828], system: SA-9 SHORAD}   # short-range air defence covering the belt; nearest base Ain Dara 7.9 km
+  - {type: aaa, name: SYR AAA Ain Dara-Ein Zhalta, side: red, at: [33.78426, 35.70032]}   # AAA on the supply road; nearest base Ain Dara 2.4 km
+  # ---- layers.py plan: rear / blue
+  - {type: merad_west, name: IDF Hawk Ramat David, side: blue, at: [32.55095, 35.04877], system: Hawk, iads: ["IAF Comms Mount Meron"]}   # the faction's best SAM covering the base from behind (it has no long-range system); nearest base Ramat David 18.0 km
+  - {type: ewr, name: IDF EWR Ramat David, side: blue, at: [32.30623, 35.22277], iads: ["IAF Comms Mount Meron"]}   # EWR on high ground (617 m); nearest base Ramat David 40.0 km
+  - {type: armor, name: IDF Armour Garrison Ramat David, side: blue, at: [32.70537, 35.24333]}   # real DCS army base (6 bldgs: AIRFIELDS_BUILDING_6, AIRBASE_ANTENNA_01); nearest base Ramat David 7.0 km
+  - {type: ammo, name: IDF Ammo Depot Garrison Ramat David, side: blue, at: [32.70267, 35.24985]}   # ammo depot beside the army base; nearest base Ramat David 7.3 km
+  - {type: scenery, name: IDF Power Ramat David, side: blue, at: [32.63195, 35.36644], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs); nearest base Ramat David 17.5 km
+  - {type: scenery, name: IDF Fuel Ramat David, side: blue, at: [32.67043, 35.18232], category: fuel, radius_m: 150, max_buildings: 4}   # real DCS fuel site (4 bldgs); nearest base Ramat David 0.5 km
+  - {type: scenery, name: IDF HQ Ramat David, side: blue, at: [32.67048, 35.18337], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Ramat David 0.5 km
+  - {type: merad_west, name: IDF Hawk Tel Nof, side: blue, at: [31.72394, 34.70574], system: Hawk}   # the faction's best SAM covering the base from behind (it has no long-range system); nearest base Hatzor 4.4 km
+  - {type: ewr, name: IDF EWR Tel Nof, side: blue, at: [31.63188, 35.17996]}   # EWR on high ground (825 m); nearest base Tel Nof 40.1 km
+  - {type: ammo, name: IDF Ammo Depot Garrison Tel Nof, side: blue, at: [31.79644, 34.86081]}   # ammo depot beside the army base; nearest base Tel Nof 5.3 km
+  - {type: scenery, name: IDF Power Tel Nof, side: blue, at: [31.83777, 34.82344], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs); nearest base Tel Nof 0.9 km
+  - {type: scenery, name: IDF Fuel Tel Nof, side: blue, at: [31.82860, 34.81984], category: fuel, radius_m: 150, max_buildings: 4}   # real DCS fuel site (4 bldgs); nearest base Tel Nof 1.6 km
+  - {type: scenery, name: IDF HQ Tel Nof, side: blue, at: [31.82912, 34.82566], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Tel Nof 1.2 km
+  - {type: merad_west, name: IDF Hawk Hatzor, side: blue, at: [31.64461, 34.59084], system: Hawk}   # the faction's best SAM covering the base from behind (it has no long-range system); nearest base Hatzor 18.1 km
+  - {type: ewr, name: IDF EWR Hatzor, side: blue, at: [31.40420, 34.76435]}   # EWR on high ground (226 m); nearest base Hatzerim 20.9 km
+  - {type: ammo, name: IDF Ammo Depot Garrison Hatzor, side: blue, at: [31.80347, 34.87822]}   # ammo depot beside the army base; nearest base Tel Nof 5.8 km
+  - {type: scenery, name: IDF Power Hatzor, side: blue, at: [31.75617, 34.73028], category: power, radius_m: 150, max_buildings: 8}   # real DCS power site (9 bldgs); nearest base Hatzor 0.7 km
+  - {type: scenery, name: IDF Fuel Hatzor, side: blue, at: [31.76676, 34.72999], category: fuel, radius_m: 150, max_buildings: 2}   # real DCS fuel site (2 bldgs); nearest base Hatzor 0.8 km
+  - {type: scenery, name: IDF HQ Hatzor, side: blue, at: [31.76025, 34.72804], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Hatzor 0.3 km
+  - {type: merad_west, name: IDF Hawk Hatzerim, side: blue, at: [31.12335, 34.52437], system: Hawk}   # the faction's best SAM covering the base from behind (it has no long-range system); nearest base Hatzerim 18.0 km
+  - {type: ewr, name: IDF EWR Hatzerim, side: blue, at: [31.03234, 35.00278]}   # EWR on high ground (543 m); nearest base Hatzerim 40.1 km
+  - {type: scenery, name: IDF Power Hatzerim, side: blue, at: [31.26007, 34.64953], category: power, radius_m: 150, max_buildings: 4}   # real DCS power site (4 bldgs); nearest base Hatzerim 2.5 km
+  - {type: scenery, name: IDF Fuel Hatzerim, side: blue, at: [31.24710, 34.66630], category: fuel, radius_m: 150, max_buildings: 3}   # real DCS fuel site (3 bldgs); nearest base Hatzerim 1.2 km
+  - {type: scenery, name: IDF HQ Hatzerim, side: blue, at: [31.24031, 34.66054], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Hatzerim 0.3 km
+  - {type: merad_west, name: IDF Hawk Rosh Pina, side: blue, at: [32.86719, 35.43486], system: Hawk, iads: ["IAF Comms Mount Meron"]}   # the faction's best SAM covering the base from behind (it has no long-range system); nearest base Rosh Pina 18.0 km
+  - {type: ewr, name: IDF EWR Rosh Pina, side: blue, at: [32.82749, 35.83495], iads: ["IDF Northern Command HQ"]}   # EWR on high ground (429 m); nearest base Rosh Pina 30.1 km
+  - {type: ammo, name: IDF Ammo Depot Garrison Rosh Pina, side: blue, at: [32.91249, 35.52596]}   # ammo depot beside the army base; nearest base Rosh Pina 8.8 km
+  - {type: scenery, name: IDF Power Rosh Pina, side: blue, at: [32.95409, 35.56498], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs); nearest base Rosh Pina 3.2 km
+  - {type: scenery, name: IDF Fuel Rosh Pina, side: blue, at: [32.97166, 35.57123], category: fuel, radius_m: 221, max_buildings: 8}   # real DCS fuel site (10 bldgs); nearest base Rosh Pina 1.2 km
+  - {type: scenery, name: IDF HQ Rosh Pina, side: blue, at: [32.97822, 35.57212], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Rosh Pina 0.5 km
+  - {type: ewr, name: IDF EWR Kiryat Shmona, side: blue, at: [33.43750, 35.41018], iads: ["IDF Northern Command HQ"]}   # EWR on high ground (317 m); nearest base Marjayoun 19.6 km
+  - {type: armor, name: IDF Armour Garrison Kiryat Shmona, side: blue, at: [33.24594, 35.54343]}   # real DCS army base (11 bldgs: AIRFIELDS_BUILDING_24, NDB_HIGH_TOWER); nearest base Kiryat Shmona 5.9 km
+  - {type: ammo, name: IDF Ammo Depot Garrison Kiryat Shmona, side: blue, at: [33.24533, 35.54786]}   # ammo depot beside the army base; nearest base Kiryat Shmona 5.5 km
+  - {type: scenery, name: IDF Power Kiryat Shmona, side: blue, at: [33.21856, 35.58612], category: power, radius_m: 150, max_buildings: 2}   # real DCS power site (2 bldgs); nearest base Kiryat Shmona 1.0 km
+  - {type: scenery, name: IDF Fuel Kiryat Shmona, side: blue, at: [33.21768, 35.58982], category: fuel, radius_m: 150, max_buildings: 2}   # real DCS fuel site (2 bldgs); nearest base Kiryat Shmona 0.6 km
+  - {type: scenery, name: IDF HQ Kiryat Shmona, side: blue, at: [33.21387, 35.59233], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Kiryat Shmona 0.4 km
+  # ---- layers.py plan: rear / red
+  - {type: ewr, name: SYR EWR Rayak, side: red, at: [33.82252, 36.41871], iads: ["SYR Power Rayak", "SYR Air Defence Command Damascus"]}   # EWR on high ground (1625 m); nearest base Al-Dumayr 38.6 km
+  - {type: scenery, name: SYR Fuel Rayak, side: red, at: [33.85150, 35.99930], category: fuel, radius_m: 150, max_buildings: 3}   # real DCS fuel site (3 bldgs); nearest base Rayak 1.1 km
+  - {type: scenery, name: SYR HQ Rayak, side: red, at: [33.85679, 35.99984], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Rayak 1.3 km
+  - {type: merad, name: SYR SA-2 Mezzeh, side: red, at: [33.49374, 36.41721], system: SA-2/S-75, iads: ["SYR Power Damascus", "SYR Air Defence Command Damascus"]}   # the faction's best SAM covering the base from behind (it has no long-range system); nearest base Mezzeh 18.0 km
+  - {type: ewr, name: SYR EWR Mezzeh, side: red, at: [33.45564, 36.54498], iads: ["SYR Power Damascus", "SYR Air Defence Command Damascus"]}   # EWR on high ground (596 m); nearest base Marj Ruhayyil 20.2 km
+  - {type: scenery, name: SYR Power Mezzeh, side: red, at: [33.44421, 36.26654], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs); nearest base Mezzeh 5.4 km
+  - {type: scenery, name: SYR Fuel Mezzeh, side: red, at: [33.48354, 36.22198], category: fuel, radius_m: 286, max_buildings: 8}   # real DCS fuel site (10 bldgs); nearest base Mezzeh 0.7 km
+  - {type: scenery, name: SYR HQ Mezzeh, side: red, at: [33.48127, 36.21993], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Mezzeh 0.6 km
+  - {type: ammo, name: SYR Ammo Depot Garrison Khalkhalah, side: red, at: [33.07279, 36.59195]}   # ammo depot beside the army base; nearest base Khalkhalah 4.8 km
+  - {type: scenery, name: SYR Power Khalkhalah, side: red, at: [33.09103, 36.54111], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs); nearest base Khalkhalah 1.4 km
+  - {type: scenery, name: SYR Fuel Khalkhalah, side: red, at: [33.07474, 36.55078], category: fuel, radius_m: 150, max_buildings: 3}   # real DCS fuel site (3 bldgs); nearest base Khalkhalah 1.0 km
+  - {type: scenery, name: SYR HQ Khalkhalah, side: red, at: [33.17334, 36.58815], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Khalkhalah 11.4 km
+  - {type: ewr, name: SYR EWR Al-Dumayr, side: red, at: [33.96972, 36.70804], iads: ["SYR Power Rayak", "SYR Air Defence Command Damascus"]}   # EWR on high ground (1406 m); nearest base An Nasiriyah 15.6 km
+  - {type: armor, name: SYR Armour Garrison Al-Dumayr, side: red, at: [33.66927, 36.74923]}   # real DCS army base (7 bldgs: AIRFIELDS_BUILDING_24, AIRFIELDS_BUILDING_6); nearest base Al-Dumayr 6.6 km
+  - {type: ammo, name: SYR Ammo Depot Garrison Al-Dumayr, side: red, at: [33.67028, 36.75410]}   # ammo depot beside the army base; nearest base Al-Dumayr 6.7 km
+  - {type: scenery, name: SYR Power Al-Dumayr, side: red, at: [33.61370, 36.74419], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs); nearest base Al-Dumayr 0.6 km
+  - {type: scenery, name: SYR Fuel Al-Dumayr, side: red, at: [33.62280, 36.74696], category: fuel, radius_m: 150, max_buildings: 4}   # real DCS fuel site (4 bldgs); nearest base Al-Dumayr 1.5 km
+  - {type: scenery, name: SYR HQ Al-Dumayr, side: red, at: [33.61636, 36.74982], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Al-Dumayr 0.7 km
+  - {type: ewr, name: SYR EWR An Nasiriyah, side: red, at: [34.27863, 36.82460]}   # EWR on high ground (973 m); nearest base An Nasiriyah 40.0 km
+  - {type: armor, name: SYR Armour Garrison An Nasiriyah, side: red, at: [33.97060, 36.88729]}   # real DCS army base (15 bldgs: BUNKERHILL, AIRFIELDS_BUILDING_24); nearest base An Nasiriyah 6.1 km
+  - {type: ammo, name: SYR Ammo Depot Garrison An Nasiriyah, side: red, at: [33.97060, 36.89379]}   # ammo depot beside the army base; nearest base An Nasiriyah 6.3 km
+  - {type: scenery, name: SYR Power An Nasiriyah, side: red, at: [33.97268, 36.90127], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs); nearest base An Nasiriyah 6.8 km
+  - {type: scenery, name: SYR Fuel An Nasiriyah, side: red, at: [33.93998, 36.86704], category: fuel, radius_m: 150, max_buildings: 2}   # real DCS fuel site (2 bldgs); nearest base An Nasiriyah 2.4 km
+  - {type: scenery, name: SYR HQ An Nasiriyah, side: red, at: [33.98061, 36.91023], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base An Nasiriyah 8.0 km
+  - {type: armor, name: SYR Armour Garrison Sayqal, side: red, at: [33.71596, 37.04771]}   # real DCS army base (13 bldgs: AIRFIELDS_BUILDING_8_1, AIRFIELDS_BUILDING_6); nearest base Sayqal 16.2 km
+  - {type: ammo, name: SYR Ammo Depot Garrison Sayqal, side: red, at: [33.71596, 37.05419]}   # ammo depot beside the army base; nearest base Sayqal 15.6 km
+  - {type: scenery, name: SYR Power Sayqal, side: red, at: [33.72365, 37.04731], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs); nearest base Sayqal 16.4 km
+  - {type: scenery, name: SYR Fuel Sayqal, side: red, at: [33.69822, 37.21757], category: fuel, radius_m: 150, max_buildings: 2}   # real DCS fuel site (2 bldgs); nearest base Sayqal 2.0 km
+  - {type: scenery, name: SYR HQ Sayqal, side: red, at: [33.68442, 37.22129], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Sayqal 0.6 km
+  - {type: ewr, name: SYR EWR Marj Ruhayyil, side: red, at: [32.99419, 36.70489], iads: ["SYR Power Damascus", "SYR Air Defence Command Damascus"]}   # EWR on high ground (887 m); nearest base Khalkhalah 17.9 km
+  - {type: armor, name: SYR Armour Garrison Marj Ruhayyil, side: red, at: [33.28533, 36.39409]}   # real DCS army base (10 bldgs: BUNKERHILL); nearest base Marj Ruhayyil 5.7 km
+  - {type: ammo, name: SYR Ammo Depot Garrison Marj Ruhayyil, side: red, at: [33.28533, 36.40054]}   # ammo depot beside the army base; nearest base Marj Ruhayyil 5.1 km
+  - {type: scenery, name: SYR Power Marj Ruhayyil, side: red, at: [33.29102, 36.47970], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs); nearest base Marj Ruhayyil 2.3 km
+  - {type: scenery, name: SYR Fuel Marj Ruhayyil, side: red, at: [33.27993, 36.46651], category: fuel, radius_m: 150, max_buildings: 4}   # real DCS fuel site (4 bldgs); nearest base Marj Ruhayyil 1.4 km
+  - {type: scenery, name: SYR HQ Marj Ruhayyil, side: red, at: [33.29155, 36.45769], category: commandcenter, radius_m: 150, max_buildings: 1}   # real DCS commandcenter site (1 bldgs); nearest base Marj Ruhayyil 0.4 km
+
+  # ---- layers.py plan: interior / blue (northern and central Israel, part)
+  - {type: armor, name: IDF Armour Garrison E of Hatzerim, side: blue, at: [31.17947, 35.04096]}   # real DCS army base (25 bldgs: AIRFIELDS_BUILDING_24, AIRFIELDS_BUILDING_43), 37 km from any base; nearest base Hatzerim 37.1 km
+  - {type: scenery, name: IDF Garrison HQ E of Hatzerim, side: blue, at: [31.17964, 35.03942], category: commandcenter, radius_m: 455, max_buildings: 8, types: [KASERNE, MILITARY_BUILDING, BARRACK]}   # its barracks and HQ buildings; nearest base Hatzerim 36.9 km
+  - {type: scenery, name: IDF Power N of Tel Nof, side: blue, at: [32.00943, 34.90222], category: power, radius_m: 150, max_buildings: 8}   # real DCS power site (9 bldgs), 20 km from any base; nearest base Tel Nof 20.0 km
+  - {type: scenery, name: IDF Fuel Depot N of Tel Nof, side: blue, at: [32.09663, 34.85638], category: fuel, radius_m: 800, max_buildings: 8}   # real DCS fuel site (93 bldgs), 29 km from any base; nearest base Tel Nof 28.7 km
+  - {type: scenery, name: IDF HQ/Barracks SE of Hatzerim, side: blue, at: [31.13268, 34.79150], category: commandcenter, radius_m: 195, max_buildings: 2}   # real DCS commandcenter site (2 bldgs), 17 km from any base; nearest base Hatzerim 17.3 km
+  - {type: scenery, name: IDF Comms SW of Ramat David, side: blue, at: [32.47011, 35.02332], category: comms, radius_m: 150, max_buildings: 3}   # real DCS comms site (3 bldgs), 26 km from any base; nearest base Ramat David 26.4 km
+  - {type: scenery, name: IDF Ammo Bunkers NE of Ramat David, side: blue, at: [32.76081, 35.30398], category: ammo, radius_m: 470, max_buildings: 8}   # real DCS ammo site (11 bldgs), 15 km from any base; nearest base Ramat David 15.3 km
+  - {type: scenery, name: IDF Depot SW of Hatzor, side: blue, at: [31.63311, 34.55654], category: ware, radius_m: 800, max_buildings: 8}   # real DCS ware site (38 bldgs), 21 km from any base; nearest base Hatzor 21.3 km
+  - {type: scenery, name: IDF Industry SE of Ramat David, side: blue, at: [32.52557, 35.31595], category: factory, radius_m: 708, max_buildings: 8}   # real DCS factory site (119 bldgs), 20 km from any base; nearest base Ramat David 19.9 km
+  - {type: armor, name: IDF Armour Garrison NE of Rosh Pina, side: blue, at: [33.05447, 35.73340]}   # real DCS army base (16 bldgs: AIRFIELDS_BUILDING_24, AIRFIELDS_BUILDING_43), 17 km from any base; nearest base Rosh Pina 17.1 km
+  - {type: scenery, name: IDF Garrison HQ NE of Rosh Pina, side: blue, at: [33.05442, 35.73545], category: commandcenter, radius_m: 340, max_buildings: 8, types: [KASERNE, MILITARY_BUILDING, BARRACK]}   # its barracks and HQ buildings; nearest base Rosh Pina 17.3 km
+  - {type: scenery, name: IDF Power NW of Tel Nof, side: blue, at: [31.92509, 34.70762], category: power, radius_m: 150, max_buildings: 2}   # real DCS power site (2 bldgs), 15 km from any base; nearest base Tel Nof 15.2 km
+  - {type: scenery, name: IDF Fuel Depot SW of Ramat David, side: blue, at: [32.40389, 34.89650], category: fuel, radius_m: 750, max_buildings: 8}   # real DCS fuel site (57 bldgs), 40 km from any base; nearest base Ramat David 39.7 km
+  - {type: scenery, name: IDF HQ/Barracks NW of Ramat David, side: blue, at: [32.80915, 35.06780], category: commandcenter, radius_m: 176, max_buildings: 2}   # real DCS commandcenter site (2 bldgs), 19 km from any base; nearest base Ramat David 19.2 km
+  - {type: scenery, name: IDF Ammo Bunkers E of Ramat David, side: blue, at: [32.59022, 35.40574], category: ammo, radius_m: 150, max_buildings: 5}   # real DCS ammo site (5 bldgs), 22 km from any base; nearest base Ramat David 22.4 km
+  - {type: scenery, name: IDF Depot W of Rosh Pina, side: blue, at: [32.92441, 35.31822], category: ware, radius_m: 737, max_buildings: 8}   # real DCS ware site (26 bldgs), 24 km from any base; nearest base Rosh Pina 24.5 km
+  - {type: scenery, name: IDF Industry SE of Hatzor, side: blue, at: [31.63204, 34.80277], category: factory, radius_m: 627, max_buildings: 8}   # real DCS factory site (115 bldgs), 16 km from any base; nearest base Hatzor 16.0 km
+  - {type: armor, name: IDF Armour Garrison E of Tel Nof, side: blue, at: [31.79286, 35.24798]}   # real DCS army base (9 bldgs: AIRFIELDS_BUILDING_24, AIRFIELDS_BUILDING_43), 40 km from any base; nearest base Tel Nof 39.6 km
+  - {type: scenery, name: IDF Garrison HQ E of Tel Nof, side: blue, at: [31.79475, 35.25001], category: commandcenter, radius_m: 200, max_buildings: 8, types: [KASERNE, MILITARY_BUILDING, BARRACK]}   # its barracks and HQ buildings; nearest base Tel Nof 39.8 km
+  - {type: scenery, name: IDF Power SE of Rosh Pina, side: blue, at: [32.88412, 35.71876], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs), 18 km from any base; nearest base Rosh Pina 17.6 km
+  - {type: scenery, name: IDF Fuel Depot E of Tel Nof, side: blue, at: [31.88992, 35.18174], category: fuel, radius_m: 576, max_buildings: 8}   # real DCS fuel site (36 bldgs), 33 km from any base; nearest base Tel Nof 33.5 km
+  - {type: scenery, name: IDF Ammo Bunkers SE of Rosh Pina, side: blue, at: [32.83086, 35.99839], category: ammo, radius_m: 150, max_buildings: 5}   # real DCS ammo site (5 bldgs), 43 km from any base; nearest base Rosh Pina 43.4 km
+  # ---- layers.py plan: interior / red (part)
+  - {type: armor, name: SYR Armour Garrison W of Al-Dumayr, side: red, at: [33.71413, 36.43482]}   # real DCS army base (14 bldgs: AIRFIELDS_BUILDING_24, HELIPORT), 31 km from any base; nearest base Al-Dumayr 31.3 km
+  - {type: scenery, name: SYR Garrison HQ W of Al-Dumayr, side: red, at: [33.71520, 36.43741], category: commandcenter, radius_m: 344, max_buildings: 8, types: [KASERNE, MILITARY_BUILDING, BARRACK]}   # its barracks and HQ buildings; nearest base Al-Dumayr 31.1 km
+  - {type: scenery, name: SYR Power W of Al-Dumayr, side: red, at: [33.61267, 36.54792], category: power, radius_m: 373, max_buildings: 8}   # real DCS power site (25 bldgs), 19 km from any base; nearest base Al-Dumayr 18.7 km
+  - {type: scenery, name: SYR Fuel Depot W of Sayqal, side: red, at: [33.71549, 37.01042], category: fuel, radius_m: 800, max_buildings: 8}   # real DCS fuel site (94 bldgs), 20 km from any base; nearest base Sayqal 19.5 km
+  - {type: scenery, name: SYR HQ/Barracks NE of Mezzeh, side: red, at: [33.55148, 36.37071], category: commandcenter, radius_m: 175, max_buildings: 2}   # real DCS commandcenter site (2 bldgs), 16 km from any base; nearest base Mezzeh 15.8 km
+  - {type: scenery, name: SYR Comms E of Mezzeh, side: red, at: [33.50256, 36.46162], category: comms, radius_m: 271, max_buildings: 4}   # real DCS comms site (4 bldgs), 22 km from any base; nearest base Mezzeh 22.2 km
+  - {type: scenery, name: SYR Ammo Bunkers S of Khalkhalah, side: red, at: [32.62964, 36.35572], category: ammo, radius_m: 324, max_buildings: 6}   # real DCS ammo site (6 bldgs), 53 km from any base; nearest base Khalkhalah 52.6 km
+  - {type: scenery, name: SYR Depot N of An Nasiriyah, side: red, at: [34.35810, 36.79055], category: ware, radius_m: 800, max_buildings: 8}   # real DCS ware site (56 bldgs), 49 km from any base; nearest base An Nasiriyah 49.1 km
+  - {type: scenery, name: SYR Industry NW of Al-Dumayr, side: red, at: [33.73251, 36.56309], category: factory, radius_m: 457, max_buildings: 8}   # real DCS factory site (55 bldgs), 22 km from any base; nearest base Al-Dumayr 21.9 km
+  - {type: armor, name: SYR Armour Garrison W of Marj Ruhayyil, side: red, at: [33.32123, 36.29616]}   # real DCS army base (11 bldgs: BUNKERHILL, AIRFIELDS_BUILDING_24), 15 km from any base; nearest base Marj Ruhayyil 15.2 km
+  - {type: scenery, name: SYR Garrison HQ W of Marj Ruhayyil, side: red, at: [33.32346, 36.29584], category: commandcenter, radius_m: 343, max_buildings: 8, types: [KASERNE, MILITARY_BUILDING, BARRACK]}   # its barracks and HQ buildings; nearest base Marj Ruhayyil 15.3 km
+  - {type: scenery, name: SYR Power SW of Mezzeh, side: red, at: [33.28318, 36.08456], category: power, radius_m: 210, max_buildings: 3}   # real DCS power site (3 bldgs), 25 km from any base; nearest base Mezzeh 25.1 km
+  - {type: scenery, name: SYR Fuel Depot S of Al-Dumayr, side: red, at: [33.41656, 36.68757], category: fuel, radius_m: 418, max_buildings: 8}   # real DCS fuel site (29 bldgs), 22 km from any base; nearest base Al-Dumayr 22.1 km
+  - {type: scenery, name: SYR Comms SW of Marj Ruhayyil, side: red, at: [33.12563, 36.27804], category: comms, radius_m: 150, max_buildings: 2}   # real DCS comms site (2 bldgs), 24 km from any base; nearest base Marj Ruhayyil 24.5 km
+  - {type: scenery, name: SYR Ammo Bunkers SW of Khalkhalah, side: red, at: [32.63677, 36.18253], category: ammo, radius_m: 324, max_buildings: 6}   # real DCS ammo site (6 bldgs), 59 km from any base; nearest base Khalkhalah 59.3 km
+  - {type: scenery, name: SYR Depot W of Mezzeh, side: red, at: [33.47015, 36.06046], category: ware, radius_m: 150, max_buildings: 8}   # real DCS ware site (9 bldgs), 15 km from any base; nearest base Mezzeh 15.2 km
+  - {type: scenery, name: SYR Industry SW of An Nasiriyah, side: red, at: [33.80077, 36.68446], category: factory, radius_m: 484, max_buildings: 8}   # real DCS factory site (46 bldgs), 21 km from any base; nearest base An Nasiriyah 21.2 km
+  - {type: armor, name: SYR Armour Garrison SW of Khalkhalah, side: red, at: [32.81451, 36.35254]}   # real DCS army base (7 bldgs: BUNKERHILL, AIRFIELDS_BUILDING_24), 34 km from any base; nearest base Khalkhalah 34.1 km
+  - {type: scenery, name: SYR Garrison HQ SW of Khalkhalah, side: red, at: [32.81463, 36.35217], category: commandcenter, radius_m: 273, max_buildings: 8, types: [KASERNE, MILITARY_BUILDING, BARRACK]}   # its barracks and HQ buildings; nearest base Khalkhalah 34.1 km
+  - {type: scenery, name: SYR Power NE of Marj Ruhayyil, side: red, at: [33.41474, 36.52580], category: power, radius_m: 150, max_buildings: 3}   # real DCS power site (3 bldgs), 15 km from any base; nearest base Marj Ruhayyil 15.4 km
+  - {type: scenery, name: SYR Fuel Depot SE of Mezzeh, side: red, at: [33.40420, 36.36382], category: fuel, radius_m: 195, max_buildings: 8}   # real DCS fuel site (8 bldgs), 15 km from any base; nearest base Mezzeh 15.3 km
+  - {type: scenery, name: SYR Comms E of Sayqal, side: red, at: [33.69765, 37.55515], category: comms, radius_m: 171, max_buildings: 2}   # real DCS comms site (2 bldgs), 31 km from any base; nearest base Sayqal 31.4 km
+  - {type: scenery, name: SYR Ammo Bunkers SW of Khalkhalah 2, side: red, at: [32.99219, 36.34638], category: ammo, radius_m: 324, max_buildings: 6}   # real DCS ammo site (6 bldgs), 21 km from any base; nearest base Khalkhalah 20.5 km
+  - {type: scenery, name: SYR Depot N of Al-Dumayr, side: red, at: [33.74436, 36.81416], category: ware, radius_m: 203, max_buildings: 8}   # real DCS ware site (9 bldgs), 16 km from any base; nearest base Al-Dumayr 16.1 km
+  - {type: scenery, name: SYR Industry W of Khalkhalah, side: red, at: [33.01448, 36.13330], category: factory, radius_m: 334, max_buildings: 8}   # real DCS factory site (24 bldgs), 39 km from any base; nearest base Khalkhalah 38.7 km
+  - {type: scenery, name: SYR Power S of Khalkhalah, side: red, at: [32.70676, 36.42788], category: power, radius_m: 150, max_buildings: 1}   # real DCS power site (1 bldgs), 42 km from any base; nearest base Khalkhalah 42.4 km
+  - {type: scenery, name: SYR Fuel Depot SE of Sayqal, side: red, at: [33.26826, 37.61037], category: fuel, radius_m: 201, max_buildings: 6}   # real DCS fuel site (6 bldgs), 58 km from any base; nearest base Sayqal 58.4 km
+  - {type: scenery, name: SYR Depot E of Rayak, side: red, at: [33.80332, 36.15072], category: ware, radius_m: 150, max_buildings: 6}   # real DCS ware site (6 bldgs), 16 km from any base; nearest base Rayak 16.0 km
+  - {type: scenery, name: SYR Industry SW of Marj Ruhayyil, side: red, at: [33.12827, 36.11245], category: factory, radius_m: 333, max_buildings: 8}   # real DCS factory site (24 bldgs), 37 km from any base; nearest base Marj Ruhayyil 36.6 km
+
+routes:
+  - [Rosh Pina, Kiryat Shmona]
+  - [Kiryat Shmona, Marjayoun]
+  - [Marjayoun, Hasbaya]
+  - [Marjayoun, Jezzine]
+  - [Jezzine, Ein Zhalta]
+  - [Hasbaya, Joub Jannine]
+  - [Ein Zhalta, Ain Dara]
+  - [Joub Jannine, Chtaura]
+  - [Ain Dara, Chtaura]
+  - [Chtaura, Rayak]
+  - [Chtaura, Masnaa]
+  - {from: Masnaa, to: Mezzeh, via: [[33.6100, 36.0330], [33.4950, 36.1740]]}

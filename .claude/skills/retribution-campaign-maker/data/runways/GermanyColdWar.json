@@ -1,0 +1,1799 @@
+{
+ "Ahlhorn": {
+  "ourairports": {
+   "airport": "Ahlhorn Airport",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "DE-0908",
+   "length_m": 2101,
+   "match_km": 0.0,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "Asphalt",
+   "width_m": 45
+  }
+ },
+ "Allstedt": {
+  "ourairports": {
+   "airport": "Allstedt Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDBT",
+   "length_m": 1200,
+   "match_km": 0.0,
+   "ref": "07/25",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 30
+  }
+ },
+ "Altes Lager": {
+  "osm": {
+   "length_m": 1050,
+   "osm_way": 120668774,
+   "ref": "10/28",
+   "status": "active",
+   "surface": "concrete:plates"
+  },
+  "ourairports": {
+   "airport": "Altes Lager Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "DE-0336",
+   "length_m": 450,
+   "match_km": 0.7,
+   "ref": "10/28",
+   "surface": "concrete",
+   "surface_raw": "concrete",
+   "width_m": 10
+  }
+ },
+ "Bad Durkheim": {
+  "ourairports": {
+   "airport": "Bad D\u00fcrkheim Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDRF",
+   "length_m": 600,
+   "match_km": 0.1,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASPH",
+   "width_m": 20
+  }
+ },
+ "Baden-Soellingen": {
+  "ourairports": {
+   "airport": "Karlsruhe Baden-Baden Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDSB",
+   "length_m": 2983,
+   "match_km": 0.0,
+   "ref": "03/21",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Barth": {
+  "osm": {
+   "length_m": 1685,
+   "osm_way": 180706778,
+   "ref": "09/27",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Stralsund-Barth Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDBH",
+   "length_m": 1685,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Bienenfarm": {
+  "osm": {
+   "length_m": 860,
+   "osm_way": 116824024,
+   "ref": "12/30",
+   "status": "active",
+   "surface": "grass"
+  },
+  "ourairports": {
+   "airport": "Bienenfarm Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDOI",
+   "length_m": 860,
+   "match_km": 0.3,
+   "ref": "12/30",
+   "surface": "grass",
+   "surface_raw": "GRS",
+   "width_m": 40
+  }
+ },
+ "Bindersleben": {
+  "ourairports": {
+   "airport": "Erfurt-Weimar Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDDE",
+   "length_m": 2600,
+   "match_km": 0.2,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 50
+  }
+ },
+ "Bitburg": {
+  "ourairports": {
+   "airport": "Bitburg Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDRB",
+   "length_m": 3056,
+   "match_km": 0.1,
+   "ref": "05/23",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Bornholm": {
+  "osm": {
+   "length_m": 2054,
+   "osm_way": 26922053,
+   "ref": "11/29",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Bornholm Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EKRN",
+   "length_m": 2002,
+   "match_km": 0.0,
+   "ref": "11/29",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Brand": {
+  "osm": {
+   "length_m": 1028,
+   "osm_way": 166969707,
+   "ref": "",
+   "status": "abandoned",
+   "surface": "concrete"
+  }
+ },
+ "Braunschweig": {
+  "osm": {
+   "length_m": 2300,
+   "osm_way": 193418556,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Braunschweig-Wolfsburg Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EDVE",
+   "length_m": 2300,
+   "match_km": 0.1,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Bremen": {
+  "ourairports": {
+   "airport": "Bremen Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDDW",
+   "length_m": 2634,
+   "match_km": 0.1,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Bremerhaven": {
+  "ourairports": {
+   "airport": "Bremerhaven Airport",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "DE-0880",
+   "length_m": 1200,
+   "match_km": 0.0,
+   "ref": "16/34",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Briest": {
+  "ourairports": {
+   "airport": "Brandenburg-Briest Airport",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "DE-0878",
+   "length_m": 1499,
+   "match_km": 0.3,
+   "ref": "07/25",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 30
+  }
+ },
+ "Bruchsal": {
+  "ourairports": {
+   "airport": "Bruchsal Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDTC",
+   "length_m": 500,
+   "match_km": 0.1,
+   "ref": "11/29",
+   "surface": "grass",
+   "surface_raw": "grass",
+   "width_m": 30
+  }
+ },
+ "Buchel": {
+  "ourairports": {
+   "airport": "B\u00fcchel Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETSB",
+   "length_m": 2507,
+   "match_km": 0.0,
+   "ref": "03/21",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Buckeburg": {
+  "ourairports": {
+   "airport": "B\u00fcckeburg Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETHB",
+   "length_m": 1832,
+   "match_km": 0.1,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Celle": {
+  "osm": {
+   "length_m": 1830,
+   "osm_way": 7974541,
+   "ref": "08/26",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Celle Army Airfield",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETHC",
+   "length_m": 1831,
+   "match_km": 0.2,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Chojna": {
+  "manual": {
+   "length_m": 2300,
+   "note": "mil-airfields.de (1990): runway 15/33 ca. 2300 m; OSM has only a fragment",
+   "surface": "concrete"
+  },
+  "osm": {
+   "length_m": 1175,
+   "osm_way": 655430836,
+   "ref": "",
+   "status": "disused",
+   "surface": "concrete:plates"
+  }
+ },
+ "Cochstedt": {
+  "osm": {
+   "length_m": 2500,
+   "osm_way": 170214546,
+   "ref": "07/25",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Cochstedt Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDBC",
+   "length_m": 2500,
+   "match_km": 0.2,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Cologne": {
+  "ourairports": {
+   "airport": "Cologne Bonn Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDDK",
+   "length_m": 3815,
+   "match_km": 0.4,
+   "ref": "13L/31R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 60
+  }
+ },
+ "Damgarten": {
+  "osm": {
+   "length_m": 1613,
+   "osm_way": 367257503,
+   "ref": "",
+   "status": "disused",
+   "surface": "concrete:plates"
+  }
+ },
+ "Dedelow": {
+  "ourairports": {
+   "airport": "Emmel Airfield Dedelow Airport",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "DE-0888",
+   "length_m": 867,
+   "match_km": 0.1,
+   "ref": "10/28",
+   "surface": "",
+   "surface_raw": "UNK"
+  }
+ },
+ "Dessau": {
+  "osm": {
+   "length_m": 1280,
+   "osm_way": 1090286104,
+   "ref": "",
+   "status": "abandoned",
+   "surface": "paved"
+  },
+  "ourairports": {
+   "airport": "Dessau Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDAD",
+   "length_m": 1000,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 25
+  }
+ },
+ "Dusseldorf": {
+  "ourairports": {
+   "airport": "D\u00fcsseldorf Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDDL",
+   "length_m": 3000,
+   "match_km": 0.3,
+   "ref": "05R/23L",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Falkenberg": {
+  "ourairports": {
+   "airport": "Falkenberg-L\u00f6nnewitz Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDUF",
+   "length_m": 1200,
+   "match_km": 0.3,
+   "ref": "08/26",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 30
+  }
+ },
+ "Fassberg": {
+  "osm": {
+   "length_m": 2970,
+   "osm_way": 25060083,
+   "ref": "09/27",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Fa\u00dfberg Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETHS",
+   "length_m": 2440,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 29
+  }
+ },
+ "Finow": {
+  "osm": {
+   "length_m": 1474,
+   "osm_way": 4622036,
+   "ref": "10/28",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Eberswalde-Finow Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDAV",
+   "length_m": 1538,
+   "match_km": 0.3,
+   "ref": "10/28",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 50
+  }
+ },
+ "Finsterwalde": {
+  "osm": {
+   "length_m": 1490,
+   "osm_way": 318678290,
+   "ref": "09/27",
+   "status": "disused",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Finsterwalde-Schacksdorf Airfield",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "EDUS",
+   "length_m": 1200,
+   "match_km": 0.2,
+   "ref": "09/27",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 30
+  }
+ },
+ "Frankfurt": {
+  "ourairports": {
+   "airport": "Frankfurt Main Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDDF",
+   "length_m": 4000,
+   "match_km": 1.4,
+   "ref": "07C/25C",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 60
+  }
+ },
+ "Fritzlar": {
+  "ourairports": {
+   "airport": "Fritzlar Army Airfield",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETHF",
+   "length_m": 1040,
+   "match_km": 0.0,
+   "ref": "11/29",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Fulda": {
+  "ourairports": {
+   "airport": "Johannisau Glider Field",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "DE-0152",
+   "length_m": 500,
+   "match_km": 1.3,
+   "ref": "07/25",
+   "surface": "grass",
+   "surface_raw": "Grass",
+   "width_m": 30
+  }
+ },
+ "Gardelegen": {
+  "osm": {
+   "length_m": 1089,
+   "osm_way": 587088075,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "grass"
+  }
+ },
+ "Garz": {
+  "osm": {
+   "length_m": 2305,
+   "osm_way": 9940043,
+   "ref": "10/28",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Heringsdorf Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EDAH",
+   "length_m": 2305,
+   "match_km": 0.1,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 35
+  }
+ },
+ "Gatow": {
+  "osm": {
+   "length_m": 869,
+   "osm_way": 907507946,
+   "ref": "08R/26L",
+   "status": "abandoned",
+   "surface": "asphalt"
+  }
+ },
+ "Gelnhausen": {
+  "ourairports": {
+   "airport": "Gelnhausen Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDFG",
+   "length_m": 840,
+   "match_km": 0.0,
+   "ref": "07/25",
+   "surface": "",
+   "surface_raw": "Gras",
+   "width_m": 25
+  }
+ },
+ "Giebelstadt": {
+  "ourairports": {
+   "airport": "Giebelstadt Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDQG",
+   "length_m": 1982,
+   "match_km": 0.1,
+   "ref": "08/26",
+   "surface": "concrete",
+   "surface_raw": "CONC",
+   "width_m": 30
+  }
+ },
+ "Glindbruchkippe": {
+  "osm": {
+   "length_m": 697,
+   "osm_way": 889593612,
+   "ref": "09/27",
+   "status": "active",
+   "surface": "grass"
+  },
+  "ourairports": {
+   "airport": "Peine-Glindbruchkippe Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "DE-0125",
+   "length_m": 613,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "",
+   "surface_raw": "",
+   "width_m": 30
+  }
+ },
+ "Grosse Wiese": {
+  "osm": {
+   "length_m": 1821,
+   "osm_way": 550157998,
+   "ref": "07/25",
+   "status": "active",
+   "surface": "grass"
+  }
+ },
+ "Gutersloh": {
+  "ourairports": {
+   "airport": "G\u00fctersloh Air Base",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "DE-0886",
+   "length_m": 2252,
+   "match_km": 0.2,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Hahn": {
+  "ourairports": {
+   "airport": "Frankfurt-Hahn Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDFH",
+   "length_m": 3800,
+   "match_km": 0.3,
+   "ref": "03/21",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Haina": {
+  "ourairports": {
+   "airport": "Eisenach-Kindel Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EDGE",
+   "length_m": 1720,
+   "match_km": 0.0,
+   "ref": "10/28",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 55
+  }
+ },
+ "Hamburg": {
+  "osm": {
+   "length_m": 3666,
+   "osm_way": 126708576,
+   "ref": "15/33",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Hamburg Helmut Schmidt Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDDH",
+   "length_m": 3666,
+   "match_km": 0.6,
+   "ref": "15/33",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "Hamburg Finkenwerder": {
+  "osm": {
+   "length_m": 3183,
+   "osm_way": 4571484,
+   "ref": "05/23",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Hamburg-Finkenwerder Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EDHI",
+   "length_m": 2630,
+   "match_km": 0.2,
+   "ref": "05/23",
+   "surface": "concrete",
+   "surface_raw": "PEM",
+   "width_m": 45
+  }
+ },
+ "Hannover": {
+  "osm": {
+   "length_m": 3800,
+   "osm_way": 98523525,
+   "ref": "09L/27R",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Hannover Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDDV",
+   "length_m": 3790,
+   "match_km": 0.9,
+   "ref": "09L/27R",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Hasselfelde": {
+  "osm": {
+   "length_m": 541,
+   "osm_way": 890861226,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "grass"
+  }
+ },
+ "Herrenteich": {},
+ "Hildesheim": {
+  "osm": {
+   "length_m": 1220,
+   "osm_way": 928854851,
+   "ref": "07/25",
+   "status": "active",
+   "surface": "grass"
+  },
+  "ourairports": {
+   "airport": "Hildesheim Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDVM",
+   "length_m": 1220,
+   "match_km": 0.0,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 23
+  }
+ },
+ "Hockenheim": {
+  "ourairports": {
+   "airport": "Hockenheim Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDFX",
+   "length_m": 840,
+   "match_km": 0.1,
+   "ref": "14/32",
+   "surface": "",
+   "surface_raw": "UNK"
+  }
+ },
+ "Holzdorf": {
+  "osm": {
+   "length_m": 2571,
+   "osm_way": 191614586,
+   "ref": "10/28",
+   "status": "disused",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Holzdorf Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETSH",
+   "length_m": 2419,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "concrete",
+   "surface_raw": "PEM",
+   "width_m": 30
+  }
+ },
+ "Kammermark": {
+  "osm": {
+   "length_m": 830,
+   "osm_way": 240634634,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "grass"
+  }
+ },
+ "Kastrup": {
+  "osm": {
+   "length_m": 3571,
+   "osm_way": 361451318,
+   "ref": "04L/22R",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Copenhagen Kastrup Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EKCH",
+   "length_m": 3600,
+   "match_km": 0.2,
+   "ref": "04L/22R",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Kiel": {
+  "osm": {
+   "length_m": 1382,
+   "osm_way": 18644367,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Kiel-Holtenau Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EDHK",
+   "length_m": 1260,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Kluczewo": {
+  "manual": {
+   "length_m": 2500,
+   "note": "Wikipedia / mil-airfields.de: 15/33 2500x60 m concrete; OSM has a fragment",
+   "surface": "concrete"
+  },
+  "osm": {
+   "length_m": 993,
+   "osm_way": 878932799,
+   "ref": "",
+   "status": "abandoned",
+   "surface": ""
+  }
+ },
+ "Kolobrzeg-Bagicz": {
+  "manual": {
+   "length_m": 2500,
+   "note": "Wikipedia; mil-airfields.de 1980s: 2500x40 m concrete",
+   "surface": "concrete"
+  },
+  "osm": {
+   "length_m": 892,
+   "osm_way": 966141288,
+   "ref": "07/25",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Ko\u0142obrzeg-Bagicz Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "PL-0002",
+   "length_m": 892,
+   "match_km": 0.2,
+   "ref": "07/25",
+   "surface": "concrete",
+   "surface_raw": "Concrete",
+   "width_m": 40
+  }
+ },
+ "Kothen": {
+  "osm": {
+   "length_m": 740,
+   "osm_way": 113026362,
+   "ref": "07/25",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "K\u00f6then Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDCK",
+   "length_m": 800,
+   "match_km": 0.9,
+   "ref": "07/25",
+   "surface": "",
+   "surface_raw": "UNK"
+  }
+ },
+ "Laage": {
+  "osm": {
+   "length_m": 2520,
+   "osm_way": 34861771,
+   "ref": "09/27",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Rostock-Laage Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETNL",
+   "length_m": 2500,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Lahr": {
+  "ourairports": {
+   "airport": "Lahr Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EDTL",
+   "length_m": 3000,
+   "match_km": 0.0,
+   "ref": "03/21",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Larz": {
+  "osm": {
+   "length_m": 1200,
+   "osm_way": 1159783167,
+   "ref": "07/25",
+   "status": "active",
+   "surface": "concrete:plates"
+  },
+  "ourairports": {
+   "airport": "M\u00fcritz Airpark",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDAX",
+   "length_m": 2380,
+   "match_km": 0.0,
+   "ref": "07/25",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 50
+  }
+ },
+ "Lolland-Falster": {
+  "ourairports": {
+   "airport": "Lolland Falster Maribo Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EKMB",
+   "length_m": 1200,
+   "match_km": 0.0,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Lubeck": {
+  "osm": {
+   "length_m": 2102,
+   "osm_way": 4683510,
+   "ref": "07/25",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "L\u00fcbeck Blankensee Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EDHL",
+   "length_m": 2102,
+   "match_km": 0.2,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 60
+  }
+ },
+ "Luneburg": {
+  "osm": {
+   "length_m": 980,
+   "osm_way": 90154067,
+   "ref": "07/25",
+   "status": "active",
+   "surface": "grass"
+  },
+  "ourairports": {
+   "airport": "L\u00fcneburg Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDHG",
+   "length_m": 980,
+   "match_km": 0.1,
+   "ref": "07/25",
+   "surface": "",
+   "surface_raw": "UNK"
+  }
+ },
+ "Mahlwinkel": {
+  "osm": {
+   "length_m": 2494,
+   "osm_way": 7620728,
+   "ref": "09/27",
+   "status": "abandoned",
+   "surface": "concrete"
+  }
+ },
+ "Mainz Finthen": {
+  "ourairports": {
+   "airport": "Mainz-Finthen Airfield",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EDFZ",
+   "length_m": 1000,
+   "match_km": 0.2,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 22
+  }
+ },
+ "Makowice": {
+  "manual": {
+   "length_m": 2300,
+   "note": "mil-airfields.de: 11/29 2300x29 m concrete/asphalt (reserve airfield)",
+   "surface": "concrete"
+  },
+  "osm": {
+   "length_m": 1959,
+   "osm_way": 192562254,
+   "ref": "",
+   "status": "disused",
+   "surface": ""
+  }
+ },
+ "Marxwalde": {
+  "osm": {
+   "length_m": 2400,
+   "osm_way": 33851601,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Neuhardenberg Marxwalde Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDON",
+   "length_m": 2400,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 50
+  }
+ },
+ "Mendig": {
+  "ourairports": {
+   "airport": "Mendig Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "ETHM",
+   "length_m": 1628,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 36
+  }
+ },
+ "Merseburg": {
+  "ourairports": {
+   "airport": "Merseburg Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDAM",
+   "length_m": 1140,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 30
+  }
+ },
+ "Neubrandenburg": {
+  "osm": {
+   "length_m": 2293,
+   "osm_way": 8074911,
+   "ref": "09/27",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Neubrandenburg Trollenhagen Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EDBN",
+   "length_m": 2293,
+   "match_km": 0.0,
+   "ref": "09/27",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Neuruppin": {
+  "osm": {
+   "length_m": 800,
+   "osm_way": 586638480,
+   "ref": "10/28",
+   "status": "active",
+   "surface": "grass"
+  }
+ },
+ "Nordholz": {
+  "ourairports": {
+   "airport": "Sea-Airport Cuxhaven/Nordholz / Nordholz Naval Airbase",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETMN",
+   "length_m": 2439,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Norvenich": {
+  "ourairports": {
+   "airport": "N\u00f6rvenich Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETNN",
+   "length_m": 2439,
+   "match_km": 0.0,
+   "ref": "06/24",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Ober-Morlen": {},
+ "Obermehler Schlotheim": {
+  "ourairports": {
+   "airport": "Obermehler-Schlotheim Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDCO",
+   "length_m": 1450,
+   "match_km": 0.0,
+   "ref": "11/29",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Parchim": {
+  "osm": {
+   "length_m": 3035,
+   "osm_way": 1547915717,
+   "ref": "",
+   "status": "disused",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Schwerin Parchim International Airport",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "DE-0877",
+   "length_m": 3000,
+   "match_km": 0.2,
+   "ref": "06/24",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 55
+  }
+ },
+ "Pattonville": {
+  "ourairports": {
+   "airport": "Pattonville Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDTQ",
+   "length_m": 722,
+   "match_km": 0.0,
+   "ref": "10R/28L",
+   "surface": "grass",
+   "surface_raw": "GRASS",
+   "width_m": 30
+  }
+ },
+ "Peenemunde": {
+  "osm": {
+   "length_m": 2532,
+   "osm_way": 1426648606,
+   "ref": "",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Peenem\u00fcnde Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDCP",
+   "length_m": 2400,
+   "match_km": 0.1,
+   "ref": "13/31",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 60
+  }
+ },
+ "Perwenitz": {
+  "osm": {
+   "length_m": 3291,
+   "osm_way": 377006694,
+   "ref": "01/19",
+   "status": "disused",
+   "surface": ""
+  }
+ },
+ "Phalsbourg": {
+  "ourairports": {
+   "airport": "Phalsbourg-Bourscheid Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "LFQP",
+   "length_m": 2196,
+   "match_km": 0.0,
+   "ref": "06/24",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Pinnow": {
+  "osm": {
+   "length_m": 800,
+   "osm_way": 42688294,
+   "ref": "01/19",
+   "status": "active",
+   "surface": "grass"
+  },
+  "ourairports": {
+   "airport": "Pinnow Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDBP",
+   "length_m": 800,
+   "match_km": 0.2,
+   "ref": "01/19",
+   "surface": "grass",
+   "surface_raw": "GRS",
+   "width_m": 40
+  }
+ },
+ "Pottschutthohe": {
+  "ourairports": {
+   "airport": "Pirmasens-Pottsch\u00fctth\u00f6he Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDRP",
+   "length_m": 800,
+   "match_km": 0.0,
+   "ref": "04/22",
+   "surface": "asphalt",
+   "surface_raw": "ASPH",
+   "width_m": 20
+  }
+ },
+ "Ramstein": {
+  "ourairports": {
+   "airport": "Ramstein Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETAR",
+   "length_m": 3200,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Rinteln": {
+  "ourairports": {
+   "airport": "Rinteln Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDVR",
+   "length_m": 606,
+   "match_km": 0.1,
+   "ref": "11/29",
+   "surface": "paved",
+   "surface_raw": "Paved",
+   "width_m": 10
+  }
+ },
+ "Schkeuditz": {
+  "ourairports": {
+   "airport": "Leipzig/Halle Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDDP",
+   "length_m": 3600,
+   "match_km": 0.7,
+   "ref": "08L/26R",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Schonefeld": {
+  "osm": {
+   "length_m": 3600,
+   "osm_way": 4645618,
+   "ref": "06L/24R",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Berlin Brandenburg Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDDB",
+   "length_m": 4000,
+   "match_km": 0.7,
+   "ref": "06R/24L",
+   "surface": "concrete",
+   "surface_raw": "concrete",
+   "width_m": 60
+  }
+ },
+ "Sniatowo": {
+  "osm": {
+   "length_m": 1918,
+   "osm_way": 191799411,
+   "ref": "",
+   "status": "abandoned",
+   "surface": "concrete:plates"
+  }
+ },
+ "Spangdahlem": {
+  "ourairports": {
+   "airport": "Spangdahlem Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETAD",
+   "length_m": 3050,
+   "match_km": 0.0,
+   "ref": "05/23",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Sperenberg": {
+  "osm": {
+   "length_m": 2550,
+   "osm_way": 132081377,
+   "ref": "09/27",
+   "status": "abandoned",
+   "surface": "concrete"
+  }
+ },
+ "Stendal": {
+  "osm": {
+   "length_m": 1997,
+   "osm_way": 27108652,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "concrete"
+  },
+  "ourairports": {
+   "airport": "Stendal-Borstel Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDOV",
+   "length_m": 1997,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 52
+  }
+ },
+ "Strasbourg Entzeim": {
+  "ourairports": {
+   "airport": "Strasbourg Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "LFST",
+   "length_m": 2400,
+   "match_km": 0.0,
+   "ref": "05/23",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Sturup": {
+  "osm": {
+   "length_m": 2800,
+   "osm_way": 16156651,
+   "ref": "17/35",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Malm\u00f6 Sturup Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "ESMS",
+   "length_m": 2800,
+   "match_km": 0.0,
+   "ref": "17/35",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Stuttgart": {
+  "ourairports": {
+   "airport": "Stuttgart Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EDDS",
+   "length_m": 3345,
+   "match_km": 0.7,
+   "ref": "07/25",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Szczecin-Goleniow": {
+  "manual": {
+   "length_m": 2500,
+   "note": "Wikipedia/polot.net: lengthened to 2500 m in 1976-77",
+   "surface": "concrete"
+  },
+  "osm": {
+   "length_m": 2500,
+   "osm_way": 27194855,
+   "ref": "13/31",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Solidarity Szczecin\u2013Goleni\u00f3w Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "EPSC",
+   "length_m": 2500,
+   "match_km": 0.0,
+   "ref": "13/31",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 60
+  }
+ },
+ "Tagra": {
+  "osm": {
+   "length_m": 972,
+   "osm_way": 528067041,
+   "ref": "12/30",
+   "status": "active",
+   "surface": "grass"
+  }
+ },
+ "Tegel": {
+  "osm": {
+   "length_m": 3023,
+   "osm_way": 4537222,
+   "ref": "08L/26R",
+   "status": "abandoned",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Berlin-Tegel Otto Lilienthal International Airport",
+   "airport_type": "closed",
+   "closed": true,
+   "ident": "DE-0876",
+   "length_m": 3023,
+   "match_km": 0.1,
+   "ref": "08L/26R",
+   "surface": "asphalt",
+   "surface_raw": "Asphalt",
+   "width_m": 46
+  }
+ },
+ "Tempelhof": {
+  "osm": {
+   "length_m": 1867,
+   "osm_way": 280461165,
+   "ref": "",
+   "status": "abandoned",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Berlin Tempelhof International Airport",
+   "airport_type": "closed",
+   "closed": true,
+   "ident": "DE-0456",
+   "length_m": 2094,
+   "match_km": 0.2,
+   "ref": "09L/27R",
+   "surface": "concrete",
+   "surface_raw": "concrete",
+   "width_m": 60
+  }
+ },
+ "Templin": {
+  "ourairports": {
+   "airport": "Templin/Gro\u00df D\u00f6lln Airfield",
+   "airport_type": "closed",
+   "closed": false,
+   "ident": "DE-0879",
+   "length_m": 1000,
+   "match_km": 0.4,
+   "ref": "09/27",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 30
+  }
+ },
+ "Thurland": {
+  "osm": {
+   "length_m": 1769,
+   "osm_way": 377047153,
+   "ref": "01/19",
+   "status": "abandoned",
+   "surface": ""
+  }
+ },
+ "Tutow": {
+  "osm": {
+   "length_m": 1311,
+   "osm_way": 66847648,
+   "ref": "",
+   "status": "active",
+   "surface": "paved"
+  },
+  "ourairports": {
+   "airport": "Tutow-Betriebs Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDUW",
+   "length_m": 1200,
+   "match_km": 0.1,
+   "ref": "17/35",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 50
+  }
+ },
+ "Uelzen": {
+  "osm": {
+   "length_m": 800,
+   "osm_way": 112467755,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "asphalt"
+  },
+  "ourairports": {
+   "airport": "Uelzen Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDVU",
+   "length_m": 800,
+   "match_km": 0.1,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASPH",
+   "width_m": 20
+  }
+ },
+ "Uetersen": {
+  "osm": {
+   "length_m": 1200,
+   "osm_way": 443369832,
+   "ref": "",
+   "status": "active",
+   "surface": "grass"
+  },
+  "ourairports": {
+   "airport": "Uetersen-Heist Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDHE",
+   "length_m": 1100,
+   "match_km": 0.1,
+   "ref": "09/27",
+   "surface": "grass",
+   "surface_raw": "GRASS"
+  }
+ },
+ "Ummern": {
+  "osm": {
+   "length_m": 797,
+   "osm_way": 308702373,
+   "ref": "13/31",
+   "status": "active",
+   "surface": "grass"
+  }
+ },
+ "Vaerlose": {},
+ "Verden-Scharnhorst": {
+  "ourairports": {
+   "airport": "Verden-Scharnhorst Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDWV",
+   "length_m": 510,
+   "match_km": 0.2,
+   "ref": "12/30",
+   "surface": "",
+   "surface_raw": "Gras",
+   "width_m": 30
+  }
+ },
+ "Waren Vielist": {
+  "osm": {
+   "length_m": 827,
+   "osm_way": 325052093,
+   "ref": "04/22",
+   "status": "active",
+   "surface": "grass"
+  },
+  "ourairports": {
+   "airport": "Waren-Vielist Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDOW",
+   "length_m": 800,
+   "match_km": 0.3,
+   "ref": "04/22",
+   "surface": "",
+   "surface_raw": "UNK"
+  }
+ },
+ "Werneuchen": {
+  "osm": {
+   "length_m": 800,
+   "osm_way": 1253749686,
+   "ref": "",
+   "status": "active",
+   "surface": "paved"
+  },
+  "ourairports": {
+   "airport": "Werneuchen Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDBW",
+   "length_m": 800,
+   "match_km": 0.1,
+   "ref": "08/26",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 28
+  }
+ },
+ "Weser Wumme": {
+  "ourairports": {
+   "airport": "Weser-W\u00fcmme Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDWM",
+   "length_m": 850,
+   "match_km": 0.2,
+   "ref": "18/36",
+   "surface": "",
+   "surface_raw": "UNK"
+  }
+ },
+ "Wiesbaden": {
+  "ourairports": {
+   "airport": "Wiesbaden Army Airfield",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETOU",
+   "length_m": 2153,
+   "match_km": 0.0,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 37
+  }
+ },
+ "Wismar": {
+  "osm": {
+   "length_m": 640,
+   "osm_way": 69673006,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "grass"
+  },
+  "ourairports": {
+   "airport": "Wismar Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDCW",
+   "length_m": 640,
+   "match_km": 0.2,
+   "ref": "08/26",
+   "surface": "grass",
+   "surface_raw": "Grass",
+   "width_m": 40
+  }
+ },
+ "Wittstock": {
+  "osm": {
+   "length_m": 2368,
+   "osm_way": 28089995,
+   "ref": "",
+   "status": "abandoned",
+   "surface": ""
+  }
+ },
+ "Worms": {
+  "ourairports": {
+   "airport": "Worms Airfield",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDFV",
+   "length_m": 920,
+   "match_km": 0.2,
+   "ref": "06G/24G",
+   "surface": "grass",
+   "surface_raw": "GRS",
+   "width_m": 30
+  }
+ },
+ "Wunstorf": {
+  "osm": {
+   "length_m": 2500,
+   "osm_way": 23091379,
+   "ref": "08/26",
+   "status": "active",
+   "surface": ""
+  },
+  "ourairports": {
+   "airport": "Wunstorf Air Base",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "ETNW",
+   "length_m": 2499,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Zerbst": {
+  "osm": {
+   "length_m": 1609,
+   "osm_way": 66102736,
+   "ref": "07/25",
+   "status": "disused",
+   "surface": "paved"
+  }
+ },
+ "Zweibrucken": {
+  "ourairports": {
+   "airport": "Zweibr\u00fccken Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "EDRZ",
+   "length_m": 2675,
+   "match_km": 0.0,
+   "ref": "03/21",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ }
+}

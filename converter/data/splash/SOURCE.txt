@@ -1,0 +1,9 @@
+Splash Damage 3.4.7 by Stevey666 (stevey9062), from
+https://github.com/stephenpostlethwaite/DCSSplashDamageScript (branch master, 2026-07-29),
+a fork of wheelyjoe/DCS-Scripts. MIT licence: LICENSE_SplashDamage.txt.
+
+The two files are used unchanged:
+  Splash_Damage_3.4.7_Standard.lua                         --splash standard
+  Splash_Damage_3.4.7_Standard_With_Ground_Ordnance.lua    --splash ground
+They differ in one setting: track_groundunitordnance (false / true), which gives
+artillery and tank shells the larger explosions and cook-offs too.

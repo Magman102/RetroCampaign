@@ -1,0 +1,81 @@
+{
+  "country": "Syria",
+  "name": "Syria (Bekaa, June 1982, rookie MiG-21s)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p>Syrian Arab Air Force and the Syrian forces in Lebanon, June 1982: MiG-21 and MiG-23 fighters, MiG-23BN, Su-20/22 and MiG-25, Gazelle anti-tank helicopters, the SA-6/SA-2/SA-3 brigades in the Bekaa Valley and around Damascus, and the 1st Armoured Division with the 58th Mechanised and 47th Armoured Brigades. Stock DCS only. Stand-ins: MiG-21bis for the MiG-21MF/bis, MiG-23MLD for the MiG-23MF/MS and the MiG-23BN, Su-17M4 for the Su-20/Su-22M, SA 342L Gazelle for the HOT Gazelle, Mi-8MTV2 for the Mi-8T, T-62M for the T-62, T-72B for the T-72 Ural, EWR 1L13 for the P-12/P-15 radars. Not in DCS, so absent: the SA-7 (stock MANPADS are later types), the Mi-25. <b>Faction key (RetroCampaign converter): rookie MiG-21s.</b> Two extra squadrons of 12 MiG-21bis at the bases that already fly them, and every Syrian MiG-21 flies at Average, DCS's lowest AI skill (other aircraft keep the converter's default, Good). The Retribution app ignores the key.</p>",
+  "locales": [
+    "ar_SY"
+  ],
+  "aircrafts": [
+    "MiG-21bis Fishbed-N",
+    "MiG-23MLD Flogger-K",
+    "MiG-25PD Foxbat-E",
+    "Su-17M4 Fitter-K",
+    "SA 342L Gazelle",
+    "Mi-8MTV2 Hip"
+  ],
+  "awacs": [],
+  "tankers": [],
+  "frontline_units": [
+    "T-55A",
+    "MBT T-62M",
+    "T-72B with Kontakt-1 ERA",
+    "BMP-1",
+    "BRDM-2",
+    "ATGM AT-3 Sagger 9P133",
+    "APC BTR-60"
+  ],
+  "artillery_units": [
+    "BM-21 Grad"
+  ],
+  "logistics_units": [
+    "Truck Ural-375",
+    "Truck GAZ-66",
+    "LUV UAZ-469 Jeep"
+  ],
+  "infantry_units": [
+    "Infantry AK-74 Rus",
+    "Infantry RPG"
+  ],
+  "preset_groups": [
+    "SA-2/S-75",
+    "SA-3/S-125",
+    "SA-6",
+    "SA-9 SHORAD",
+    "ZSU-23-4 AAA"
+  ],
+  "air_defense_units": [
+    "EWR 1L13",
+    "ZSU-23-4 Shilka",
+    "ZSU-57-2 'Sparka'",
+    "S-60 57mm",
+    "ZU-23 on Ural-375",
+    "SA-9 Strela"
+  ],
+  "naval_units": [],
+  "missiles": [],
+  "requirements": {},
+  "has_jtac": false,
+  "doctrine": "coldwar",
+  "building_set": "default",
+  "unrestricted_satnav": false,
+  "weapons_introduction_year_overrides": {},
+  "retrocampaign_faction_key": {
+    "name": "Rookie MiG-21s",
+    "extra_squadrons": [
+      {
+        "aircraft": [
+          "MiG-21bis Fishbed-N"
+        ],
+        "count": 2,
+        "size": 12,
+        "primary": "BARCAP",
+        "secondary": "air-to-air",
+        "name": "Rookie MiG-21 Squadron"
+      }
+    ],
+    "skill": {
+      "MiG-21bis Fishbed-N": "Average"
+    }
+  }
+}

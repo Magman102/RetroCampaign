@@ -1,0 +1,322 @@
+---
+# Germany CW - Fulcrum Alert (Wittstock 1989)
+# Built by the retribution-campaign-maker skill from fulcrum_alert_1989.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/16th_Air_Army
+# Source: https://www.scramble.nl/orbats/east-germany/airforce
+# Source: https://en.wikipedia.org/wiki/Mikoyan_MiG-29
+name: Germany CW - Fulcrum Alert (Wittstock 1989)
+theater: GermanyCW
+authors: Magman102 (Fulcrum pack)
+recommended_player_faction:
+  country: USSR
+  name: USSR 16th Air Army (Fulcrum Alert 1989)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>Alternative-history Soviet 16th Air Army, northern sector of the Group of Soviet Forces
+    in Germany, summer 1989. MiG-29A (the new ''Fulcrum'' regiments at Wittstock) lead; MiG-23MLD and
+    MiG-27K, Su-24M and Su-25 from the older regiments; A-50 and Il-78M as plausible reinforcements (neither
+    was based in the GDR). SA-6, SA-3 and S-300PS belts. Stand-ins: T-80B for the T-80BV.</p>'
+  locales:
+  - ru_RU
+  doctrine: coldwar
+  aircrafts:
+  - MIG-29-FULCRUM
+  - MiG-29A Fulcrum-A
+  - MiG-23MLD Flogger-K
+  - MiG-21bis Fishbed-N
+  - MiG-27K Flogger-J2
+  - Su-24M Fencer-D
+  - Su-25 Frogfoot
+  - Mi-24V Hind-E
+  - Mi-8MTV2 Hip
+  - IL-76MD
+  awacs:
+  - A-50
+  tankers:
+  - IL-78M
+  frontline_units:
+  - MBT T-80B
+  - T-72B with Kontakt-1 ERA
+  - BMP-1
+  - BMP-2
+  - BTR-80
+  - APC BTR-70
+  - BRDM-2
+  - MT-LB
+  - ZSU-23-4 Shilka
+  - SA-13 Gopher (9K35 Strela-10M3)
+  artillery_units:
+  - 2S1 Gvozdika
+  - 2S3 Akatsiya
+  - BM-21 Grad
+  - BM-27 Uragan
+  logistics_units:
+  - LUV UAZ-469 Jeep
+  - Truck Ural-375
+  - Truck KAMAZ 43101
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Infantry RPG
+  - Paratrooper AKS
+  - MANPADS SA-18 Igla "Grouse"
+  - Mortar 2B11 120mm
+  missiles:
+  - SSM SS-1C Scud-B
+  preset_groups:
+  - SA-2/S-75
+  - SA-3/S-125
+  - SA-6
+  - SA-10/S-300PS
+  air_defense_units:
+  - EWR 1L13
+  - EWR 55G6
+  - SAM SA-8 Osa "Gecko" TEL
+  - SA-9 Strela
+  - SA-13 Gopher (9K35 Strela-10M3)
+  - ZSU-23-4 Shilka
+  - ZSU-57-2 'Sparka'
+  - AAA ZU-23 Closed Emplacement
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: Mi-8MTV2 Hip
+recommended_enemy_faction:
+  country: USA
+  name: NATO NORTHAG (Fulcrum Alert 1989)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>Alternative-history NATO Northern Army Group, summer 1989, reinforced by USAFE: F-15C,
+    F-16, F-4E/F, Tornado IDS, A-10A, AV-8B, E-3A and KC-135, Hawk and Roland air defence, Leopard 2 and
+    Chieftain brigades. No AIM-120 (restricted by date): the Eagles fight with AIM-7M and AIM-9L/M. Stand-ins:
+    F-16CM Block 50 (dated 1991 in Retribution) for the F-16C Block 25/30, F-4E for the F-4G Wild Weasel,
+    M1A2 for the M1/M1A1, M109A6 for the M109A2, AV-8B NA for the Harrier GR5.</p>'
+  locales:
+  - en_US
+  doctrine: coldwar
+  aircrafts:
+  - F-15C Eagle
+  - F-16CM Fighting Falcon (Block 50)
+  - F-16A
+  - F-4E Phantom II
+  - F-4F Phantom II
+  - Tornado IDS
+  - A-10A Thunderbolt II
+  - AV-8B Harrier II Night Attack
+  - AH-64A Apache
+  - UH-1H Iroquois
+  - CH-47D
+  - C-130
+  awacs:
+  - E-3A
+  tankers:
+  - KC-135 Stratotanker
+  frontline_units:
+  - M1A2 Abrams
+  - Leopard 2
+  - Leopard 1A3
+  - Chieftain Mk.3
+  - M60A3 "Patton"
+  - M2A2 Bradley
+  - Marder 1A3
+  - FV510 Warrior
+  - M113
+  - TPz Fuchs
+  - M1045 HMMWV (BGM-71 TOW)
+  - Flakpanzer Gepard
+  - M163 Vulcan Air Defense System
+  artillery_units:
+  - M109A6 Paladin
+  - M270 Multiple Launch Rocket System
+  logistics_units:
+  - Truck M818 6x6
+  infantry_units:
+  - Infantry M249
+  - Infantry M4
+  - MANPADS Stinger
+  - Mortar 2B11 120mm
+  missiles: []
+  preset_groups:
+  - Hawk
+  - Roland
+  - Rapier
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - Flakpanzer Gepard
+  - M163 Vulcan Air Defense System
+  - M48 Chaparral
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: UH-1H Iroquois
+description: '<p><b>Fulcrum Alert - a lightweight MiG-29A campaign.</b> Alternative history, <b>20 June
+  1989, 11:00.</b> Talks have collapsed and the Group of Soviet Forces in Germany is moving on the North
+  German Plain. You fly the new <b>MiG-29A</b> with the Wittstock fighter regiment from <b>Wittstock</b>:
+  the best air-superiority jet the Pact owns, with R-27R/ET and R-73, a short-legged but deadly fighter.
+  The A-50 and the ground radars give you the picture; use it.</p><p><b>Blue (Soviet 16th Air Army):</b>
+  three MiG-29A squadrons plus a strike flight at Wittstock, Su-24M and MiG-23/27 at Stendal, Su-25 and
+  Mi-24 at Gardelegen and Salzwedel. <b>Red (NATO NORTHAG):</b> F-15C and E-3A at Wunstorf, F-16 and Phantoms
+  at Celle, Tornado and A-10 at Fassberg, AH-64 at Wolfsburg. No AIM-120 (restricted by date).</p><p>Fronts:
+  Gardelegen - Wolfsburg and Salzwedel - Fassberg. About 100 km of sky between the two air arms: sweep,
+  escort the Su-24s, and kill the Tornados before they reach Stendal. Small, fast, mostly air-to-air.
+  Stand-ins and liberties: A-50/Il-78M and USAFE F-15C in theatre, F-16CM Block 50 for the Block 30, F-4E
+  for the F-4G, M1A2 for the M1.</p>'
+miz: fulcrum_alert_1989.miz
+performance: 0
+version: '10.9'
+recommended_start_date: 1989-06-20 11:00:00
+recommended_player_money: 2400
+recommended_enemy_money: 1800
+recommended_player_income_multiplier: 1.25
+recommended_enemy_income_multiplier: 0.9
+advanced_iads: false
+settings:
+  restrict_weapons_by_date: true
+retrocampaign_personality:
+  blue: umbrella
+  red: air_offensive
+ground_forces:
+  SOV SAM Wittstock: SA-6
+  SOV SAM-L Wittstock: SA-10/S-300PS
+  SOV SAM Gardelegen: SA-6
+  NATO SAM Wunstorf: Hawk
+  NATO SAM Celle: Hawk
+squadrons:
+  1:  # Wittstock
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: Wittstock MiG-29 1st Squadron
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: Wittstock MiG-29 2nd Squadron
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: Wittstock MiG-29 3rd Squadron
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 8
+    name: Wittstock MiG-29 Strike Flight
+  - primary: AEW&C
+    aircraft:
+    - A-50
+    size: 2
+  - primary: Transport
+    aircraft:
+    - IL-76MD
+    size: 4
+  27:  # Stendal
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-24M Fencer-D
+    size: 10
+    name: Su-24M Strike Regiment
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-23MLD Flogger-K
+    size: 10
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - MiG-27K Flogger-J2
+    size: 8
+  112:  # Gardelegen
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25 Frogfoot
+    size: 10
+    name: Su-25 Close Support Regiment
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 6
+  32:  # Wunstorf
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 12
+    name: 36th TFW Detachment
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 8
+    name: Eagle Escort Flight
+  - primary: AEW&C
+    aircraft:
+    - E-3A
+    size: 2
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker
+    size: 2
+  8:  # Celle
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 12
+    name: Viper Squadron
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - F-16A
+    size: 8
+    name: F-16A Netherlands/Belgium
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 6
+    name: Wild Weasel Flight
+  11:  # Fassberg
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 10
+    name: Tornado Wing
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - F-4F Phantom II
+    size: 10
+    name: Luftwaffe F-4F
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - A-10A Thunderbolt II
+    size: 8
+  Salzwedel:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+  Wolfsburg:
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-64A Apache
+    size: 6

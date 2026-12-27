@@ -1,0 +1,296 @@
+{
+ "Almirante Schroeders": {
+  "ourairports": {
+   "airport": "Almirante Schroeders Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "SCDW",
+   "length_m": 1495,
+   "match_km": 0.6,
+   "ref": "12/30",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 28
+  }
+ },
+ "Comandante Luis Piedrabuena": {
+  "ourairports": {
+   "airport": "Comandante Luis Piedrabuena Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "SA33",
+   "length_m": 1200,
+   "match_km": 0.1,
+   "ref": "8/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 20
+  }
+ },
+ "El Calafate": {
+  "ourairports": {
+   "airport": "El Calafate - Commander Armando Tola International Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "SAWC",
+   "length_m": 2550,
+   "match_km": 0.0,
+   "ref": "7/25",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Franco Bianco": {
+  "ourairports": {
+   "airport": "Franco Bianco Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "SCSB",
+   "length_m": 1500,
+   "match_km": 0.0,
+   "ref": "07/25",
+   "surface": "dirt",
+   "surface_raw": "GRE",
+   "width_m": 40
+  }
+ },
+ "Gobernador Gregores": {
+  "ourairports": {
+   "airport": "Gobernador Gregores Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "SAWR",
+   "length_m": 1500,
+   "match_km": 0.1,
+   "ref": "9/27",
+   "surface": "dirt",
+   "surface_raw": "GRE",
+   "width_m": 30
+  }
+ },
+ "Mount Pleasant": {
+  "ourairports": {
+   "airport": "Mount Pleasant Airport / RAF Mount Pleasant",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "EGYP",
+   "length_m": 2590,
+   "match_km": 0.6,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 46
+  }
+ },
+ "O'Higgins": {
+  "ourairports": {
+   "airport": "Villa O'Higgins Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "SCOH",
+   "length_m": 1300,
+   "match_km": 0.1,
+   "ref": "16/34",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 23
+  }
+ },
+ "Pampa Guanaco": {
+  "ourairports": {
+   "airport": "Pampa Guanaco Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "SCBI",
+   "length_m": 800,
+   "match_km": 0.0,
+   "ref": "8/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 20
+  }
+ },
+ "Port Stanley": {
+  "ourairports": {
+   "airport": "Port Stanley Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "SFAL",
+   "length_m": 918,
+   "match_km": 0.0,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 19
+  }
+ },
+ "Porvenir": {
+  "ourairports": {
+   "airport": "Captain Fuentes Martinez Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "SCFM",
+   "length_m": 2500,
+   "match_km": 0.0,
+   "ref": "09/27",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Puerto Natales": {
+  "ourairports": {
+   "airport": "Lieutenant Julio Gallardo Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "SCNT",
+   "length_m": 1764,
+   "match_km": 0.1,
+   "ref": "10/28",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Puerto Santa Cruz": {
+  "ourairports": {
+   "airport": "Santa Cruz Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "SAWU",
+   "length_m": 2000,
+   "match_km": 0.1,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "Puerto Williams": {
+  "ourairports": {
+   "airport": "Guardia Marina Za\u00f1artu Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "SCGZ",
+   "length_m": 1440,
+   "match_km": 0.0,
+   "ref": "08/26",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 29
+  }
+ },
+ "Punta Arenas": {
+  "ourairports": {
+   "airport": "President Carlos Ib\u00e1\u00f1ez International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "SCCI",
+   "length_m": 2790,
+   "match_km": 0.3,
+   "ref": "07/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 45
+  }
+ },
+ "Rio Chico": {
+  "ourairports": {
+   "airport": "Rio Chico Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "AR-0316",
+   "length_m": 1400,
+   "match_km": 0.0,
+   "ref": "3/21",
+   "surface": "dirt",
+   "surface_raw": "GRE",
+   "width_m": 20
+  }
+ },
+ "Rio Gallegos": {
+  "ourairports": {
+   "airport": "Piloto Civil Norberto Fern\u00e1ndez International Airport",
+   "airport_type": "large_airport",
+   "closed": false,
+   "ident": "SAWG",
+   "length_m": 2750,
+   "match_km": 0.2,
+   "ref": "08/26",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Rio Grande": {
+  "ourairports": {
+   "airport": "Gobernador Ram\u00f3n Trejo Noel International Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "SAWE",
+   "length_m": 2000,
+   "match_km": 0.0,
+   "ref": "7/25",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 40
+  }
+ },
+ "Rio Turbio": {
+  "ourairports": {
+   "airport": "28 de Noviembre Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "SAWT",
+   "length_m": 1932,
+   "match_km": 0.0,
+   "ref": "06/24",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 30
+  }
+ },
+ "San Julian": {
+  "ourairports": {
+   "airport": "Capitan D Daniel Vazquez Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "SAWJ",
+   "length_m": 2000,
+   "match_km": 0.0,
+   "ref": "07/25",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 40
+  }
+ },
+ "Ushuaia": {
+  "ourairports": {
+   "airport": "Ushuaia - Malvinas Argentinas International Airport",
+   "airport_type": "medium_airport",
+   "closed": false,
+   "ident": "SAWH",
+   "length_m": 2800,
+   "match_km": 0.0,
+   "ref": "7/25",
+   "surface": "concrete",
+   "surface_raw": "CON",
+   "width_m": 45
+  }
+ },
+ "Ushuaia Helo Port": {
+  "ourairports": {
+   "airport": "Ushuaia Aeroclub Airport",
+   "airport_type": "small_airport",
+   "closed": false,
+   "ident": "AR-0736",
+   "length_m": 1615,
+   "match_km": 0.0,
+   "ref": "16/34",
+   "surface": "asphalt",
+   "surface_raw": "ASP",
+   "width_m": 49
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+  "country": "Combined Joint Task Forces Blue",
+  "name": "Lyrenian Republic 2021 (Ace Combat fiction)",
+  "authors": "retribution-campaign-maker",
+  "description": "<p><b>FICTION - Ace Combat style.</b> The Lyrenian Republic Air Force and Navy in the Sarnic War of 2021: a coastal trade republic with a mixed Western inventory (Eagles, Vipers, Hornets and Tomcats off the carrier LRS Halcyon Dawn's group, Mirage 2000s bought before the war, Strike Eagles, Warthogs and Apaches), Patriot, Hawk and NASAMS air defence. Countries and units are invented; the aircraft are stock DCS.</p>",
+  "locales": [
+    "en_US"
+  ],
+  "aircrafts": [
+    "F-15C Eagle",
+    "F-15E Strike Eagle (Suite 4+)",
+    "F-16CM Fighting Falcon (Block 50)",
+    "F/A-18C Hornet (Lot 20)",
+    "F-14B Tomcat",
+    "Mirage 2000C",
+    "A-10C Thunderbolt II (Suite 7)",
+    "AV-8B Harrier II Night Attack",
+    "AH-64D Apache Longbow",
+    "UH-60A",
+    "CH-47F Block I",
+    "C-130J-30"
+  ],
+  "awacs": [
+    "E-3A",
+    "E-2C Hawkeye"
+  ],
+  "tankers": [
+    "KC-135 Stratotanker",
+    "KC-135 Stratotanker MPRS",
+    "S-3B Tanker"
+  ],
+  "frontline_units": [
+    "M1A2 Abrams",
+    "M2A2 Bradley",
+    "M1126 Stryker ICV (M2 HMG)",
+    "M1134 Stryker ATGM (BGM-71 TOW)",
+    "LAV-25",
+    "M1043 HMMWV (M2 HMG)",
+    "M1097 Heavy HMMWV Avenger",
+    "M6 Linebacker"
+  ],
+  "artillery_units": [
+    "M109A6 Paladin",
+    "M270 Multiple Launch Rocket System"
+  ],
+  "logistics_units": [
+    "Truck M818 6x6"
+  ],
+  "infantry_units": [
+    "Infantry M249",
+    "Infantry M4",
+    "MANPADS Stinger",
+    "Mortar 2B11 120mm"
+  ],
+  "preset_groups": [
+    "Patriot",
+    "Hawk",
+    "NASAMS AIM-120C"
+  ],
+  "naval_units": [
+    "FFG Oliver Hazard Perry",
+    "DDG Arleigh Burke IIa",
+    "CG Ticonderoga",
+    "CVN-74 John C. Stennis"
+  ],
+  "missiles": [],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "M1097 Heavy HMMWV Avenger",
+    "M6 Linebacker",
+    "M163 Vulcan Air Defense System",
+    "Flakpanzer Gepard"
+  ],
+  "requirements": {},
+  "carrier_names": [
+    "LRS Halcyon Dawn"
+  ],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "MQ-9 Reaper",
+  "doctrine": "modern"
+}

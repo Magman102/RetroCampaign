@@ -1,0 +1,622 @@
+---
+# Germany Cold War - REFORGER 87: Certain Strike
+# Built by the retribution-campaign-maker skill from reforger_87_certain_strike.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/Exercise_Reforger
+# Source: https://m136.de/portfolio-items/reforger-87-certain-strike/
+# Source: https://military-database.de/1987-certain-strike-reforger-datenblatt/
+# Source: https://www.16va.be/3.1_la_chasse.html
+# Source: https://www.16va.be/3.3_appui_tactique_index_eng.html
+# Source: https://www.16va.be/4.2_les_mi-24_part2_eng.html
+# Source: https://www.16va.be/orbat_eng_16VA.html
+# Source: https://en.wikipedia.org/wiki/16th_Air_Army
+# Source: https://en.wikipedia.org/wiki/Air_Forces_of_the_National_People%27s_Army
+# Source: https://en.wikipedia.org/wiki/Northern_Army_Group_(1989)_order_of_battle
+# Source: https://en.wikipedia.org/wiki/Royal_Air_Force_Germany
+# Source: https://api.parliament.uk/historic-hansard/written-answers/1987/jan/12/combat-aircraft-germany
+# Source: W. Bohm, D. Ruiz Palmer, Reforger 87 Certain Strike (Tankograd 3029)
+name: 'Germany Cold War - REFORGER 87: Certain Strike'
+theater: GermanyCW
+authors: retribution-campaign-maker
+recommended_player_faction:
+  country: Combined Joint Task Forces Blue
+  name: NATO NORTHAG + REFORGER (Sep 1987)
+  authors: retribution-campaign-maker
+  description: '<p>NATO Northern Army Group and 2nd Allied Tactical Air Force in September 1987, reinforced
+    by US III Corps flown in from Fort Hood for REFORGER 87 ''Certain Strike''. US Army: 1st Cavalry Division,
+    2nd Armored Division (with 3rd Bde ''Forward'' from Garlstedt), 4th Infantry Division (Mech), 6th
+    Cavalry Brigade (Air Combat) with the first AH-64A Apaches in Europe. Bundeswehr 1. Panzerdivision
+    (Hannover), British 1st (BR) Corps, Dutch and Belgian corps. Air: RAF Germany Tornado GR1 and Phantom
+    FGR.2, Luftwaffe Tornado and F-4F, USAFE F-15C, F-16C, F-4G/E and A-10A, NATO E-3A. Hawk, Patriot,
+    Roland, Rapier and Gepard air defence.</p><p>Stand-ins: M1A2 for the M1/M1IP Abrams, M2A2 for the
+    M2 Bradley, M109A6 for the M109A2/A3, Marder 1A3 for the Marder 1A1, Leopard 1A3 for the Leopard 1A1A2,
+    Chieftain Mk.3 for Chieftain Mk.10/11 and Challenger 1, AH-1W for the Army AH-1S/F Cobra, F-16A for
+    the F-16C Block 25/30, F-4E for the F-4G Wild Weasel, Tornado IDS for the RAF Tornado GR1, CH-47D
+    for the Chinook HC.1, C-130 for the C-160 Transall, AN/FPS-117 for NATO NADGE radars, Infantry M4
+    for M16-armed infantry. Not in DCS: Harrier GR3, Jaguar GR1, Lynx AH.1, Puma HC.1, PAH-1 (Bo 105P),
+    Nike Hercules.</p>'
+  locales:
+  - en_US
+  - de_DE
+  - en_GB
+  aircrafts:
+  - F-15C Eagle
+  - F-16A
+  - F-4E Phantom II
+  - F-4F Phantom II
+  - Phantom FGR.2
+  - Tornado IDS
+  - A-10A Thunderbolt II
+  - AH-64A Apache
+  - AH-1W SuperCobra
+  - UH-60A
+  - UH-1D Iroquois
+  - UH-1H Iroquois
+  - CH-47D
+  - Gazelle AH.1
+  - C-130
+  awacs:
+  - E-3A
+  tankers:
+  - KC-135 Stratotanker
+  frontline_units:
+  - M1A2 Abrams
+  - M2A2 Bradley
+  - M60A3 "Patton"
+  - M113
+  - Leopard 2
+  - Leopard 1A3
+  - Marder 1A3
+  - TPz Fuchs
+  - Chieftain Mk.3
+  - FV510 Warrior
+  - Scout FV107 Scimitar [CH]
+  - M1045 HMMWV (BGM-71 TOW)
+  - M163 Vulcan Air Defense System
+  - M48 Chaparral
+  - Flakpanzer Gepard
+  artillery_units:
+  - M109A6 Paladin
+  - M270 Multiple Launch Rocket System
+  logistics_units:
+  - Truck M818 6x6
+  - Truck Land Rover 101 FC
+  - Truck Bedford
+  infantry_units:
+  - Infantry M4
+  - Infantry M249
+  - MANPADS Stinger
+  missiles: []
+  preset_groups:
+  - Hawk
+  - Patriot
+  - Roland
+  - Rapier
+  naval_units: []
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - M163 Vulcan Air Defense System
+  - M48 Chaparral
+  - Flakpanzer Gepard
+  - Roland 2 (Marder Chassis)
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: MQ-9 Reaper
+  doctrine: coldwar
+  unrestricted_satnav: false
+recommended_enemy_faction:
+  country: USSR
+  name: GSFG + NVA (Sep 1987)
+  authors: retribution-campaign-maker
+  description: '<p>Group of Soviet Forces in Germany in September 1987: 3rd Shock Army (Magdeburg) and
+    2nd Guards Tank Army (Fürstenberg) facing NORTHAG, the 16th Air Army (Wünsdorf), and the East German
+    NVA air force (LSK/LV) and air defence. 1987 types per regiment from 16va.be: MiG-29 only at Wittstock
+    (33 IAP, from Jan 1986); MiG-23M/ML/MLD in the other fighter regiments; MiG-27K/D, Su-17M3/M4, Su-24M
+    and Su-25 for strike; Mi-24P/V army helicopter regiments; MiG-25RB reconnaissance. NVA: MiG-21, MiG-23ML,
+    Su-22M4. T-80B tank divisions, BMP-1/2, BTR-70, 2S1/2S3, BM-21/BM-27, Scud-B. Air defence: SA-6 Kub,
+    SA-11 Buk, SA-8, SA-13, Shilka; NVA S-75, S-125 and S-200 belts.</p><p>Stand-ins: MiG-23ML for the
+    MiG-23M (Flogger-B), Su-17M4 for the Su-17M3, MiG-21bis for NVA MiG-21MF/M, MiG-25RBT for the MiG-25RB
+    variants, Mi-8MTV2 for the Mi-8T/MT, T-72B for the NVA T-72M, Igla for Strela-2/3 MANPADS. Not in
+    DCS: SA-4 Krug, T-64B (stock), Mi-6.</p>'
+  locales:
+  - ru_RU
+  - de_DE
+  aircrafts:
+  - MiG-29A Fulcrum-A
+  - MiG-23MLD Flogger-K
+  - MiG-23ML Flogger-G
+  - MiG-25PD Foxbat-E
+  - MiG-25RBT Foxbat-B
+  - MiG-21bis Fishbed-N
+  - MiG-27K Flogger-J2
+  - Su-17M4 Fitter-K
+  - Su-22M4 Fitter-K
+  - Su-24M Fencer-D
+  - Su-25 Frogfoot
+  - Mi-24P Hind-F
+  - Mi-24V Hind-E
+  - Mi-8MTV2 Hip
+  - An-26B
+  - IL-76MD
+  awacs: []
+  tankers: []
+  frontline_units:
+  - MBT T-80B
+  - T-72B with Kontakt-1 ERA
+  - MBT T-62M
+  - BMP-2
+  - BMP-1
+  - APC BTR-70
+  - APC BTR-60
+  - BRDM-2
+  - MT-LB
+  - ZSU-23-4 Shilka
+  - SA-13 Gopher (9K35 Strela-10M3)
+  - SA-9 Strela
+  artillery_units:
+  - 2S1 Gvozdika
+  - 2S3 Akatsiya
+  - BM-21 Grad
+  - BM-27 Uragan
+  logistics_units:
+  - Truck Ural-375
+  - Truck KAMAZ 43101
+  - Truck GAZ-66
+  - LUV UAZ-469 Jeep
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Infantry RPG
+  - MANPADS SA-18 Igla "Grouse"
+  missiles:
+  - SSM SS-1C Scud-B
+  preset_groups:
+  - SA-6
+  - SA-11
+  - SA-2/S-75
+  - SA-3/S-125
+  - SA-5/S-200
+  - ZSU-23-4 AAA
+  naval_units: []
+  air_defense_units:
+  - EWR 1L13
+  - EWR 55G6
+  - SAM SA-8 Osa "Gecko" TEL
+  - SA-13 Gopher (9K35 Strela-10M3)
+  - SA-9 Strela
+  - ZSU-23-4 Shilka
+  - ZSU-57-2 'Sparka'
+  - AAA ZU-23 Closed Emplacement
+  - S-60 57mm
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: Mi-8MTV2 Hip
+  doctrine: coldwar
+  unrestricted_satnav: false
+description: '<p><b>14 September 1987, 05:30.</b> REFORGER 87 "Certain Strike" was the largest US deployment
+  to Europe since 1945: III US Corps flew 35,000 soldiers from Fort Hood, drew its tanks from the POMCUS
+  depots and fought NORTHAG''s first army-group field exercise in 33 years across the Lueneburg Heath,
+  between the Weser, the Aller and the inner-German border (10-25 Sep 1987, 78,000 troops from five nations).
+  This campaign plays the war the exercise rehearsed: the "Orange" enemy is the real Group of Soviet Forces
+  in Germany. 3rd Shock Army and 2nd Guards Tank Army crossed the border on D-Day and now stand on the
+  Ilmenau at Uelzen, at Gifhorn on the Aller and in Braunschweig. III Corps has closed on Hannover and
+  Celle and attacks with I (GE) Corps and 1 (BR) Corps to throw them back across the border.</p> <p><b>Blue
+  (NATO):</b> 1st Cavalry Division, 2nd Armored Division (with its Garlstedt brigade), 4th Infantry Division,
+  6th Cavalry Brigade with the first AH-64A Apaches in Europe, Bundeswehr 1. Panzerdivision, British 7th
+  Armoured Brigade; RAF Germany Tornado GR1 and Phantom FGR.2, Luftwaffe JBG 31/38 Tornado and JG 71/JBG
+  36 F-4F, USAFE F-15C (Bitburg), F-16C (Hahn), F-4G/E Wild Weasels (Spangdahlem) and A-10A from the Noervenich
+  forward operating location; Hawk, Patriot, Roland and Rapier. <b>Red (GSFG / NVA):</b> 16th Air Army
+  with the regiments and types it really had in September 1987 (MiG-29 only at Wittstock; MiG-23 everywhere
+  else; MiG-27, Su-17, Su-24, Su-25), Mi-24 army helicopter regiments at Stendal, Mahlwinkel and Parchim,
+  NVA Su-22 from Laage, SA-6/SA-11 army SAM brigades and the NVA S-75/S-125/S-200 belts.</p> <p><b>Fronts:</b>
+  Lueneburg - Uelzen (the exercise''s main battle area: Amelinghausen, Wriedel, Ebstorf), Fassberg - Uelzen,
+  Celle - Gifhorn along the Aller (the exercise''s bridging sites at Wienhausen and Flettmar), and Hildesheim
+  - Braunschweig.</p> <p><b>Stand-ins / liberties:</b> the exercise was NATO against NATO; the Soviet
+  enemy, its D+2 positions and the blue air bases'' combat use are the hypothetical framing. Harrier GR3,
+  Jaguar, Lynx, Puma and PAH-1 are not in DCS, so 3(F)/4 Sqn RAF and the Heeresflieger anti-tank regiments
+  are missing. Stand-ins are listed in each faction (F-16A for F-16C, F-4E for F-4G, Tornado IDS for GR1,
+  MiG-23ML for MiG-23M, M1A2 for M1). NVA aircraft fly with Soviet markings. Off-map spawns stand for
+  RAF Brueggen, Laarbruch and Wildenrath, Wittmund/Jever, Hopsten and NATO Geilenkirchen.</p>'
+miz: reforger_87_certain_strike.miz
+performance: 2
+version: '10.9'
+recommended_start_date: 1987-09-14 05:30:00
+recommended_player_money: 1400
+recommended_enemy_money: 1600
+recommended_player_income_multiplier: 1.1
+recommended_enemy_income_multiplier: 0.9
+advanced_iads: false
+settings:
+  restrict_weapons_by_date: true
+ground_forces:
+  US Hawk Bn Celle: Hawk
+  Hawk Munster-Nord: Hawk
+  Hawk Hildesheimer Wald: Hawk
+  Patriot Wunstorf: Patriot
+  SA-6 Kub Uelzen: SA-6
+  SA-11 Buk Wolfsburg: SA-11
+  SA-6 Kub Braunschweig: SA-6
+  SA-11 Buk Salzwedel: SA-11
+  S-75 Magdeburg: SA-2/S-75
+  S-125 Blankenburg: SA-3/S-125
+  S-200 FRAG-511 Eckolstaedt: SA-5/S-200
+  S-200 FRAG-411 Badingen: SA-5/S-200
+  S-75 FRA-4132 Fehrbellin: SA-2/S-75
+  S-125 FRA-133 Ziegendorf: SA-3/S-125
+  S-200 FRAG-431 Prangendorf: SA-5/S-200
+  S-125 FRA-4322 Barth: SA-3/S-125
+squadrons:
+  8:  # Celle
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-1W SuperCobra
+    size: 8
+    name: 4th Combat Aviation Battalion, 2nd Armored Division
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-60A
+    size: 8
+    name: 1st Cavalry Division Aviation Brigade
+  11:  # Fassberg
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-1D Iroquois
+    size: 8
+    name: Heeresfliegerregiment 10
+  115:  # Hildesheim
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Gazelle AH.1
+    size: 6
+    name: 651 Squadron AAC, 1 Regiment Army Air Corps
+  - primary: Armed Recon
+    secondary: any
+    aircraft:
+    - Gazelle AH.1
+    size: 4
+    name: 661 Squadron AAC
+  19:  # Hannover
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-64A Apache
+    size: 12
+    name: 6th Cavalry Brigade (Air Combat)
+  - primary: BAI
+    secondary: any
+    aircraft:
+    - AH-64A Apache
+    size: 8
+    name: 6th Cavalry Brigade (Air Combat), 2nd Bn
+  - primary: Transport
+    aircraft:
+    - UH-60A
+    size: 4
+    name: III Corps Aviation
+  32:  # Wunstorf
+  - primary: Transport
+    aircraft:
+    - C-130
+    size: 4
+    name: Lufttransportgeschwader 62
+  16:  # Gutersloh
+  - primary: Transport
+    secondary:
+    - Air Assault
+    aircraft:
+    - CH-47D
+    size: 6
+    name: No. 18 Squadron RAF
+  48:  # Norvenich
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 16
+    name: Jagdbombergeschwader 31 Boelcke
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - A-10A Thunderbolt II
+    size: 12
+    name: 81st TFW Det 4 (FOL Noervenich)
+  200:  # Bitburg
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 18
+    name: 22nd Tactical Fighter Squadron
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - F-15C Eagle
+    size: 18
+    name: 525th Tactical Fighter Squadron
+  162:  # Spangdahlem
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 12
+    name: 23rd Tactical Fighter Squadron (F-4G)
+  - primary: DEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 12
+    name: 81st Tactical Fighter Squadron
+  155:  # Hahn
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - F-16A
+    size: 18
+    name: 313th Tactical Fighter Squadron
+  - primary: TARCAP
+    secondary: any
+    aircraft:
+    - F-16A
+    size: 18
+    name: 496th Tactical Fighter Squadron
+  102:  # Uelzen
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 6
+    name: 440th Separate Helicopter Regiment (fwd)
+  107:  # Braunschweig
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 6
+    name: 439th Separate Helicopter Regiment (fwd)
+  27:  # Stendal
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24P Hind-F
+    size: 12
+    name: 178th Separate Combat Helicopter Regiment
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 8
+    name: 440th Separate Helicopter Regiment
+  22:  # Mahlwinkel
+  - primary: BAI
+    secondary: any
+    aircraft:
+    - Mi-24P Hind-F
+    size: 12
+    name: 337th Separate Combat Helicopter Regiment
+  9:  # Cochstedt
+  - primary: Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+    name: 292nd Separate EW Helicopter Squadron
+  84:  # Parchim
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 12
+    name: 172nd Separate Combat Helicopter Regiment
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 8
+    name: 439th Separate Helicopter Regiment
+  82:  # Kothen
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-23MLD Flogger-K
+    size: 16
+    name: 73rd Guards Fighter Aviation Regiment
+  4:  # Zerbst
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-23ML Flogger-G
+    size: 16
+    name: 35th Fighter Aviation Regiment
+  1:  # Wittstock
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-29A Fulcrum-A
+    size: 16
+    name: 33rd Fighter Aviation Regiment
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MiG-29A Fulcrum-A
+    size: 12
+    name: 33rd Fighter Aviation Regiment, 2nd Sqn
+  21:  # Larz
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - MiG-27K Flogger-J2
+    size: 16
+    name: 19th Guards Fighter-Bomber Aviation Regiment
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - MiG-27K Flogger-J2
+    size: 8
+    name: 19th Guards FBAR, 3rd Sqn
+  24:  # Neuruppin
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 16
+    name: 730th Fighter-Bomber Aviation Regiment
+  15:  # Templin
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 16
+    name: 20th Guards Fighter-Bomber Aviation Regiment
+  34:  # Brand
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-24M Fencer-D
+    size: 16
+    name: 116th Guards Bomber Aviation Regiment
+  - primary: OCA/Runway
+    secondary: air-to-ground
+    aircraft:
+    - Su-24M Fencer-D
+    size: 8
+    name: 116th Guards BAR, 3rd Sqn
+  35:  # Brandis
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - Su-25 Frogfoot
+    size: 16
+    name: 357th Separate Assault Aviation Regiment
+  169:  # Merseburg
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-23ML Flogger-G
+    size: 16
+    name: 85th Guards Fighter Aviation Regiment
+  12:  # Finow
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-25PD Foxbat-E
+    size: 12
+    name: 787th Fighter Aviation Regiment
+  157:  # Allstedt
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 8
+    name: 225th Separate Combat Helicopter Regiment
+  20:  # Laage
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-22M4 Fitter-K
+    size: 16
+    name: JBG-77 Bluecher (NVA)
+  - primary: Anti-ship
+    secondary: air-to-ground
+    aircraft:
+    - Su-22M4 Fitter-K
+    size: 8
+    name: MFG-28 Paul Wieczorek (NVA)
+  23:  # Neubrandenburg
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 16
+    name: JG-2 Juri Gagarin (NVA)
+  Magdeburg:
+  - primary: Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4
+    name: 3rd Shock Army HQ Flight
+  RAF Brueggen:
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 12
+    name: No. 14 Squadron RAF
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 12
+    name: No. 9 Squadron RAF
+  - primary: DEAD
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 12
+    name: No. 17 Squadron RAF
+  RAF Laarbruch:
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 12
+    name: No. XV Squadron RAF
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 12
+    name: No. 20 Squadron RAF
+  RAF Wildenrath:
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - Phantom FGR.2
+    size: 16
+    name: No. 92 Squadron RAF
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - Phantom FGR.2
+    size: 16
+    name: No. 19 Squadron RAF
+  Wittmund-Jever:
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-4F Phantom II
+    size: 16
+    name: Jagdgeschwader 71 Richthofen
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tornado IDS
+    size: 16
+    name: Jagdbombergeschwader 38 Friesland
+  Hopsten:
+  - primary: BAI
+    secondary: any
+    aircraft:
+    - F-4F Phantom II
+    size: 16
+    name: Jagdbombergeschwader 36 Westfalen
+  NAEW Geilenkirchen:
+  - primary: AEW&C
+    aircraft:
+    - E-3A
+    size: 2
+    name: NATO Airborne Early Warning Force
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker
+    size: 4
+    name: 100th Air Refueling Wing (Mildenhall det)

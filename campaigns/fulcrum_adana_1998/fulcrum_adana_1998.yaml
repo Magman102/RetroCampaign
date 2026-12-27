@@ -1,0 +1,259 @@
+---
+# Syria - Fulcrum Adana (1998)
+# Built by the retribution-campaign-maker skill from fulcrum_adana_1998.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://en.wikipedia.org/wiki/Adana_Agreement
+# Source: https://en.wikipedia.org/wiki/Syrian_Air_Force
+# Source: https://en.wikipedia.org/wiki/Turkish_Air_Force
+name: Syria - Fulcrum Adana (1998)
+theater: Syria
+authors: Magman102 (Fulcrum pack)
+recommended_player_faction:
+  country: Syria
+  name: Syria 1998 (Fulcrum Adana)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>The Syrian Arab Air Force in July 1998: MiG-29A and MiG-23MLD regiments moved to the
+    northern fields at Aleppo and Minakh, MiG-21bis and Su-22M4 for strike, Mi-24 and Mi-8 helicopters.
+    SA-2, SA-3, SA-6 belts. Alternative history: a Turkish-Syrian war after the Adana ultimatum.</p>'
+  locales:
+  - ar_SA
+  doctrine: modern
+  aircrafts:
+  - MIG-29-FULCRUM
+  - MiG-29A Fulcrum-A
+  - MiG-23MLD Flogger-K
+  - MiG-21bis Fishbed-N
+  - MiG-25PD Foxbat-E
+  - Su-22M4 Fitter-K
+  - Mi-24V Hind-E
+  - Mi-8MTV2 Hip
+  awacs: []
+  tankers: []
+  frontline_units:
+  - T-72B with Kontakt-1 ERA
+  - T-55A
+  - BMP-1
+  - BMP-2
+  - MT-LB
+  - BTR-80
+  - ZSU-23-4 Shilka
+  - ZSU-57-2 'Sparka'
+  - SA-13 Gopher (9K35 Strela-10M3)
+  artillery_units:
+  - BM-21 Grad
+  - 2S1 Gvozdika
+  logistics_units:
+  - LUV UAZ-469 Jeep
+  - Truck Ural-375
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Paratrooper AKS
+  - Paratrooper RPG-16
+  - MANPADS SA-18 Igla "Grouse"
+  missiles:
+  - SSM SS-1C Scud-B
+  preset_groups:
+  - SA-2/S-75
+  - SA-3/S-125
+  - SA-6
+  - SA-5/S-200
+  air_defense_units:
+  - EWR 1L13
+  - SAM SA-8 Osa "Gecko" TEL
+  - SA-9 Strela
+  - SA-13 Gopher (9K35 Strela-10M3)
+  - ZSU-23-4 Shilka
+  - AAA ZU-23 Closed Emplacement
+  - ZU-23 on Ural-375
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: Mi-8MTV2 Hip
+recommended_enemy_faction:
+  country: Turkey
+  name: Turkey 1998 (Fulcrum Adana)
+  authors: Magman102 (Fulcrum pack)
+  description: '<p>The Turkish Air Force and Army in July 1998: F-16C Block 40/50 squadrons at Incirlik
+    and Gaziantep, F-4E Phantoms, Hawk and Rapier air defence, M60A3 and Leopard 1 brigades on the border.
+    Stand-ins: F-16CM Block 50 for the Block 40.</p>'
+  locales:
+  - tr_TR
+  doctrine: modern
+  aircrafts:
+  - F-16CM Fighting Falcon (Block 50)
+  - F-4E Phantom II
+  - F-4E-45MC Phantom II
+  - AH-1W SuperCobra
+  - UH-1H Iroquois
+  - UH-60A
+  - CH-47D
+  - C-130
+  awacs: []
+  tankers:
+  - KC-135 Stratotanker
+  frontline_units:
+  - Leopard 1A3
+  - M60A3 "Patton"
+  - M113
+  - BTR-80
+  - M1097 Heavy HMMWV Avenger
+  artillery_units:
+  - M109A6 Paladin
+  - M270 Multiple Launch Rocket System
+  logistics_units:
+  - Truck M818 6x6
+  infantry_units:
+  - Infantry M249
+  - Infantry M4
+  - MANPADS SA-18 Igla-S "Grouse"
+  missiles: []
+  preset_groups:
+  - Hawk
+  - Rapier
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - M1097 Heavy HMMWV Avenger
+  - ZSU-23-4 Shilka
+  naval_units: []
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: MQ-9 Reaper
+  weapons_introduction_year_overrides:
+    AIM-120B: 2001
+    AIM-120C: 2004
+description: '<p><b>Fulcrum Adana - a lightweight MiG-29A campaign.</b> Alternative history, <b>9 July
+  1998, 10:30.</b> Turkey''s Adana ultimatum is ignored; the border war nobody expected starts in broad
+  daylight. Syria''s MiG-29A squadrons have moved up to <b>Aleppo</b> and <b>Minakh</b>. You face the
+  Turkish Air Force''s F-16C Vipers and F-4E Phantoms: numerically even, but your radar and R-73 are worth
+  a fair fight.</p><p><b>Blue (Syria):</b> MiG-29A at Aleppo and Minakh, MiG-23 and Su-22 at Abu al-Duhur,
+  SA-2/3/5/6. <b>Red (Turkey):</b> F-16C at Incirlik, F-4E at Gaziantep, strike Vipers at Adana, helicopters
+  at Hatay and Kilis. No AIM-120 on either side (restricted by date; Turkey''s AIM-120s come later). Fronts:
+  Minakh - Kilis and Abu al-Duhur - Hatay. Hypothetical; the real ultimatum was in October 1998, moved
+  to July here for clear summer weather.</p>'
+miz: fulcrum_adana_1998.miz
+performance: 0
+version: '10.9'
+recommended_start_date: 1998-07-09 10:30:00
+recommended_player_money: 2400
+recommended_enemy_money: 1800
+recommended_player_income_multiplier: 1.25
+recommended_enemy_income_multiplier: 0.9
+advanced_iads: false
+settings:
+  restrict_weapons_by_date: true
+retrocampaign_personality:
+  blue: umbrella
+  red: air_offensive
+ground_forces:
+  SYR SAM Aleppo: SA-6
+  SYR SAM-L Aleppo: SA-5/S-200
+  SYR SAM Minakh: SA-6
+  TUR SAM Incirlik: Hawk
+  TUR SAM Gaziantep: Hawk
+squadrons:
+  27:  # Aleppo
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 8
+    name: Aleppo MiG-29A 1st Squadron
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 6
+    name: Aleppo MiG-29A 2nd Squadron
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 4
+    name: Aleppo MiG-29A Strike Flight
+  26:  # Minakh
+  - primary: TARCAP
+    secondary: any
+    aircraft:
+    - MIG-29-FULCRUM
+    - MiG-29A Fulcrum-A
+    size: 8
+    name: Minakh Forward Squadron
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-24V Hind-E
+    size: 6
+  1:  # Abu al-Duhur
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-23MLD Flogger-K
+    size: 10
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-22M4 Fitter-K
+    size: 10
+  - primary: BARCAP
+    secondary: any
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 8
+  16:  # Incirlik
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 12
+    name: Viper Squadron (Incirlik)
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 8
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker
+    size: 2
+  11:  # Gaziantep
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - F-4E Phantom II
+    size: 8
+    name: F-4E 2020 Squadron
+  - primary: SEAD
+    secondary: air-to-ground
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 6
+  2:  # Adana Sakirpasa
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - F-16CM Fighting Falcon (Block 50)
+    size: 10
+    name: Viper Strike Squadron
+  - primary: Transport
+    aircraft:
+    - C-130
+    size: 4
+  15:  # Hatay
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - AH-1W SuperCobra
+    size: 6
+  Kilis:
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - UH-60A
+    size: 4
