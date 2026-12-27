@@ -10400,33 +10400,44 @@ checkLayout()
 check(#STUB.logs.error == 0, "errors: " .. tostring(STUB.logs.error[1]))
 
 -- Timer work (owner 2026-12-02: "find out more optimized solutions for all the timers"):
--- a field's ramp is read from DCS once; a field with no room for a squadron is not looked
--- at again until retrySeconds have passed.
+-- a field's ramp is read from DCS once; a field with no room for a size of aircraft is not
+-- looked at again for that size until retrySeconds have passed. The other size has a wait
+-- of its own: a field full for large aircraft may still be looked at for small ones.
 do
+	local function keyOf(cp, sq) -- (as rc_parked keys P.retryAt)
+		local large = cfg.large[sq.dcsType] == true
+		for i, dcsType in ipairs(cfg.preferTypes) do
+			if dcsType == sq.dcsType and i <= cfg.largeTypes then large = true end
+		end
+		return cp.id .. (large and "|large" or "|small")
+	end
 	local layouts = 0
 	for _ in pairs(P.layouts) do layouts = layouts + 1 end
 	check(layouts > 0, "no field's ramp kept")
 	local reads = STUB.parkingReads.all
-	local picked = {}
+	local early = {} -- looks at a field and size that still had to wait
 	local pick = P.pickSpot
-	P.pickSpot = function(cp, sq) picked[cp.id] = (picked[cp.id] or 0) + 1 return pick(cp, sq) end
+	P.pickSpot = function(cp, sq)
+		local key = keyOf(cp, sq)
+		if (P.retryAt[key] or -1e9) > RC.dcs.now() then early[#early + 1] = key end
+		return pick(cp, sq)
+	end
 	P.tick()
 	STUB.run(STUB.time + 10) -- (the spread placements)
 	local now = 0
 	for _ in pairs(P.layouts) do now = now + 1 end
 	check(STUB.parkingReads.all - reads == now - layouts, "a kept ramp was read from DCS again")
-	local waiting = nil
-	for key, at in pairs(P.retryAt) do
-		if at > RC.dcs.now() then waiting = key:match("^(.-)|") end
+	local waiting = 0
+	for _, at in pairs(P.retryAt) do
+		if at > RC.dcs.now() then waiting = waiting + 1 end
 	end
-	if waiting then
-		picked = {}
+	if waiting > 0 then
 		P.tick()
 		STUB.run(STUB.time + 10)
-		check(not picked[waiting], "a field with no room was looked at again before retrySeconds")
+		check(#early == 0, "a field with no room was looked at again before retrySeconds: " .. tostring(early[1]))
 		STUB.run(STUB.time + cfg.retrySeconds + 5)
 	end
-	print("  parked: " .. (waiting and "a full field waits retrySeconds" or "no full field to wait on"))
+	print("  parked: " .. (waiting > 0 and waiting .. " full fields (by aircraft size) wait retrySeconds" or "no full field to wait on"))
 	P.pickSpot = pick
 end
 
