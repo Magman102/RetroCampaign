@@ -1,5 +1,5 @@
 -- RetroCampaign.lua - persistent dynamic campaign runtime for DCS World.
--- Built from runtime/src by tools/build_runtime.py on 2026-12-27. Do not edit; edit the sources.
+-- Built from runtime/src by tools/build_runtime.py on 2026-12-28. Do not edit; edit the sources.
 -- Campaign logic ported from DCS Retribution (LGPL-3.0),
 -- https://github.com/dcs-retribution/dcs-retribution. This file is LGPL-3.0.
 -- Lua 5.1. Load after Moose_.lua and RetroCampaign_Data.lua.
@@ -649,9 +649,12 @@ RC.config = {
 			-- The fps readings (FF.watchFrames): two looks at the real clock, paceMs apart, every
 			-- lookSeconds; read every everySeconds over the last windowSeconds. lagOffsetMs:
 			-- median lag to frame time, from the owner's logs. No raise from fullPace on, tight
-			-- from noReservePace on (the share of real time that simulating takes).
+			-- from noReservePace on (the share of real time that simulating takes). lostMs: a
+			-- jump of the lag this long is a freeze; the mission time DCS drops in one is not
+			-- counted as lag (FF.lostTime).
 			lookSeconds = 0.25, paceMs = 4, everySeconds = 15, windowSeconds = 30, minNotes = 40,
 			lagOffsetMs = 8, fullPace = 0.6, noReservePace = 0.8, pauseSeconds = 10,
+			lostMs = 200,
 			logSeconds = 300, -- the fps in the log
 		},
 	},
@@ -24935,7 +24938,13 @@ end
 -- median lag of DCS's own events + lagOffsetMs is close to DKS-Telemetry's frame time.
 -- A second call paceMs after the first shows the pace: real ms per ms of mission time
 -- within a frame. Near 1 the server has nothing left (0.8 to 1.1 in that log at 6 fps).
+-- A freeze (a road search of a second, a new aircraft type loading) is not a slow server:
+-- DCS drops the mission time it missed, so every call after it is late by the freeze for
+-- the rest of the mission (owner's dcs.log 2026-12-28: "0 fps, longest lag 11040 ms" at 49 %
+-- busy, the sum of the freezes; the cap stayed at its floor and the AI held back for 34
+-- minutes). The notes start again after a freeze, and FF.lostTime moves `best` along.
 -- notes: { due, real - due } of the last windowSeconds. paces: the same for the pace.
+-- floor: low - best of the last reading without lost time. lost, freezes: for the log.
 -- readings: looks since the last change of the cap. shown: s a frame. longest: ms.
 FF.clock = { notes = {}, paces = {}, readings = 0 }
 
@@ -24949,6 +24958,11 @@ function FF.noteLag(c, due, real)
 	if c.last and behind - c.last > (bcfg().pauseSeconds or 10) then
 		c.notes, c.paces, c.best, c.shifted = {}, {}, nil, 0 -- (the mission was paused)
 	end
+	-- (a server that jumps like this all the time is still read, every 45 s at least)
+	c.readAt = c.readAt or due
+	if c.last and behind - c.last > (bcfg().lostMs or 200) / 1000 and due - c.readAt < 45 then
+		c.notes, c.paces = {}, {}
+	end
 	c.last = behind
 	c.best = math.min(c.best or behind, behind)
 	c.notes[#c.notes + 1] = { due, behind }
@@ -24959,6 +24973,22 @@ end
 
 local function middle(list, share)
 	return list[math.max(1, math.min(#list, math.ceil(#list * share)))]
+end
+
+-- Mission time lost in freezes since the last reading, in seconds (0: none). A long frame
+-- makes calls late too, but such a frame is nearly all simulation: at a frame of F s and a
+-- pace p the calls are F x p late at least and spread over F x (1 - p). A lag far over what
+-- its own spread and pace account for is time that is gone.
+function FF.lostTime(c, low, high)
+	local over = low - c.best
+	if not c.pace or c.pace >= (bcfg().noReservePace or 0.8) or over <= (bcfg().lostMs or 200) / 1000 then
+		return 0
+	end
+	local frames = 2 * (high - low) * c.pace / (1 - c.pace)
+	if over <= frames then
+		return 0
+	end
+	return over - math.min(c.floor or 0, frames)
 end
 
 -- Reads the notes and judges the cap (every everySeconds). False: too few of them.
@@ -24985,6 +25015,14 @@ function FF.readLag(c)
 	-- The lags of a quick server lie close together: five minutes of that, all well over
 	-- `best`, on a server that is not busy, and it starts from there.
 	local low, high = lags[1], middle(lags, 0.9)
+	c.readAt = c.notes[#c.notes][1]
+	local lost = FF.lostTime(c, low, high)
+	if lost > 0 then
+		c.best = c.best + lost
+		c.lost, c.freezes = (c.lost or 0) + lost, (c.freezes or 0) + 1
+	elseif low - c.best <= (b.lostMs or 200) / 1000 then
+		c.floor = low - c.best
+	end
 	if low - c.best > 0.015 and high - low < 0.014 and c.pace and c.pace < (b.fullPace or 0.6) then
 		c.shifted = (c.shifted or 0) + 1
 		if c.shifted >= 20 then
@@ -25005,7 +25043,8 @@ function FF.readLag(c)
 	local now = D.now()
 	if now - (c.loggedAt or -math.huge) >= (b.logSeconds or 300) then
 		c.loggedAt = now
-		D.log("frontfocus: server " .. FF.frameText() .. ", unit cap " .. tostring(FF.budgetUnits()))
+		D.log("frontfocus: server " .. FF.frameText() .. ", unit cap " .. tostring(FF.budgetUnits())
+			.. (c.lost and string.format("; %.1f s of mission time lost in freezes so far", c.lost) or ""))
 	end
 	return true
 end

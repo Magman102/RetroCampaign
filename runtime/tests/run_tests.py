@@ -5102,6 +5102,64 @@ do
 	STUB.pause(1.5)
 	run(1500)
 	check(FF.load() == "ok" and near(16), "1.5 s of lost mission time is still read as a slow server: " .. FF.frameText())
+	-- The owner's dcs.log of 2026-12-28: a road search froze DCS for about a second now and
+	-- then, the lost seconds added up to "0 fps", and the cap and the AI stayed down.
+	for _, frame in ipairs({ 16, 25 }) do
+		live, ms = 700, 16
+		serve(500)
+		run(20)
+		ms = frame
+		run(60)
+		local worst, slowest = "ok", 0
+		for _, f in ipairs({ { 180, 1.02 }, { 180, 0.98 }, { 110, 0.45 }, { 70, 1.25 }, { 1.4, 1.15 }, { 360, 0.44 }, { 120, 1.26 },
+			{ 2, 1.32 }, { 390, 0.45 }, { 330, 1.05 }, { 120, 0.94 } }) do
+			local ends = STUB.time + f[1]
+			while STUB.time < ends do
+				run(math.min(5, ends - STUB.time))
+				if FF.load() ~= "ok" then worst = FF.load() end
+				slowest = math.max(slowest, FF.clock.shown or 0)
+			end
+			STUB.pause(f[2])
+		end
+		run(60)
+		check(worst == "ok" and slowest * 1000 < frame * 1.2 + 2, "freezes of a second were read as a slow server: " .. worst .. ", " .. slowest * 1000 .. " ms a frame")
+		check(near(frame) and FF.budget.units >= 500, "after the freezes: cap " .. FF.budget.units .. ", " .. FF.frameText())
+		check(math.abs((FF.clock.lost or 0) - 10.31) < 0.3, "the lost time in the log is off: " .. tostring(FF.clock.lost))
+	end
+	-- Freezes one after the other, as in the road check at the start.
+	live, ms = 700, 16
+	serve(500)
+	run(20)
+	ms = 25
+	run(60)
+	for _ = 1, 26 do
+		STUB.pause(0.9)
+		run(0.9)
+	end
+	run(45)
+	check(FF.load() == "ok" and near(25), "after 26 freezes in a row: " .. FF.load() .. ", " .. FF.frameText())
+	-- A server that gets slow after a freeze is still read as slow, and so is one whose frames jump about.
+	for _, slow in ipairs({ 90, 250, 600 }) do
+		live, ms = 900, 16
+		serve(900)
+		run(60)
+		STUB.pause(1.2)
+		ms = slow
+		run(120)
+		check(FF.load() == "slow" and FF.budget.units <= 640, "a freeze hid a server at " .. slow .. " ms a frame: cap " .. FF.budget.units .. ", " .. FF.frameText())
+	end
+	live, ms = 900, 16
+	serve(900)
+	run(60)
+	STUB.server.frame = function() return 0.1 + 0.6 * math.random() end
+	run(180)
+	check(FF.load() == "slow" and FF.budget.units <= 640, "a server with frames of 100 to 700 ms: cap " .. FF.budget.units .. ", " .. FF.frameText())
+	-- Slow and losing time, then quick again: read as quick within a minute.
+	ms = 16
+	STUB.pause(2)
+	STUB.server.frame = function() return 0.016 end
+	run(75)
+	check(FF.load() == "ok", "a server that recovered after losing time: " .. FF.frameText())
 	-- One freeze of 2.8 s is not a slow server.
 	serve(500)
 	run(60)

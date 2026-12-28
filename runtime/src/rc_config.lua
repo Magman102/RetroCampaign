@@ -641,9 +641,12 @@ RC.config = {
 			-- The fps readings (FF.watchFrames): two looks at the real clock, paceMs apart, every
 			-- lookSeconds; read every everySeconds over the last windowSeconds. lagOffsetMs:
 			-- median lag to frame time, from the owner's logs. No raise from fullPace on, tight
-			-- from noReservePace on (the share of real time that simulating takes).
+			-- from noReservePace on (the share of real time that simulating takes). lostMs: a
+			-- jump of the lag this long is a freeze; the mission time DCS drops in one is not
+			-- counted as lag (FF.lostTime).
 			lookSeconds = 0.25, paceMs = 4, everySeconds = 15, windowSeconds = 30, minNotes = 40,
 			lagOffsetMs = 8, fullPace = 0.6, noReservePace = 0.8, pauseSeconds = 10,
+			lostMs = 200,
 			logSeconds = 300, -- the fps in the log
 		},
 	},
