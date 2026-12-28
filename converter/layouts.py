@@ -46,7 +46,7 @@ SIZES: dict[str, tuple[float, float, bool]] = {
     "HESCO_wallperimeter_1": (15.7, 4.7, True), "HESCO_post_1": (9.9, 11.2, True),
     "HESCO_watchtower_1": (15.7, 14.4, True),
     "Barrier A": (4.1, 1.0, False), "BoomBarrier_closed": (1.5, 6.5, False), "BoomBarrier_open": (1.5, 6.5, False),
-    "Cone02": (0.4, 0.4, False), "Concertina wire": (10.0, 1.0, False), "Czech hedgehogs 1": (2.0, 2.0, False),
+    "Cone02": (0.4, 0.4, False),
     "Camouflage01": (8.2, 6.8, False), "Camouflage02": (8.2, 6.8, False), "Camouflage04": (14.1, 10.8, False),
     "Camouflage06": (13.1, 11.9, False), "Camouflage07": (18.8, 18.1, False),
     "Tent03": (16.8, 6.0, True), "Tent04": (14.2, 10.9, True), "FARP Tent": (17.4, 9.9, True),
@@ -194,12 +194,10 @@ CP_BLUE = [
 CHECKPOINT_RED = [
     R("Cone02", -150, 1, 0, "cones", edge=0, road=True), R("Cone02", -150, -1, 0, "cones", edge=0, road=True),
     R("Barrier A", -60, 1, 0, "b1", edge=1, road=True), R("Barrier A", -48, -1, 0, "b2", edge=1, road=True),
-    R("Barrier A", -36, 1, 0, "b3", edge=1, road=True),
-    R("Czech hedgehogs 1", -24, 1, 0, "h1", edge=3), R("Czech hedgehogs 1", -24, -1, 0, "h2", edge=3),
+    R("Barrier A", -36, 1, 0, "b3", edge=1, road=True), R("Barrier A", -24, -1, 0, "b4", edge=1, road=True),
     R("BoomBarrier_open", 0, 1, 0, "boom", edge=1, road=True),
     R("Sandbag_07", 4, -1, 0, "bags", edge=5),
     R("Building08_PBR", 18, 1, 0, "hut", edge=12),
-    R("Concertina wire", -8, 1, 0, "wire1", edge=5), R("Concertina wire", -8, -1, 0, "wire2", edge=5),
 ]
 
 CHECKPOINT_BLUE = [
@@ -210,7 +208,6 @@ CHECKPOINT_BLUE = [
     R("Container_watchtower", 8, 1, 180, "tower", edge=8),
     R("HESCO_wallperimeter_1", 22, 1, 0, "wall", edge=12),
     R("Sandbag_07", 4, -1, 0, "bags", edge=5),
-    R("Concertina wire", -8, 1, 0, "wire1", edge=5), R("Concertina wire", -8, -1, 0, "wire2", edge=5),
 ]
 
 # ---- E. infrastructure kits (around Retribution's own target statics) ---------------

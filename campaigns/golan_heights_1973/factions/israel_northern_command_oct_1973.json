@@ -22,11 +22,10 @@
     "M113"
   ],
   "artillery_units": [
-    "FH M2A1 105mm"
+    "M109A6 Paladin"
   ],
   "logistics_units": [
-    "Truck M818 6x6",
-    "Truck GMC \"Jimmy\" 6x6 Truck"
+    "Truck M818 6x6"
   ],
   "infantry_units": [
     "Infantry M4"

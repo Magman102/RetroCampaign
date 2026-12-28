@@ -486,6 +486,8 @@ real bases, density, roads, runways, the validator.
   validator names any switch a faction needs, and the converter log says `Campaign switches on mods`.
 - Never fill a role with an aircraft the nation did not have; say what is missing instead
   and offer an alternative-history variant as a separate faction.
+- No units of the paid WWII Assets Pack (without it DCS drops them or shows another unit):
+  `converter/wwii_pack.py` lists them and the validator refuses them.
 - Don't edit Retribution's or the converter's source or stock files to make a campaign
   load; fix the campaign. Don't touch the owner's existing campaigns or factions without
   asking.

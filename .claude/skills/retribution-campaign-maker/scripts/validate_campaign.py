@@ -92,6 +92,7 @@ def check_faction_names(label: str, data: dict, start_year: int | None) -> None:
     from game.dcs.groundunittype import GroundUnitType
     from game.dcs.shipunittype import ShipUnitType
     from game.armedforces.forcegroup import ForceGroup
+    from converter.wwii_pack import TYPES as WWII_PACK
     import dcs.countries
 
     if data.get("country") not in {c.name for c in dcs.countries.country_dict.values()}:
@@ -110,6 +111,8 @@ def check_faction_names(label: str, data: dict, start_year: int | None) -> None:
             except Exception:
                 err(f"{label}: {key} '{name}' is not a Retribution unit name (catalog.py)")
                 continue
+            if getattr(t.dcs_unit_type, "id", None) in WWII_PACK:
+                err(f"{label}: {name} needs the paid WWII Assets Pack; take a core DCS unit")
             y = era_year(name, t)
             if start_year and y and y > start_year:
                 warn(f"{label}: {name} entered service in {y}, after the campaign starts ({start_year})")

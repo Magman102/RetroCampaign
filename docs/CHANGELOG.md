@@ -2,12 +2,13 @@
 
 Newest first for 0.3; the older sections below are in the order they were written. "Not run in DCS" in an old section was true when it was written; the status table in the README is current.
 
-### Not released yet: freezes no longer read as a slow server (2026-12-28)
+### Not released yet: freezes no longer read as a slow server, no WWII Assets Pack (2026-12-28)
 
 **Not flown in DCS yet**; the stubbed tests replay the freezes of the dcs.log that showed it.
 
 - **Stuck at "0 fps"**: DCS drops the mission time it misses in a freeze (a road search takes about a second on Syria), and the runtime counted that time as lag for the rest of the mission. The log climbed to "0 fps, longest lag 11040 ms" at 49 % busy, the unit cap stayed at 300 and the AI's flights and reinforcements held back for 34 minutes. Lost time is now told from long frames by the pace and spread of the readings and taken out (`FF.lostTime`, `frontfocus.budget.lostMs`); the 5-minute log line says how much was lost. The freezes themselves are DCS's road search and stay.
-- **Needs** a new conversion, or `tools/refresh_runtime.py` on a converted mission (its save carries on).
+- **No WWII Assets Pack**: without the paid pack DCS left out the roadblocks' hedgehogs and showed Starfighter Summer's Schnellboote as landing ships. Hedgehogs and concertina wire are gone from the roadblocks. In the campaigns: La Combattante IIa for the Schnellboot, no M2A1 105 mm gun and no GMC truck (Golan Heights 1973 gets the M109 instead). `converter/wwii_pack.py` lists the pack's types; a test and the campaign maker's validator refuse them.
+- **Needs** a new conversion, which is a new world: a save of the old one does not carry over. For the lag fix alone, `tools/refresh_runtime.py` on a converted mission is enough and its save carries on.
 
 ### 0.5.3: campaign Starfighter Summer, August 1968 (2026-12-28)
 

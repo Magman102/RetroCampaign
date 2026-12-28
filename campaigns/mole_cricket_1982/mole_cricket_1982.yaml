@@ -51,10 +51,8 @@ recommended_player_faction:
   - M2A1 Half-Track
   artillery_units:
   - M109A6 Paladin
-  - FH M2A1 105mm
   logistics_units:
   - Truck M818 6x6
-  - Truck GMC "Jimmy" 6x6 Truck
   infantry_units:
   - Infantry M4
   preset_groups:
