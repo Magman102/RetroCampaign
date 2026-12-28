@@ -3,7 +3,7 @@
 -- before RetroCampaign.lua loads (same shape as RC.config; only the keys to change).
 
 RC = RC or {}
-RC.VERSION = "0.5.1"
+RC.VERSION = "0.5.4"
 RC.DATA_FORMAT = 1
 RC.SAVE_FORMAT = 1
 

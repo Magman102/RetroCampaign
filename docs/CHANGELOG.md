@@ -2,7 +2,7 @@
 
 Newest first for 0.3; the older sections below are in the order they were written. "Not run in DCS" in an old section was true when it was written; the status table in the README is current.
 
-### Not released yet: freezes no longer read as a slow server, no WWII Assets Pack (2026-12-28)
+### 0.5.4: freezes no longer read as a slow server, no WWII Assets Pack (2026-12-28)
 
 **Not flown in DCS yet**; the stubbed tests replay the freezes of the dcs.log that showed it.
 
