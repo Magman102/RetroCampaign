@@ -2,6 +2,15 @@
 
 Newest first for 0.3; the older sections below are in the order they were written. "Not run in DCS" in an old section was true when it was written; the status table in the README is current.
 
+### 0.5.2: Retribution with the F-104G, the airfields of DCS 2.9.32 (2026-12-28)
+
+Owner: "update the retribution version for the f104 and new airfields". **Not run in DCS yet**: checked by the tests and by converting Fulcrum Oder, Autobahn Strips 1970 and Exercise Able Archer.
+
+- **Retribution dev at `c9e152de`** (2026-12-11), the first with DCS's own F-104G. The 0.5.1 zip still held an older Retribution: Autobahn Strips 1970 flies the F-104G, and Retribution drops a whole faction over one aircraft it does not know, so NATO came out as another faction.
+- **New airfields**: pydcs at `162cb86a`, Retribution's fork one commit past the one `c9e152de` asks for; it changes airfield data only. Germany gains 20 fields (Ahlhorn, Ahlhorn Highway Strip, Avno, Baden-Soellingen, Bremerhaven, Bruchsal, Finsterwalde, Kluczewo, Kolobrzeg-Bagicz, Lahr, Lolland-Falster, Makowice, Oldenburg, Pattonville, Phalsbourg, Sjobo, Sniatowo, Strasbourg Entzeim, Stuttgart, Vaerlose) and corrected parking at 36 others, Kola gains Hasvik, Honningsvag and Vardo. Every older id and name is unchanged.
+- **`tools/update_retribution.py`** (new): installs both at their pinned commits (`converter/__init__.py`), keeps the old Retribution folder as `dcs-retribution-dev.old-<date>` and carries over the campaigns and factions added to it. `update.bat` says when they are behind. `release/make_release.py` refuses to build a zip from any other version.
+- **Needs**: a new conversion to use either. The Retribution desktop app must know the F-104G too (dev build of 2026-12-11 or later) to open such a campaign there.
+
 ### A fuller mission description, the weather as a METAR on top (2026-12-27)
 
 Owner: "make the converter also give a more descriptive mission description, make sure to include the current weather instead of just saying retribution default", then "make the weather more like a METAR report so it fits in the description when someone is looking at the mission from the server list". Converter only (`converter/briefing.py`, `converter/weather.py`): **needs a new conversion**; `tools/refresh_runtime.py` does not rewrite the description. Tested in `converter/tests/test_weather.py`, not looked at in DCS yet.

@@ -8,6 +8,8 @@ __pycache__/
 
 # Reference copies, not part of this project (their own licences)
 dcs-retribution-dev/
+dcs-retribution-dev.old-*/
+dcs-retribution-dev.new/
 dcs-retribution-update/
 Latest Ret/
 Foot/

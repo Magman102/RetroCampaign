@@ -75,6 +75,10 @@ if errorlevel 1 (
 echo Rebuilding the runtime...
 ".venv\Scripts\python.exe" tools\build_runtime.py || goto :failed
 
+rem Retribution and pydcs are not in git: say so when this version needs newer ones.
+echo.
+".venv\Scripts\python.exe" tools\update_retribution.py --check
+
 echo.
 "%GIT%" log -1 --format="Up to date: %BRANCH% at %%h  %%s (%%cr)"
 goto :end

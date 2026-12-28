@@ -19,7 +19,7 @@ Converts a [DCS Retribution](https://github.com/dcs-retribution/dcs-retribution)
 
 `README.txt` in the zip is the user guide. What changed in each version is in [docs/CHANGELOG.md](CHANGELOG.md).
 
-**From this repository:** the converter also needs a DCS Retribution checkout in `dcs-retribution-dev\` (not in git; its own LGPL-3.0 licence) and a `.venv` with Retribution's requirements and its pinned pydcs. Release zips are built from a working checkout with `release\make_release.py` (or `release\Make Release.bat`). It bundles Retribution's game code, pydcs, `setup.bat` and `convert.bat` (templates in `release\templates\`). See [A folder for other people](#a-folder-for-other-people) and [Develop](#develop).
+**From this repository:** the converter also needs a DCS Retribution checkout in `dcs-retribution-dev\` (not in git; its own LGPL-3.0 licence) and a `.venv` with Retribution's requirements and its pinned pydcs. `.venv\Scripts\python.exe tools\update_retribution.py` downloads both at the commits this version needs (pinned in `converter\__init__.py`; needs git) and keeps the campaigns and factions you added; `--check` only says what is behind. Release zips are built from a working checkout with `release\make_release.py` (or `release\Make Release.bat`). It bundles Retribution's game code, pydcs, `setup.bat` and `convert.bat` (templates in `release\templates\`). See [A folder for other people](#a-folder-for-other-people) and [Develop](#develop).
 
 ## Status: 0.4 pre-release 1 (2026-11-24)
 

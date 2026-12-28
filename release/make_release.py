@@ -179,11 +179,23 @@ def self_test() -> None:
     shutil.rmtree(TARGET / ".cache", ignore_errors=True)
 
 
+def check_versions() -> None:
+    """The zip is the only place players get Retribution from, so it never ships an older one
+    than the converter needs (0.5.1 did: no F-104G, so campaigns that fly it lost a faction)."""
+    sys.path.insert(0, str(ROOT))
+    from tools.update_retribution import problems
+
+    behind = problems()
+    if behind:
+        raise SystemExit("\n".join(behind) + "\nRun tools\\update_retribution.py first.")
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--test", action="store_true", help="convert one campaign from the new folder")
     p.add_argument("--no-zip", action="store_true")
     args = p.parse_args()
+    check_versions()
     ver = version()
     build(ver)
     if args.test:

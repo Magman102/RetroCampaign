@@ -378,7 +378,7 @@ class Exporter:
             # map building (miz.py place_scenery_triggers; runtime rc_state).
             "sceneryTriggers": True,
             "retributionVersion": VERSION,
-            "retributionCommit": RETRIBUTION_PINNED_COMMIT,
+            "retributionCommit": RETRIBUTION_PINNED_COMMIT[:8],
             "retributionCommitVerified": False,
             "campaign": source.get("campaign_name") or game.campaign_name,
             "source": {k: v for k, v in source.items() if v is not None},
