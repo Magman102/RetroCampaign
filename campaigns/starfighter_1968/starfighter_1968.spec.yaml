@@ -1,0 +1,428 @@
+# Germany CW - Starfighter Summer (August 1968)
+# The F-104G campaign: 82 Starfighters in eight squadrons on five kinds of base (jet wing,
+# city airport, border field, Autobahn strip, ZELL ramps at the two FOBs), against S-75s that
+# cannot reach a jet at 200 feet and flak that can.
+#
+# Built from the DCS install's own map data (no web map): routes on DCS's road graph
+# (rn4), clear ground from the terrain layers (surface5), S-75 and Hawk
+# sites from S3ntry's Germany SAM template, targets from the DCS building dump, runways and
+# parking stands measured in DCS.
+# Player side = BLUE = NATO.
+campaign:
+  id: starfighter_1968
+  name: "Germany CW - Starfighter Summer (August 1968)"
+  theater: GermanyCW
+  authors: Magman102
+  start: 1968-08-28 11:00:00
+  performance: 2
+  budget: {blue: 2000, red: 2200}
+  income: {blue: 1.0, red: 1.1}
+  advanced_iads: true
+  settings:
+    restrict_weapons_by_date: true
+  personality: {red: deep_battle}
+  payloads:
+    # 1968 fits. {station: weapon}; F-104G stations: 1/7 tips, 2/6 wings, 3/5 fuselage, 4 centreline
+    F-104G:
+      BARCAP: &cap {1: "LEFT_TIP_TANK_F104", 7: "RIGHT_TIP_TANK_F104", 2: "{AIM-9B}", 6: "{AIM-9B}", 3: "{AIM-9B}", 5: "{AIM-9B}"}
+      TARCAP: *cap
+      ESCORT: *cap
+      SWEEP: *cap
+      # scramble: clean tips for speed, wing tanks to drop
+      INTERCEPTION: {1: "{AIM-9B}", 7: "{AIM-9B}", 2: "PYLON_TANK_F104", 6: "PYLON_TANK_F104", 3: "{AIM-9B}", 5: "{AIM-9B}"}
+      CAS: &rockets {1: "LEFT_TIP_TANK_F104", 7: "RIGHT_TIP_TANK_F104", 2: "{LAU3_FFAR_MK1HE}", 6: "{LAU3_FFAR_MK1HE}", 4: "{Mk82SNAKEYE}", 3: "{AIM-9B}", 5: "{AIM-9B}"}
+      ARMED_RECON: *rockets
+      OCA_AIRCRAFT: *rockets
+      # retarded bombs for a 200 ft laydown under the S-75s
+      BAI: {1: "LEFT_TIP_TANK_F104", 7: "RIGHT_TIP_TANK_F104", 2: "{Mk82SNAKEYE}", 6: "{Mk82SNAKEYE}", 4: "{Mk82SNAKEYE}", 3: "{AIM-9B}", 5: "{AIM-9B}"}
+      STRIKE: {1: "LEFT_TIP_TANK_F104", 7: "RIGHT_TIP_TANK_F104", 2: "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}", 6: "{BCE4E030-38E9-423E-98ED-24BE3DA87C32}", 4: "{7A44FF09-527C-4B7E-B42B-3F111CFE50FB}", 3: "{AIM-9B}", 5: "{AIM-9B}"}
+      OCA_RUNWAY: {1: "LEFT_TIP_TANK_F104", 7: "RIGHT_TIP_TANK_F104", 2: "{7A44FF09-527C-4B7E-B42B-3F111CFE50FB}", 6: "{7A44FF09-527C-4B7E-B42B-3F111CFE50FB}", 4: "{7A44FF09-527C-4B7E-B42B-3F111CFE50FB}"}
+    F-100D:
+      STRIKE: {1: "{00F5DAC4-0466-4122-998F-B1A298E34113}", 7: "{00F5DAC4-0466-4122-998F-B1A298E34113}", 2: "{GD_F100_335_GAL_TANK_L}", 6: "{GD_F100_335_GAL_TANK_R}", 3: "{GD_F100_TER_M117_x2}", 5: "{GD_F100_TER_M117_x2}"}
+      SEAD: &snakeyes {1: "{Mk82SNAKEYE}", 7: "{Mk82SNAKEYE}", 2: "{GD_F100_335_GAL_TANK_L}", 6: "{GD_F100_335_GAL_TANK_R}", 3: "{GD_F100_TER_MK-82_Snakeye_x3}", 5: "{GD_F100_TER_MK-82_Snakeye_x3}"}
+      DEAD: *snakeyes            # no Shrikes on a Danish F-100D
+      SEAD_ESCORT: *snakeyes
+      SEAD_SWEEP: *snakeyes
+    F-4E-45MC:
+      SEAD: &shrike {1: "{LAU_34_AGM_45A}", 3: "{LAU_34_AGM_45A}", 11: "{LAU_34_AGM_45A}", 13: "{LAU_34_AGM_45A}", 7: "{F4_SARGENT_TANK_600_GAL}", 5: "{HB_F4E_AIM-7E}", 6: "{HB_F4E_AIM-7E}", 8: "{HB_F4E_AIM-7E}", 9: "{HB_F4E_AIM-7E}"}
+      SEAD_ESCORT: *shrike
+      SEAD_SWEEP: *shrike
+      DEAD: {1: "{F4_SARGENT_TANK_370_GAL}", 13: "{F4_SARGENT_TANK_370_GAL_R}", 3: "{HB_F4E_M117_3x}", 11: "{HB_F4E_M117_3x}", 7: "{HB_F4E_M117_MER_5x}", 5: "{HB_F4E_AIM-7E}", 6: "{HB_F4E_AIM-7E}", 8: "{HB_F4E_AIM-7E}", 9: "{HB_F4E_AIM-7E}"}
+    H-6J:                        # Retribution's stock "Tu-16 Badger": 24 bombs in the bay, no cruise missiles
+      STRIKE: &bay {8: "DIS_H6_250_2_N24"}
+      BAI: *bay
+      CAS: *bay
+      OCA_RUNWAY: *bay
+      OCA_AIRCRAFT: *bay
+      DEAD: *bay
+    Mi-8MT:
+      CAS: {1: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 2: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 5: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 6: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 7: "KORD_12_7", 8: "PKT_7_62"}
+      BAI: {1: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 2: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 5: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 6: "{3C612111-C7AD-476E-8A8E-2485812F4E5C}", 7: "KORD_12_7", 8: "PKT_7_62"}
+  sources:
+    - https://916-starfighter.de/GAF_wings.htm
+    - https://theaviationist.com/2018/01/12/that-time-the-luftwaffe-experimented-with-a-rocket-launched-f-104g-starfighter
+    - https://www.bundeswehr.de/en/autobahn-notlandeplaetze-waehrend-des-kalten-krieges-5630090
+    - https://de.wikipedia.org/wiki/Jagdgeschwader_72_%E2%80%9EWestfalen%E2%80%9C
+    - https://en.wikipedia.org/wiki/Air_Forces_of_the_National_People%27s_Army
+    - https://de-academic.com/dic.nsf/dewiki/672849
+    - https://16va.be/3.3_appui_tactique_part3_eng.html
+    - https://www.usarmygermany.com/units/Air%20Defense/Org%20Chart_MSL%20Belts%201960s.htm
+    - "DCS World: Germany CW terrain files (roads rn4, surface5, scenery), F-104 module payload and livery files"
+    - "S3ntry Germany SAM template v2.0 (S-75, Hawk and radar site positions)"
+  description: >-
+    <p><b>Play as NATO.</b> On 21 August 1968 tanks rolled into Prague, and this time it did not
+    stop there. The Soviet 2nd Guards Tank Army struck west on three roads: from Wismar towards
+    <b>Luebeck</b>, up the old Berlin transit road through <b>Boizenburg</b>, and out of
+    <b>Salzwedel</b> into the Wendland. A week later the first wave is burnt out and the front
+    stands on the border. The second wave is on its way.</p>
+    <p><b>This is the Starfighter's war.</b> The F-104G flies every job here: JG 71
+    "Richthofen" scrambles from the A1 Autobahn strip at <b>Sittensen</b>, JaboG 31 and 36 carry
+    the attack from <b>Fassberg</b>, the naval wings MFG 1 and 2 hunt along the Baltic from
+    <b>Hamburg</b> and <b>Luebeck</b>, and Dutch and Danish F-104Gs fill the line. The two
+    forward FOBs, <b>Schwarzenbek</b> and <b>Dannenberg</b>, have <b>ZELL ramps</b>: light the
+    booster and leave the ground without a runway, 30 km from the enemy.</p>
+    <p><b>Fly low, fly fast.</b> The Pact has fifteen S-75 (SA-2) batteries and no low-level
+    missile of any kind. At 200 feet and 500 knots they cannot touch you; the guns can. Shilka,
+    Sparka, 57 mm and radar-laid 100 mm flak guard every target worth bombing. Come in under the
+    radar, make one pass, and keep going.</p>
+    <p><b>The bombers come too.</b> Tu-16s fly from Mahlwinkel with iron bombs, behind MiG-21s
+    from Wittstock and JG-3's last MiG-19s from Parchim. Clean tips, four Sidewinders and
+    afterburner: this is what the jet was built for.</p>
+    <p><b>The road back:</b> 1. Hold the border and kill the armour on the three roads.
+    2. Blind the network: the Schwerin, Wittenberge and Rostock power stations feed the S-75 belt.
+    3. Take Wismar, Hagenow and Salzwedel. 4. Schwerin, Parchim and Stendal. 5. Wittstock,
+    Mahlwinkel and Damgarten.</p>
+    <p><b>Weapons are held to 1968:</b> AIM-9B, iron bombs, Snakeyes and rockets. No tanker can
+    refuel an F-104G: watch your fuel.</p>
+    <p><b>Liberties:</b> a fictional war. ZELL was flown at Lechfeld in 1966 but never fielded.
+    Luftwaffe wings are dispersed forward from their real bases (Hopsten, Noervenich, Wittmund,
+    Schleswig, Eggebek), and Soviet units are placed by later records where no 1968 list was
+    found. The USAFE Shrike flight is there so the AI has a SEAD option. Stand-ins are named in
+    each faction.</p>
+
+factions:
+  blue: factions/nato_northag_1968.json
+  red: factions/pact_north_1968.json
+
+airfields:
+  # ================= NATO (blue = player)
+  - airport: Fassberg            # 2,440 m, 32 jet stands; 65 km from the southern front
+    side: blue
+    squadrons:
+      - {primary: BAI, secondary: air-to-ground, aircraft: [F-104G Starfighter], size: 14, name: "Jagdbombergeschwader 36"}
+      - {primary: Strike, secondary: any, aircraft: [F-104G Starfighter], size: 12, name: "Jagdbombergeschwader 31 Boelcke"}
+      - {primary: Transport, secondary: [Air Assault], aircraft: [UH-1H Iroquois], size: 4, name: "Heeresflieger UH-1D (Fassberg)"}
+  - airport: Sittensen           # Autobahn A1 emergency strip, 1,600 m, 7 stands
+    side: blue
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [F-104G Starfighter], size: 6, name: "JG 71 Richthofen (Autobahn alert)"}
+  - airport: Hamburg             # Fuhlsbuettel, 41 stands
+    side: blue
+    squadrons:
+      - {primary: Escort, secondary: air-to-air, aircraft: [F-104G Starfighter], size: 12, name: "Jagdgeschwader 71 Richthofen"}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [F-104G Starfighter], size: 10, name: "Marinefliegergeschwader 1"}
+      - {primary: BAI, secondary: air-to-ground, aircraft: [F-100D Super Sabre], size: 10, name: "Eskadrille 730 RDAF"}
+  - airport: Lubeck              # Blankensee, 2,102 m, right behind the border
+    side: blue
+    ctld: true
+    squadrons:
+      - {primary: OCA/Aircraft, secondary: air-to-ground, aircraft: [F-104G Starfighter], size: 8, name: "Marinefliegergeschwader 2"}
+      - {primary: TARCAP, secondary: air-to-air, aircraft: [F-104G Starfighter], size: 8, name: "Eskadrille 726 RDAF"}
+  - airport: Wunstorf            # 2,499 m, the rear hub (25 heavy stands)
+    side: blue
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [F-104G Starfighter], size: 12, name: "312 Squadron KLu"}
+      - {primary: SEAD, secondary: [DEAD, SEAD Escort], aircraft: [F-4E-45MC Phantom II], size: 6, name: "USAFE Shrike Flight"}
+      - {primary: Transport, aircraft: [C-130], size: 4, name: "Lufttransportgeschwader 62"}
+      - {primary: Refueling, aircraft: [KC-135 Stratotanker], size: 1}
+
+  # ================= Warsaw Pact (red)
+  - airport: Wismar              # grass: helicopters only
+    side: red
+    invert: true
+    squadrons:
+      - {primary: CAS, secondary: any, aircraft: [Mi-8MTV2 Hip], size: 6, name: "NVA Helicopter Squadron Wismar"}
+  - airport: Parchim             # 3,000 m
+    side: red
+    invert: true
+    squadrons:
+      - {primary: TARCAP, secondary: air-to-air, aircraft: [MiG-19P Farmer-B], size: 12, name: "Jagdfliegergeschwader 3 (MiG-19)"}
+  - airport: Stendal             # 1,997 m
+    side: red
+    invert: true
+    squadrons:
+      - {primary: CAS, secondary: air-to-ground, aircraft: [MiG-15bis Fagot], size: 12, name: "Fighter-Bomber Regiment Stendal (MiG-17F)"}
+      - {primary: BAI, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 10, name: "Fighter-Bomber Regiment (Su-7B)"}
+      - {primary: Air Assault, secondary: [Transport], aircraft: [Mi-8MTV2 Hip], size: 6, name: "Soviet Helicopter Regiment Stendal"}
+  - airport: Mahlwinkel          # 2,494 m, 22 heavy stands
+    side: red
+    invert: true
+    squadrons:
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Tu-16 Badger], size: 6, name: "Bomber Regiment (Mahlwinkel)"}
+      - {primary: Transport, aircraft: [An-26B], size: 4}
+  - airport: Wittstock           # 2,368 m, 92 stands
+    side: red
+    invert: true
+    squadrons:
+      - {primary: BARCAP, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 14, name: "33rd Fighter Aviation Regiment"}
+      - {primary: Strike, secondary: air-to-ground, aircraft: [Su-17M4 Fitter-K], size: 12, name: "19th Guards Fighter-Bomber Regiment (Su-7B)"}
+  - airport: Damgarten           # 2,500 m, the Baltic flank
+    side: red
+    invert: true
+    squadrons:
+      - {primary: Escort, secondary: air-to-air, aircraft: [MiG-21bis Fishbed-N], size: 14, name: "773rd Fighter Aviation Regiment"}
+
+fobs:
+  # NATO: both on real barracks in the DCS map, both with ZELL ramps after conversion
+  - {name: FOB Schwarzenbek, side: blue, at: [53.4422, 10.5120], pads: 6, ctld: true, military: true,
+     squadrons: [{primary: CAS, secondary: [Air Assault, Transport], aircraft: [UH-1H Iroquois], size: 4, name: "Heeresflieger UH-1D (Schwarzenbek)"}]}
+  - {name: FOB Dannenberg, side: blue, at: [53.1136, 11.1801], pads: 6, ctld: true, military: true,
+     squadrons: [{primary: Air Assault, secondary: [CAS, Transport], aircraft: [UH-1H Iroquois], size: 4, name: "Heeresflieger UH-1D (Dannenberg)"}]}
+  # Pact
+  - {name: FOB Hagenow, side: red, at: [53.4399, 11.1441], pads: 6, ctld: true, military: true, invert: true,
+     squadrons: [{primary: Air Assault, secondary: [CAS, Transport], aircraft: [Mi-8MTV2 Hip], size: 4}]}
+  - {name: FOB Salzwedel, side: red, at: [52.8485, 11.1803], pads: 6, ctld: true, invert: true}
+  - {name: FOB Schwerin, side: red, at: [53.55506, 11.46954], pads: 6, ctld: true, military: true, invert: true}
+
+routes:
+  # the three fronts
+  - [Lubeck, Wismar]
+  - [FOB Schwarzenbek, FOB Hagenow]
+  - [FOB Dannenberg, FOB Salzwedel]
+  # NATO rear
+  - [Hamburg, Lubeck]
+  - [Hamburg, FOB Schwarzenbek]
+  - [Sittensen, Hamburg]
+  - [Lubeck, FOB Schwarzenbek]
+  - [Fassberg, FOB Dannenberg]
+  - [Sittensen, Fassberg]
+  - [Wunstorf, Fassberg]
+  # Pact rear
+  - [Wismar, FOB Schwerin]
+  - [FOB Hagenow, FOB Schwerin]
+  - [FOB Hagenow, Parchim]
+  - [FOB Schwerin, Parchim]
+  - [FOB Salzwedel, Stendal]
+  - [Stendal, Mahlwinkel]
+  - [Parchim, Wittstock]
+  - [Stendal, Wittstock]
+  - [Wismar, Damgarten]
+
+objectives:
+  # ================= NATO (blue)
+  # ---- IADS nodes, one power + comms/command set per sector
+  - {type: scenery, name: "NATO Power Luebeck-Siems", side: blue, at: [53.9317, 10.7912], category: power, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "NATO Power Geesthacht", side: blue, at: [53.4158, 10.4112], category: power, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "NATO Power Uelzen", side: blue, at: [52.9898, 10.3833], category: power, radius_m: 500, max_buildings: 6, fallback: power}
+  - {type: scenery, name: "NATO Power Stade", side: blue, at: [53.6399, 9.5039], category: power, radius_m: 500, max_buildings: 6}
+  - {type: power, name: "NATO Power Neustadt", side: blue, at: {near: Wunstorf, bearing: 340, km: 7}}
+  - {type: comms, name: "NATO Comms Luebeck", side: blue, at: [53.775, 10.59]}
+  - {type: comms, name: "NATO Comms Moorfleet", side: blue, at: [53.5, 10.13]}
+  - {type: comms, name: "NATO Comms Wieren", side: blue, at: [52.885, 10.66]}
+  - {type: scenery, name: "NATO Comms Visselhoevede", side: blue, at: [52.9944, 9.6378], category: comms, radius_m: 300, max_buildings: 3}
+  - {type: comms, name: "NATO Comms Steinhude", side: blue, at: {near: Wunstorf, bearing: 250, km: 9}}
+  - {type: command, name: "NATO 3rd Panzer Division HQ Buxtehude", side: blue, at: [53.46, 9.72], iads: [NATO Comms Moorfleet, NATO Power Stade]}
+  - {type: command, name: "NATO 11th Panzergrenadier HQ Uelzen", side: blue, at: [52.95, 10.5], iads: [NATO Comms Wieren, NATO Power Uelzen]}
+  # ---- Hawk: forward belt 23-40 km behind the border, then the real peacetime belt (S3ntry sites)
+  - {type: merad_west, name: "NATO Hawk Reinfeld", side: blue, at: [53.84, 10.5], system: Hawk, iads: [NATO Comms Luebeck, NATO Power Luebeck-Siems]}
+  - {type: merad_west, name: "NATO Hawk Ratzeburg", side: blue, at: [53.69, 10.69], system: Hawk, iads: [NATO Comms Luebeck, NATO Power Luebeck-Siems]}
+  - {type: merad_west, name: "NATO Hawk Geesthacht", side: blue, at: [53.47, 10.34], system: Hawk, iads: [NATO Comms Moorfleet, NATO Power Geesthacht]}
+  - {type: merad_west, name: "NATO Hawk Lueneburg", side: blue, at: [53.23, 10.48], system: Hawk, iads: [NATO Comms Moorfleet, NATO Power Geesthacht]}
+  - {type: merad_west, name: "NATO Hawk Goehrde", side: blue, at: [53.15442, 10.79894], system: Hawk, iads: [NATO Comms Wieren, NATO Power Uelzen]}
+  - {type: merad_west, name: "NATO Hawk Wrestedt", side: blue, at: [52.86743, 10.58336], system: Hawk, iads: [NATO Comms Wieren, NATO Power Uelzen]}
+  - {type: merad_west, name: "NATO Hawk Norderstedt", side: blue, at: [53.74, 10.02], system: Hawk, iads: [NATO Comms Moorfleet, NATO Power Geesthacht]}
+  - {type: merad_west, name: "NATO Hawk Bremervoerde Belt", side: blue, at: [53.4061, 9.2412], system: Hawk, iads: [NATO Comms Visselhoevede, NATO Power Stade]}
+  - {type: merad_west, name: "NATO Hawk Rotenburg Belt", side: blue, at: [53.1925, 9.2538], system: Hawk, iads: [NATO Comms Visselhoevede, NATO Power Stade]}
+  - {type: merad_west, name: "NATO Hawk Nienburg Belt", side: blue, at: [52.7031, 9.3382], system: Hawk, iads: [NATO Comms Steinhude, NATO Power Neustadt]}
+  - {type: merad_west, name: "NATO Hawk Steinhude Belt", side: blue, at: [52.5709, 9.3742], system: Hawk, iads: [NATO Comms Steinhude, NATO Power Neustadt]}
+  # ---- radars (Visselhoevede is the real air-defence radar site)
+  - {type: ewr, name: "NATO Radar Visselhoevede", side: blue, at: [52.9945, 9.648], iads: [NATO Comms Visselhoevede, NATO Power Stade]}
+  - {type: ewr, name: "NATO Radar Ahrensboek", side: blue, at: [54.01, 10.58], iads: [NATO Comms Luebeck, NATO Power Luebeck-Siems]}
+  # ---- Bofors at the jet bases, the strip and the forward FOBs
+  - {type: aaa, name: "NATO Flak Fassberg", side: blue, at: {near: Fassberg, bearing: 250, km: 2.5}}
+  - {type: aaa, name: "NATO Flak Sittensen Strip", side: blue, at: {near: Sittensen, bearing: 330, km: 1.5}}
+  - {type: aaa, name: "NATO Flak Hamburg", side: blue, at: {near: Hamburg, bearing: 10, km: 2.6}}
+  - {type: aaa, name: "NATO Flak Luebeck", side: blue, at: {near: Lubeck, bearing: 100, km: 2.2}}
+  - {type: aaa, name: "NATO Flak Wunstorf", side: blue, at: {near: Wunstorf, bearing: 20, km: 2.4}}
+  - {type: aaa, name: "NATO Flak Schwarzenbek", side: blue, at: {near: FOB Schwarzenbek, bearing: 90, km: 1.8}}
+  - {type: aaa, name: "NATO Flak Dannenberg", side: blue, at: {near: FOB Dannenberg, bearing: 170, km: 2.0}}
+  # ---- industry, depots, navy
+  - {type: scenery, name: "NATO Hamburg Harbour Works", side: blue, at: [53.5096, 9.9847], category: factory, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "NATO Herrenwyk Steelworks", side: blue, at: [53.9002, 10.7898], category: factory, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "NATO Wolff Works Walsrode", side: blue, at: [52.8494, 9.7061], category: factory, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "NATO Uelzen Works", side: blue, at: [52.9866, 10.5494], category: factory, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "NATO Fuel Farm Fassberg", side: blue, at: [52.9122, 10.1727], category: fuel, radius_m: 400, max_buildings: 8}
+  - {type: ammo, name: "NATO Ammo Depot Lohheide", side: blue, at: [52.8, 9.93]}
+  - {type: ammo, name: "NATO Ammo Depot Zeven", side: blue, at: [53.29, 9.35]}
+  - {type: ammo, name: "NATO Ammo Depot Schwarzenbek", side: blue, at: {near: FOB Schwarzenbek, bearing: 290, km: 6}}
+  - {type: motorpool, name: "NATO Motor Pool Schwarzenbek", side: blue, at: {near: FOB Schwarzenbek, bearing: 330, km: 5}}
+  - {type: motorpool, name: "NATO Motor Pool Dannenberg", side: blue, at: {near: FOB Dannenberg, bearing: 245, km: 5.5}}
+  - {type: motorpool, name: "NATO Motor Pool Luebeck", side: blue, at: {near: Lubeck, bearing: 250, km: 5.5}}
+  - {type: ship, name: "NATO Schnellboote Luebeck Bay", side: blue, at: [54.08, 10.96]}
+  - {type: ship, name: "NATO Schnellboote Fehmarn", side: blue, at: [54.33, 10.9]}
+  # ---- armour beside the DCS roads: clusters on the three front roads, one at each rear exit
+  - {type: armor, name: "NATO Armour Herrnburg 1", side: blue, at: [53.81389, 10.78705], heading: 63, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Herrnburg 2", side: blue, at: [53.81469, 10.80312], heading: 107, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Herrnburg 3", side: blue, at: [53.81133, 10.81321], heading: 118, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Schoenberg 1", side: blue, at: [53.82311, 10.96289], heading: 62, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Schoenberg 2", side: blue, at: [53.82908, 10.97170], heading: 72, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Lauenburg 1", side: blue, at: [53.40611, 10.50748], heading: 147, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Lauenburg 2", side: blue, at: [53.40005, 10.51440], heading: 142, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Lauenburg 3", side: blue, at: [53.39608, 10.52533], heading: 139, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Boizenburg 1", side: blue, at: [53.37584, 10.67881], heading: 87, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Boizenburg 2", side: blue, at: [53.37749, 10.69238], heading: 55, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Dannenberg 1", side: blue, at: [53.09706, 11.15269], heading: 195, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Dannenberg 2", side: blue, at: [53.08973, 11.13792], heading: 179, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Dannenberg 3", side: blue, at: [53.08249, 11.14023], heading: 221, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Luechow 1", side: blue, at: [53.04414, 11.17851], heading: 167, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Luechow 2", side: blue, at: [53.00959, 11.15713], heading: 191, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Luebeck West", side: blue, at: [53.78603, 10.66513], heading: 243, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Gross Groenau", side: blue, at: [53.76790, 10.72072], heading: 173, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Schwarzenbek North", side: blue, at: [53.46129, 10.45519], heading: 354, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Geesthacht Road", side: blue, at: [53.44378, 10.44633], heading: 284, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Dannenberg West", side: blue, at: [53.10203, 11.13636], heading: 267, max_shift_m: 300}
+  - {type: armor, name: "NATO Armour Fassberg", side: blue, at: [52.90056, 10.21206], heading: 46, max_shift_m: 300}
+  # ---- Bofors with the forward brigades, more radars, the twelfth Hawk, barracks and depots
+  - {type: aaa, name: "NATO Flak Carlow", side: blue, at: [53.77613, 10.97692]}
+  - {type: aaa, name: "NATO Flak Herrnburg", side: blue, at: [53.80919, 10.88096]}
+  - {type: aaa, name: "NATO Flak Boizenburg", side: blue, at: [53.37866, 10.70088]}
+  - {type: aaa, name: "NATO Flak Buechen", side: blue, at: [53.50498, 10.65170]}
+  - {type: aaa, name: "NATO Flak Luechow", side: blue, at: [53.03404, 11.07557]}
+  - {type: merad_west, name: "NATO Hawk Hermannsburg", side: blue, at: [52.86, 10.05], system: Hawk, iads: [NATO Comms Wieren, NATO Power Uelzen]}
+  - {type: ewr, name: "NATO Radar Goehrde", side: blue, at: [53.105, 10.7], iads: [NATO Comms Wieren, NATO Power Uelzen]}
+  - {type: ewr, name: "NATO Radar Berkenthin", side: blue, at: [53.71766, 10.60828], iads: [NATO Comms Luebeck, NATO Power Luebeck-Siems]}
+  - {type: ewr, name: "NATO Radar Deister", side: blue, at: [52.19134, 9.53056], iads: [NATO Comms Steinhude, NATO Power Neustadt]}
+  - {type: ewr, name: "NATO Radar Selsingen", side: blue, at: [53.30573, 9.13214], iads: [NATO Comms Visselhoevede, NATO Power Stade]}
+  - {type: scenery, name: "NATO Barracks Eutin", side: blue, at: [54.15358, 10.55184], category: commandcenter, radius_m: 440, max_buildings: 8}
+  - {type: scenery, name: "NATO Barracks Scheuen", side: blue, at: [52.80786, 10.04836], category: commandcenter, radius_m: 440, max_buildings: 8}
+  - {type: scenery, name: "NATO Barracks Harburg", side: blue, at: [53.4647, 9.90321], category: commandcenter, radius_m: 440, max_buildings: 8}
+  - {type: scenery, name: "NATO Fuel Depot Winsen", side: blue, at: [53.3381, 10.27149], category: fuel, radius_m: 400, max_buildings: 8}
+
+  # ================= Warsaw Pact (red)
+  # ---- IADS nodes, one power + comms/command set per sector (real DCS buildings)
+  - {type: scenery, name: "PACT Power Schwerin", side: red, at: [53.575, 11.3827], category: power, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "PACT Power Rostock", side: red, at: [54.1344, 12.3112], category: power, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "PACT Power Wittenberge", side: red, at: [52.9882, 11.7895], category: power, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "PACT Power Wittstock", side: red, at: [53.1396, 12.4828], category: power, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "PACT Power Stendal", side: red, at: [52.5848, 11.8312], category: power, radius_m: 500, max_buildings: 6}
+  - {type: comms, name: "PACT TV Tower Zippendorf", side: red, at: [53.602, 11.462]}
+  - {type: scenery, name: "PACT Border Radio Kaarssen", side: red, at: [53.2812, 11.0803], category: comms, radius_m: 300, max_buildings: 4}
+  - {type: scenery, name: "PACT Border Radio Cheine", side: red, at: [52.7924, 10.8096], category: comms, radius_m: 300, max_buildings: 4}
+  - {type: scenery, name: "PACT Radio Wittstock", side: red, at: [53.2085, 12.538], category: comms, radius_m: 300, max_buildings: 3}
+  - {type: comms, name: "PACT Comms Rostock", side: red, at: [54.05, 12.18]}
+  - {type: comms, name: "PACT Comms Osterburg", side: red, at: [52.79, 11.72]}
+  - {type: scenery, name: "PACT Missile Regiment 13 HQ Parchim", side: red, at: [53.4446, 11.6676], category: commandcenter, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "PACT 4th Flotilla HQ Hohe Duene", side: red, at: [54.1815, 12.1246], category: commandcenter, radius_m: 500, max_buildings: 8}
+  - {type: scenery, name: "PACT Tank Army Staff Netzeband", side: red, at: [53.0707, 12.6303], category: commandcenter, radius_m: 500, max_buildings: 8}
+  - {type: scenery, name: "PACT Colbitz Heath Barracks HQ", side: red, at: [52.461, 11.626], category: commandcenter, radius_m: 500, max_buildings: 8}
+  # ---- S-75: the real East German sites (S3ntry template; Warin, Tramm, Ziegendorf and
+  # Steffenshagen were missile regiment 13), plus Soviet batteries at the air bases and heaths
+  - {type: merad, name: "PACT S-75 Warin", side: red, at: [53.8074, 11.674], system: SA-2/S-75, iads: [PACT TV Tower Zippendorf, PACT Power Schwerin]}
+  - {type: merad, name: "PACT S-75 Tramm", side: red, at: [53.5346, 11.6661], system: SA-2/S-75 with ZSU-23/57, iads: [PACT TV Tower Zippendorf, PACT Power Schwerin]}
+  - {type: merad, name: "PACT S-75 Ziegendorf", side: red, at: [53.3103, 11.8379], system: SA-2/S-75, iads: [PACT TV Tower Zippendorf, PACT Power Schwerin]}
+  - {type: merad, name: "PACT S-75 Steffenshagen", side: red, at: [53.1919, 12.1454], system: SA-2/S-75, iads: [PACT Radio Wittstock, PACT Power Wittstock]}
+  - {type: merad, name: "PACT S-75 Retschow", side: red, at: [54.0665, 11.8688], system: SA-2/S-75, iads: [PACT Comms Rostock, PACT Power Rostock]}
+  - {type: merad, name: "PACT S-75 Hinrichshagen", side: red, at: [54.2187, 12.1995], system: SA-2/S-75 with ZSU-23/57, iads: [PACT Comms Rostock, PACT Power Rostock]}
+  - {type: merad, name: "PACT S-75 Barth", side: red, at: [54.32605, 12.6564], system: SA-2/S-75, iads: [PACT Comms Rostock, PACT Power Rostock]}
+  - {type: merad, name: "PACT S-75 Hagenow Heath", side: red, at: [53.33, 11.33], system: SA-2/S-75 with ZSU-23/57, iads: [PACT TV Tower Zippendorf, PACT Power Schwerin]}
+  - {type: merad, name: "PACT S-75 Kalbe", side: red, at: [52.68, 11.39], system: SA-2/S-75 with ZSU-23/57, iads: [PACT Comms Osterburg, PACT Power Stendal]}
+  - {type: merad, name: "PACT S-75 Stendal", side: red, at: [52.6428, 11.7379], system: SA-2/S-75, iads: [PACT Comms Osterburg, PACT Power Stendal]}
+  - {type: merad, name: "PACT S-75 Wittstock", side: red, at: [53.2345, 12.4159], system: SA-2/S-75 with ZSU-23/57, iads: [PACT Radio Wittstock, PACT Power Wittstock]}
+  - {type: merad, name: "PACT S-75 Colbitz", side: red, at: [52.34172, 11.60276], system: SA-2/S-75, iads: [PACT Comms Osterburg, PACT Power Stendal]}
+  # ---- radars on their drawn sites
+  - {type: ewr, name: "PACT Radar Kluetz", side: red, at: [54.0013, 11.1129], iads: [PACT TV Tower Zippendorf, PACT Power Schwerin]}
+  - {type: ewr, name: "PACT Radar Ludwigslust", side: red, at: [53.315, 11.47], iads: [PACT TV Tower Zippendorf, PACT Power Schwerin]}
+  - {type: ewr, name: "PACT Radar Goldberg", side: red, at: [53.5037, 11.8509], iads: [PACT TV Tower Zippendorf, PACT Power Schwerin]}
+  - {type: ewr, name: "PACT Radar Rostock", side: red, at: [54.1669, 12.2161], iads: [PACT Comms Rostock, PACT Power Rostock]}
+  - {type: ewr, name: "PACT Radar Perleberg", side: red, at: [53.107, 11.903], iads: [PACT Comms Osterburg, PACT Power Wittenberge]}
+  # ---- flak: radar-laid 100 mm at the big targets, Shilkas at the forward FOBs and power stations
+  - {type: aaa, name: "PACT 100 mm Flak Wismar Harbour", side: red, at: [53.88, 11.43], system: KS-19/SON-9}
+  - {type: aaa, name: "PACT 100 mm Flak Rostock Harbour", side: red, at: [54.12, 12.17], system: KS-19/SON-9}
+  - {type: aaa, name: "PACT 100 mm Flak Schwerin Power", side: red, at: [53.56, 11.35], system: KS-19/SON-9}
+  - {type: aaa, name: "PACT 100 mm Flak Stendal Yards", side: red, at: [52.61, 11.9], system: KS-19/SON-9}
+  - {type: aaa, name: "PACT 100 mm Flak Wittenberge Bridge", side: red, at: [52.975, 11.74], system: KS-19/SON-9}
+  - {type: aaa, name: "PACT 100 mm Flak Wittstock", side: red, at: [53.16, 12.45], system: KS-19/SON-9}
+  - {type: aaa, name: "PACT Shilka Hagenow", side: red, at: {near: FOB Hagenow, bearing: 200, km: 2.0}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "PACT Shilka Salzwedel", side: red, at: {near: FOB Salzwedel, bearing: 20, km: 2.0}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "PACT Shilka Schwerin", side: red, at: {near: FOB Schwerin, bearing: 150, km: 2.0}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "PACT Shilka Parchim", side: red, at: {near: Parchim, bearing: 200, km: 2.2}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "PACT Shilka Mahlwinkel", side: red, at: {near: Mahlwinkel, bearing: 300, km: 2.4}, system: ZSU-23-4 AAA}
+  - {type: aaa, name: "PACT Shilka Damgarten", side: red, at: {near: Damgarten, bearing: 210, km: 2.4}, system: ZSU-23-4 AAA}
+  # ---- industry, depots, garrisons
+  - {type: scenery, name: "PACT Wismar Shipyard", side: red, at: [53.9082, 11.461], category: factory, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "PACT Warnow Shipyard Rostock", side: red, at: [54.1484, 12.1126], category: factory, radius_m: 500, max_buildings: 8}
+  - {type: scenery, name: "PACT Stendal Works", side: red, at: [52.5877, 11.8773], category: factory, radius_m: 500, max_buildings: 6}
+  - {type: scenery, name: "PACT Tank Park Hagenow", side: red, at: [53.4375, 11.1458], category: ware, radius_m: 400, max_buildings: 8}
+  - {type: scenery, name: "PACT Tank Park Wismar", side: red, at: [53.8996, 11.3884], category: ware, radius_m: 400, max_buildings: 8}
+  - {type: scenery, name: "PACT Tank Park Colbitz", side: red, at: [52.462, 11.622], category: ware, radius_m: 400, max_buildings: 8}
+  - {type: scenery, name: "PACT Tank Park Sanitz", side: red, at: [54.0278, 12.3691], category: ware, radius_m: 400, max_buildings: 8}
+  - {type: ammo, name: "PACT Ammo Depot Ludwigslust", side: red, at: [53.29, 11.56]}
+  - {type: ammo, name: "PACT Ammo Depot Guestrow", side: red, at: [53.84, 12.12]}
+  - {type: ammo, name: "PACT Ammo Depot Gardelegen", side: red, at: [52.56, 11.48]}
+  - {type: motorpool, name: "PACT Motor Pool Hagenow", side: red, at: {near: FOB Hagenow, bearing: 75, km: 5.5}}
+  - {type: motorpool, name: "PACT Motor Pool Salzwedel", side: red, at: {near: FOB Salzwedel, bearing: 140, km: 5.5}}
+  - {type: motorpool, name: "PACT Motor Pool Wismar", side: red, at: {near: Wismar, bearing: 160, km: 5.5}}
+  - {type: motorpool, name: "PACT Motor Pool Schwerin", side: red, at: {near: FOB Schwerin, bearing: 110, km: 5.5}}
+  # ---- the Baltic
+  - {type: coastal, name: "PACT Coastal Battery Kuehlungsborn", side: red, at: [54.14, 11.79]}
+  - {type: coastal, name: "PACT Coastal Battery Dierhagen", side: red, at: [54.285, 12.34]}
+  - {type: ship, name: "PACT Missile Boats Wismar Bay", side: red, at: [54.06, 11.3]}
+  - {type: ship, name: "PACT Missile Boats Warnemuende", side: red, at: [54.26, 12.02]}
+  - {type: ship, name: "PACT Missile Boats Darss", side: red, at: [54.52, 12.38]}
+  # ---- armour beside the DCS roads: clusters on the three front roads, one at each rear exit
+  - {type: armor, name: "PACT Armour Gaegelow 1", side: red, at: [53.87837, 11.42097], heading: 251, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Gaegelow 2", side: red, at: [53.87541, 11.41138], heading: 249, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Gaegelow 3", side: red, at: [53.87150, 11.40113], heading: 251, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Grevesmuehlen 1", side: red, at: [53.85900, 11.30288], heading: 263, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Grevesmuehlen 2", side: red, at: [53.86111, 11.26579], heading: 273, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Toddin 1", side: red, at: [53.44280, 11.07097], heading: 303, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Toddin 2", side: red, at: [53.44039, 11.04736], heading: 240, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Toddin 3", side: red, at: [53.43821, 11.03292], heading: 298, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Wittenburg Road 1", side: red, at: [53.44107, 10.93421], heading: 309, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Wittenburg Road 2", side: red, at: [53.42362, 10.86496], heading: 240, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Salzwedel North 1", side: red, at: [52.87967, 11.17070], heading: 29, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Salzwedel North 2", side: red, at: [52.88662, 11.17373], heading: 17, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Salzwedel North 3", side: red, at: [52.89332, 11.17538], heading: 10, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Luebbow 1", side: red, at: [52.94582, 11.16823], heading: 353, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Luebbow 2", side: red, at: [52.95297, 11.16886], heading: 349, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Salzwedel East", side: red, at: [52.82556, 11.20929], heading: 93, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Hagenow East", side: red, at: [53.43391, 11.21665], heading: 113, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Wismar South", side: red, at: [53.87231, 11.44756], heading: 181, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Wismar East", side: red, at: [53.89823, 11.55434], heading: 60, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Schwerin West", side: red, at: [53.56945, 11.40811], heading: 263, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Schwerin South", side: red, at: [53.48916, 11.48375], heading: 154, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Parchim West", side: red, at: [53.41952, 11.78198], heading: 255, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Parchim East", side: red, at: [53.39691, 11.85113], heading: 127, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Stendal West", side: red, at: [52.62186, 11.77255], heading: 294, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Stendal North", side: red, at: [52.64479, 11.80659], heading: 317, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Mahlwinkel", side: red, at: [52.41090, 11.84269], heading: 351, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Wittstock", side: red, at: [53.19291, 12.46314], heading: 322, max_shift_m: 300}
+  - {type: armor, name: "PACT Armour Damgarten", side: red, at: [54.27725, 12.47424], heading: 180, max_shift_m: 300}
+  # ---- 57 mm and Sparka batteries with the forward regiments
+  - {type: aaa, name: "PACT Flak Kluetz Road", side: red, at: [53.93927, 11.23508]}
+  - {type: aaa, name: "PACT Flak Bobitz", side: red, at: [53.81997, 11.29124]}
+  - {type: aaa, name: "PACT Flak Zarrentin Road", side: red, at: [53.50388, 10.95511]}
+  - {type: aaa, name: "PACT Flak Luebtheen Road", side: red, at: [53.37640, 10.95550]}
+  - {type: aaa, name: "PACT Flak Wustrow", side: red, at: [52.92806, 11.28457]}
+  - {type: aaa, name: "PACT Flak Bergen Road", side: red, at: [52.92800, 11.07591]}
+  # ---- three more S-75s (Abtshagen is a real site), radars, Scud brigades deep in the forests
+  - {type: merad, name: "PACT S-75 Abtshagen", side: red, at: [54.1803, 12.985], system: SA-2/S-75, iads: [PACT Comms Rostock, PACT Power Rostock]}
+  - {type: merad, name: "PACT S-75 Luebz", side: red, at: [53.43814, 12.05613], system: SA-2/S-75, iads: [PACT TV Tower Zippendorf, PACT Power Schwerin]}
+  - {type: merad, name: "PACT S-75 Klietz", side: red, at: [52.67835, 12.05159], system: SA-2/S-75, iads: [PACT Comms Osterburg, PACT Power Stendal]}
+  - {type: ewr, name: "PACT Radar Tangerhuette", side: red, at: [52.52128, 11.79976], iads: [PACT Comms Osterburg, PACT Power Stendal]}
+  - {type: ewr, name: "PACT Radar Mueritz", side: red, at: [53.49651, 12.87624], iads: [PACT Radio Wittstock, PACT Power Wittstock]}
+  - {type: ewr, name: "PACT Radar Guestrow", side: red, at: [53.90467, 12.37458], iads: [PACT Comms Rostock, PACT Power Rostock]}
+  - {type: missile, name: "PACT Scud Netzeband", side: red, at: [53.14243, 12.66537], heading: 266}
+  - {type: missile, name: "PACT Scud Colbitz Heath", side: red, at: [52.31122, 11.70802], heading: 266}
+  - {type: missile, name: "PACT Scud Mueritz Forest", side: red, at: [53.3895, 12.6663], heading: 266}
+  - {type: missile, name: "PACT Scud Sternberg", side: red, at: [53.7, 11.9], heading: 266}
+  # ---- the ground between the bases
+  - {type: scenery, name: "PACT Barracks Klietz", side: red, at: [52.61781, 12.35348], category: commandcenter, radius_m: 440, max_buildings: 8}
+  - {type: scenery, name: "PACT Barracks Goldberg", side: red, at: [53.61425, 12.19724], category: commandcenter, radius_m: 400, max_buildings: 8}
+  - {type: scenery, name: "PACT Buetzow Works", side: red, at: [53.8298, 11.99738], category: factory, radius_m: 800, max_buildings: 8}
+  - {type: scenery, name: "PACT Rostock South Works", side: red, at: [54.0155, 12.20462], category: factory, radius_m: 800, max_buildings: 8}
+  - {type: scenery, name: "PACT Grevesmuehlen Works", side: red, at: [53.85787, 11.19734], category: factory, radius_m: 800, max_buildings: 8}
+  - {type: scenery, name: "PACT Kyritz Works", side: red, at: [52.85587, 12.45234], category: factory, radius_m: 800, max_buildings: 8}
+  - {type: scenery, name: "PACT Substation Guestrow", side: red, at: [53.80915, 12.15123], category: power, radius_m: 200, max_buildings: 8}
+  - {type: scenery, name: "PACT Substation Gardelegen", side: red, at: [52.51297, 11.39346], category: power, radius_m: 200, max_buildings: 8}
+  - {type: scenery, name: "PACT Fuel Depot Magdeburg North", side: red, at: [52.27223, 11.63799], category: fuel, radius_m: 400, max_buildings: 8}

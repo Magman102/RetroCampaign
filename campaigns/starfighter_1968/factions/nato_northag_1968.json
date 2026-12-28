@@ -1,0 +1,66 @@
+{
+  "country": "Germany",
+  "name": "NATO North 1968",
+  "authors": "Magman102",
+  "description": "<p>The Luftwaffe, the Marineflieger and their Dutch and Danish neighbours in northern West Germany, August 1968: F-104G Starfighters in every role, Danish F-100Ds, the Hawk belt, Leopard 1s and Bundeswehr UH-1Ds.</p><p>Stand-ins: F-4E-45MC for the USAFE F-4D, Leopard 1A3 for the first Leopard 1, M60A3 for the M48A2, M109A6 for the M109G, Bofors 40 mm for the Bundeswehr's 40 mm L/70, UH-1H for the UH-1D, C-130 for the Noratlas and Transall, the Hawk model for the 1968 basic Hawk, AN/FPS-117 for the air-defence radars, Schnellboot S130 for the Jaguar class.</p>",
+  "locales": [
+    "de_DE",
+    "nl_NL",
+    "da_DK"
+  ],
+  "doctrine": "coldwar",
+  "aircrafts": [
+    "F-104G Starfighter",
+    "F-100D Super Sabre",
+    "F-4E-45MC Phantom II",
+    "UH-1H Iroquois",
+    "C-130",
+    "KC-135 Stratotanker"
+  ],
+  "awacs": [],
+  "tankers": [
+    "KC-135 Stratotanker"
+  ],
+  "frontline_units": [
+    "Leopard 1A3",
+    "M60A3 \"Patton\"",
+    "M113"
+  ],
+  "artillery_units": [
+    "M109A6 Paladin"
+  ],
+  "logistics_units": [
+    "Truck M818 6x6"
+  ],
+  "infantry_units": [
+    "Infantry M4",
+    "Infantry M249"
+  ],
+  "missiles": [],
+  "preset_groups": [
+    "Hawk"
+  ],
+  "air_defense_units": [
+    "EWR AN/FPS-117 Radar",
+    "Bofors 40 mm Gun"
+  ],
+  "naval_units": [
+    "Boat Schnellboot type S130"
+  ],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": true,
+  "jtac_unit": "UH-1H Iroquois",
+  "liveries_overrides": {
+    "F-104G Starfighter": [
+      "Luftwaffe Jagdbombergeschwader 32 Skin 1",
+      "Luftwaffe Jagdbombergeschwader 32 Skin 2",
+      "Luftwaffe Jagdbombergeschwader 34 Green Camuflage",
+      "West German Marineflieger MFG 1"
+    ],
+    "F-100D Super Sabre": [
+      "Eskadrille 730 (RDAF)"
+    ]
+  }
+}

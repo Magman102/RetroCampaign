@@ -2,6 +2,14 @@
 
 Newest first for 0.3; the older sections below are in the order they were written. "Not run in DCS" in an old section was true when it was written; the status table in the README is current.
 
+### 0.5.3: campaign Starfighter Summer, August 1968 (2026-12-28)
+
+New campaign `starfighter_1968` (Germany CW), built around the F-104G. **Not flown in DCS yet**; it passes the campaign checks and converts.
+
+- 82 Starfighters in eight squadrons: Fassberg, Hamburg, Luebeck, Wunstorf and the A1 Autobahn strip at Sittensen, plus ZELL ramps at the two forward FOBs. 16 bases, 196 objectives, three fronts along the inner German border.
+- The Pact has 15 S-75 batteries and no low-level SAM, heavy flak, and Tu-16s with iron bombs to intercept. Weapons are held to 1968.
+- Every route point is on a DCS road. What is stand-in, invented or unchecked: `campaigns/starfighter_1968/NOTES.md`.
+
 ### 0.5.2: Retribution with the F-104G, the airfields of DCS 2.9.32 (2026-12-28)
 
 Owner: "update the retribution version for the f104 and new airfields". **Not run in DCS yet**: checked by the tests and by converting Fulcrum Oder, Autobahn Strips 1970 and Exercise Able Archer.

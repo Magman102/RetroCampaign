@@ -1,0 +1,66 @@
+{
+  "country": "GDR",
+  "name": "Warsaw Pact North 1968",
+  "authors": "Magman102",
+  "description": "<p>The Group of Soviet Forces in Germany and the East German NVA north of the Harz, August 1968: MiG-21 regiments, JG-3's last MiG-19s, MiG-17 and Su-7 fighter-bombers, Tu-16 bombers, the S-75 belt and a great deal of radar-laid flak. No S-125 (the NVA got it in December 1971), no Kub and no shoulder-fired missiles.</p><p>Stand-ins: MiG-21bis for the MiG-21PFM/SPS, MiG-15bis for the MiG-17F, Su-17M4 for the Su-7B, MiG-19P for the MiG-19S/PM, Mi-8MTV2 for the Mi-4 and Mi-8T, An-26B for the An-24, Tu-16 for the Il-28, EWR 1L13 for the P-12 and P-14 radars, Type 021 missile boat for the Osa.</p>",
+  "locales": [
+    "de_DE",
+    "ru_RU"
+  ],
+  "doctrine": "coldwar",
+  "aircrafts": [
+    "MiG-21bis Fishbed-N",
+    "MiG-19P Farmer-B",
+    "MiG-15bis Fagot",
+    "Su-17M4 Fitter-K",
+    "Tu-16 Badger",
+    "Mi-8MTV2 Hip",
+    "An-26B"
+  ],
+  "awacs": [],
+  "tankers": [],
+  "frontline_units": [
+    "T-55A",
+    "Tk T-34-85",
+    "BMP-1",
+    "APC BTR-60",
+    "PT-76",
+    "BRDM-2",
+    "ZSU-57-2 'Sparka'"
+  ],
+  "artillery_units": [
+    "BM-21 Grad"
+  ],
+  "logistics_units": [
+    "Truck Ural-375"
+  ],
+  "infantry_units": [
+    "Infantry AK-74 Rus",
+    "Infantry RPG"
+  ],
+  "missiles": [
+    "SSM SS-1C Scud-B"
+  ],
+  "preset_groups": [
+    "SA-2/S-75",
+    "SA-2/S-75 with ZSU-23/57",
+    "KS-19/SON-9",
+    "ZSU-23-4 AAA",
+    "Silkworm"
+  ],
+  "air_defense_units": [
+    "EWR 1L13",
+    "S-60 57mm",
+    "ZSU-57-2 'Sparka'",
+    "ZSU-23-4 Shilka",
+    "AAA ZU-23 Emplacement"
+  ],
+  "naval_units": [
+    "Type 021-1 Missile Boat"
+  ],
+  "requirements": {},
+  "carrier_names": [],
+  "helicopter_carrier_names": [],
+  "has_jtac": false,
+  "jtac_unit": "Mi-8MTV2 Hip"
+}

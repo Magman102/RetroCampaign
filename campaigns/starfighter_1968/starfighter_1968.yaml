@@ -1,0 +1,702 @@
+---
+# Germany CW - Starfighter Summer (August 1968)
+# Built by the retribution-campaign-maker skill from starfighter_1968.spec.yaml; edit the spec and rebuild rather than this file.
+# Source: https://916-starfighter.de/GAF_wings.htm
+# Source: https://theaviationist.com/2018/01/12/that-time-the-luftwaffe-experimented-with-a-rocket-launched-f-104g-starfighter
+# Source: https://www.bundeswehr.de/en/autobahn-notlandeplaetze-waehrend-des-kalten-krieges-5630090
+# Source: https://de.wikipedia.org/wiki/Jagdgeschwader_72_%E2%80%9EWestfalen%E2%80%9C
+# Source: https://en.wikipedia.org/wiki/Air_Forces_of_the_National_People%27s_Army
+# Source: https://de-academic.com/dic.nsf/dewiki/672849
+# Source: https://16va.be/3.3_appui_tactique_part3_eng.html
+# Source: https://www.usarmygermany.com/units/Air%20Defense/Org%20Chart_MSL%20Belts%201960s.htm
+# Source: DCS World: Germany CW terrain files (roads rn4, surface5, scenery), F-104 module payload and livery files
+# Source: S3ntry Germany SAM template v2.0 (S-75, Hawk and radar site positions)
+name: Germany CW - Starfighter Summer (August 1968)
+theater: GermanyCW
+authors: Magman102
+recommended_player_faction:
+  country: Germany
+  name: NATO North 1968
+  authors: Magman102
+  description: '<p>The Luftwaffe, the Marineflieger and their Dutch and Danish neighbours in northern
+    West Germany, August 1968: F-104G Starfighters in every role, Danish F-100Ds, the Hawk belt, Leopard
+    1s and Bundeswehr UH-1Ds.</p><p>Stand-ins: F-4E-45MC for the USAFE F-4D, Leopard 1A3 for the first
+    Leopard 1, M60A3 for the M48A2, M109A6 for the M109G, Bofors 40 mm for the Bundeswehr''s 40 mm L/70,
+    UH-1H for the UH-1D, C-130 for the Noratlas and Transall, the Hawk model for the 1968 basic Hawk,
+    AN/FPS-117 for the air-defence radars, Schnellboot S130 for the Jaguar class.</p>'
+  locales:
+  - de_DE
+  - nl_NL
+  - da_DK
+  doctrine: coldwar
+  aircrafts:
+  - F-104G Starfighter
+  - F-100D Super Sabre
+  - F-4E-45MC Phantom II
+  - UH-1H Iroquois
+  - C-130
+  - KC-135 Stratotanker
+  awacs: []
+  tankers:
+  - KC-135 Stratotanker
+  frontline_units:
+  - Leopard 1A3
+  - M60A3 "Patton"
+  - M113
+  artillery_units:
+  - M109A6 Paladin
+  logistics_units:
+  - Truck M818 6x6
+  infantry_units:
+  - Infantry M4
+  - Infantry M249
+  missiles: []
+  preset_groups:
+  - Hawk
+  air_defense_units:
+  - EWR AN/FPS-117 Radar
+  - Bofors 40 mm Gun
+  naval_units:
+  - Boat Schnellboot type S130
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: true
+  jtac_unit: UH-1H Iroquois
+  liveries_overrides:
+    F-104G Starfighter:
+    - Luftwaffe Jagdbombergeschwader 32 Skin 1
+    - Luftwaffe Jagdbombergeschwader 32 Skin 2
+    - Luftwaffe Jagdbombergeschwader 34 Green Camuflage
+    - West German Marineflieger MFG 1
+    F-100D Super Sabre:
+    - Eskadrille 730 (RDAF)
+recommended_enemy_faction:
+  country: GDR
+  name: Warsaw Pact North 1968
+  authors: Magman102
+  description: '<p>The Group of Soviet Forces in Germany and the East German NVA north of the Harz, August
+    1968: MiG-21 regiments, JG-3''s last MiG-19s, MiG-17 and Su-7 fighter-bombers, Tu-16 bombers, the
+    S-75 belt and a great deal of radar-laid flak. No S-125 (the NVA got it in December 1971), no Kub
+    and no shoulder-fired missiles.</p><p>Stand-ins: MiG-21bis for the MiG-21PFM/SPS, MiG-15bis for the
+    MiG-17F, Su-17M4 for the Su-7B, MiG-19P for the MiG-19S/PM, Mi-8MTV2 for the Mi-4 and Mi-8T, An-26B
+    for the An-24, Tu-16 for the Il-28, EWR 1L13 for the P-12 and P-14 radars, Type 021 missile boat for
+    the Osa.</p>'
+  locales:
+  - de_DE
+  - ru_RU
+  doctrine: coldwar
+  aircrafts:
+  - MiG-21bis Fishbed-N
+  - MiG-19P Farmer-B
+  - MiG-15bis Fagot
+  - Su-17M4 Fitter-K
+  - Tu-16 Badger
+  - Mi-8MTV2 Hip
+  - An-26B
+  awacs: []
+  tankers: []
+  frontline_units:
+  - T-55A
+  - Tk T-34-85
+  - BMP-1
+  - APC BTR-60
+  - PT-76
+  - BRDM-2
+  - ZSU-57-2 'Sparka'
+  artillery_units:
+  - BM-21 Grad
+  logistics_units:
+  - Truck Ural-375
+  infantry_units:
+  - Infantry AK-74 Rus
+  - Infantry RPG
+  missiles:
+  - SSM SS-1C Scud-B
+  preset_groups:
+  - SA-2/S-75
+  - SA-2/S-75 with ZSU-23/57
+  - KS-19/SON-9
+  - ZSU-23-4 AAA
+  - Silkworm
+  air_defense_units:
+  - EWR 1L13
+  - S-60 57mm
+  - ZSU-57-2 'Sparka'
+  - ZSU-23-4 Shilka
+  - AAA ZU-23 Emplacement
+  naval_units:
+  - Type 021-1 Missile Boat
+  requirements: {}
+  carrier_names: []
+  helicopter_carrier_names: []
+  has_jtac: false
+  jtac_unit: Mi-8MTV2 Hip
+description: '<p><b>Play as NATO.</b> On 21 August 1968 tanks rolled into Prague, and this time it did
+  not stop there. The Soviet 2nd Guards Tank Army struck west on three roads: from Wismar towards <b>Luebeck</b>,
+  up the old Berlin transit road through <b>Boizenburg</b>, and out of <b>Salzwedel</b> into the Wendland.
+  A week later the first wave is burnt out and the front stands on the border. The second wave is on its
+  way.</p> <p><b>This is the Starfighter''s war.</b> The F-104G flies every job here: JG 71 "Richthofen"
+  scrambles from the A1 Autobahn strip at <b>Sittensen</b>, JaboG 31 and 36 carry the attack from <b>Fassberg</b>,
+  the naval wings MFG 1 and 2 hunt along the Baltic from <b>Hamburg</b> and <b>Luebeck</b>, and Dutch
+  and Danish F-104Gs fill the line. The two forward FOBs, <b>Schwarzenbek</b> and <b>Dannenberg</b>, have
+  <b>ZELL ramps</b>: light the booster and leave the ground without a runway, 30 km from the enemy.</p>
+  <p><b>Fly low, fly fast.</b> The Pact has fifteen S-75 (SA-2) batteries and no low-level missile of
+  any kind. At 200 feet and 500 knots they cannot touch you; the guns can. Shilka, Sparka, 57 mm and radar-laid
+  100 mm flak guard every target worth bombing. Come in under the radar, make one pass, and keep going.</p>
+  <p><b>The bombers come too.</b> Tu-16s fly from Mahlwinkel with iron bombs, behind MiG-21s from Wittstock
+  and JG-3''s last MiG-19s from Parchim. Clean tips, four Sidewinders and afterburner: this is what the
+  jet was built for.</p> <p><b>The road back:</b> 1. Hold the border and kill the armour on the three
+  roads. 2. Blind the network: the Schwerin, Wittenberge and Rostock power stations feed the S-75 belt.
+  3. Take Wismar, Hagenow and Salzwedel. 4. Schwerin, Parchim and Stendal. 5. Wittstock, Mahlwinkel and
+  Damgarten.</p> <p><b>Weapons are held to 1968:</b> AIM-9B, iron bombs, Snakeyes and rockets. No tanker
+  can refuel an F-104G: watch your fuel.</p> <p><b>Liberties:</b> a fictional war. ZELL was flown at Lechfeld
+  in 1966 but never fielded. Luftwaffe wings are dispersed forward from their real bases (Hopsten, Noervenich,
+  Wittmund, Schleswig, Eggebek), and Soviet units are placed by later records where no 1968 list was found.
+  The USAFE Shrike flight is there so the AI has a SEAD option. Stand-ins are named in each faction.</p>'
+miz: starfighter_1968.miz
+performance: 2
+version: '10.9'
+recommended_start_date: 1968-08-28 11:00:00
+recommended_player_money: 2000
+recommended_enemy_money: 2200
+recommended_player_income_multiplier: 1.0
+recommended_enemy_income_multiplier: 1.1
+advanced_iads: true
+iads_config:
+- NATO 3rd Panzer Division HQ Buxtehude:
+  - NATO Comms Moorfleet
+  - NATO Power Stade
+- NATO 11th Panzergrenadier HQ Uelzen:
+  - NATO Comms Wieren
+  - NATO Power Uelzen
+- NATO Hawk Reinfeld:
+  - NATO Comms Luebeck
+  - NATO Power Luebeck-Siems
+- NATO Hawk Ratzeburg:
+  - NATO Comms Luebeck
+  - NATO Power Luebeck-Siems
+- NATO Hawk Geesthacht:
+  - NATO Comms Moorfleet
+  - NATO Power Geesthacht
+- NATO Hawk Lueneburg:
+  - NATO Comms Moorfleet
+  - NATO Power Geesthacht
+- NATO Hawk Goehrde:
+  - NATO Comms Wieren
+  - NATO Power Uelzen
+- NATO Hawk Wrestedt:
+  - NATO Comms Wieren
+  - NATO Power Uelzen
+- NATO Hawk Norderstedt:
+  - NATO Comms Moorfleet
+  - NATO Power Geesthacht
+- NATO Hawk Bremervoerde Belt:
+  - NATO Comms Visselhoevede
+  - NATO Power Stade
+- NATO Hawk Rotenburg Belt:
+  - NATO Comms Visselhoevede
+  - NATO Power Stade
+- NATO Hawk Nienburg Belt:
+  - NATO Comms Steinhude
+  - NATO Power Neustadt
+- NATO Hawk Steinhude Belt:
+  - NATO Comms Steinhude
+  - NATO Power Neustadt
+- NATO Radar Visselhoevede:
+  - NATO Comms Visselhoevede
+  - NATO Power Stade
+- NATO Radar Ahrensboek:
+  - NATO Comms Luebeck
+  - NATO Power Luebeck-Siems
+- NATO Hawk Hermannsburg:
+  - NATO Comms Wieren
+  - NATO Power Uelzen
+- NATO Radar Goehrde:
+  - NATO Comms Wieren
+  - NATO Power Uelzen
+- NATO Radar Berkenthin:
+  - NATO Comms Luebeck
+  - NATO Power Luebeck-Siems
+- NATO Radar Deister:
+  - NATO Comms Steinhude
+  - NATO Power Neustadt
+- NATO Radar Selsingen:
+  - NATO Comms Visselhoevede
+  - NATO Power Stade
+- PACT S-75 Warin:
+  - PACT TV Tower Zippendorf
+  - PACT Power Schwerin
+- PACT S-75 Tramm:
+  - PACT TV Tower Zippendorf
+  - PACT Power Schwerin
+- PACT S-75 Ziegendorf:
+  - PACT TV Tower Zippendorf
+  - PACT Power Schwerin
+- PACT S-75 Steffenshagen:
+  - PACT Radio Wittstock
+  - PACT Power Wittstock
+- PACT S-75 Retschow:
+  - PACT Comms Rostock
+  - PACT Power Rostock
+- PACT S-75 Hinrichshagen:
+  - PACT Comms Rostock
+  - PACT Power Rostock
+- PACT S-75 Barth:
+  - PACT Comms Rostock
+  - PACT Power Rostock
+- PACT S-75 Hagenow Heath:
+  - PACT TV Tower Zippendorf
+  - PACT Power Schwerin
+- PACT S-75 Kalbe:
+  - PACT Comms Osterburg
+  - PACT Power Stendal
+- PACT S-75 Stendal:
+  - PACT Comms Osterburg
+  - PACT Power Stendal
+- PACT S-75 Wittstock:
+  - PACT Radio Wittstock
+  - PACT Power Wittstock
+- PACT S-75 Colbitz:
+  - PACT Comms Osterburg
+  - PACT Power Stendal
+- PACT Radar Kluetz:
+  - PACT TV Tower Zippendorf
+  - PACT Power Schwerin
+- PACT Radar Ludwigslust:
+  - PACT TV Tower Zippendorf
+  - PACT Power Schwerin
+- PACT Radar Goldberg:
+  - PACT TV Tower Zippendorf
+  - PACT Power Schwerin
+- PACT Radar Rostock:
+  - PACT Comms Rostock
+  - PACT Power Rostock
+- PACT Radar Perleberg:
+  - PACT Comms Osterburg
+  - PACT Power Wittenberge
+- PACT S-75 Abtshagen:
+  - PACT Comms Rostock
+  - PACT Power Rostock
+- PACT S-75 Luebz:
+  - PACT TV Tower Zippendorf
+  - PACT Power Schwerin
+- PACT S-75 Klietz:
+  - PACT Comms Osterburg
+  - PACT Power Stendal
+- PACT Radar Tangerhuette:
+  - PACT Comms Osterburg
+  - PACT Power Stendal
+- PACT Radar Mueritz:
+  - PACT Radio Wittstock
+  - PACT Power Wittstock
+- PACT Radar Guestrow:
+  - PACT Comms Rostock
+  - PACT Power Rostock
+settings:
+  restrict_weapons_by_date: true
+retrocampaign_personality:
+  red: deep_battle
+retrocampaign_payloads:
+  F-104G:
+    BARCAP:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{AIM-9B}'
+      6: '{AIM-9B}'
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+    TARCAP:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{AIM-9B}'
+      6: '{AIM-9B}'
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+    ESCORT:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{AIM-9B}'
+      6: '{AIM-9B}'
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+    SWEEP:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{AIM-9B}'
+      6: '{AIM-9B}'
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+    INTERCEPTION:
+      1: '{AIM-9B}'
+      7: '{AIM-9B}'
+      2: PYLON_TANK_F104
+      6: PYLON_TANK_F104
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+    CAS:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{LAU3_FFAR_MK1HE}'
+      6: '{LAU3_FFAR_MK1HE}'
+      4: '{Mk82SNAKEYE}'
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+    ARMED_RECON:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{LAU3_FFAR_MK1HE}'
+      6: '{LAU3_FFAR_MK1HE}'
+      4: '{Mk82SNAKEYE}'
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+    OCA_AIRCRAFT:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{LAU3_FFAR_MK1HE}'
+      6: '{LAU3_FFAR_MK1HE}'
+      4: '{Mk82SNAKEYE}'
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+    BAI:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{Mk82SNAKEYE}'
+      6: '{Mk82SNAKEYE}'
+      4: '{Mk82SNAKEYE}'
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+    STRIKE:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{BCE4E030-38E9-423E-98ED-24BE3DA87C32}'
+      6: '{BCE4E030-38E9-423E-98ED-24BE3DA87C32}'
+      4: '{7A44FF09-527C-4B7E-B42B-3F111CFE50FB}'
+      3: '{AIM-9B}'
+      5: '{AIM-9B}'
+    OCA_RUNWAY:
+      1: LEFT_TIP_TANK_F104
+      7: RIGHT_TIP_TANK_F104
+      2: '{7A44FF09-527C-4B7E-B42B-3F111CFE50FB}'
+      6: '{7A44FF09-527C-4B7E-B42B-3F111CFE50FB}'
+      4: '{7A44FF09-527C-4B7E-B42B-3F111CFE50FB}'
+  F-100D:
+    STRIKE:
+      1: '{00F5DAC4-0466-4122-998F-B1A298E34113}'
+      7: '{00F5DAC4-0466-4122-998F-B1A298E34113}'
+      2: '{GD_F100_335_GAL_TANK_L}'
+      6: '{GD_F100_335_GAL_TANK_R}'
+      3: '{GD_F100_TER_M117_x2}'
+      5: '{GD_F100_TER_M117_x2}'
+    SEAD:
+      1: '{Mk82SNAKEYE}'
+      7: '{Mk82SNAKEYE}'
+      2: '{GD_F100_335_GAL_TANK_L}'
+      6: '{GD_F100_335_GAL_TANK_R}'
+      3: '{GD_F100_TER_MK-82_Snakeye_x3}'
+      5: '{GD_F100_TER_MK-82_Snakeye_x3}'
+    DEAD:
+      1: '{Mk82SNAKEYE}'
+      7: '{Mk82SNAKEYE}'
+      2: '{GD_F100_335_GAL_TANK_L}'
+      6: '{GD_F100_335_GAL_TANK_R}'
+      3: '{GD_F100_TER_MK-82_Snakeye_x3}'
+      5: '{GD_F100_TER_MK-82_Snakeye_x3}'
+    SEAD_ESCORT:
+      1: '{Mk82SNAKEYE}'
+      7: '{Mk82SNAKEYE}'
+      2: '{GD_F100_335_GAL_TANK_L}'
+      6: '{GD_F100_335_GAL_TANK_R}'
+      3: '{GD_F100_TER_MK-82_Snakeye_x3}'
+      5: '{GD_F100_TER_MK-82_Snakeye_x3}'
+    SEAD_SWEEP:
+      1: '{Mk82SNAKEYE}'
+      7: '{Mk82SNAKEYE}'
+      2: '{GD_F100_335_GAL_TANK_L}'
+      6: '{GD_F100_335_GAL_TANK_R}'
+      3: '{GD_F100_TER_MK-82_Snakeye_x3}'
+      5: '{GD_F100_TER_MK-82_Snakeye_x3}'
+  F-4E-45MC:
+    SEAD:
+      1: '{LAU_34_AGM_45A}'
+      3: '{LAU_34_AGM_45A}'
+      11: '{LAU_34_AGM_45A}'
+      13: '{LAU_34_AGM_45A}'
+      7: '{F4_SARGENT_TANK_600_GAL}'
+      5: '{HB_F4E_AIM-7E}'
+      6: '{HB_F4E_AIM-7E}'
+      8: '{HB_F4E_AIM-7E}'
+      9: '{HB_F4E_AIM-7E}'
+    SEAD_ESCORT:
+      1: '{LAU_34_AGM_45A}'
+      3: '{LAU_34_AGM_45A}'
+      11: '{LAU_34_AGM_45A}'
+      13: '{LAU_34_AGM_45A}'
+      7: '{F4_SARGENT_TANK_600_GAL}'
+      5: '{HB_F4E_AIM-7E}'
+      6: '{HB_F4E_AIM-7E}'
+      8: '{HB_F4E_AIM-7E}'
+      9: '{HB_F4E_AIM-7E}'
+    SEAD_SWEEP:
+      1: '{LAU_34_AGM_45A}'
+      3: '{LAU_34_AGM_45A}'
+      11: '{LAU_34_AGM_45A}'
+      13: '{LAU_34_AGM_45A}'
+      7: '{F4_SARGENT_TANK_600_GAL}'
+      5: '{HB_F4E_AIM-7E}'
+      6: '{HB_F4E_AIM-7E}'
+      8: '{HB_F4E_AIM-7E}'
+      9: '{HB_F4E_AIM-7E}'
+    DEAD:
+      1: '{F4_SARGENT_TANK_370_GAL}'
+      13: '{F4_SARGENT_TANK_370_GAL_R}'
+      3: '{HB_F4E_M117_3x}'
+      11: '{HB_F4E_M117_3x}'
+      7: '{HB_F4E_M117_MER_5x}'
+      5: '{HB_F4E_AIM-7E}'
+      6: '{HB_F4E_AIM-7E}'
+      8: '{HB_F4E_AIM-7E}'
+      9: '{HB_F4E_AIM-7E}'
+  H-6J:
+    STRIKE:
+      8: DIS_H6_250_2_N24
+    BAI:
+      8: DIS_H6_250_2_N24
+    CAS:
+      8: DIS_H6_250_2_N24
+    OCA_RUNWAY:
+      8: DIS_H6_250_2_N24
+    OCA_AIRCRAFT:
+      8: DIS_H6_250_2_N24
+    DEAD:
+      8: DIS_H6_250_2_N24
+  Mi-8MT:
+    CAS:
+      1: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      2: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      5: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      6: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      7: KORD_12_7
+      8: PKT_7_62
+    BAI:
+      1: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      2: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      5: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      6: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
+      7: KORD_12_7
+      8: PKT_7_62
+ground_forces:
+  NATO Hawk Reinfeld: Hawk
+  NATO Hawk Ratzeburg: Hawk
+  NATO Hawk Geesthacht: Hawk
+  NATO Hawk Lueneburg: Hawk
+  NATO Hawk Goehrde: Hawk
+  NATO Hawk Wrestedt: Hawk
+  NATO Hawk Norderstedt: Hawk
+  NATO Hawk Bremervoerde Belt: Hawk
+  NATO Hawk Rotenburg Belt: Hawk
+  NATO Hawk Nienburg Belt: Hawk
+  NATO Hawk Steinhude Belt: Hawk
+  NATO Hawk Hermannsburg: Hawk
+  PACT S-75 Warin: SA-2/S-75
+  PACT S-75 Tramm: SA-2/S-75 with ZSU-23/57
+  PACT S-75 Ziegendorf: SA-2/S-75
+  PACT S-75 Steffenshagen: SA-2/S-75
+  PACT S-75 Retschow: SA-2/S-75
+  PACT S-75 Hinrichshagen: SA-2/S-75 with ZSU-23/57
+  PACT S-75 Barth: SA-2/S-75
+  PACT S-75 Hagenow Heath: SA-2/S-75 with ZSU-23/57
+  PACT S-75 Kalbe: SA-2/S-75 with ZSU-23/57
+  PACT S-75 Stendal: SA-2/S-75
+  PACT S-75 Wittstock: SA-2/S-75 with ZSU-23/57
+  PACT S-75 Colbitz: SA-2/S-75
+  PACT 100 mm Flak Wismar Harbour: KS-19/SON-9
+  PACT 100 mm Flak Rostock Harbour: KS-19/SON-9
+  PACT 100 mm Flak Schwerin Power: KS-19/SON-9
+  PACT 100 mm Flak Stendal Yards: KS-19/SON-9
+  PACT 100 mm Flak Wittenberge Bridge: KS-19/SON-9
+  PACT 100 mm Flak Wittstock: KS-19/SON-9
+  PACT Shilka Hagenow: ZSU-23-4 AAA
+  PACT Shilka Salzwedel: ZSU-23-4 AAA
+  PACT Shilka Schwerin: ZSU-23-4 AAA
+  PACT Shilka Parchim: ZSU-23-4 AAA
+  PACT Shilka Mahlwinkel: ZSU-23-4 AAA
+  PACT Shilka Damgarten: ZSU-23-4 AAA
+  PACT S-75 Abtshagen: SA-2/S-75
+  PACT S-75 Luebz: SA-2/S-75
+  PACT S-75 Klietz: SA-2/S-75
+squadrons:
+  11:  # Fassberg
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - F-104G Starfighter
+    size: 14
+    name: Jagdbombergeschwader 36
+  - primary: Strike
+    secondary: any
+    aircraft:
+    - F-104G Starfighter
+    size: 12
+    name: Jagdbombergeschwader 31 Boelcke
+  - primary: Transport
+    secondary:
+    - Air Assault
+    aircraft:
+    - UH-1H Iroquois
+    size: 4
+    name: Heeresflieger UH-1D (Fassberg)
+  131:  # Sittensen
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-104G Starfighter
+    size: 6
+    name: JG 71 Richthofen (Autobahn alert)
+  17:  # Hamburg
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - F-104G Starfighter
+    size: 12
+    name: Jagdgeschwader 71 Richthofen
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - F-104G Starfighter
+    size: 10
+    name: Marinefliegergeschwader 1
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - F-100D Super Sabre
+    size: 10
+    name: Eskadrille 730 RDAF
+  81:  # Lubeck
+  - primary: OCA/Aircraft
+    secondary: air-to-ground
+    aircraft:
+    - F-104G Starfighter
+    size: 8
+    name: Marinefliegergeschwader 2
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - F-104G Starfighter
+    size: 8
+    name: Eskadrille 726 RDAF
+  32:  # Wunstorf
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - F-104G Starfighter
+    size: 12
+    name: 312 Squadron KLu
+  - primary: SEAD
+    secondary:
+    - DEAD
+    - SEAD Escort
+    aircraft:
+    - F-4E-45MC Phantom II
+    size: 6
+    name: USAFE Shrike Flight
+  - primary: Transport
+    aircraft:
+    - C-130
+    size: 4
+    name: Lufttransportgeschwader 62
+  - primary: Refueling
+    aircraft:
+    - KC-135 Stratotanker
+    size: 1
+  108:  # Wismar
+  - primary: CAS
+    secondary: any
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 6
+    name: NVA Helicopter Squadron Wismar
+  84:  # Parchim
+  - primary: TARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-19P Farmer-B
+    size: 12
+    name: Jagdfliegergeschwader 3 (MiG-19)
+  27:  # Stendal
+  - primary: CAS
+    secondary: air-to-ground
+    aircraft:
+    - MiG-15bis Fagot
+    size: 12
+    name: Fighter-Bomber Regiment Stendal (MiG-17F)
+  - primary: BAI
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 10
+    name: Fighter-Bomber Regiment (Su-7B)
+  - primary: Air Assault
+    secondary:
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 6
+    name: Soviet Helicopter Regiment Stendal
+  22:  # Mahlwinkel
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Tu-16 Badger
+    size: 6
+    name: Bomber Regiment (Mahlwinkel)
+  - primary: Transport
+    aircraft:
+    - An-26B
+    size: 4
+  1:  # Wittstock
+  - primary: BARCAP
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 14
+    name: 33rd Fighter Aviation Regiment
+  - primary: Strike
+    secondary: air-to-ground
+    aircraft:
+    - Su-17M4 Fitter-K
+    size: 12
+    name: 19th Guards Fighter-Bomber Regiment (Su-7B)
+  10:  # Damgarten
+  - primary: Escort
+    secondary: air-to-air
+    aircraft:
+    - MiG-21bis Fishbed-N
+    size: 14
+    name: 773rd Fighter Aviation Regiment
+  FOB Schwarzenbek:
+  - primary: CAS
+    secondary:
+    - Air Assault
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 4
+    name: Heeresflieger UH-1D (Schwarzenbek)
+  FOB Dannenberg:
+  - primary: Air Assault
+    secondary:
+    - CAS
+    - Transport
+    aircraft:
+    - UH-1H Iroquois
+    size: 4
+    name: Heeresflieger UH-1D (Dannenberg)
+  FOB Hagenow:
+  - primary: Air Assault
+    secondary:
+    - CAS
+    - Transport
+    aircraft:
+    - Mi-8MTV2 Hip
+    size: 4

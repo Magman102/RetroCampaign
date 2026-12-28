@@ -1,0 +1,72 @@
+== starfighter_1968.yaml
+WARNING: blue faction 'NATO North 1968': Leopard 1A3 entered service in 1974, after the campaign starts (1968)
+WARNING: blue faction 'NATO North 1968': M109A6 Paladin entered service in 1994, after the campaign starts (1968)
+WARNING: blue faction 'NATO North 1968': no AWACS (fine for nations without one, but no AEW&C flights)
+WARNING: red faction 'Warsaw Pact North 1968': MiG-21bis Fishbed-N entered service in 1972, after the campaign starts (1968)
+WARNING: red faction 'Warsaw Pact North 1968': Su-17M4 Fitter-K entered service in 1981, after the campaign starts (1968)
+WARNING: red faction 'Warsaw Pact North 1968': Mi-8MTV2 Hip entered service in 1981, after the campaign starts (1968)
+WARNING: red faction 'Warsaw Pact North 1968': no AWACS (fine for nations without one, but no AEW&C flights)
+WARNING: red faction 'Warsaw Pact North 1968': no tankers
+Loading the GermanyCW theater through Retribution...
+
+16 control points:
+  [red    ] Wittstock (AIRBASE) links: Parchim, Stendal; medium_range_sams=2, aaa=1, ewrs=1, armor_groups=1, missile_sites=2
+  [red    ] Damgarten (AIRBASE) links: Wismar; medium_range_sams=3, aaa=2, ewrs=2, armor_groups=1, coastal_defenses=1, ships=2, iads_connection_node=1
+  [blue   ] Fassberg (AIRBASE) links: FOB Dannenberg, Sittensen, Wunstorf; medium_range_sams=2, aaa=1, armor_groups=1, ammunition_depots=1, iads_command_center=1, iads_connection_node=1
+  [blue   ] Hamburg (AIRBASE) links: FOB Schwarzenbek, Lubeck, Sittensen; medium_range_sams=1, aaa=1, iads_connection_node=1
+  [red    ] Mahlwinkel (AIRBASE) links: Stendal; medium_range_sams=1, aaa=1, armor_groups=1, missile_sites=1
+  [red    ] Stendal (AIRBASE) links: FOB Salzwedel, Mahlwinkel, Wittstock; medium_range_sams=2, aaa=2, ewrs=1, armor_groups=2, ammunition_depots=1, iads_connection_node=1
+  [blue   ] Wunstorf (AIRBASE) links: Fassberg; medium_range_sams=2, aaa=1, ewrs=1, iads_connection_node=1, iads_power_source=1
+  [blue   ] Lubeck (AIRBASE) links: FOB Schwarzenbek, Hamburg, Wismar; medium_range_sams=2, aaa=3, ewrs=2, armor_groups=7, ships=2, motorpools=1, iads_connection_node=1
+  [red    ] Parchim (AIRBASE) links: FOB Hagenow, FOB Schwerin, Wittstock; medium_range_sams=2, aaa=1, ewrs=3, armor_groups=2, ammunition_depots=1, missile_sites=1
+  [red    ] Wismar (AIRBASE) links: Damgarten, FOB Schwerin, Lubeck; medium_range_sams=2, aaa=3, ewrs=1, armor_groups=7, ammunition_depots=1, coastal_defenses=1, ships=1, motorpools=1
+  [blue   ] Sittensen (AIRBASE) links: Fassberg, Hamburg; medium_range_sams=2, aaa=1, ewrs=2, ammunition_depots=1, iads_command_center=1
+  [red    ] FOB Hagenow (FOB) links: FOB Schwarzenbek, FOB Schwerin, Parchim; medium_range_sams=1, aaa=3, armor_groups=6, motorpools=1
+  [red    ] FOB Salzwedel (FOB) links: FOB Dannenberg, Stendal; medium_range_sams=1, aaa=3, armor_groups=6, motorpools=1
+  [red    ] FOB Schwerin (FOB) links: FOB Hagenow, Parchim, Wismar; medium_range_sams=1, aaa=2, armor_groups=2, motorpools=1, iads_connection_node=1
+  [blue   ] FOB Schwarzenbek (FOB) links: FOB Hagenow, Hamburg, Lubeck; medium_range_sams=2, aaa=3, armor_groups=7, ammunition_depots=1, motorpools=1
+  [blue   ] FOB Dannenberg (FOB) links: FOB Salzwedel, Fassberg; medium_range_sams=1, aaa=2, ewrs=1, armor_groups=6, motorpools=1
+
+Fronts at start (blue-red routes): [('Lubeck', 'Wismar'), ('FOB Schwarzenbek', 'FOB Hagenow'), ('FOB Dannenberg', 'FOB Salzwedel')]
+
+Runways of the airfields with fixed-wing squadrons:
+  Wittstock                 2368 m  paved (DCS runway mesh) (osm)
+  Damgarten                 2500 m  concrete (manual)
+  Fassberg                  2440 m  asphalt (ourairports)
+  Hamburg                   3666 m  asphalt (ourairports)
+  Mahlwinkel                2494 m  concrete (osm)
+  Stendal                   1997 m  concrete (ourairports)
+  Wunstorf                  2499 m  asphalt (ourairports)
+  Lubeck                    2102 m  asphalt (ourairports)
+  Parchim                   3000 m  concrete (ourairports)
+  Wismar                     640 m  grass (ourairports)
+  Sittensen                 1600 m  concrete (manual)
+WARNING: red has no squadron with primary ['SEAD'] (they may still fly it as secondary)
+
+Route points vs DCS road network: 1364/1364 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+
+density (performance 2): 196 objectives on 16 bases (12.2/base), 84 more than 15 km from any base (43%), 14 objective types, 19 routes (3 fronts)
+WARNING: thin: 196 objectives (12.2/base); aim for 170+ and 18+/base at performance 2 (Falcon: 217, 22/base) - `layers.py plan`
+
+Retribution checks: 0 errors, 10 warnings
+
+Running the converter: "C:\RetroCampaign\.venv\Scripts\python.exe" -m converter --campaign "C:\RetroCampaign\campaigns\starfighter_1968\starfighter_1968.yaml" --seed 1
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING pydcs: Unknown name GAI in D:\DCS World\CoreMods\aircraft\F-104\UnitPayloads\F-104G.lua, treating it as nil
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+INFO ret2dcs: Retribution game ready in 11.4 s (turn 0)
+INFO ret2dcs: Campaign loadouts: 28 aircraft/task payloads from the campaign (retrocampaign_payloads)
+ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+WARNING pydcs: Unknown name GAI in D:\DCS World\CoreMods\aircraft\F-104\UnitPayloads\F-104G.lua, treating it as nil
+WARNING root: Incompatible loadout for Mi-8MT skipped: Retribution Air Assault
+INFO ret2dcs: Loadouts restricted to 1968-08-28 (restrict_weapons_by_date): 4 aircraft types changed: F-4E-45MC Phantom II (TARCAP, BARCAP, CAS, INTERCEPTION, STRIKE, ANTISHIP, ESCORT, BAI, SWEEP, OCA_RUNWAY, OCA_AIRCRAFT, ARMED_RECON); MiG-21bis Fishbed-N (TARCAP, BARCAP, CAS, INTERCEPTION, STRIKE, ESCORT, BAI, SWEEP, OCA_AIRCRAFT, ARMED_RECON); Su-17M4 Fitter-K (CAS, STRIKE, ANTISHIP, SEAD, DEAD, BAI, OCA_RUNWAY, OCA_AIRCRAFT, SEAD_ESCORT, SEAD_SWEEP, ARMED_RECON); Tu-16 Badger (ANTISHIP)
+INFO ret2dcs: red commander: deep_battle, set by the campaign (retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\starfighter_1968\RetroCampaign_Data.lua (0.8 MB, 10341 Lua constants)
+INFO ret2dcs: Loaded in Lua 5.1 and recounted: {'controlPoints': 16, 'frontLines': 3, 'objectives': 204, 'objectiveUnits': 1148, 'squadrons': 26, 'iadsNodes': 43, 'pendingGroundOrders': 314, 'dataFormat': 1}
+INFO ret2dcs: blue commander: airland for NATO North 1968 (US/NATO-school air force (germany): AirLand Battle); --blue-personality overrides it
+INFO ret2dcs: red commander: deep_battle (set with --red-personality or the campaign's retrocampaign_personality)
+INFO ret2dcs: Wrote C:\RetroCampaign\out\starfighter_1968\RetroCampaign_Germany_CW_-_Starfighter_Summer__August_1968.miz: {'optionsView': 'optview_allies', 'unlimitedWeapons': False, 'ownedAirbases': 11, 'limitedAircraftAirbases': 0, 'dynamicSpawnAirbases': 11, 'unitWarehouses': 15, 'dynamicFarps': 15, 'airwingWarehouseObjects': 16, 'groupsInMission': 208, 'scriptActions': 3, 'requiredModules': 0, 'sdbEnabler': 0, 'csarTemplates': 2, 'sizeMB': 1.99}
+(full converter output: C:\RetroCampaign\out\starfighter_1968\convert_log.txt)
+Not about this campaign (this PC's Retribution / DCS install):
+   ERROR pydcs: Failed to parse Lua code in D:\DCS World\CoreMods\aircraft\F-100D\UnitPayloads\F-100D.lua
+CONVERTER OK

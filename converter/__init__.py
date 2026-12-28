@@ -12,7 +12,7 @@ _LIB = _Path(__file__).resolve().parent.parent / "lib"
 if _LIB.is_dir() and str(_LIB) not in _sys.path:
     _sys.path.insert(0, str(_LIB))
 
-CONVERTER_VERSION = "0.5.2"
+CONVERTER_VERSION = "0.5.3"
 
 # Version of the RetroCampaign_Data.lua layout. Bump when the runtime must migrate.
 DATA_FORMAT_VERSION = 1
