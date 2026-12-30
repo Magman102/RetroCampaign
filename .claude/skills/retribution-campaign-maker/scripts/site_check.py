@@ -85,7 +85,7 @@ def find_clear(pos, half: float, terrain, landmap: Optional[pad_site.Landmap],
     if surface is not None:
         import dcs_surface
 
-        srf = dcs_surface.for_theater(_theater_of(terrain)) if surface == "auto" else surface
+        srf = dcs_surface.area_source(_theater_of(terrain)) if surface == "auto" else surface
         if srf is not None:
             sa = dcs_surface.SurfaceArea(srf, pos.x, pos.y, max_shift_m + half + 60)
             if sa.known_share < 0.05:

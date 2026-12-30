@@ -320,5 +320,77 @@ class AceCombatAiTest(unittest.TestCase):
         self.assertEqual(self.aam(), 2)
 
 
+
+AI_ONLY = {"retrocampaign_style": "ace_combat", "retrocampaign_ace_combat": {"ai_only": True},
+           "retrocampaign_story": YAML["retrocampaign_story"]}
+
+
+class AceCombatAiOnlyTest(unittest.TestCase):
+    """`ai_only: true`: AI flights go home when out of weapons; nothing else of the style."""
+
+    def setUp(self) -> None:
+        self.ace = acecombat.from_campaign(AI_ONLY)
+        with tempfile.TemporaryDirectory() as tmp:
+            self.script = acecombat.write_script(self.ace, Path(tmp)).read_text(encoding="utf-8")
+        self.lua = lua51.LuaRuntime(unpack_returned_tuples=True)
+        self.lua.execute(STUB)
+        self.lua.execute(AI_STUB)
+        self.lua.execute("GETAMMO = Unit.getAmmo")
+        self.lua.execute(self.script)
+
+    def test_option(self) -> None:
+        self.assertTrue(acecombat.ai_only(self.ace))
+        self.assertFalse(acecombat.ai_only(acecombat.from_campaign(YAML)))
+        self.assertFalse(acecombat.ai_only(acecombat.forced("ace_combat")))
+        self.assertFalse(acecombat.ai_only(None))
+
+    def test_player_options_are_dropped_with_a_warning(self) -> None:
+        warnings: list[str] = []
+        cfg = acecombat.config({"ai_only": True, "loadouts": [{"name": "X"}], "low_reminder_seconds": 60}, warnings)
+        self.assertEqual(cfg, {"aiOnly": True})
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("loadouts, low_reminder_seconds", warnings[0])
+
+    def test_nothing_for_players(self) -> None:
+        self.assertIsNone(self.lua.eval("HANDLER"))  # no event handler
+        self.assertEqual(self.lua.eval("#JOBS"), 0)  # no timers
+        self.assertEqual(self.lua.eval("#MSG"), 0)
+        self.assertIsNone(self.lua.eval("next(CMD)"))  # no F10 menu
+        self.assertIsNone(self.lua.eval("RC_ACE.pilots"))
+        self.assertNotIn("addSubMenuForGroup", self.script)
+
+    def test_ammo_is_dcs_own_count(self) -> None:
+        self.assertTrue(self.lua.eval("Unit.getAmmo == GETAMMO"))  # not wrapped: no shot counted twice
+
+    def test_fighter_goes_home_on_its_last_missile(self) -> None:
+        self.lua.execute("F = FG({ MissilesAA = 2, Bombs = 0, MissilesAG = 0, Rockets = 0 }, FIGHTER)")
+        self.lua.execute("FIGHTER._ammo[1].count = 1; FLIGHTGROUP.onafterOutOfMissilesAA(F)")
+        self.assertEqual(self.lua.eval("#RTB"), 0)  # one left: it stays
+        self.lua.execute("table.remove(FIGHTER._ammo, 1); FLIGHTGROUP.onafterOutOfMissilesAA(F)")
+        self.assertEqual(self.lua.eval("RTB[1]"), "Shayrat")
+        self.assertEqual(self.lua.eval("RC_ACE.stats.aiHome"), 1)
+
+    def test_striker_stays_while_it_has_bombs(self) -> None:
+        self.lua.execute("S1 = AIUNIT('Hammer 1', 0, { { count = 4, desc = { category = 3, typeName = 'FAB-500' } } }); "
+                         "S = FG({ MissilesAA = 2, Bombs = 4, MissilesAG = 0, Rockets = 0 }, S1); "
+                         "FLIGHTGROUP.onafterOutOfMissilesAA(S)")
+        self.assertEqual(self.lua.eval("#RTB"), 0)
+        self.assertTrue(self.lua.eval("ORIG"))
+        self.lua.execute("S1._ammo = {}; FLIGHTGROUP.onafterOutOfBombs(S)")
+        self.assertEqual(self.lua.eval("#RTB"), 1)
+
+    def test_player_flight_is_left_alone(self) -> None:
+        self.lua.execute("F = FG({ MissilesAA = 2, Bombs = 0, MissilesAG = 0, Rockets = 0 }, FIGHTER); "
+                         "F.isAI = false; FIGHTER._ammo = {}; FLIGHTGROUP.onafterOutOfMissilesAA(F)")
+        self.assertEqual(self.lua.eval("#RTB"), 0)
+
+    def test_briefing_has_the_story_but_no_mode_text(self) -> None:
+        texts = {"description": "SITUATION", "blue": "COMMS BLUE", "red": "COMMS RED"}
+        out = acecombat.briefing(texts, self.ace)
+        self.assertIn("Blue lore.", out["blue"])
+        self.assertNotIn("ACE COMBAT MODE", out["blue"] + out["red"])
+        self.assertEqual(acecombat.briefing(texts, dict(self.ace, story={})), texts)
+
+
 if __name__ == "__main__":
     unittest.main()

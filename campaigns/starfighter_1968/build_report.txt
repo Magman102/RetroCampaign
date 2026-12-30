@@ -10,21 +10,24 @@ AIRFIELD Stendal (id 27) red invert
 AIRFIELD Mahlwinkel (id 22) red invert
 AIRFIELD Wittstock (id 1) red invert
 AIRFIELD Damgarten (id 10) red invert
-CLEAR     FOB FOB Schwarzenbek compound (DCS terrain layers + landmap)
-FOB FOB Schwarzenbek blue pads=6
-PADS FOB Schwarzenbek: centre 53.442529, 10.515701 (250 m at 90 deg, search), clear of towns/woods/water (DCS terrain layers), 100% open ground, landmap clear
-CLEAR     FOB FOB Dannenberg compound (DCS terrain layers + landmap)
-FOB FOB Dannenberg blue pads=6
-PADS FOB Dannenberg: centre 53.113907, 11.183780 (250 m at 90 deg, search), clear of towns/woods/water (DCS terrain layers), 100% open ground, landmap clear
-CLEAR     FOB FOB Hagenow compound (DCS terrain layers + landmap)
-FOB FOB Hagenow red pads=6
-PADS FOB Hagenow: centre 53.440209, 11.147808 (250 m at 90 deg, search), clear of towns/woods/water (DCS terrain layers), 100% open ground, landmap clear
+IN-GAME   FOB Schwarzenbek: DCS heliport H FRG 04 (6 pads, 395 m from the FOB); no FARP placed
+IN-GAME   FOB Schwarzenbek: compound = the map's own KASERNE_FRG_02 (command), KASERNE_FRG_01 (barracks), KASERNE_FRG_01 (barracks), KASERNE_FRG_02 (barracks), TANK_HANGAR_FRG_01 (garage), TANK_HANGAR_FRG_01 (garage)
+FOB FOB Schwarzenbek blue pads=6 on H FRG 04
+IN-GAME   FOB Dannenberg: DCS heliport H FRG 07 (2 pads, 336 m from the FOB); no FARP placed
+IN-GAME   FOB Dannenberg: compound = the map's own MILITARY_BUILDING_01 (command), KASERNE_FRG_02 (barracks), MILITARY_BUILDING_02 (barracks), MILITARY_BUILDING_01 (barracks), TANK_HANGAR_FRG_01 (garage), TANK_HANGAR_FRG_01 (garage)
+FOB FOB Dannenberg blue pads=2 on H FRG 07 (+2 invisible for Retribution's parking count)
+IN-GAME   FOB Dannenberg: 4 helicopters on 2 pads: they take turns (`extra_pads: N` on the FOB adds N of our own beside the heliport)
+IN-GAME   FOB Hagenow: DCS heliport H GDR 01 (3 pads, 206 m from the FOB); no FARP placed
+IN-GAME   FOB Hagenow: compound = the map's own KASERNE_GDR_02 (command), KASERNE_GDR_02 (barracks), BARRACK_SMALL (barracks), KASERNE_GDR_01 (barracks), TANK_HANGAR_USSR (garage), TANK_HANGAR_USSR_02 (garage)
+FOB FOB Hagenow red pads=3 on H GDR 01 (+1 invisible for Retribution's parking count)
+IN-GAME   FOB Hagenow: 4 helicopters on 3 pads: they take turns (`extra_pads: N` on the FOB adds N of our own beside the heliport)
+IN-GAME   FOB Salzwedel: DCS has no heliport within 1500 m and no barracks within 700 m; its own pads and compound are placed
 CLEAR     FOB FOB Salzwedel compound (DCS terrain layers + landmap)
 FOB FOB Salzwedel red pads=6
 PADS FOB Salzwedel: centre 52.848805, 11.183958 (250 m at 90 deg, search), clear of towns/woods/water (DCS terrain layers), 100% open ground, landmap clear
-CLEAR     FOB FOB Schwerin compound (DCS terrain layers + landmap)
+IN-GAME   FOB Schwerin: compound = the map's own MILITARY_BUILDING_01 (command), KASERNE_GDR_02 (barracks), MILITARY_BUILDING_04 (barracks), MILITARY_BUILDING_04 (barracks), TANKCOVER (garage), TANK_HANGAR_USSR_02 (garage)
 FOB FOB Schwerin red pads=6
-PADS FOB Schwerin: centre 53.555359, 11.473262 (250 m at 90 deg, search), clear of towns/woods/water (DCS terrain layers), 100% open ground, landmap clear
+PADS FOB Schwerin: centre 53.555405, 11.467185 (686 m at 123 deg, search), clear of towns/woods/water (DCS terrain layers), 100% open ground, landmap clear
 MOVED     NATO Power Neustadt: 800 m to [52.51852, 9.37311] (DCS terrain: forest in the footprint)
 POWER     'NATO Power Neustadt' -> Wunstorf (blue, 7.8 km)
 MOVED     NATO Comms Luebeck: 400 m to [53.77215, 10.59365] (DCS terrain: forest in the footprint)
@@ -33,8 +36,6 @@ MOVED     NATO Comms Moorfleet: 100 m to [53.50083, 10.13054] (DCS terrain: fore
 COMMS     'NATO Comms Moorfleet' -> Hamburg (blue, 17.3 km)
 MOVED     NATO Comms Wieren: 350 m to [52.88700, 10.66398] (DCS terrain: town in the footprint)
 COMMS     'NATO Comms Wieren' -> Fassberg (blue, 32.6 km)
-MOVED     NATO Comms Steinhude: 100 m to [52.41724, 9.31198] (DCS terrain: forest in the footprint)
-COMMS     'NATO Comms Steinhude' -> Wunstorf (blue, 9.1 km)
 MOVED     NATO 3rd Panzer Division HQ Buxtehude: 450 m to [53.45630, 9.71737] (DCS terrain: town/forest in the footprint)
 COMMAND   'NATO 3rd Panzer Division HQ Buxtehude' -> Sittensen (blue, 17.6 km)
 MOVED     NATO 11th Panzergrenadier HQ Uelzen: 450 m to [52.94644, 10.50309] (DCS terrain: forest in the footprint)
@@ -53,7 +54,7 @@ MOVED     NATO Hawk Norderstedt: 550 m to [53.74131, 10.02799] (DCS terrain: tow
 MERAD_WEST 'NATO Hawk Norderstedt' -> Hamburg (blue, 13.2 km) system=Hawk
 MOVED     NATO Hawk Bremervoerde Belt: 100 m to [53.40553, 9.24005] (DCS terrain: town/forest in the footprint)
 MERAD_WEST 'NATO Hawk Bremervoerde Belt' -> Sittensen (blue, 24.9 km) system=Hawk
-MOVED     NATO Hawk Rotenburg Belt: 250 m to [53.19397, 9.25659] (DCS terrain: town/forest in the footprint)
+MOVED     NATO Hawk Rotenburg Belt: 250 m to [53.19361, 9.25702] (DCS terrain: town/forest in the footprint)
 MERAD_WEST 'NATO Hawk Rotenburg Belt' -> Sittensen (blue, 26.1 km) system=Hawk
 MERAD_WEST 'NATO Hawk Nienburg Belt' -> Wunstorf (blue, 28.2 km) system=Hawk
 MOVED     NATO Hawk Steinhude Belt: 1150 m to [52.57806, 9.38626] (DCS terrain: town/forest in the footprint)
@@ -90,6 +91,7 @@ ARMOR     'NATO Armour Schoenberg 1' -> Lubeck (blue, 16.4 km)
 ARMOR     'NATO Armour Schoenberg 2' -> Lubeck (blue, 17.1 km)
 ARMOR     'NATO Armour Lauenburg 1' -> FOB Schwarzenbek (blue, 4.1 km)
 ARMOR     'NATO Armour Lauenburg 2' -> FOB Schwarzenbek (blue, 4.7 km)
+MOVED     NATO Armour Lauenburg 3: 50 m to [53.39652, 10.52522] (DCS terrain: forest in the footprint)
 ARMOR     'NATO Armour Lauenburg 3' -> FOB Schwarzenbek (blue, 5.2 km)
 ARMOR     'NATO Armour Boizenburg 1' -> FOB Schwarzenbek (blue, 13.4 km)
 ARMOR     'NATO Armour Boizenburg 2' -> FOB Schwarzenbek (blue, 14.1 km)
@@ -116,20 +118,22 @@ EWR       'NATO Radar Berkenthin' -> Lubeck (blue, 12.1 km)
 EWR       'NATO Radar Deister' -> Wunstorf (blue, 30.6 km)
 EWR       'NATO Radar Selsingen' -> Sittensen (blue, 30.3 km)
 MOVED     PACT TV Tower Zippendorf: 1000 m to [53.59690, 11.47435] (DCS terrain: town/forest in the footprint)
-COMMS     'PACT TV Tower Zippendorf' -> FOB Schwerin (red, 4.7 km)
+COMMS     'PACT TV Tower Zippendorf' -> FOB Schwerin (red, 4.5 km)
 MOVED     PACT Comms Rostock: 150 m to [54.05040, 12.18218] (DCS terrain: forest in the footprint)
 COMMS     'PACT Comms Rostock' -> Damgarten (red, 29.4 km)
 MOVED     PACT Comms Osterburg: 100 m to [52.78929, 11.72090] (DCS terrain: town in the footprint)
 COMMS     'PACT Comms Osterburg' -> Stendal (red, 19.1 km)
-MOVED     PACT S-75 Warin: 1100 m to [53.79980, 11.66345] (Retribution landmap town/forest/water)
+MOVED     PACT S-75 Warin: 1100 m to [53.79980, 11.66345] (DCS terrain: town/forest in the footprint)
 MERAD     'PACT S-75 Warin' -> Wismar (red, 16.7 km) system=SA-2/S-75
-MOVED     PACT S-75 Tramm: 1100 m to [53.54418, 11.66991] (Retribution landmap town/forest/water)
-MERAD     'PACT S-75 Tramm' -> FOB Schwerin (red, 13.4 km) system=SA-2/S-75 with ZSU-23/57
-MERAD     'PACT S-75 Ziegendorf' -> Parchim (red, 13.6 km) system=SA-2/S-75
+MOVED     PACT S-75 Tramm: 1100 m to [53.54418, 11.66991] (DCS terrain: town/forest in the footprint)
+MERAD     'PACT S-75 Tramm' -> FOB Schwerin (red, 14.2 km) system=SA-2/S-75 with ZSU-23/57
+MOVED     PACT S-75 Ziegendorf: 900 m to [53.30366, 11.84551] (DCS terrain: town/forest in the footprint)
+MERAD     'PACT S-75 Ziegendorf' -> Parchim (red, 14.4 km) system=SA-2/S-75
+MOVED     PACT S-75 Steffenshagen: 400 m to [53.19545, 12.14466] (DCS terrain: town/forest in the footprint)
 MERAD     'PACT S-75 Steffenshagen' -> Wittstock (red, 25.4 km) system=SA-2/S-75
 MOVED     PACT S-75 Retschow: 100 m to [54.06739, 11.86860] (Retribution landmap town/forest/water)
 MERAD     'PACT S-75 Retschow' -> Wismar (red, 29.6 km) system=SA-2/S-75
-MOVED     PACT S-75 Hinrichshagen: 1500 m to [54.21356, 12.17833] (Retribution landmap town/forest/water)
+MOVED     PACT S-75 Hinrichshagen: 1500 m to [54.21356, 12.17833] (DCS terrain: town/forest in the footprint)
 MERAD     'PACT S-75 Hinrichshagen' -> Damgarten (red, 18.3 km) system=SA-2/S-75 with ZSU-23/57
 MERAD     'PACT S-75 Barth' -> Damgarten (red, 15.5 km) system=SA-2/S-75
 MOVED     PACT S-75 Hagenow Heath: 150 m to [53.32881, 11.33104] (Retribution landmap town/forest/water)
@@ -150,7 +154,7 @@ EWR       'PACT Radar Perleberg' -> Parchim (red, 36.6 km)
 MOVED     PACT 100 mm Flak Wismar Harbour: 500 m to [53.87681, 11.42469] (DCS terrain: town in the footprint)
 AAA       'PACT 100 mm Flak Wismar Harbour' -> Wismar (red, 6.6 km) system=KS-19/SON-9
 AAA       'PACT 100 mm Flak Rostock Harbour' -> Damgarten (red, 24.1 km) system=KS-19/SON-9
-AAA       'PACT 100 mm Flak Schwerin Power' -> FOB Schwerin (red, 8.0 km) system=KS-19/SON-9
+AAA       'PACT 100 mm Flak Schwerin Power' -> FOB Schwerin (red, 7.2 km) system=KS-19/SON-9
 AAA       'PACT 100 mm Flak Stendal Yards' -> Stendal (red, 5.9 km) system=KS-19/SON-9
 AAA       'PACT 100 mm Flak Wittenberge Bridge' -> Stendal (red, 39.0 km) system=KS-19/SON-9
 MOVED     PACT 100 mm Flak Wittstock: 200 m to [53.15946, 12.44716] (DCS terrain: town/forest in the footprint)
@@ -161,7 +165,7 @@ AAA       'PACT Shilka Schwerin' -> FOB Schwerin (red, 2.0 km) system=ZSU-23-4 A
 AAA       'PACT Shilka Parchim' -> Parchim (red, 2.2 km) system=ZSU-23-4 AAA
 MOVED     PACT Shilka Mahlwinkel: 50 m to [52.39692, 11.79451] (DCS terrain: town in the footprint)
 AAA       'PACT Shilka Mahlwinkel' -> Mahlwinkel (red, 2.4 km) system=ZSU-23-4 AAA
-MOVED     PACT Shilka Damgarten: 1350 m to [54.23541, 12.41576] (DCS terrain: town in the footprint)
+MOVED     PACT Shilka Damgarten: 1350 m to [54.23511, 12.41633] (DCS terrain: town in the footprint)
 AAA       'PACT Shilka Damgarten' -> Damgarten (red, 3.7 km) system=ZSU-23-4 AAA
 MOVED     PACT Ammo Depot Ludwigslust: 750 m to [53.29240, 11.57045] (DCS terrain: town/forest in the footprint)
 AMMO      'PACT Ammo Depot Ludwigslust' -> Parchim (red, 20.9 km)
@@ -198,8 +202,8 @@ ARMOR     'PACT Armour Salzwedel East' -> FOB Salzwedel (red, 3.2 km)
 ARMOR     'PACT Armour Hagenow East' -> FOB Hagenow (red, 4.9 km)
 ARMOR     'PACT Armour Wismar South' -> Wismar (red, 5.9 km)
 ARMOR     'PACT Armour Wismar East' -> Wismar (red, 3.9 km)
-ARMOR     'PACT Armour Schwerin West' -> FOB Schwerin (red, 4.4 km)
-ARMOR     'PACT Armour Schwerin South' -> FOB Schwerin (red, 7.4 km)
+ARMOR     'PACT Armour Schwerin West' -> FOB Schwerin (red, 3.5 km)
+ARMOR     'PACT Armour Schwerin South' -> FOB Schwerin (red, 7.9 km)
 ARMOR     'PACT Armour Parchim West' -> Parchim (red, 1.0 km)
 ARMOR     'PACT Armour Parchim East' -> Parchim (red, 5.5 km)
 ARMOR     'PACT Armour Stendal West' -> Stendal (red, 3.3 km)
@@ -213,7 +217,7 @@ AAA       'PACT Flak Zarrentin Road' -> FOB Hagenow (red, 14.5 km)
 AAA       'PACT Flak Luebtheen Road' -> FOB Hagenow (red, 14.5 km)
 AAA       'PACT Flak Wustrow' -> FOB Salzwedel (red, 11.4 km)
 AAA       'PACT Flak Bergen Road' -> FOB Salzwedel (red, 11.4 km)
-MOVED     PACT S-75 Abtshagen: 1050 m to [54.17389, 12.97326] (Retribution landmap town/forest/water)
+MOVED     PACT S-75 Abtshagen: 1050 m to [54.17389, 12.97326] (DCS terrain: town/forest in the footprint)
 MERAD     'PACT S-75 Abtshagen' -> Damgarten (red, 36.1 km) system=SA-2/S-75
 MOVED     PACT S-75 Luebz: 50 m to [53.43858, 12.05604] (DCS terrain: forest in the footprint)
 MERAD     'PACT S-75 Luebz' -> Parchim (red, 18.0 km) system=SA-2/S-75
@@ -223,7 +227,8 @@ EWR       'PACT Radar Mueritz' -> Wittstock (red, 40.4 km)
 EWR       'PACT Radar Guestrow' -> Damgarten (red, 40.4 km)
 MISSILE   'PACT Scud Netzeband' -> Wittstock (red, 11.7 km)
 MISSILE   'PACT Scud Colbitz Heath' -> Mahlwinkel (red, 11.8 km)
-MISSILE   'PACT Scud Mueritz Forest' -> Wittstock (red, 23.0 km)
+MOVED     PACT Scud Mueritz Forest: 400 m to [53.39262, 12.66923] (DCS terrain: town/forest in the footprint)
+MISSILE   'PACT Scud Mueritz Forest' -> Wittstock (red, 23.4 km)
 MISSILE   'PACT Scud Sternberg' -> Parchim (red, 31.3 km)
 AIRFIELD TARGETS 3 at 3 of 11 airfields (auto; scenery.py airfield lists what each could have)
 SCENERY   'NATO Power Luebeck-Siems' (power, 6 buildings: POWER_HUB) -> Lubeck (blue, 15.1 km)
@@ -231,6 +236,7 @@ SCENERY   'NATO Power Geesthacht' (power, 6 buildings: POWER_HUB) -> FOB Schwarz
 SCENERY   'NATO Power Uelzen' (power, 6 buildings: POWER_HUB) -> Fassberg (blue, 15.6 km)
 SCENERY   'NATO Power Stade' (power, 6 buildings: POWER_HUB) -> Hamburg (blue, 31.8 km)
 SCENERY   'NATO Comms Visselhoevede' (comms, 2 buildings: LATTICE_TOWER) -> Sittensen (blue, 36.8 km)
+SCENERY   'NATO Comms Steinhude' (comms, 1 buildings: LATTICE_TOWER) -> Wunstorf (blue, 13.3 km)
 SCENERY   'NATO Hamburg Harbour Works' (factory, 6 buildings: INDUSTRIAL_BALTIC_02, INDUSTRIAL_BALTIC_04, INDUSTRIAL_EU_01, INDUSTRIAL_EU_03, INDUSTRIAL_EU_04) -> Hamburg (blue, 13.2 km)
 SCENERY   'NATO Herrenwyk Steelworks' (factory, 6 buildings: INDUSTRIAL_BALTIC_03, INDUSTRIAL_EU_01, INDUSTRIAL_EU_03) -> Lubeck (blue, 11.6 km)
 SCENERY   'NATO Wolff Works Walsrode' (factory, 6 buildings: INDUSTRIAL_BALTIC_03, INDUSTRIAL_EU_01, INDUSTRIAL_EU_03) -> Fassberg (blue, 33.4 km)
@@ -240,7 +246,7 @@ SCENERY   'NATO Barracks Eutin' (commandcenter, 8 buildings: KASERNE_FRG_01, KAS
 SCENERY   'NATO Barracks Scheuen' (commandcenter, 8 buildings: KASERNE_FRG_01, KASERNE_FRG_02, MILITARY_BUILDING_01, MILITARY_BUILDING_02, MILITARY_BUILDING_04) -> Fassberg (blue, 15.6 km)
 SCENERY   'NATO Barracks Harburg' (commandcenter, 8 buildings: KASERNE_FRG_01, KASERNE_FRG_02, MILITARY_BUILDING_01, MILITARY_BUILDING_02, MILITARY_BUILDING_04) -> Hamburg (blue, 18.9 km)
 SCENERY   'NATO Fuel Depot Winsen' (fuel, 8 buildings: OILGAS_REFINERY_03) -> FOB Schwarzenbek (blue, 19.9 km)
-SCENERY   'PACT Power Schwerin' (power, 6 buildings: POWER_HUB) -> FOB Schwerin (red, 6.3 km)
+SCENERY   'PACT Power Schwerin' (power, 6 buildings: POWER_HUB) -> FOB Schwerin (red, 5.4 km)
 SCENERY   'PACT Power Rostock' (power, 6 buildings: POWER_HUB) -> Damgarten (red, 16.9 km)
 SCENERY   'PACT Power Wittenberge' (power, 6 buildings: POWER_HUB) -> Stendal (red, 40.1 km)
 SCENERY   'PACT Power Wittstock' (power, 6 buildings: POWER_HUB) -> Wittstock (red, 7.6 km)
@@ -255,7 +261,7 @@ SCENERY   'PACT Colbitz Heath Barracks HQ' (commandcenter, 8 buildings: KASERNE_
 SCENERY   'PACT Wismar Shipyard' (factory, 6 buildings: INDUSTRIAL_BALTIC_04, INDUSTRIAL_BALTIC_05, INDUSTRIAL_BALTIC_07) -> Wismar (red, 2.8 km)
 SCENERY   'PACT Warnow Shipyard Rostock' (factory, 8 buildings: INDUSTRIAL_BALTIC_02, INDUSTRIAL_BALTIC_03, INDUSTRIAL_BALTIC_04, INDUSTRIAL_BALTIC_05, INDUSTRIAL_BALTIC_06, INDUSTRIAL_BALTIC_07) -> Damgarten (red, 25.3 km)
 SCENERY   'PACT Stendal Works' (factory, 6 buildings: INDUSTRIAL_BALTIC_03, INDUSTRIAL_BALTIC_04, INDUSTRIAL_BALTIC_07) -> Stendal (red, 6.1 km)
-SCENERY   'PACT Tank Park Hagenow' (ware, 8 buildings: TANK_HANGAR_USSR_02) -> FOB Hagenow (red, 0.3 km)
+SCENERY   'PACT Tank Park Hagenow' (ware, 7 buildings: TANK_HANGAR_USSR_02) -> FOB Hagenow (red, 0.3 km)
 SCENERY   'PACT Tank Park Wismar' (ware, 8 buildings: TANK_HANGAR_USSR_02) -> Wismar (red, 7.6 km)
 SCENERY   'PACT Tank Park Colbitz' (ware, 8 buildings: TANK_HANGAR_USSR_02) -> Mahlwinkel (red, 16.2 km)
 SCENERY   'PACT Tank Park Sanitz' (ware, 8 buildings: HANGAR_MILLITARY_GDR, TANKCOVER, TANK_HANGAR_USSR_02) -> Damgarten (red, 26.9 km)
@@ -304,8 +310,8 @@ ROUTE Wunstorf - Fassberg (79 km, 35 waypoints, OSM roads, 2 convoy spawns)
 ROADCHK   route Wunstorf - Fassberg: 87/87 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
 ROUTE Wismar - FOB Schwerin (36 km, 12 waypoints, OSM roads, 2 convoy spawns)
 ROADCHK   route Wismar - FOB Schwerin: 64/64 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
-ROUTE FOB Hagenow - FOB Schwerin (23 km, 9 waypoints, OSM roads, 2 convoy spawns)
-ROADCHK   route FOB Hagenow - FOB Schwerin: 61/61 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
+ROUTE FOB Hagenow - FOB Schwerin (22 km, 8 waypoints, OSM roads, 2 convoy spawns)
+ROADCHK   route FOB Hagenow - FOB Schwerin: 60/60 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
 ROUTE FOB Hagenow - Parchim (41 km, 21 waypoints, OSM roads, 2 convoy spawns)
 ROADCHK   route FOB Hagenow - Parchim: 73/73 on DCS roads (<25 m of the road graph), 0 near (<150 m), 0 off
 ROUTE FOB Schwerin - Parchim (31 km, 17 waypoints, OSM roads, 2 convoy spawns)

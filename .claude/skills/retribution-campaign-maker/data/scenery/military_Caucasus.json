@@ -1,0 +1,708 @@
+{
+"theater": "Caucasus",
+"bases": [
+{
+"kind": "air base",
+"lat": 42.24488,
+"lon": 42.04716,
+"radius_m": 1227,
+"buildings": 54,
+"types": {
+"KDP": 1,
+"UKRYTIE": 52,
+"UKRYTIE_B_NEW": 1
+},
+"categories": {
+"commandcenter": 1,
+"ware": 53
+},
+"airfield": "Senaki-Kolkhi",
+"airfield_km": 0.5
+},
+{
+"kind": "air base",
+"lat": 43.1167,
+"lon": 40.55728,
+"radius_m": 503,
+"buildings": 39,
+"types": {
+"KDP": 1,
+"UKRYTIE": 21,
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"commandcenter": 1,
+"ware": 38
+},
+"airfield": "Gudauta",
+"airfield_km": 1.0
+},
+{
+"kind": "air base",
+"lat": 42.18133,
+"lon": 42.48058,
+"radius_m": 1207,
+"buildings": 37,
+"types": {
+"KDP": 1,
+"RLS-37": 1,
+"UKRYTIE": 33,
+"RSP-7": 2
+},
+"categories": {
+"commandcenter": 1,
+"comms": 3,
+"ware": 33
+},
+"airfield": "Kutaisi",
+"airfield_km": 0.4
+},
+{
+"kind": "air base",
+"lat": 45.08239,
+"lon": 38.95464,
+"radius_m": 779,
+"buildings": 36,
+"types": {
+"RSP-7": 1,
+"UKRYTIE": 33,
+"UKRYTIE_B_NEW": 2
+},
+"categories": {
+"comms": 1,
+"ware": 35
+},
+"airfield": "Krasnodar-Center",
+"airfield_km": 1.3
+},
+{
+"kind": "air base",
+"lat": 43.4449,
+"lon": 39.95452,
+"radius_m": 766,
+"buildings": 29,
+"types": {
+"RSP-7": 2,
+"UKRYTIE": 27
+},
+"categories": {
+"comms": 2,
+"ware": 27
+},
+"airfield": "Sochi-Adler",
+"airfield_km": 1.1
+},
+{
+"kind": "air base",
+"lat": 45.00799,
+"lon": 37.36645,
+"radius_m": 724,
+"buildings": 29,
+"types": {
+"RSP-7": 1,
+"UKRYTIE": 28
+},
+"categories": {
+"comms": 1,
+"ware": 28
+},
+"airfield": "Anapa-Vityazevo",
+"airfield_km": 1.5
+},
+{
+"kind": "air base",
+"lat": 44.67117,
+"lon": 37.77532,
+"radius_m": 507,
+"buildings": 27,
+"types": {
+"KAZARMA2_NEW": 2,
+"UKRYTIE": 22,
+"KAZARMA1_NEW": 1,
+"KDP": 1,
+"RLS-37": 1
+},
+"categories": {
+"allycamp": 3,
+"ware": 22,
+"commandcenter": 1,
+"comms": 1
+},
+"airfield": "Novorossiysk",
+"airfield_km": 0.4
+},
+{
+"kind": "air base",
+"lat": 45.00347,
+"lon": 37.33096,
+"radius_m": 379,
+"buildings": 25,
+"types": {
+"KAZARMA2_NEW": 1,
+"UKRYTIE": 24
+},
+"categories": {
+"allycamp": 1,
+"ware": 24
+},
+"airfield": "Anapa-Vityazevo",
+"airfield_km": 1.3
+},
+{
+"kind": "air base",
+"lat": 44.67812,
+"lon": 40.05244,
+"radius_m": 412,
+"buildings": 20,
+"types": {
+"KAZARMA2_NEW": 2,
+"UKRYTIE_B_NEW": 17,
+"KAZARMA1_NEW": 1
+},
+"categories": {
+"allycamp": 3,
+"ware": 17
+},
+"airfield": "Maykop-Khanskaya",
+"airfield_km": 1.4
+},
+{
+"kind": "air base",
+"lat": 44.96705,
+"lon": 38.00375,
+"radius_m": 560,
+"buildings": 20,
+"types": {
+"KAZARMA1_NEW": 1,
+"KAZARMA2_NEW": 2,
+"AVIASHTAB_NEW": 1,
+"UKRYTIE": 15,
+"KDP": 1
+},
+"categories": {
+"allycamp": 3,
+"commandcenter": 2,
+"ware": 15
+},
+"airfield": "Krymsk",
+"airfield_km": 0.7
+},
+{
+"kind": "air base",
+"lat": 44.95286,
+"lon": 37.97955,
+"radius_m": 388,
+"buildings": 18,
+"types": {
+"RSP-7": 1,
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"comms": 1,
+"ware": 17
+},
+"airfield": "Krymsk",
+"airfield_km": 2.1
+},
+{
+"kind": "air base",
+"lat": 41.63553,
+"lon": 45.03298,
+"radius_m": 91,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Vaziani",
+"airfield_km": 0.9
+},
+{
+"kind": "air base",
+"lat": 41.65883,
+"lon": 44.92436,
+"radius_m": 91,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Soganlug",
+"airfield_km": 1.6
+},
+{
+"kind": "air base",
+"lat": 41.93963,
+"lon": 41.8917,
+"radius_m": 92,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Kobuleti",
+"airfield_km": 2.6
+},
+{
+"kind": "air base",
+"lat": 42.16959,
+"lon": 42.47904,
+"radius_m": 92,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Kutaisi",
+"airfield_km": 0.9
+},
+{
+"kind": "air base",
+"lat": 42.23203,
+"lon": 42.0396,
+"radius_m": 92,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Senaki-Kolkhi",
+"airfield_km": 1.2
+},
+{
+"kind": "air base",
+"lat": 43.43717,
+"lon": 39.93176,
+"radius_m": 92,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Sochi-Adler",
+"airfield_km": 1.1
+},
+{
+"kind": "air base",
+"lat": 43.52303,
+"lon": 43.64202,
+"radius_m": 92,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Nalchik",
+"airfield_km": 1.1
+},
+{
+"kind": "air base",
+"lat": 44.23205,
+"lon": 43.09724,
+"radius_m": 92,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Mineralnye Vody",
+"airfield_km": 1.4
+},
+{
+"kind": "air base",
+"lat": 44.56785,
+"lon": 38.02104,
+"radius_m": 92,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Gelendzhik",
+"airfield_km": 0.9
+},
+{
+"kind": "air base",
+"lat": 44.6678,
+"lon": 37.78662,
+"radius_m": 89,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Novorossiysk",
+"airfield_km": 0.7
+},
+{
+"kind": "air base",
+"lat": 45.00214,
+"lon": 37.35686,
+"radius_m": 92,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Anapa-Vityazevo",
+"airfield_km": 0.8
+},
+{
+"kind": "air base",
+"lat": 45.0267,
+"lon": 39.19495,
+"radius_m": 92,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Krasnodar-Pashkovsky",
+"airfield_km": 1.4
+},
+{
+"kind": "air base",
+"lat": 45.09251,
+"lon": 38.92008,
+"radius_m": 92,
+"buildings": 17,
+"types": {
+"UKRYTIE_B_NEW": 17
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Krasnodar-Center",
+"airfield_km": 1.7
+},
+{
+"kind": "army base",
+"lat": 44.09921,
+"lon": 39.0931,
+"radius_m": 275,
+"buildings": 13,
+"types": {
+"AVIASHTAB_NEW": 13
+},
+"categories": {
+"commandcenter": 13
+},
+"airfield": "Maykop-Khanskaya",
+"airfield_km": 99.1
+},
+{
+"kind": "air base",
+"lat": 44.95701,
+"lon": 37.99088,
+"radius_m": 671,
+"buildings": 13,
+"types": {
+"RSP-7": 1,
+"UKRYTIE": 12
+},
+"categories": {
+"comms": 1,
+"ware": 12
+},
+"airfield": "Krymsk",
+"airfield_km": 1.3
+},
+{
+"kind": "air base",
+"lat": 41.93288,
+"lon": 41.86304,
+"radius_m": 317,
+"buildings": 12,
+"types": {
+"KDP": 1,
+"UKRYTIE": 10,
+"RLS-37": 1
+},
+"categories": {
+"commandcenter": 1,
+"ware": 10,
+"comms": 1
+},
+"airfield": "Kobuleti",
+"airfield_km": 0.3
+},
+{
+"kind": "army base",
+"lat": 42.24376,
+"lon": 44.07404,
+"radius_m": 384,
+"buildings": 11,
+"types": {
+"KAZARMA2_NEW": 6,
+"KAZARMA1_NEW": 3,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 9,
+"commandcenter": 2
+},
+"airfield": "Tbilisi-Lochini",
+"airfield_km": 96.7
+},
+{
+"kind": "air base",
+"lat": 42.23914,
+"lon": 42.04731,
+"radius_m": 185,
+"buildings": 11,
+"types": {
+"RSP_PELENG": 2,
+"RSP_ESD-20": 2,
+"RSP_DRL-7": 2,
+"RSP_RADIO": 2,
+"RSP-7": 2,
+"RLS-37": 1
+},
+"categories": {
+"comms": 11
+},
+"airfield": "Senaki-Kolkhi",
+"airfield_km": 0.2
+},
+{
+"kind": "army base",
+"lat": 41.87287,
+"lon": 41.9866,
+"radius_m": 264,
+"buildings": 8,
+"types": {
+"KAZARMA2_NEW": 4,
+"KAZARMA1_NEW": 2,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 6,
+"commandcenter": 2
+},
+"airfield": "Kobuleti",
+"airfield_km": 12.0
+},
+{
+"kind": "army base",
+"lat": 41.97415,
+"lon": 41.90129,
+"radius_m": 96,
+"buildings": 8,
+"types": {
+"KAZARMA2_NEW": 4,
+"KAZARMA1_NEW": 2,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 6,
+"commandcenter": 2
+},
+"airfield": "Kobuleti",
+"airfield_km": 5.8
+},
+{
+"kind": "army base",
+"lat": 42.17331,
+"lon": 42.28662,
+"radius_m": 88,
+"buildings": 8,
+"types": {
+"KAZARMA2_NEW": 4,
+"KAZARMA1_NEW": 2,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 6,
+"commandcenter": 2
+},
+"airfield": "Kutaisi",
+"airfield_km": 16.1
+},
+{
+"kind": "army base",
+"lat": 42.20688,
+"lon": 42.56658,
+"radius_m": 139,
+"buildings": 8,
+"types": {
+"KAZARMA1_NEW": 2,
+"KAZARMA2_NEW": 4,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 6,
+"commandcenter": 2
+},
+"airfield": "Kutaisi",
+"airfield_km": 7.7
+},
+{
+"kind": "army base",
+"lat": 42.5736,
+"lon": 42.67096,
+"radius_m": 169,
+"buildings": 8,
+"types": {
+"KAZARMA2_NEW": 4,
+"KAZARMA1_NEW": 2,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 6,
+"commandcenter": 2
+},
+"airfield": "Kutaisi",
+"airfield_km": 46.5
+},
+{
+"kind": "army base",
+"lat": 43.12298,
+"lon": 44.32017,
+"radius_m": 243,
+"buildings": 8,
+"types": {
+"KAZARMA1_NEW": 2,
+"KAZARMA2_NEW": 4,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 6,
+"commandcenter": 2
+},
+"airfield": "Beslan",
+"airfield_km": 24.9
+},
+{
+"kind": "army base",
+"lat": 43.12849,
+"lon": 44.33364,
+"radius_m": 200,
+"buildings": 8,
+"types": {
+"KAZARMA2_NEW": 4,
+"KAZARMA1_NEW": 2,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 6,
+"commandcenter": 2
+},
+"airfield": "Beslan",
+"airfield_km": 23.7
+},
+{
+"kind": "army base",
+"lat": 43.47277,
+"lon": 43.85935,
+"radius_m": 209,
+"buildings": 8,
+"types": {
+"KAZARMA2_NEW": 4,
+"KAZARMA1_NEW": 2,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 6,
+"commandcenter": 2
+},
+"airfield": "Nalchik",
+"airfield_km": 18.6
+},
+{
+"kind": "army base",
+"lat": 43.6901,
+"lon": 43.66525,
+"radius_m": 251,
+"buildings": 8,
+"types": {
+"KAZARMA1_NEW": 2,
+"KAZARMA2_NEW": 4,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 6,
+"commandcenter": 2
+},
+"airfield": "Nalchik",
+"airfield_km": 19.6
+},
+{
+"kind": "army base",
+"lat": 42.17227,
+"lon": 42.20168,
+"radius_m": 293,
+"buildings": 7,
+"types": {
+"KAZARMA2_NEW": 3,
+"KAZARMA1_NEW": 2,
+"AVIASHTAB_NEW": 2
+},
+"categories": {
+"allycamp": 5,
+"commandcenter": 2
+},
+"airfield": "Senaki-Kolkhi",
+"airfield_km": 14.8
+},
+{
+"kind": "air base",
+"lat": 41.92928,
+"lon": 41.87223,
+"radius_m": 387,
+"buildings": 7,
+"types": {
+"RSP-7": 1,
+"UKRYTIE": 6
+},
+"categories": {
+"comms": 1,
+"ware": 6
+},
+"airfield": "Kobuleti",
+"airfield_km": 0.7
+},
+{
+"kind": "air base",
+"lat": 43.7929,
+"lon": 44.58973,
+"radius_m": 313,
+"buildings": 6,
+"types": {
+"RSP-7": 2,
+"RSP_RADIO": 1,
+"RSP_DRL-7": 1,
+"RSP_ESD-20": 1,
+"RSP_PELENG": 1
+},
+"categories": {
+"comms": 6
+},
+"airfield": "Mozdok",
+"airfield_km": 1.3
+}
+]
+}

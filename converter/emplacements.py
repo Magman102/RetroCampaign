@@ -11,6 +11,9 @@ SAM ground object within MAX_SNAP_M of a free emplacement is moved onto it:
   - every other unit (search radar, trucks, generators...) onto flat ground just outside
     the revetments, clear of every mound piece (owner, 2026-11-30, on the first demo:
     shifted with the site they stood "on slopes and in mounds").
+A site that carries `spots` (Syria: the owner's SAM template mission has its launchers on the
+site's own pads) is filled from that drawn layout instead, radars, trucks and headings too
+(sam_templates.place).
 Only proper sites count: a centre pad and at least MIN_RINGS revetment rings. Rows of
 single mounds (vehicle revetments) are not SAM sites (the first demo put an SA-6 there:
 "random sites in nowhere").
@@ -75,13 +78,14 @@ def _sites(terrain: Any) -> list[dict[str, Any]]:
     out = []
     for s in json.loads(f.read_text(encoding="utf-8"))["sites"]:
         pads = s.get("launchers") or []
-        if not s.get("centre_pad") or len(pads) < MIN_RINGS:
+        if not s.get("spots") and (not s.get("centre_pad") or len(pads) < MIN_RINGS):
             continue  # loose berms, vehicle revetment rows, partial or ruined sites
         pts = [Point.from_latlng(LatLng(p[0], p[1]), terrain) for p in pads]
         out.append({
             "centre": Point.from_latlng(LatLng(s["lat"], s["lon"]), terrain),
             "pads": pts,
             "parts": [Point.from_latlng(LatLng(p[0], p[1]), terrain) for p in s.get("parts", [])] or pts,
+            "drawn": {k: s[k] for k in ("x", "y", "spots")} if s.get("spots") else None,
         })
     return out
 
@@ -127,6 +131,14 @@ def _outer_spots(site: dict[str, Any]) -> list[tuple[float, float, float]]:
 def _place(tgo: Any, site: dict[str, Any]) -> tuple[int, int]:
     """Moves one ground object onto a site; returns (launchers on pads, radars on centre)."""
     launcher_classes = set(LAUNCHER_CLASSES)
+    if site.get("drawn"):
+        from . import sam_templates
+
+        units = [u for g in tgo.groups for u in g.units]
+        sam_templates.place(tgo, site["drawn"], "sam")
+        spots = [s["role"] for s in site["drawn"]["spots"]]
+        n = sum(1 for u in units if _unit_class(u) in launcher_classes)
+        return min(n, spots.count("L")), int("T" in spots and any(_unit_class(u) in CENTRE_CLASSES for u in units))
     centre_classes = CENTRE_CLASSES
     old = tgo.position
     centre = site["centre"]

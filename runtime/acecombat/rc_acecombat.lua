@@ -438,7 +438,7 @@ end
 -- reads getAmmo) then sees AI flights run dry, and RetroCampaign's flight log with it.
 -- A flight with nothing left to attack with goes home: a fighter when its air-to-air
 -- missiles are gone, a striker when its bombs, rockets and air-to-ground missiles are gone
--- (MOOSE leaves outofAAMrtb/outofAGMrtb off; the hooks below decide). The script never
+-- (MOOSE leaves outofAAMrtb/outofAGMrtb off; rc_acecombat_ai.lua decides). The script never
 -- removes a weapon from any aircraft, player or AI. Guns are estimated from
 -- trigger time (gunRate rounds/s). Players are never counted here.
 
@@ -561,48 +561,8 @@ local function aiForget(unit)
 	end
 end
 
--- Go home when nothing is left to attack with (called from MOOSE's out-of-ammo events).
-function A.goHome(fg)
-	if not C.aiAmmo or not fg or not fg.isAI then
-		return false
-	end
-	local okA, now0 = pcall(fg.GetAmmoTot, fg)
-	local start = fg.ammo
-	if not okA or type(now0) ~= "table" or type(start) ~= "table" then
-		return false
-	end
-	local function attack(a)
-		return (a.MissilesAG or 0) + (a.MissilesAS or 0) + (a.Bombs or 0) + (a.Rockets or 0) + (a.Torpedos or 0)
-	end
-	local striker = attack(start) > 0
-	local spent = striker and attack(now0) == 0 or (not striker and (start.MissilesAA or 0) > 0 and (now0.MissilesAA or 0) == 0)
-	if not spent or fg.rcAceHome then
-		return false
-	end
-	fg.rcAceHome = true
-	fg.rcReason = "out of weapons (Ace Combat: real AI loadout)"
-	A.stats.aiHome = A.stats.aiHome + 1
-	local base = fg.destbase or fg.homebase
-	pcall(fg.__RTB, fg, -5, base)
-	return true
-end
-
-if C.aiAmmo and FLIGHTGROUP then
-	for _, ev in ipairs({ "OutOfMissilesAA", "OutOfMissilesAG", "OutOfBombs", "OutOfRockets", "OutOfAmmo" }) do
-		local key = "onafter" .. ev
-		local orig = FLIGHTGROUP[key]
-		FLIGHTGROUP[key] = function(self, ...)
-			local okH, home = pcall(A.goHome, self)
-			if okH and home then
-				return
-			end
-			if orig then
-				return orig(self, ...)
-			end
-		end
-	end
-	A.hooked = true
-end
+-- (Going home when nothing is left to attack with: rc_acecombat_ai.lua, which the converter
+-- adds after this file.)
 
 local handler = {}
 function handler:onEvent(e)

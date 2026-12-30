@@ -1,0 +1,605 @@
+[
+ {
+  "fob": "Budapest",
+  "side": "blue",
+  "pads": 2,
+  "lat": 31.147517584815617,
+  "lon": 32.39975336400053,
+  "heading": 185.2,
+  "how": "search",
+  "osm_clear": true,
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no clear footprint on mapped open land (fields, meadows, grass) within 2000 m: pads are clear of OSM buildings, water and trees, but check the spot on the overlay's satellite layer (unmapped trees?) or set pad_at",
+  "campaign_pads": [
+   [
+    31.147688,
+    32.39977
+   ],
+   [
+    31.147347,
+    32.399736
+   ]
+  ],
+  "converter_pads": [
+   [
+    31.14772,
+    32.399347
+   ],
+   [
+    31.147688,
+    32.39977
+   ],
+   [
+    31.147657,
+    32.400194
+   ],
+   [
+    31.147347,
+    32.399736
+   ],
+   [
+    31.147378,
+    32.399313
+   ],
+   [
+    31.147316,
+    32.40016
+   ]
+  ],
+  "footprint": [
+   [
+    31.147172342482342,
+    32.39902942271103
+   ],
+   [
+    31.147071712733048,
+    32.40039870740124
+   ],
+   [
+    31.147862823128165,
+    32.40047731058616
+   ],
+   [
+    31.1479634535561,
+    32.399108014578715
+   ]
+  ]
+ },
+ {
+  "fob": "Qantara East",
+  "side": "blue",
+  "pads": 2,
+  "lat": 30.85001249100785,
+  "lon": 32.38261449514714,
+  "heading": 90.0,
+  "how": "search",
+  "osm_clear": true,
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no clear footprint on mapped open land (fields, meadows, grass) within 2000 m: pads are clear of OSM buildings, water and trees, but check the spot on the overlay's satellite layer (unmapped trees?) or set pad_at",
+  "campaign_pads": [
+   [
+    30.850012,
+    32.382416
+   ],
+   [
+    30.850013,
+    32.382813
+   ]
+  ],
+  "converter_pads": [
+   [
+    30.849646,
+    32.382418
+   ],
+   [
+    30.850012,
+    32.382416
+   ],
+   [
+    30.850377,
+    32.382413
+   ],
+   [
+    30.850013,
+    32.382813
+   ],
+   [
+    30.849648,
+    32.382816
+   ],
+   [
+    30.850379,
+    32.382811
+   ]
+  ],
+  "footprint": [
+   [
+    30.849423683339747,
+    32.38307842872278
+   ],
+   [
+    30.850605684532436,
+    32.38307086408901
+   ],
+   [
+    30.850601296884403,
+    32.382150555868726
+   ],
+   [
+    30.849419295896258,
+    32.38215813178535
+   ]
+  ]
+ },
+ {
+  "fob": "Hizayon",
+  "side": "blue",
+  "pads": 2,
+  "lat": 30.627253293491293,
+  "lon": 32.37446380706833,
+  "heading": 348.7,
+  "how": "search",
+  "osm_clear": true,
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no clear footprint on mapped open land (fields, meadows, grass) within 2000 m: pads are clear of OSM buildings, water and trees, but check the spot on the overlay's satellite layer (unmapped trees?) or set pad_at",
+  "campaign_pads": [
+   [
+    30.627085,
+    32.374504
+   ],
+   [
+    30.627421,
+    32.374424
+   ]
+  ],
+  "converter_pads": [
+   [
+    30.627159,
+    32.374918
+   ],
+   [
+    30.627085,
+    32.374504
+   ],
+   [
+    30.627012,
+    32.37409
+   ],
+   [
+    30.627421,
+    32.374424
+   ],
+   [
+    30.627495,
+    32.374838
+   ],
+   [
+    30.627348,
+    32.37401
+   ]
+  ],
+  "footprint": [
+   [
+    30.62776130239155,
+    32.375040676204954
+   ],
+   [
+    30.627523037182605,
+    32.373701859707595
+   ],
+   [
+    30.62674528207561,
+    32.37388694395671
+   ],
+   [
+    30.626983545266,
+    32.37522575027077
+   ]
+  ]
+ },
+ {
+  "fob": "Mifreket",
+  "side": "blue",
+  "pads": 2,
+  "lat": 30.470011354601294,
+  "lon": 32.432604310329616,
+  "heading": 90.0,
+  "how": "search",
+  "osm_clear": true,
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no clear footprint on mapped open land (fields, meadows, grass) within 2000 m: pads are clear of OSM buildings, water and trees, but check the spot on the overlay's satellite layer (unmapped trees?) or set pad_at",
+  "campaign_pads": [
+   [
+    30.47001,
+    32.432406
+   ],
+   [
+    30.470012,
+    32.432802
+   ]
+  ],
+  "converter_pads": [
+   [
+    30.469645,
+    32.432409
+   ],
+   [
+    30.47001,
+    32.432406
+   ],
+   [
+    30.470376,
+    32.432404
+   ],
+   [
+    30.470012,
+    32.432802
+   ],
+   [
+    30.469647,
+    32.432804
+   ],
+   [
+    30.470378,
+    32.4328
+   ]
+  ],
+  "footprint": [
+   [
+    30.46942230707011,
+    32.433066092813306
+   ],
+   [
+    30.470604388137048,
+    32.43305924528689
+   ],
+   [
+    30.470600400374373,
+    32.43214252225487
+   ],
+   [
+    30.469418319494704,
+    32.43214938085204
+   ]
+  ]
+ },
+ {
+  "fob": "Mitzva",
+  "side": "blue",
+  "pads": 2,
+  "lat": 29.875006251243228,
+  "lon": 32.68258880036542,
+  "heading": 90.0,
+  "how": "search",
+  "osm_clear": true,
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no clear footprint on mapped open land (fields, meadows, grass) within 2000 m: pads are clear of OSM buildings, water and trees, but check the spot on the overlay's satellite layer (unmapped trees?) or set pad_at",
+  "campaign_pads": [
+   [
+    29.875006,
+    32.682392
+   ],
+   [
+    29.875007,
+    32.682786
+   ]
+  ],
+  "converter_pads": [
+   [
+    29.87464,
+    32.682393
+   ],
+   [
+    29.875006,
+    32.682392
+   ],
+   [
+    29.875371,
+    32.682391
+   ],
+   [
+    29.875007,
+    32.682786
+   ],
+   [
+    29.874641,
+    32.682787
+   ],
+   [
+    29.875372,
+    32.682784
+   ]
+  ],
+  "footprint": [
+   [
+    29.874416232027773,
+    32.68304629826778
+   ],
+   [
+    29.875598460333737,
+    32.68304256030438
+   ],
+   [
+    29.87559626878065,
+    32.68213129705935
+   ],
+   [
+    29.87441404057887,
+    32.68213504576907
+   ]
+  ]
+ },
+ {
+  "fob": "Mitla Pass",
+  "side": "blue",
+  "pads": 2,
+  "lat": 30.010001943928494,
+  "lon": 32.902592334895225,
+  "heading": 90.0,
+  "how": "search",
+  "osm_clear": true,
+  "open_share": 0.0,
+  "landmap_strict": true,
+  "warning": "no clear footprint on mapped open land (fields, meadows, grass) within 2000 m: pads are clear of OSM buildings, water and trees, but check the spot on the overlay's satellite layer (unmapped trees?) or set pad_at",
+  "campaign_pads": [
+   [
+    30.010002,
+    32.902395
+   ],
+   [
+    30.010002,
+    32.902789
+   ]
+  ],
+  "converter_pads": [
+   [
+    30.009636,
+    32.902396
+   ],
+   [
+    30.010002,
+    32.902395
+   ],
+   [
+    30.010367,
+    32.902395
+   ],
+   [
+    30.010002,
+    32.902789
+   ],
+   [
+    30.009637,
+    32.90279
+   ],
+   [
+    30.010368,
+    32.902789
+   ]
+  ],
+  "footprint": [
+   [
+    30.009411170484725,
+    32.903049160666086
+   ],
+   [
+    30.01059339101483,
+    32.903048011042536
+   ],
+   [
+    30.010592715721636,
+    32.902135503704876
+   ],
+   [
+    30.009410495223534,
+    32.90213666414858
+   ]
+  ]
+ },
+ {
+  "fob": "Port Said",
+  "side": "red",
+  "pads": 2,
+  "lat": 31.24888506951612,
+  "lon": 32.302371161617536,
+  "heading": 119.1,
+  "how": "search",
+  "osm_clear": true,
+  "open_share": 0.0,
+  "landmap_strict": false,
+  "warning": "no site clear of OSM obstacles AND outside the landmap's exclusion zones within 2000 m: the converter will move these pads up to 300 m, check the converted mission or set pad_at",
+  "campaign_pads": [
+   [
+    31.248967,
+    32.302196
+   ],
+   [
+    31.248803,
+    32.302546
+   ]
+  ],
+  "converter_pads": [
+   [
+    31.248647,
+    32.301992
+   ],
+   [
+    31.248967,
+    32.302196
+   ],
+   [
+    31.249288,
+    32.3024
+   ],
+   [
+    31.248803,
+    32.302546
+   ],
+   [
+    31.248482,
+    32.302342
+   ],
+   [
+    31.249123,
+    32.30275
+   ]
+  ],
+  "footprint": [
+   [
+    31.248176072409574,
+    32.30244624644778
+   ],
+   [
+    31.249212870318814,
+    32.30310675199074
+   ],
+   [
+    31.249594066484477,
+    32.30229607555971
+   ],
+   [
+    31.248557264562702,
+    32.3016355763889
+   ]
+  ]
+ },
+ {
+  "fob": "Qantara West",
+  "side": "red",
+  "pads": 2,
+  "lat": 30.83830081782752,
+  "lon": 32.29881411962675,
+  "heading": 183.9,
+  "how": "search",
+  "osm_clear": true,
+  "open_share": 0.9,
+  "landmap_strict": true,
+  "warning": "",
+  "campaign_pads": [
+   [
+    30.838472,
+    32.298826
+   ],
+   [
+    30.83813,
+    32.298802
+   ]
+  ],
+  "converter_pads": [
+   [
+    30.838494,
+    32.298404
+   ],
+   [
+    30.838472,
+    32.298826
+   ],
+   [
+    30.83845,
+    32.299249
+   ],
+   [
+    30.83813,
+    32.298802
+   ],
+   [
+    30.838152,
+    32.298379
+   ],
+   [
+    30.838107,
+    32.299225
+   ]
+  ],
+  "footprint": [
+   [
+    30.837940690866525,
+    32.29810235116569
+   ],
+   [
+    30.83786840758921,
+    32.29946961507549
+   ],
+   [
+    30.838660940938176,
+    32.29952589345648
+   ],
+   [
+    30.838733224629905,
+    32.29815861832781
+   ]
+  ]
+ },
+ {
+  "fob": "Suez",
+  "side": "red",
+  "pads": 2,
+  "lat": 29.95053334068697,
+  "lon": 32.505857019785395,
+  "heading": 333.1,
+  "how": "search",
+  "osm_clear": true,
+  "open_share": 0.0,
+  "landmap_strict": false,
+  "warning": "no site clear of OSM obstacles AND outside the landmap's exclusion zones within 2000 m: the converter will move these pads up to 300 m, check the converted mission or set pad_at",
+  "campaign_pads": [
+   [
+    29.950381,
+    32.505947
+   ],
+   [
+    29.950686,
+    32.505767
+   ]
+  ],
+  "converter_pads": [
+   [
+    29.950547,
+    32.50632
+   ],
+   [
+    29.950381,
+    32.505947
+   ],
+   [
+    29.950214,
+    32.505573
+   ],
+   [
+    29.950686,
+    32.505767
+   ],
+   [
+    29.950853,
+    32.506141
+   ],
+   [
+    29.950519,
+    32.505394
+   ]
+  ],
+  "footprint": [
+   [
+    29.951156352271045,
+    32.50625302168222
+   ],
+   [
+    29.95061701665075,
+    32.50504498437268
+   ],
+   [
+    29.94991032791019,
+    32.505461022785724
+   ],
+   [
+    29.950449659702773,
+    32.50666905391207
+   ]
+  ]
+ }
+]

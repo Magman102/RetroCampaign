@@ -11,6 +11,7 @@ A campaign yaml asks for it with keys Retribution ignores:
       rearm: land                      # land (own base) | never
       counter_every_seconds: 300       # the counter, when it changed, this often
       low_reminder_seconds: 300        # AMMO LOW repeats this often while a magazine is low
+      ai_only: true                    # only the AI part (below); everything for players left out
     retrocampaign_story:               # optional story briefing
       title: ...
       prologue: ...                    # both sides (mission description)
@@ -24,6 +25,10 @@ SP / RKT counter every 5 minutes when it changed, loadout presets, AMMO LOW remi
 calls, the gun is not counted; nothing is ever removed from an aircraft), and writes the story
 into the briefing. Nothing changes for any
 other campaign, and Retribution plays the campaign as a normal one.
+
+`ai_only: true` keeps the AI part alone (runtime/acecombat/rc_acecombat_ai.lua: an AI flight
+goes home when it has nothing left to attack with): weapons stay limited, no counter, loadouts,
+F10 menu, messages or mode text. The story briefing is still written when the yaml has one.
 """
 
 from __future__ import annotations
@@ -33,6 +38,7 @@ from typing import Any, Optional
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = PROJECT_ROOT / "runtime" / "acecombat" / "rc_acecombat.lua"
+AI_SCRIPT = PROJECT_ROOT / "runtime" / "acecombat" / "rc_acecombat_ai.lua"
 SCRIPT_NAME = "RetroCampaign_AceCombat.lua"
 STYLES = ("ace_combat",)
 
@@ -44,6 +50,7 @@ OPTIONS: dict[str, tuple[str, type]] = {
     "low_fraction": ("lowFraction", float),
     "low_reminder_seconds": ("lowReminder", int),
     "ai_ammo": ("aiAmmo", bool),
+    "ai_only": ("aiOnly", bool),
     "gun_rate": ("gunRate", int),
 }
 CHOICES = {"rearm": ("land", "never")}
@@ -106,6 +113,11 @@ def forced(style: str) -> dict[str, Any]:
     return {"style": style, "config": config({}), "story": {}}
 
 
+def ai_only(ace: Optional[dict[str, Any]]) -> bool:
+    """Only the AI part: no unlimited weapons, nothing for players."""
+    return bool(ace and (ace.get("config") or {}).get("aiOnly"))
+
+
 def _warn(warnings: Optional[list[str]], text: str) -> None:
     if warnings is not None:
         warnings.append(text)
@@ -135,6 +147,13 @@ def config(raw: Any, warnings: Optional[list[str]] = None) -> dict[str, Any]:
     presets = loadouts(raw.get("loadouts"), warnings)
     if presets:
         out["loadouts"] = presets
+    if out.get("aiOnly"):
+        unused = sorted(set(raw) - {"ai_only", "ai_ammo"})
+        if unused:
+            _warn(warnings, f"retrocampaign_ace_combat: ai_only leaves out {', '.join(unused)}")
+        if out.get("aiAmmo") is False:
+            _warn(warnings, "retrocampaign_ace_combat: ai_only with ai_ammo: false leaves nothing on")
+        return {k: v for k, v in out.items() if k in ("aiOnly", "aiAmmo")}
     default = raw.get("default_loadout")
     if default is not None:
         names = [p["name"] for p in (presets or DEFAULT_LOADOUTS)]
@@ -181,12 +200,14 @@ def story(raw: Any) -> dict[str, str]:
 
 
 def write_script(ace: dict[str, Any], out_dir: Path) -> Path:
-    """`<out_dir>/RetroCampaign_AceCombat.lua`: the config table, then the script. Syntax-checked in Lua 5.1."""
+    """`<out_dir>/RetroCampaign_AceCombat.lua`: the config table, then the script (ai_only: its AI
+    part alone). Syntax-checked in Lua 5.1."""
     from . import luaser
 
     text, _ = luaser.dumps("RC_ACE_CONFIG", ace["config"],
                            header="RetroCampaign Ace Combat style: config from the campaign yaml")
-    body = text.rstrip() + "\n\n" + SCRIPT.read_text(encoding="utf-8")
+    parts = [AI_SCRIPT] if ai_only(ace) else [SCRIPT, AI_SCRIPT]
+    body = "\n\n".join([text.rstrip(), *(p.read_text(encoding="utf-8") for p in parts)])
     path = Path(out_dir) / SCRIPT_NAME
     path.write_text(body, encoding="utf-8")
     from lupa import lua51
@@ -233,6 +254,9 @@ def briefing(texts: dict[str, str], ace: dict[str, Any]) -> dict[str, str]:
         parts = []
         if st.get(side):
             parts += [st[side], ""]
-        parts += [mode_text(ace)]
+        if not ai_only(ace):
+            parts += [mode_text(ace)]
+        if not parts:
+            continue
         out[side] = "\n".join(parts) + "\n" + texts.get(side, "")
     return out

@@ -28,6 +28,8 @@ campaign:
                                  # summer date for mild weather (see SKILL.md, Start time and weather)
   performance: 1                 # 0 light .. 3 huge
   budget: {blue: 1200, red: 2600}      # starting money (Retribution default 2000)
+  ingame: true                   # default: DCS's own heliports, barracks and buildings before ours
+                                 # (scripts/ingame.py); false places everything ourselves
   airfield_targets: auto         # default: a few airfields per side (~1 in 4) get ONE target of their
                                  # own DCS fuel/ammo/hangar/building objects (scenery.py airfield):
                                  # quiet airfields (< 3 objectives within 5 km), 40 km apart.
@@ -89,11 +91,16 @@ campaign:
     low_reminder_seconds: 300    # AMMO LOW at once, then this often until resupplied
     ai_ammo: true                # AI aircraft keep their real loadout and go home when out
                                  # (the DCS option reaches AI too); false = AI unlimited
+    ai_only: false               # true = only the AI part (AI flights go home when out of weapons):
+                                 # limited weapons, nothing for players, the keys above unused
     gun_rate: 50                 # AI gun rounds per second of trigger time
                                  # (references/ace-combat.md: the whole addon)
   min_standoff_nm: 20           # optional: how far a TOWN FOB must stay from enemy airfields
                                  # (builder warning; default 20). Airfields and `military: true`
                                  # FOBs are never checked
+  merge_fronts_km: 30           # optional: the converter makes one front of two closer than this
+                                 # (default 30; 0 = keep every front; written as
+                                 # retrocampaign_merge_fronts_km)
   use_osm: false                 # optional: also check objective/FOB/FARP placement against
                                  # OpenStreetMap (Overpass, today's world). Default: the DCS map's
                                  # own raster charts + Retribution's landmap only (offline);
@@ -164,10 +171,18 @@ fobs:
                             # centred 300 m out along pad_bearing (default 90); 1-6, default 6.
                             # Point pad_bearing at open ground (not the town centre, a river or
                             # woods); the converter rebuilds all six there, keeps them out of
-                            # its landmap's towns, forests and water, and the mission moves
-                            # them off any DCS building at start (trees it cannot see)
+                            # its landmap's towns, forests and water. The mission only REPORTS
+                            # pads on a building, slope or road (dcs.log), it never moves them
     pad_at: [42.23, 43.97]  # optional: FARP centre yourself (default: open ground found on the
-                            # DCS charts, 250 m - 2 km out, nearest first)
+                            # DCS charts, 250 m - 2 km out, nearest first). The builder warns
+                            # when DCS would refuse the ground (over 5 % slope, a road) and leaves
+                            # the pads there: test a spot with pad_ground.py MAP LAT LON
+    heliport: auto          # default: a DCS heliport within 1.5 km (2+ pads) IS the FOB's pads, and
+                            # `pads`/`pad_at` are not used; a name ("H FRG 04", any size) picks
+                            # one; none = our own pads
+    buildings: auto         # default: in a DCS barracks (within 700 m) the map's own buildings are
+                            # the FOB's command post, barracks and garages; none = place ours
+    extra_pads: 0           # on a small heliport: this many pads of ours beside it (0-6)
     military: true          # optional: the FOB is on a real army base, barracks or heliport, so the
                             # 20 nm standoff from enemy airfields (town FOBs only) does not apply
     invisible: false        # true = no FOB statics (Truck M939 placeholder)
@@ -264,7 +279,12 @@ target dies.
   - type: scenery
     category: power         # power fuel factory ware ammo comms commandcenter oil derrick
                             # farp fob allycamp village ww2bunker (a scenery factory also
-                            # counts as the side's factory)
+                            # counts as the side's factory), or bridge: a DCS bridge (its spans
+                            # and ends), written as Retribution's `ware`; the converter cuts
+                            # every road over it while it is down and rebuilds it with the road
+    categories: [fuel, factory]  # optional: one compound, one target - the buildings of every
+                            # category listed (a refinery's tanks AND its sheds); `category:`
+                            # names it. layers.py plan and scenery.compounds() write it
     name: "Kraftwerk Vockerode"
     side: red
     at: [51.842, 12.350]    # [lat, lon] (or near:) the middle of the site
@@ -282,6 +302,18 @@ target dies.
 
 `scenery.py find <map> LAT LON --category power` lists candidates; `scenery.py pick SPEC`
 shows what each objective gets. Ownership is the nearest base, as for every objective.
+
+Where strike targets go (targets.py; `layers.py check` and the validator report each rule):
+3 km between one side's strike targets, 1.5 km between a strike target and anything but its
+own air defence, nothing but the base's own AAA / SHORAD within 3 km of a base, each target
+5 km nearer its own base than any enemy base, depth bands behind the front by target set
+(tactical 10-40 km, operational 30-100 km, strategic where the real ones stand), AAA or
+SHORAD within 1-3 km of operational and strategic targets, 2+ buildings a target except
+power and comms nodes.
+
+Placeholder buildings (`power`, `comms`, `ammo`, `command`, `factory`, `strike`) within 1.5 km
+of a map building of their kind are built as such a scenery target without being asked
+(`IN-GAME` lines); `fixed: true` or `ingame: false` on the objective keeps the placeholder.
 
 Some airfields get their own scenery targets without a spec line (`campaign.airfield_targets`,
 selective by default): the builder names them "<Airfield> Fuel / Ammo / Hangars / Buildings /

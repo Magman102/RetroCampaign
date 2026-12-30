@@ -71,8 +71,9 @@ timer = {
 -- 2026-12-23 shows DCS: a frame simulates the mission time that passed since the last one
 -- began, bit by bit, so real time goes on between the calls of one frame (0.8 to 1.1 ms per
 -- ms of mission time on a server that is full), then come the rest of the frame and, on a
--- fast server, a wait. frame(): the length of the next frame in seconds. Of it 9 ms are not
--- simulation, so long frames are nearly all simulation. real: the real time now.
+-- fast server, a wait. frame(): the length of the next frame in seconds. Of it 9 ms (rest,
+-- in seconds; more where the server also draws the picture) are not simulation, so long
+-- frames are nearly all simulation. real: the real time now.
 STUB.server = nil
 function STUB.frameTo(due)
 	local sv = STUB.server
@@ -92,7 +93,7 @@ function STUB.frameTo(due)
 		sv.length = sv.freeze or sv.frame()
 		sv.freeze = nil
 	end
-	local pace = math.max(0.25, 1 - 0.009 / math.max(sv.length, 0.001))
+	local pace = math.max(0.25, 1 - (sv.rest or 0.009) / math.max(sv.length, 0.001))
 	sv.real = math.max(sv.real, sv.start + (due - sv.from) * pace)
 end
 
@@ -402,6 +403,9 @@ local function airbaseObject(name)
 	return {
 		getName = function() return name end,
 		getID = function() return idOf(name) end,
+		-- (a test's own airfield: a.point, a.runways)
+		getPoint = function() return a.point or { x = 0, y = 0, z = 0 } end,
+		getDesc = function() return { category = a.farp and 1 or 0 } end,
 		-- Parking spots (rc_parked): a test sets a.parking = { { Term_Index, Term_Type,
 		-- vTerminalPos, fDistToRW, taken = bool } }; none otherwise. available: free ones only.
 		getParking = function(_, available)
@@ -566,7 +570,7 @@ end
 function trigger.action.textToAll(coa, id, point, color, fill, fontSize, readOnly, text)
 	assert(isCoalition(coa) and isVec3(point) and isColor(color) and isColor(fill))
 	assert(type(fontSize) == "number" and type(text) == "string")
-	newMark(id, { kind = "text", text = text, color = color, coalition = coa })
+	newMark(id, { kind = "text", text = text, color = color, coalition = coa, fill = fill, fontSize = fontSize })
 end
 
 function trigger.action.markupToAll(shape, coa, id, ...)

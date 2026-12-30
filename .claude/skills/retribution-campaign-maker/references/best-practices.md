@@ -157,6 +157,10 @@ separates the top from the middle:
 
 ## Air defence layers by doctrine (2026-12-18)
 
+On a map with prepared SAM sites (Syria, Sinai) choose each battery's place from
+`sam_emplacements.py near` first, then check it against the layers below: a site 5 km off the
+textbook depth beats an open field at the exact depth.
+
 Magman102 asked for SAM spacing and layers that match real doctrine. What each side used, by
 depth behind the front (rules in SKILL.md and `layers.py`: SAM_SPACING_KM 12, SAM_FRONT_KM 10):
 

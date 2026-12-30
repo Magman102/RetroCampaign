@@ -1,0 +1,3614 @@
+{
+"theater": "Persian Gulf",
+"bases": [
+{
+"kind": "air base",
+"lat": 25.32597,
+"lon": 55.50208,
+"radius_m": 1540,
+"buildings": 163,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 2,
+"HUNGAR_032": 1,
+"HUNGAR_07": 2,
+"HUNGAR_019": 2,
+"HUNGAR_020": 3,
+"HUNGAR_021": 9,
+"HUNGAR_038": 2,
+"HUNGAR_010": 4,
+"HUNGAR_037": 1,
+"HUNGAR_02": 1,
+"HUNGAR_035": 4,
+"HUNGAR_024": 1,
+"HUNGAR_028": 15,
+"HUNGAR_03": 8,
+"HUNGAR_011": 3,
+"HUNGAR_029": 105
+},
+"categories": {
+"factory": 2,
+"ware": 161
+},
+"airfield": "Sharjah Intl",
+"airfield_km": 1.7
+},
+{
+"kind": "army base",
+"lat": 25.04858,
+"lon": 55.65353,
+"radius_m": 494,
+"buildings": 138,
+"types": {
+"HUNGAR_021": 134,
+"HUNGAR_028": 1,
+"HUNGAR_013": 2,
+"HUNGAR_020": 1
+},
+"categories": {
+"ware": 138
+},
+"airfield": "Al Minhad AFB",
+"airfield_km": 29.1
+},
+{
+"kind": "army base",
+"lat": 25.29689,
+"lon": 55.99793,
+"radius_m": 1055,
+"buildings": 95,
+"types": {
+"HUNGAR_020": 4,
+"HUNGAR_019": 4,
+"HUNGAR_011": 9,
+"HUNGAR_021": 71,
+"HUNGAR_013": 2,
+"HUNGAR_022": 1,
+"HUNGAR_026": 2,
+"HUNGAR_02": 1,
+"HUNGAR_028": 1
+},
+"categories": {
+"ware": 95
+},
+"airfield": "Ras Al Khaimah Intl",
+"airfield_km": 35.5
+},
+{
+"kind": "air base",
+"lat": 25.02176,
+"lon": 55.36832,
+"radius_m": 1406,
+"buildings": 90,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 2,
+"HUNGAR_021": 39,
+"HUNGAR_06": 4,
+"HUNGAR_019": 6,
+"HUNGAR_011": 5,
+"HUNGAR_022": 13,
+"HUNGAR_03": 3,
+"HUNGAR_028": 1,
+"HUNGAR_020": 5,
+"HUNGAR_025": 2,
+"HUNGAR_029": 2,
+"HUNGAR_026": 1,
+"HUNGAR_010": 2,
+"HUNGAR_08": 1,
+"HUNGAR_027": 1,
+"HUNGAR_038": 2,
+"HUNGAR_07": 1
+},
+"categories": {
+"factory": 2,
+"ware": 88
+},
+"airfield": "Al Minhad AFB",
+"airfield_km": 0.6
+},
+{
+"kind": "army base",
+"lat": 24.28731,
+"lon": 54.48891,
+"radius_m": 1182,
+"buildings": 74,
+"types": {
+"HUNGAR_034": 2,
+"HUNGAR_09": 8,
+"HUNGAR_031": 2,
+"HUNGAR_038": 7,
+"HUNGAR_06": 4,
+"HUNGAR_032": 2,
+"HUNGAR_04": 7,
+"HUNGAR_035": 1,
+"HUNGAR_037": 2,
+"HUNGAR_015": 2,
+"HUNGAR_019": 3,
+"HUNGAR_027": 1,
+"HUNGAR_026": 5,
+"HUNGAR_028": 1,
+"HUNGAR_03": 6,
+"HUNGAR_022": 5,
+"HUNGAR_011": 2,
+"HUNGAR_02": 2,
+"HUNGAR_012_MIR": 6,
+"HUNGAR_013": 4,
+"HUNGAR_01": 2
+},
+"categories": {
+"ware": 74
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 7.4
+},
+{
+"kind": "air base",
+"lat": 25.26071,
+"lon": 55.34977,
+"radius_m": 316,
+"buildings": 71,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 69,
+"HUNGAR_029": 1,
+"HUNGAR_022": 1
+},
+"categories": {
+"factory": 69,
+"ware": 2
+},
+"airfield": "Dubai Intl",
+"airfield_km": 1.6
+},
+{
+"kind": "army base",
+"lat": 24.19877,
+"lon": 54.61545,
+"radius_m": 881,
+"buildings": 68,
+"types": {
+"HUNGAR_019": 9,
+"HUNGAR_012": 1,
+"HUNGAR_010": 3,
+"HUNGAR_011": 4,
+"HUNGAR_022": 9,
+"HUNGAR_015": 3,
+"HUNGAR_012_MIR": 6,
+"HUNGAR_014": 3,
+"HUNGAR_01": 2,
+"HUNGAR_027": 4,
+"HUNGAR_021": 14,
+"HUNGAR_024": 3,
+"HUNGAR_028": 3,
+"HUNGAR_032": 2,
+"HUNGAR_038": 2
+},
+"categories": {
+"ware": 68
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 8.8
+},
+{
+"kind": "army base",
+"lat": 25.24539,
+"lon": 55.27059,
+"radius_m": 1222,
+"buildings": 65,
+"types": {
+"HUNGAR_019": 15,
+"HUNGAR_022": 1,
+"HUNGAR_013": 3,
+"HUNGAR_026": 5,
+"HUNGAR_029": 4,
+"HUNGAR_024": 6,
+"HUNGAR_021": 4,
+"HUNGAR_020": 4,
+"HUNGAR_09": 3,
+"HUNGAR_010": 6,
+"HUNGAR_08": 1,
+"HUNGAR_027": 1,
+"HUNGAR_011": 4,
+"HUNGAR_035": 2,
+"HUNGAR_032": 1,
+"HUNGAR_07": 2,
+"HUNGAR_02": 2,
+"HUNGAR_037": 1
+},
+"categories": {
+"ware": 65
+},
+"airfield": "Dubai Intl",
+"airfield_km": 9.6
+},
+{
+"kind": "army base",
+"lat": 24.20465,
+"lon": 54.68279,
+"radius_m": 1298,
+"buildings": 58,
+"types": {
+"HUNGAR_024": 37,
+"HUNGAR_029": 2,
+"HUNGAR_026": 2,
+"HUNGAR_06": 1,
+"HUNGAR_025": 1,
+"HUNGAR_020": 6,
+"HUNGAR_019": 2,
+"HUNGAR_010": 3,
+"HUNGAR_011": 4
+},
+"categories": {
+"ware": 58
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 14.5
+},
+{
+"kind": "army base",
+"lat": 25.28507,
+"lon": 56.01019,
+"radius_m": 300,
+"buildings": 54,
+"types": {
+"HUNGAR_021": 29,
+"HUNGAR_06": 8,
+"HUNGAR_026": 1,
+"HUNGAR_025": 6,
+"HUNGAR_020": 2,
+"HUNGAR_02": 1,
+"HUNGAR_07": 1,
+"HUNGAR_010": 1,
+"HUNGAR_019": 2,
+"HUNGAR_028": 1,
+"HUNGAR_09": 2
+},
+"categories": {
+"ware": 54
+},
+"airfield": "Ras Al Khaimah Intl",
+"airfield_km": 37.0
+},
+{
+"kind": "air base",
+"lat": 26.80346,
+"lon": 53.34716,
+"radius_m": 834,
+"buildings": 50,
+"types": {
+"HUNGAR_020": 5,
+"HUNGAR_021": 16,
+"HUNGAR_06": 2,
+"HUNGAR_013": 2,
+"HUNGAR_011": 4,
+"HUNGAR_010": 6,
+"HUNGAR_029": 2,
+"HUNGAR_015": 6,
+"HUNGAR_022": 4,
+"HUNGAR_019": 1,
+"HUNGAR_026": 2
+},
+"categories": {
+"ware": 50
+},
+"airfield": "Lavan Island",
+"airfield_km": 1.0
+},
+{
+"kind": "air base",
+"lat": 26.25369,
+"lon": 55.30717,
+"radius_m": 465,
+"buildings": 47,
+"types": {
+"HUNGAR_022": 13,
+"HUNGAR_07": 3,
+"HUNGAR_09": 3,
+"HUNGAR_03": 7,
+"HUNGAR_024": 1,
+"HUNGAR_02": 1,
+"HUNGAR_08": 2,
+"HUNGAR_019": 7,
+"HUNGAR_021": 2,
+"HUNGAR_013": 2,
+"HUNGAR_010": 3,
+"HUNGAR_020": 2,
+"HUNGAR_011": 1
+},
+"categories": {
+"ware": 47
+},
+"airfield": "Tunb Island AFB",
+"airfield_km": 1.0
+},
+{
+"kind": "air base",
+"lat": 25.25365,
+"lon": 55.38158,
+"radius_m": 846,
+"buildings": 45,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 7,
+"HUNGAR_06": 1,
+"HUNGAR_021": 1,
+"HUNGAR_037": 26,
+"HUNGAR_032": 6,
+"HUNGAR_025": 3,
+"HUNGAR_08": 1
+},
+"categories": {
+"factory": 7,
+"ware": 38
+},
+"airfield": "Dubai Intl",
+"airfield_km": 1.7
+},
+{
+"kind": "army base",
+"lat": 27.38105,
+"lon": 56.32935,
+"radius_m": 566,
+"buildings": 41,
+"types": {
+"HUNGAR_025": 20,
+"HUNGAR_022": 8,
+"HUNGAR_021": 2,
+"HUNGAR_011": 1,
+"HUNGAR_020": 1,
+"HUNGAR_010": 9
+},
+"categories": {
+"ware": 41
+},
+"airfield": "Bandar Abbas Intl",
+"airfield_km": 18.7
+},
+{
+"kind": "air base",
+"lat": 24.25602,
+"lon": 54.5508,
+"radius_m": 1051,
+"buildings": 39,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 1,
+"HUNGAR_01": 1,
+"HUNGAR_029": 2,
+"HUNGAR_013": 1,
+"HUNGAR_038": 3,
+"HUNGAR_07": 1,
+"HUNGAR_037": 2,
+"HUNGAR_022": 1,
+"HUNGAR_02": 2,
+"HUNGAR_019": 3,
+"HUNGAR_021": 4,
+"HUNGAR_020": 6,
+"HUNGAR_035": 1,
+"HUNGAR_06": 6,
+"HUNGAR_09": 2,
+"HUNGAR_011": 1,
+"HUNGAR_026": 1,
+"DHAFRA_HUNGAR_01": 1
+},
+"categories": {
+"factory": 1,
+"ware": 38
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 0.9
+},
+{
+"kind": "army base",
+"lat": 24.27148,
+"lon": 54.6538,
+"radius_m": 799,
+"buildings": 39,
+"types": {
+"HUNGAR_015": 2,
+"HUNGAR_02": 4,
+"HUNGAR_027": 3,
+"HUNGAR_035": 3,
+"HUNGAR_028": 3,
+"HUNGAR_029": 4,
+"HUNGAR_026": 4,
+"HUNGAR_032": 2,
+"HUNGAR_03": 1,
+"HUNGAR_037": 1,
+"HUNGAR_024": 5,
+"HUNGAR_025": 3,
+"HUNGAR_022": 4
+},
+"categories": {
+"ware": 39
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 11.1
+},
+{
+"kind": "army base",
+"lat": 24.25901,
+"lon": 54.64267,
+"radius_m": 546,
+"buildings": 37,
+"types": {
+"HUNGAR_02": 7,
+"HUNGAR_016": 6,
+"HUNGAR_01": 5,
+"HUNGAR_015": 4,
+"HUNGAR_010": 8,
+"HUNGAR_020": 6,
+"HUNGAR_01_MIR": 1
+},
+"categories": {
+"ware": 37
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 9.7
+},
+{
+"kind": "army base",
+"lat": 27.16616,
+"lon": 56.06818,
+"radius_m": 920,
+"buildings": 34,
+"types": {
+"HUNGAR_013": 9,
+"HUNGAR_021": 10,
+"HUNGAR_027": 2,
+"HUNGAR_06": 6,
+"HUNGAR_03": 7
+},
+"categories": {
+"ware": 34
+},
+"airfield": "Havadarya",
+"airfield_km": 10.3
+},
+{
+"kind": "army base",
+"lat": 25.55722,
+"lon": 55.98053,
+"radius_m": 1311,
+"buildings": 32,
+"types": {
+"HUNGAR_021": 12,
+"HUNGAR_011": 1,
+"HUNGAR_012": 1,
+"HUNGAR_020": 6,
+"HUNGAR_024": 3,
+"HUNGAR_029": 2,
+"HUNGAR_019": 3,
+"HUNGAR_025": 1,
+"HUNGAR_02": 2,
+"HUNGAR_022": 1
+},
+"categories": {
+"ware": 32
+},
+"airfield": "Ras Al Khaimah Intl",
+"airfield_km": 7.5
+},
+{
+"kind": "army base",
+"lat": 24.4967,
+"lon": 54.39669,
+"radius_m": 873,
+"buildings": 31,
+"types": {
+"HUNGAR_012_MIR": 2,
+"HUNGAR_011": 2,
+"HUNGAR_01": 1,
+"HUNGAR_010": 1,
+"HUNGAR_027": 3,
+"HUNGAR_013": 2,
+"HUNGAR_020": 2,
+"HUNGAR_019": 1,
+"HUNGAR_026": 3,
+"HUNGAR_022": 1,
+"HUNGAR_02": 1,
+"HUNGAR_029": 4,
+"HUNGAR_032": 1,
+"HUNGAR_08": 6,
+"HUNGAR_038": 1
+},
+"categories": {
+"ware": 31
+},
+"airfield": "Al-Bateen",
+"airfield_km": 9.8
+},
+{
+"kind": "army base",
+"lat": 24.23753,
+"lon": 55.72991,
+"radius_m": 563,
+"buildings": 30,
+"types": {
+"HUNGAR_027": 3,
+"HUNGAR_011": 3,
+"HUNGAR_020": 3,
+"HUNGAR_06": 6,
+"HUNGAR_021": 3,
+"HUNGAR_019": 3,
+"HUNGAR_03": 3,
+"HUNGAR_02": 3,
+"HUNGAR_08": 3
+},
+"categories": {
+"ware": 30
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 12.5
+},
+{
+"kind": "air base",
+"lat": 24.43979,
+"lon": 54.51986,
+"radius_m": 519,
+"buildings": 30,
+"types": {
+"HUNGAR_013": 3,
+"HUNGAR_011": 2,
+"HUNGAR_09": 1,
+"HUNGAR_019": 4,
+"HUNGAR_010": 5,
+"HUNGAR_021": 3,
+"HUNGAR_026": 3,
+"HUNGAR_01_MIR": 1,
+"HUNGAR_02": 3,
+"HUNGAR_020": 5
+},
+"categories": {
+"ware": 30
+},
+"airfield": "Sas Al Nakheel",
+"airfield_km": 0.3
+},
+{
+"kind": "army base",
+"lat": 25.47897,
+"lon": 55.50845,
+"radius_m": 1129,
+"buildings": 30,
+"types": {
+"HUNGAR_020": 9,
+"HUNGAR_021": 8,
+"HUNGAR_024": 2,
+"HUNGAR_019": 6,
+"HUNGAR_03": 1,
+"HUNGAR_026": 1,
+"HUNGAR_02": 1,
+"HUNGAR_025": 1,
+"HUNGAR_011": 1
+},
+"categories": {
+"ware": 30
+},
+"airfield": "Sharjah Intl",
+"airfield_km": 16.4
+},
+{
+"kind": "air base",
+"lat": 24.8797,
+"lon": 55.13912,
+"radius_m": 27,
+"buildings": 29,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 29
+},
+"categories": {
+"factory": 29
+},
+"airfield": "Al Maktoum Intl",
+"airfield_km": 2.9
+},
+{
+"kind": "air base",
+"lat": 29.53781,
+"lon": 52.56776,
+"radius_m": 616,
+"buildings": 28,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 17,
+"HUNGAR_021": 3,
+"HUNGAR_024": 2,
+"HUNGAR_010": 3,
+"HUNGAR_019": 3
+},
+"categories": {
+"factory": 17,
+"ware": 11
+},
+"airfield": "Shiraz Intl",
+"airfield_km": 2.3
+},
+{
+"kind": "army base",
+"lat": 24.27061,
+"lon": 54.58823,
+"radius_m": 420,
+"buildings": 28,
+"types": {
+"HUNGAR_029": 6,
+"HUNGAR_08": 10,
+"HUNGAR_04": 3,
+"HUNGAR_03": 1,
+"HUNGAR_07": 2,
+"HUNGAR_09": 1,
+"HUNGAR_038": 3,
+"HUNGAR_032": 1,
+"HUNGAR_035": 1
+},
+"categories": {
+"ware": 28
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 4.8
+},
+{
+"kind": "air base",
+"lat": 26.1657,
+"lon": 56.23535,
+"radius_m": 332,
+"buildings": 27,
+"types": {
+"AIRBASE_ANTENNA_01": 2,
+"US_AFB_STEEL_BOX_PACK": 2,
+"HUNGAR_021": 9,
+"HUNGAR_06": 1,
+"HUNGAR_04": 1,
+"HUNGAR_025": 5,
+"HUNGAR_07": 3,
+"HUNGAR_026": 1,
+"HUNGAR_020": 1,
+"HUNGAR_010": 2
+},
+"categories": {
+"comms": 2,
+"factory": 2,
+"ware": 23
+},
+"airfield": "Khasab",
+"airfield_km": 0.7
+},
+{
+"kind": "air base",
+"lat": 25.11008,
+"lon": 56.33787,
+"radius_m": 867,
+"buildings": 27,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 9,
+"HUNGAR_024": 1,
+"HUNGAR_025": 2,
+"HUNGAR_026": 1,
+"HUNGAR_02": 2,
+"HUNGAR_020": 1,
+"HUNGAR_021": 5,
+"HUNGAR_022": 2,
+"HUNGAR_03": 1,
+"HUNGAR_06": 2,
+"HUNGAR_013": 1
+},
+"categories": {
+"factory": 9,
+"ware": 18
+},
+"airfield": "Fujairah Intl",
+"airfield_km": 1.1
+},
+{
+"kind": "air base",
+"lat": 29.55117,
+"lon": 52.5772,
+"radius_m": 609,
+"buildings": 27,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 25,
+"HUNGAR_035": 1,
+"HUNGAR_038": 1
+},
+"categories": {
+"factory": 25,
+"ware": 2
+},
+"airfield": "Shiraz Intl",
+"airfield_km": 1.8
+},
+{
+"kind": "air base",
+"lat": 24.24914,
+"lon": 54.56176,
+"radius_m": 484,
+"buildings": 27,
+"types": {
+"HUNGAR_035": 2,
+"HUNGAR_021": 8,
+"HUNGAR_024": 1,
+"HUNGAR_022": 5,
+"HUNGAR_013": 2,
+"HUNGAR_025": 5,
+"HUNGAR_09": 1,
+"HUNGAR_011": 1,
+"DHAFRA_HUNGAR_01": 1,
+"HUNGAR_020": 1
+},
+"categories": {
+"ware": 27
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 1.4
+},
+{
+"kind": "army base",
+"lat": 24.47851,
+"lon": 54.4206,
+"radius_m": 240,
+"buildings": 27,
+"types": {
+"HUNGAR_031": 1,
+"HUNGAR_035": 1,
+"HUNGAR_025": 15,
+"HUNGAR_026": 10
+},
+"categories": {
+"ware": 27
+},
+"airfield": "Al-Bateen",
+"airfield_km": 6.8
+},
+{
+"kind": "army base",
+"lat": 24.68967,
+"lon": 54.6729,
+"radius_m": 545,
+"buildings": 27,
+"types": {
+"HUNGAR_010": 19,
+"HUNGAR_01": 6,
+"HUNGAR_027": 1,
+"HUNGAR_016": 1
+},
+"categories": {
+"ware": 27
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 26.2
+},
+{
+"kind": "air base",
+"lat": 24.4473,
+"lon": 54.50872,
+"radius_m": 653,
+"buildings": 26,
+"types": {
+"HUNGAR_011": 3,
+"HUNGAR_026": 3,
+"HUNGAR_022": 5,
+"HUNGAR_029": 3,
+"HUNGAR_024": 2,
+"HUNGAR_027": 1,
+"HUNGAR_06": 3,
+"HUNGAR_021": 3,
+"HUNGAR_032": 1,
+"HUNGAR_020": 1,
+"HUNGAR_019": 1
+},
+"categories": {
+"ware": 26
+},
+"airfield": "Sas Al Nakheel",
+"airfield_km": 1.1
+},
+{
+"kind": "army base",
+"lat": 24.29485,
+"lon": 54.46181,
+"radius_m": 739,
+"buildings": 24,
+"types": {
+"HUNGAR_037": 2,
+"HUNGAR_015": 1,
+"HUNGAR_035": 1,
+"HUNGAR_016": 1,
+"HUNGAR_032": 2,
+"HUNGAR_09": 4,
+"HUNGAR_06": 8,
+"HUNGAR_07": 1,
+"HUNGAR_08": 1,
+"HUNGAR_038": 3
+},
+"categories": {
+"ware": 24
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 10.1
+},
+{
+"kind": "army base",
+"lat": 27.15741,
+"lon": 56.05058,
+"radius_m": 288,
+"buildings": 24,
+"types": {
+"HUNGAR_06": 24
+},
+"categories": {
+"ware": 24
+},
+"airfield": "Havadarya",
+"airfield_km": 12.0
+},
+{
+"kind": "air base",
+"lat": 29.52758,
+"lon": 52.62703,
+"radius_m": 851,
+"buildings": 24,
+"types": {
+"HUNGAR_026": 3,
+"HUNGAR_01_MIR": 1,
+"HUNGAR_013": 5,
+"HUNGAR_010": 8,
+"HUNGAR_02": 1,
+"HUNGAR_03": 1,
+"DHAFRA_HUNGAR_01": 1,
+"HUNGAR_06": 1,
+"HUNGAR_032": 1,
+"HUNGAR_029": 1,
+"HUNGAR_011": 1
+},
+"categories": {
+"ware": 24
+},
+"airfield": "Shiraz Intl",
+"airfield_km": 3.8
+},
+{
+"kind": "air base",
+"lat": 24.43299,
+"lon": 54.63673,
+"radius_m": 620,
+"buildings": 23,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 1,
+"HUNGAR_06": 6,
+"HUNGAR_026": 4,
+"HUNGAR_021": 7,
+"HUNGAR_037": 2,
+"HUNGAR_022": 2,
+"HUNGAR_010": 1
+},
+"categories": {
+"factory": 1,
+"ware": 22
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 2.9
+},
+{
+"kind": "army base",
+"lat": 24.79136,
+"lon": 54.7013,
+"radius_m": 772,
+"buildings": 23,
+"types": {
+"HUNGAR_016": 4,
+"HUNGAR_010": 5,
+"HUNGAR_01": 5,
+"HUNGAR_025": 5,
+"HUNGAR_019": 4
+},
+"categories": {
+"ware": 23
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 37.6
+},
+{
+"kind": "army base",
+"lat": 25.32569,
+"lon": 55.65669,
+"radius_m": 721,
+"buildings": 22,
+"types": {
+"AIRBASE_ANTENNA_01": 1,
+"HUNGAR_013": 2,
+"HUNGAR_011": 5,
+"HUNGAR_06": 3,
+"HUNGAR_021": 5,
+"HUNGAR_025": 2,
+"HUNGAR_019": 2,
+"HUNGAR_02": 1,
+"HUNGAR_026": 1
+},
+"categories": {
+"comms": 1,
+"ware": 21
+},
+"airfield": "Sharjah Intl",
+"airfield_km": 13.9
+},
+{
+"kind": "army base",
+"lat": 24.19669,
+"lon": 54.63067,
+"radius_m": 315,
+"buildings": 22,
+"types": {
+"HUNGAR_09": 5,
+"HUNGAR_06": 5,
+"HUNGAR_08": 3,
+"HUNGAR_07": 7,
+"HUNGAR_04": 2
+},
+"categories": {
+"ware": 22
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 10.2
+},
+{
+"kind": "army base",
+"lat": 24.27004,
+"lon": 54.46995,
+"radius_m": 825,
+"buildings": 22,
+"types": {
+"HUNGAR_029": 2,
+"HUNGAR_032": 2,
+"HUNGAR_035": 1,
+"HUNGAR_01": 3,
+"HUNGAR_02": 1,
+"HUNGAR_028": 1,
+"HUNGAR_03": 2,
+"HUNGAR_026": 1,
+"HUNGAR_015": 2,
+"HUNGAR_01_MIR": 1,
+"HUNGAR_011": 4,
+"HUNGAR_038": 1,
+"HUNGAR_034": 1
+},
+"categories": {
+"ware": 22
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 8.2
+},
+{
+"kind": "air base",
+"lat": 25.01974,
+"lon": 55.34807,
+"radius_m": 546,
+"buildings": 21,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 6,
+"HUNGAR_021": 10,
+"HUNGAR_022": 4,
+"HUNGAR_035": 1
+},
+"categories": {
+"factory": 6,
+"ware": 15
+},
+"airfield": "Al Minhad AFB",
+"airfield_km": 2.0
+},
+{
+"kind": "air base",
+"lat": 29.54534,
+"lon": 52.59155,
+"radius_m": 670,
+"buildings": 21,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 10,
+"HUNGAR_019": 3,
+"HUNGAR_011": 3,
+"HUNGAR_025": 1,
+"HUNGAR_028": 1,
+"HUNGAR_015": 1,
+"HUNGAR_014": 1,
+"HUNGAR_01": 1
+},
+"categories": {
+"factory": 10,
+"ware": 11
+},
+"airfield": "Shiraz Intl",
+"airfield_km": 0.5
+},
+{
+"kind": "army base",
+"lat": 24.29796,
+"lon": 54.452,
+"radius_m": 498,
+"buildings": 21,
+"types": {
+"HUNGAR_09": 6,
+"HUNGAR_035": 2,
+"HUNGAR_06": 2,
+"HUNGAR_07": 3,
+"HUNGAR_012_MIR": 1,
+"HUNGAR_013": 1,
+"HUNGAR_03": 3,
+"HUNGAR_029": 2,
+"HUNGAR_032": 1
+},
+"categories": {
+"ware": 21
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 11.2
+},
+{
+"kind": "air base",
+"lat": 27.23335,
+"lon": 56.37806,
+"radius_m": 664,
+"buildings": 21,
+"types": {
+"HUNGAR_03": 15,
+"HUNGAR_021": 6
+},
+"categories": {
+"ware": 21
+},
+"airfield": "Bandar Abbas Intl",
+"airfield_km": 1.7
+},
+{
+"kind": "army base",
+"lat": 29.52924,
+"lon": 52.54413,
+"radius_m": 837,
+"buildings": 21,
+"types": {
+"HUNGAR_011": 7,
+"HUNGAR_010": 1,
+"HUNGAR_019": 5,
+"HUNGAR_06": 2,
+"HUNGAR_026": 2,
+"HUNGAR_013": 2,
+"HUNGAR_021": 2
+},
+"categories": {
+"ware": 21
+},
+"airfield": "Shiraz Intl",
+"airfield_km": 4.7
+},
+{
+"kind": "army base",
+"lat": 25.21578,
+"lon": 55.52928,
+"radius_m": 372,
+"buildings": 20,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 9,
+"HUNGAR_026": 1,
+"HUNGAR_027": 1,
+"HUNGAR_021": 4,
+"HUNGAR_010": 1,
+"HUNGAR_022": 1,
+"HUNGAR_013": 1,
+"HUNGAR_025": 2
+},
+"categories": {
+"factory": 9,
+"ware": 11
+},
+"airfield": "Sharjah Intl",
+"airfield_km": 12.8
+},
+{
+"kind": "army base",
+"lat": 24.50241,
+"lon": 54.41065,
+"radius_m": 512,
+"buildings": 20,
+"types": {
+"HUNGAR_021": 3,
+"HUNGAR_02": 1,
+"HUNGAR_011": 6,
+"HUNGAR_01": 1,
+"HUNGAR_019": 2,
+"HUNGAR_027": 2,
+"HUNGAR_024": 2,
+"HUNGAR_015": 1,
+"HUNGAR_026": 1,
+"HUNGAR_028": 1
+},
+"categories": {
+"ware": 20
+},
+"airfield": "Al-Bateen",
+"airfield_km": 9.5
+},
+{
+"kind": "army base",
+"lat": 26.9477,
+"lon": 56.27993,
+"radius_m": 515,
+"buildings": 19,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 6,
+"HUNGAR_010": 1,
+"HUNGAR_022": 2,
+"HUNGAR_025": 5,
+"HUNGAR_021": 1,
+"HUNGAR_026": 4
+},
+"categories": {
+"factory": 6,
+"ware": 13
+},
+"airfield": "Havadarya",
+"airfield_km": 25.6
+},
+{
+"kind": "army base",
+"lat": 25.46288,
+"lon": 55.50668,
+"radius_m": 612,
+"buildings": 19,
+"types": {
+"HUNGAR_013": 2,
+"HUNGAR_02": 3,
+"HUNGAR_024": 3,
+"HUNGAR_03": 1,
+"HUNGAR_025": 1,
+"HUNGAR_010": 1,
+"HUNGAR_032": 1,
+"HUNGAR_020": 1,
+"HUNGAR_019": 4,
+"HUNGAR_029": 2
+},
+"categories": {
+"ware": 19
+},
+"airfield": "Sharjah Intl",
+"airfield_km": 14.7
+},
+{
+"kind": "army base",
+"lat": 24.21076,
+"lon": 54.43496,
+"radius_m": 176,
+"buildings": 18,
+"types": {
+"HUNGAR_010": 9,
+"HUNGAR_011": 9
+},
+"categories": {
+"ware": 18
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 12.2
+},
+{
+"kind": "army base",
+"lat": 25.31188,
+"lon": 56.37122,
+"radius_m": 643,
+"buildings": 18,
+"types": {
+"HUNGAR_06": 5,
+"HUNGAR_020": 2,
+"HUNGAR_027": 2,
+"HUNGAR_019": 2,
+"HUNGAR_029": 1,
+"HUNGAR_08": 3,
+"HUNGAR_011": 2,
+"HUNGAR_021": 1
+},
+"categories": {
+"ware": 18
+},
+"airfield": "Fujairah Intl",
+"airfield_km": 22.7
+},
+{
+"kind": "army base",
+"lat": 24.29184,
+"lon": 54.62574,
+"radius_m": 349,
+"buildings": 17,
+"types": {
+"HUNGAR_03": 3,
+"HUNGAR_029": 4,
+"HUNGAR_025": 3,
+"HUNGAR_024": 3,
+"HUNGAR_028": 2,
+"HUNGAR_027": 2
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 9.3
+},
+{
+"kind": "army base",
+"lat": 25.14979,
+"lon": 55.42849,
+"radius_m": 416,
+"buildings": 17,
+"types": {
+"HUNGAR_019": 4,
+"HUNGAR_011": 2,
+"HUNGAR_022": 2,
+"HUNGAR_010": 1,
+"HUNGAR_020": 1,
+"HUNGAR_021": 4,
+"HUNGAR_03": 1,
+"HUNGAR_06": 2
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Dubai Intl",
+"airfield_km": 13.4
+},
+{
+"kind": "air base",
+"lat": 25.26758,
+"lon": 55.35513,
+"radius_m": 850,
+"buildings": 17,
+"types": {
+"HUNGAR_035": 1,
+"HUNGAR_011": 10,
+"HUNGAR_032": 4,
+"HUNGAR_010": 1,
+"HUNGAR_06": 1
+},
+"categories": {
+"ware": 17
+},
+"airfield": "Dubai Intl",
+"airfield_km": 1.6
+},
+{
+"kind": "air base",
+"lat": 25.25352,
+"lon": 55.34718,
+"radius_m": 946,
+"buildings": 16,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 1,
+"HUNGAR_026": 2,
+"HUNGAR_032": 13
+},
+"categories": {
+"factory": 1,
+"ware": 15
+},
+"airfield": "Dubai Intl",
+"airfield_km": 1.8
+},
+{
+"kind": "army base",
+"lat": 24.3788,
+"lon": 54.71163,
+"radius_m": 184,
+"buildings": 16,
+"types": {
+"HUNGAR_019": 6,
+"HUNGAR_02": 5,
+"HUNGAR_020": 5
+},
+"categories": {
+"ware": 16
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 10.1
+},
+{
+"kind": "army base",
+"lat": 24.48575,
+"lon": 54.96483,
+"radius_m": 899,
+"buildings": 16,
+"types": {
+"HUNGAR_024": 16
+},
+"categories": {
+"ware": 16
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 31.7
+},
+{
+"kind": "army base",
+"lat": 24.21505,
+"lon": 54.56526,
+"radius_m": 445,
+"buildings": 15,
+"types": {
+"HUNGAR_09": 12,
+"HUNGAR_029": 1,
+"HUNGAR_013": 1,
+"HUNGAR_01": 1
+},
+"categories": {
+"ware": 15
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 4.1
+},
+{
+"kind": "army base",
+"lat": 24.42063,
+"lon": 54.61797,
+"radius_m": 363,
+"buildings": 15,
+"types": {
+"HUNGAR_021": 5,
+"HUNGAR_010": 3,
+"HUNGAR_011": 2,
+"HUNGAR_013": 4,
+"HUNGAR_019": 1
+},
+"categories": {
+"ware": 15
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 5.2
+},
+{
+"kind": "air base",
+"lat": 24.88031,
+"lon": 55.12732,
+"radius_m": 443,
+"buildings": 15,
+"types": {
+"HUNGAR_07": 3,
+"HUNGAR_06": 3,
+"HUNGAR_08": 3,
+"HUNGAR_09": 3,
+"HUNGAR_038": 1,
+"HUNGAR_04": 1,
+"HUNGAR_037": 1
+},
+"categories": {
+"ware": 15
+},
+"airfield": "Al Maktoum Intl",
+"airfield_km": 3.8
+},
+{
+"kind": "army base",
+"lat": 25.13783,
+"lon": 55.26801,
+"radius_m": 590,
+"buildings": 15,
+"types": {
+"HUNGAR_021": 6,
+"HUNGAR_029": 1,
+"HUNGAR_011": 4,
+"HUNGAR_025": 1,
+"HUNGAR_026": 1,
+"HUNGAR_013": 2
+},
+"categories": {
+"ware": 15
+},
+"airfield": "Al Minhad AFB",
+"airfield_km": 15.7
+},
+{
+"kind": "air base",
+"lat": 26.15451,
+"lon": 56.23904,
+"radius_m": 306,
+"buildings": 14,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 6,
+"HUNGAR_029": 1,
+"HUNGAR_06": 1,
+"HUNGAR_021": 3,
+"HUNGAR_019": 3
+},
+"categories": {
+"factory": 6,
+"ware": 8
+},
+"airfield": "Khasab",
+"airfield_km": 1.7
+},
+{
+"kind": "air base",
+"lat": 24.27856,
+"lon": 55.60224,
+"radius_m": 495,
+"buildings": 14,
+"types": {
+"HUNGAR_011": 5,
+"HUNGAR_029": 1,
+"HUNGAR_022": 2,
+"HUNGAR_032": 1,
+"HUNGAR_026": 1,
+"HUNGAR_035": 1,
+"HUNGAR_010": 2,
+"HUNGAR_03": 1
+},
+"categories": {
+"ware": 14
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 2.0
+},
+{
+"kind": "army base",
+"lat": 24.34641,
+"lon": 54.6918,
+"radius_m": 258,
+"buildings": 14,
+"types": {
+"HUNGAR_09": 4,
+"HUNGAR_06": 6,
+"HUNGAR_037": 1,
+"HUNGAR_035": 1,
+"HUNGAR_038": 2
+},
+"categories": {
+"ware": 14
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 12.5
+},
+{
+"kind": "army base",
+"lat": 24.98185,
+"lon": 55.04683,
+"radius_m": 669,
+"buildings": 14,
+"types": {
+"HUNGAR_025": 5,
+"HUNGAR_038": 3,
+"HUNGAR_01_MIR": 2,
+"HUNGAR_010": 1,
+"HUNGAR_06": 2,
+"HUNGAR_035": 1
+},
+"categories": {
+"ware": 14
+},
+"airfield": "Al Maktoum Intl",
+"airfield_km": 14.8
+},
+{
+"kind": "army base",
+"lat": 25.41344,
+"lon": 55.45493,
+"radius_m": 500,
+"buildings": 14,
+"types": {
+"HUNGAR_03": 1,
+"HUNGAR_029": 2,
+"HUNGAR_026": 6,
+"HUNGAR_025": 3,
+"HUNGAR_013": 1,
+"HUNGAR_027": 1
+},
+"categories": {
+"ware": 14
+},
+"airfield": "Sharjah Intl",
+"airfield_km": 11.2
+},
+{
+"kind": "army base",
+"lat": 29.51066,
+"lon": 52.62458,
+"radius_m": 716,
+"buildings": 14,
+"types": {
+"HUNGAR_026": 3,
+"HUNGAR_019": 2,
+"HUNGAR_06": 3,
+"HUNGAR_022": 3,
+"HUNGAR_032": 1,
+"HUNGAR_010": 1,
+"HUNGAR_029": 1
+},
+"categories": {
+"ware": 14
+},
+"airfield": "Shiraz Intl",
+"airfield_km": 4.7
+},
+{
+"kind": "army base",
+"lat": 29.54335,
+"lon": 52.63238,
+"radius_m": 195,
+"buildings": 14,
+"types": {
+"HUNGAR_013": 3,
+"HUNGAR_019": 5,
+"HUNGAR_021": 3,
+"HUNGAR_011": 2,
+"HUNGAR_026": 1
+},
+"categories": {
+"ware": 14
+},
+"airfield": "Shiraz Intl",
+"airfield_km": 4.0
+},
+{
+"kind": "air base",
+"lat": 24.44628,
+"lon": 54.67538,
+"radius_m": 333,
+"buildings": 13,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 2,
+"HUNGAR_021": 8,
+"HUNGAR_032": 1,
+"HUNGAR_01": 1,
+"HUNGAR_022": 1
+},
+"categories": {
+"factory": 2,
+"ware": 11
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 2.3
+},
+{
+"kind": "air base",
+"lat": 26.53286,
+"lon": 53.96968,
+"radius_m": 587,
+"buildings": 13,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 2,
+"HUNGAR_011": 2,
+"DHAFRA_HUNGAR_01": 1,
+"HUNGAR_034": 1,
+"HUNGAR_028": 1,
+"HUNGAR_021": 4,
+"HUNGAR_010": 2
+},
+"categories": {
+"factory": 2,
+"ware": 11
+},
+"airfield": "Kish Intl",
+"airfield_km": 1.2
+},
+{
+"kind": "army base",
+"lat": 24.2831,
+"lon": 54.63711,
+"radius_m": 324,
+"buildings": 13,
+"types": {
+"HUNGAR_02": 4,
+"HUNGAR_035": 3,
+"HUNGAR_020": 2,
+"HUNGAR_021": 3,
+"HUNGAR_032": 1
+},
+"categories": {
+"ware": 13
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 9.9
+},
+{
+"kind": "army base",
+"lat": 24.30097,
+"lon": 54.5712,
+"radius_m": 445,
+"buildings": 13,
+"types": {
+"HUNGAR_035": 2,
+"HUNGAR_025": 1,
+"HUNGAR_027": 1,
+"HUNGAR_021": 2,
+"HUNGAR_026": 2,
+"HUNGAR_022": 2,
+"HUNGAR_019": 2,
+"HUNGAR_031": 1
+},
+"categories": {
+"ware": 13
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 6.3
+},
+{
+"kind": "air base",
+"lat": 24.42661,
+"lon": 54.52836,
+"radius_m": 497,
+"buildings": 13,
+"types": {
+"HUNGAR_029": 3,
+"HUNGAR_032": 1,
+"HUNGAR_026": 3,
+"HUNGAR_024": 3,
+"HUNGAR_035": 3
+},
+"categories": {
+"ware": 13
+},
+"airfield": "Sas Al Nakheel",
+"airfield_km": 2.0
+},
+{
+"kind": "army base",
+"lat": 24.81437,
+"lon": 54.65892,
+"radius_m": 150,
+"buildings": 13,
+"types": {
+"HUNGAR_021": 10,
+"HUNGAR_024": 2,
+"HUNGAR_020": 1
+},
+"categories": {
+"ware": 13
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 39.9
+},
+{
+"kind": "army base",
+"lat": 27.33882,
+"lon": 56.42714,
+"radius_m": 324,
+"buildings": 13,
+"types": {
+"HUNGAR_019": 1,
+"HUNGAR_022": 1,
+"HUNGAR_011": 3,
+"HUNGAR_026": 2,
+"HUNGAR_027": 2,
+"HUNGAR_020": 1,
+"HUNGAR_02": 2,
+"HUNGAR_03": 1
+},
+"categories": {
+"ware": 13
+},
+"airfield": "Bandar Abbas Intl",
+"airfield_km": 14.2
+},
+{
+"kind": "air base",
+"lat": 24.44119,
+"lon": 54.65633,
+"radius_m": 152,
+"buildings": 12,
+"types": {
+"AIRBASE_ANTENNA_01": 1,
+"HUNGAR_026": 4,
+"HUNGAR_08": 7
+},
+"categories": {
+"comms": 1,
+"ware": 11
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 1.4
+},
+{
+"kind": "air base",
+"lat": 24.43224,
+"lon": 54.44606,
+"radius_m": 629,
+"buildings": 12,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 2,
+"HUNGAR_014": 1,
+"HUNGAR_011": 1,
+"HUNGAR_026": 1,
+"HUNGAR_025": 1,
+"HUNGAR_032": 1,
+"HUNGAR_035": 1,
+"HUNGAR_027": 1,
+"HUNGAR_024": 2,
+"HUNGAR_021": 1
+},
+"categories": {
+"factory": 2,
+"ware": 10
+},
+"airfield": "Al-Bateen",
+"airfield_km": 1.3
+},
+{
+"kind": "air base",
+"lat": 24.24329,
+"lon": 54.56931,
+"radius_m": 528,
+"buildings": 12,
+"types": {
+"HUNGAR_027": 1,
+"HUNGAR_024": 2,
+"HUNGAR_02": 1,
+"HUNGAR_025": 1,
+"DHAFRA_HUNGAR_01": 3,
+"HUNGAR_021": 2,
+"HUNGAR_022": 2
+},
+"categories": {
+"ware": 12
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 2.3
+},
+{
+"kind": "army base",
+"lat": 24.53624,
+"lon": 54.63263,
+"radius_m": 162,
+"buildings": 12,
+"types": {
+"HUNGAR_02": 4,
+"HUNGAR_020": 5,
+"HUNGAR_019": 2,
+"HUNGAR_01_MIR": 1
+},
+"categories": {
+"ware": 12
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 9.4
+},
+{
+"kind": "army base",
+"lat": 25.30395,
+"lon": 56.37079,
+"radius_m": 271,
+"buildings": 12,
+"types": {
+"HUNGAR_06": 4,
+"HUNGAR_03": 1,
+"HUNGAR_07": 4,
+"HUNGAR_011": 3
+},
+"categories": {
+"ware": 12
+},
+"airfield": "Fujairah Intl",
+"airfield_km": 21.8
+},
+{
+"kind": "army base",
+"lat": 27.1551,
+"lon": 56.04446,
+"radius_m": 384,
+"buildings": 12,
+"types": {
+"HUNGAR_06": 12
+},
+"categories": {
+"ware": 12
+},
+"airfield": "Havadarya",
+"airfield_km": 12.6
+},
+{
+"kind": "army base",
+"lat": 27.1784,
+"lon": 56.09673,
+"radius_m": 541,
+"buildings": 12,
+"types": {
+"HUNGAR_03": 3,
+"HUNGAR_021": 7,
+"HUNGAR_013": 2
+},
+"categories": {
+"ware": 12
+},
+"airfield": "Havadarya",
+"airfield_km": 7.8
+},
+{
+"kind": "air base",
+"lat": 30.29684,
+"lon": 56.96697,
+"radius_m": 268,
+"buildings": 12,
+"types": {
+"HUNGAR_025": 4,
+"HUNGAR_010": 2,
+"HUNGAR_011": 2,
+"HUNGAR_01": 2,
+"HUNGAR_020": 2
+},
+"categories": {
+"ware": 12
+},
+"airfield": "Kerman",
+"airfield_km": 3.0
+},
+{
+"kind": "air base",
+"lat": 25.61708,
+"lon": 55.94206,
+"radius_m": 467,
+"buildings": 11,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 1,
+"HUNGAR_013": 1,
+"HUNGAR_021": 2,
+"HUNGAR_020": 2,
+"HUNGAR_029": 1,
+"HUNGAR_02": 1,
+"HUNGAR_011": 1,
+"HUNGAR_06": 1,
+"HUNGAR_016": 1
+},
+"categories": {
+"factory": 1,
+"ware": 10
+},
+"airfield": "Ras Al Khaimah Intl",
+"airfield_km": 0.5
+},
+{
+"kind": "air base",
+"lat": 24.22665,
+"lon": 54.54728,
+"radius_m": 405,
+"buildings": 11,
+"types": {
+"HUNGAR_025": 2,
+"HUNGAR_013": 2,
+"HUNGAR_015": 2,
+"HUNGAR_02": 2,
+"HUNGAR_029": 1,
+"HUNGAR_019": 1,
+"HUNGAR_024": 1
+},
+"categories": {
+"ware": 11
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 2.4
+},
+{
+"kind": "army base",
+"lat": 24.2802,
+"lon": 54.43258,
+"radius_m": 389,
+"buildings": 11,
+"types": {
+"HUNGAR_035": 1,
+"HUNGAR_01": 2,
+"HUNGAR_010": 6,
+"HUNGAR_024": 2
+},
+"categories": {
+"ware": 11
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 12.2
+},
+{
+"kind": "army base",
+"lat": 24.50495,
+"lon": 54.6154,
+"radius_m": 361,
+"buildings": 11,
+"types": {
+"HUNGAR_025": 5,
+"HUNGAR_026": 3,
+"HUNGAR_024": 3
+},
+"categories": {
+"ware": 11
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 6.9
+},
+{
+"kind": "army base",
+"lat": 24.74776,
+"lon": 54.65856,
+"radius_m": 137,
+"buildings": 11,
+"types": {
+"HUNGAR_08": 4,
+"HUNGAR_06": 6,
+"HUNGAR_032": 1
+},
+"categories": {
+"ware": 11
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 32.5
+},
+{
+"kind": "army base",
+"lat": 25.06322,
+"lon": 55.12176,
+"radius_m": 785,
+"buildings": 11,
+"types": {
+"HUNGAR_06": 1,
+"HUNGAR_022": 1,
+"HUNGAR_026": 4,
+"HUNGAR_025": 2,
+"HUNGAR_020": 1,
+"HUNGAR_011": 1,
+"HUNGAR_021": 1
+},
+"categories": {
+"ware": 11
+},
+"airfield": "Al Maktoum Intl",
+"airfield_km": 18.8
+},
+{
+"kind": "army base",
+"lat": 25.47301,
+"lon": 55.49785,
+"radius_m": 116,
+"buildings": 11,
+"types": {
+"HUNGAR_035": 1,
+"HUNGAR_019": 10
+},
+"categories": {
+"ware": 11
+},
+"airfield": "Sharjah Intl",
+"airfield_km": 15.9
+},
+{
+"kind": "air base",
+"lat": 23.64993,
+"lon": 53.81077,
+"radius_m": 74,
+"buildings": 10,
+"types": {
+"HUNGAR_024": 1,
+"HUNGAR_037": 2,
+"HUNGAR_025": 1,
+"HUNGAR_09": 6
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Liwa AFB",
+"airfield_km": 1.4
+},
+{
+"kind": "army base",
+"lat": 24.18032,
+"lon": 55.646,
+"radius_m": 292,
+"buildings": 10,
+"types": {
+"HUNGAR_08": 1,
+"HUNGAR_02": 1,
+"HUNGAR_021": 1,
+"HUNGAR_03": 1,
+"HUNGAR_011": 1,
+"HUNGAR_020": 1,
+"HUNGAR_027": 1,
+"HUNGAR_06": 2,
+"HUNGAR_019": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 9.7
+},
+{
+"kind": "army base",
+"lat": 24.18367,
+"lon": 55.66406,
+"radius_m": 309,
+"buildings": 10,
+"types": {
+"HUNGAR_011": 1,
+"HUNGAR_019": 1,
+"HUNGAR_020": 1,
+"HUNGAR_06": 2,
+"HUNGAR_08": 1,
+"HUNGAR_02": 1,
+"HUNGAR_021": 1,
+"HUNGAR_03": 1,
+"HUNGAR_027": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 10.2
+},
+{
+"kind": "army base",
+"lat": 24.18749,
+"lon": 55.65587,
+"radius_m": 279,
+"buildings": 10,
+"types": {
+"HUNGAR_02": 1,
+"HUNGAR_08": 1,
+"HUNGAR_03": 1,
+"HUNGAR_06": 2,
+"HUNGAR_027": 1,
+"HUNGAR_021": 1,
+"HUNGAR_011": 1,
+"HUNGAR_020": 1,
+"HUNGAR_019": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 9.4
+},
+{
+"kind": "army base",
+"lat": 24.18818,
+"lon": 55.7123,
+"radius_m": 219,
+"buildings": 10,
+"types": {
+"HUNGAR_08": 1,
+"HUNGAR_03": 1,
+"HUNGAR_027": 1,
+"HUNGAR_021": 1,
+"HUNGAR_011": 1,
+"HUNGAR_020": 1,
+"HUNGAR_06": 2,
+"HUNGAR_02": 1,
+"HUNGAR_019": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 13.2
+},
+{
+"kind": "army base",
+"lat": 24.18928,
+"lon": 55.69379,
+"radius_m": 405,
+"buildings": 10,
+"types": {
+"HUNGAR_06": 2,
+"HUNGAR_027": 1,
+"HUNGAR_020": 1,
+"HUNGAR_019": 1,
+"HUNGAR_03": 1,
+"HUNGAR_021": 1,
+"HUNGAR_011": 1,
+"HUNGAR_02": 1,
+"HUNGAR_08": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 11.7
+},
+{
+"kind": "army base",
+"lat": 24.2003,
+"lon": 55.65086,
+"radius_m": 309,
+"buildings": 10,
+"types": {
+"HUNGAR_03": 1,
+"HUNGAR_06": 2,
+"HUNGAR_027": 1,
+"HUNGAR_021": 1,
+"HUNGAR_020": 1,
+"HUNGAR_011": 1,
+"HUNGAR_019": 1,
+"HUNGAR_02": 1,
+"HUNGAR_08": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 8.0
+},
+{
+"kind": "army base",
+"lat": 24.21823,
+"lon": 55.63651,
+"radius_m": 219,
+"buildings": 10,
+"types": {
+"HUNGAR_011": 1,
+"HUNGAR_021": 1,
+"HUNGAR_03": 1,
+"HUNGAR_019": 1,
+"HUNGAR_020": 1,
+"HUNGAR_027": 1,
+"HUNGAR_06": 2,
+"HUNGAR_08": 1,
+"HUNGAR_02": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 5.5
+},
+{
+"kind": "army base",
+"lat": 24.23216,
+"lon": 55.57242,
+"radius_m": 242,
+"buildings": 10,
+"types": {
+"HUNGAR_06": 2,
+"HUNGAR_03": 1,
+"HUNGAR_027": 1,
+"HUNGAR_02": 1,
+"HUNGAR_08": 1,
+"HUNGAR_021": 1,
+"HUNGAR_020": 1,
+"HUNGAR_011": 1,
+"HUNGAR_019": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 4.9
+},
+{
+"kind": "army base",
+"lat": 24.23581,
+"lon": 55.77856,
+"radius_m": 234,
+"buildings": 10,
+"types": {
+"HUNGAR_06": 2,
+"HUNGAR_019": 1,
+"HUNGAR_020": 1,
+"HUNGAR_027": 1,
+"HUNGAR_011": 1,
+"HUNGAR_021": 1,
+"HUNGAR_03": 1,
+"HUNGAR_08": 1,
+"HUNGAR_02": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 17.4
+},
+{
+"kind": "army base",
+"lat": 24.24354,
+"lon": 55.71107,
+"radius_m": 208,
+"buildings": 10,
+"types": {
+"HUNGAR_03": 1,
+"HUNGAR_021": 1,
+"HUNGAR_011": 1,
+"HUNGAR_027": 1,
+"HUNGAR_020": 1,
+"HUNGAR_06": 2,
+"HUNGAR_08": 1,
+"HUNGAR_019": 1,
+"HUNGAR_02": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 10.5
+},
+{
+"kind": "air base",
+"lat": 24.24866,
+"lon": 55.61529,
+"radius_m": 422,
+"buildings": 10,
+"types": {
+"HUNGAR_010": 2,
+"HUNGAR_026": 1,
+"HUNGAR_013": 4,
+"HUNGAR_028": 1,
+"HUNGAR_038": 1,
+"HUNGAR_03": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 1.5
+},
+{
+"kind": "army base",
+"lat": 24.45225,
+"lon": 54.60958,
+"radius_m": 141,
+"buildings": 10,
+"types": {
+"HUNGAR_026": 2,
+"HUNGAR_021": 3,
+"HUNGAR_022": 1,
+"HUNGAR_02": 4
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 4.5
+},
+{
+"kind": "army base",
+"lat": 24.6402,
+"lon": 54.76327,
+"radius_m": 140,
+"buildings": 10,
+"types": {
+"HUNGAR_03": 6,
+"HUNGAR_028": 3,
+"HUNGAR_037": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 23.4
+},
+{
+"kind": "army base",
+"lat": 24.76001,
+"lon": 54.67694,
+"radius_m": 286,
+"buildings": 10,
+"types": {
+"HUNGAR_026": 4,
+"HUNGAR_022": 5,
+"HUNGAR_027": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 34.0
+},
+{
+"kind": "army base",
+"lat": 25.05981,
+"lon": 55.12507,
+"radius_m": 81,
+"buildings": 10,
+"types": {
+"HUNGAR_07": 9,
+"HUNGAR_021": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Maktoum Intl",
+"airfield_km": 18.3
+},
+{
+"kind": "army base",
+"lat": 25.14018,
+"lon": 55.18889,
+"radius_m": 14,
+"buildings": 10,
+"types": {
+"HUNGAR_010": 10
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Al Minhad AFB",
+"airfield_km": 21.8
+},
+{
+"kind": "air base",
+"lat": 26.7933,
+"lon": 53.35897,
+"radius_m": 141,
+"buildings": 10,
+"types": {
+"HUNGAR_020": 3,
+"HUNGAR_022": 3,
+"HUNGAR_021": 2,
+"HUNGAR_011": 1,
+"HUNGAR_026": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Lavan Island",
+"airfield_km": 2.0
+},
+{
+"kind": "air base",
+"lat": 29.55353,
+"lon": 52.55476,
+"radius_m": 360,
+"buildings": 10,
+"types": {
+"HUNGAR_013": 3,
+"HUNGAR_019": 3,
+"HUNGAR_021": 2,
+"HUNGAR_011": 1,
+"HUNGAR_026": 1
+},
+"categories": {
+"ware": 10
+},
+"airfield": "Shiraz Intl",
+"airfield_km": 3.8
+},
+{
+"kind": "army base",
+"lat": 23.67536,
+"lon": 53.71688,
+"radius_m": 191,
+"buildings": 9,
+"types": {
+"HUNGAR_024": 3,
+"HUNGAR_019": 2,
+"HUNGAR_010": 1,
+"HUNGAR_02": 1,
+"HUNGAR_029": 2
+},
+"categories": {
+"ware": 9
+},
+"airfield": "Liwa AFB",
+"airfield_km": 11.3
+},
+{
+"kind": "army base",
+"lat": 24.30571,
+"lon": 54.49189,
+"radius_m": 378,
+"buildings": 9,
+"types": {
+"HUNGAR_029": 2,
+"HUNGAR_032": 1,
+"HUNGAR_038": 2,
+"HUNGAR_04": 1,
+"HUNGAR_035": 2,
+"HUNGAR_03": 1
+},
+"categories": {
+"ware": 9
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 8.5
+},
+{
+"kind": "army base",
+"lat": 24.31185,
+"lon": 54.49702,
+"radius_m": 166,
+"buildings": 9,
+"types": {
+"HUNGAR_08": 3,
+"HUNGAR_04": 4,
+"HUNGAR_07": 2
+},
+"categories": {
+"ware": 9
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 8.7
+},
+{
+"kind": "army base",
+"lat": 24.76664,
+"lon": 54.68305,
+"radius_m": 203,
+"buildings": 9,
+"types": {
+"HUNGAR_011": 3,
+"HUNGAR_010": 5,
+"HUNGAR_013": 1
+},
+"categories": {
+"ware": 9
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 34.7
+},
+{
+"kind": "air base",
+"lat": 24.89071,
+"lon": 55.15244,
+"radius_m": 161,
+"buildings": 9,
+"types": {
+"HUNGAR_022": 1,
+"HUNGAR_024": 1,
+"HUNGAR_010": 2,
+"HUNGAR_034": 3,
+"HUNGAR_025": 1,
+"HUNGAR_029": 1
+},
+"categories": {
+"ware": 9
+},
+"airfield": "Al Maktoum Intl",
+"airfield_km": 1.1
+},
+{
+"kind": "army base",
+"lat": 25.03211,
+"lon": 55.41317,
+"radius_m": 397,
+"buildings": 9,
+"types": {
+"HUNGAR_010": 8,
+"HUNGAR_021": 1
+},
+"categories": {
+"ware": 9
+},
+"airfield": "Al Minhad AFB",
+"airfield_km": 4.8
+},
+{
+"kind": "army base",
+"lat": 25.04777,
+"lon": 55.11063,
+"radius_m": 520,
+"buildings": 9,
+"types": {
+"HUNGAR_020": 3,
+"HUNGAR_02": 3,
+"HUNGAR_011": 3
+},
+"categories": {
+"ware": 9
+},
+"airfield": "Al Maktoum Intl",
+"airfield_km": 17.4
+},
+{
+"kind": "air base",
+"lat": 27.16022,
+"lon": 56.16515,
+"radius_m": 450,
+"buildings": 8,
+"types": {
+"AIRBASE_ANTENNA_01": 1,
+"HUNGAR_013": 1,
+"HUNGAR_06": 2,
+"HUNGAR_021": 1,
+"HUNGAR_027": 1,
+"HUNGAR_03": 2
+},
+"categories": {
+"comms": 1,
+"ware": 7
+},
+"airfield": "Havadarya",
+"airfield_km": 0.7
+},
+{
+"kind": "army base",
+"lat": 23.6266,
+"lon": 53.6965,
+"radius_m": 206,
+"buildings": 8,
+"types": {
+"HUNGAR_024": 3,
+"HUNGAR_019": 2,
+"HUNGAR_010": 1,
+"HUNGAR_02": 1,
+"HUNGAR_029": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Liwa AFB",
+"airfield_km": 13.3
+},
+{
+"kind": "army base",
+"lat": 23.63451,
+"lon": 53.70554,
+"radius_m": 401,
+"buildings": 8,
+"types": {
+"HUNGAR_024": 3,
+"HUNGAR_019": 2,
+"HUNGAR_010": 1,
+"HUNGAR_02": 1,
+"HUNGAR_029": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Liwa AFB",
+"airfield_km": 12.3
+},
+{
+"kind": "army base",
+"lat": 23.64692,
+"lon": 53.68818,
+"radius_m": 239,
+"buildings": 8,
+"types": {
+"HUNGAR_019": 2,
+"HUNGAR_02": 1,
+"HUNGAR_024": 3,
+"HUNGAR_010": 1,
+"HUNGAR_029": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Liwa AFB",
+"airfield_km": 13.9
+},
+{
+"kind": "army base",
+"lat": 23.66984,
+"lon": 53.73703,
+"radius_m": 206,
+"buildings": 8,
+"types": {
+"HUNGAR_024": 3,
+"HUNGAR_019": 2,
+"HUNGAR_010": 1,
+"HUNGAR_02": 1,
+"HUNGAR_029": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Liwa AFB",
+"airfield_km": 9.2
+},
+{
+"kind": "army base",
+"lat": 24.21024,
+"lon": 55.57961,
+"radius_m": 323,
+"buildings": 8,
+"types": {
+"HUNGAR_06": 2,
+"HUNGAR_019": 1,
+"HUNGAR_011": 1,
+"HUNGAR_021": 1,
+"HUNGAR_020": 1,
+"HUNGAR_03": 1,
+"HUNGAR_027": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 6.4
+},
+{
+"kind": "army base",
+"lat": 24.28075,
+"lon": 54.64904,
+"radius_m": 252,
+"buildings": 8,
+"types": {
+"HUNGAR_03": 5,
+"HUNGAR_032": 2,
+"HUNGAR_037": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 10.9
+},
+{
+"kind": "army base",
+"lat": 24.28501,
+"lon": 54.50266,
+"radius_m": 246,
+"buildings": 8,
+"types": {
+"HUNGAR_035": 3,
+"HUNGAR_08": 1,
+"HUNGAR_07": 3,
+"HUNGAR_09": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 6.1
+},
+{
+"kind": "army base",
+"lat": 24.29446,
+"lon": 54.44344,
+"radius_m": 89,
+"buildings": 8,
+"types": {
+"HUNGAR_012": 1,
+"HUNGAR_02": 2,
+"HUNGAR_022": 3,
+"HUNGAR_03": 1,
+"HUNGAR_032": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 11.7
+},
+{
+"kind": "army base",
+"lat": 24.30213,
+"lon": 54.46601,
+"radius_m": 281,
+"buildings": 8,
+"types": {
+"HUNGAR_04": 4,
+"HUNGAR_035": 2,
+"HUNGAR_037": 1,
+"HUNGAR_038": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 10.2
+},
+{
+"kind": "army base",
+"lat": 24.32328,
+"lon": 54.6192,
+"radius_m": 29,
+"buildings": 8,
+"types": {
+"HUNGAR_021": 7,
+"HUNGAR_025": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 11.0
+},
+{
+"kind": "army base",
+"lat": 24.33574,
+"lon": 54.5899,
+"radius_m": 93,
+"buildings": 8,
+"types": {
+"HUNGAR_02": 2,
+"HUNGAR_028": 2,
+"HUNGAR_026": 3,
+"HUNGAR_024": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 10.6
+},
+{
+"kind": "army base",
+"lat": 24.37032,
+"lon": 54.68536,
+"radius_m": 200,
+"buildings": 8,
+"types": {
+"HUNGAR_028": 1,
+"HUNGAR_024": 1,
+"HUNGAR_021": 3,
+"HUNGAR_025": 3
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 9.7
+},
+{
+"kind": "army base",
+"lat": 24.37579,
+"lon": 54.68835,
+"radius_m": 453,
+"buildings": 8,
+"types": {
+"HUNGAR_024": 3,
+"HUNGAR_027": 2,
+"HUNGAR_026": 3
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 9.3
+},
+{
+"kind": "army base",
+"lat": 24.50285,
+"lon": 54.60414,
+"radius_m": 133,
+"buildings": 8,
+"types": {
+"HUNGAR_02": 4,
+"HUNGAR_016": 2,
+"HUNGAR_026": 1,
+"HUNGAR_010": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 7.4
+},
+{
+"kind": "army base",
+"lat": 24.50879,
+"lon": 54.41175,
+"radius_m": 97,
+"buildings": 8,
+"types": {
+"HUNGAR_021": 6,
+"HUNGAR_035": 1,
+"HUNGAR_02": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Al-Bateen",
+"airfield_km": 10.1
+},
+{
+"kind": "air base",
+"lat": 24.87848,
+"lon": 55.15889,
+"radius_m": 364,
+"buildings": 8,
+"types": {
+"HUNGAR_025": 1,
+"HUNGAR_032": 1,
+"HUNGAR_037": 1,
+"HUNGAR_08": 2,
+"HUNGAR_09": 2,
+"HUNGAR_035": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Al Maktoum Intl",
+"airfield_km": 2.1
+},
+{
+"kind": "army base",
+"lat": 25.22468,
+"lon": 55.28785,
+"radius_m": 280,
+"buildings": 8,
+"types": {
+"HUNGAR_032": 8
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Dubai Intl",
+"airfield_km": 8.5
+},
+{
+"kind": "air base",
+"lat": 25.87799,
+"lon": 55.01764,
+"radius_m": 380,
+"buildings": 8,
+"types": {
+"HUNGAR_021": 4,
+"HUNGAR_020": 1,
+"HUNGAR_06": 1,
+"HUNGAR_08": 1,
+"HUNGAR_019": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Abu Musa Island",
+"airfield_km": 1.5
+},
+{
+"kind": "army base",
+"lat": 27.2611,
+"lon": 56.16586,
+"radius_m": 86,
+"buildings": 8,
+"types": {
+"HUNGAR_021": 4,
+"HUNGAR_029": 2,
+"HUNGAR_02": 2
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Havadarya",
+"airfield_km": 11.4
+},
+{
+"kind": "army base",
+"lat": 30.28324,
+"lon": 57.02815,
+"radius_m": 237,
+"buildings": 8,
+"types": {
+"HUNGAR_022": 2,
+"HUNGAR_020": 2,
+"HUNGAR_011": 2,
+"HUNGAR_019": 1,
+"HUNGAR_026": 1
+},
+"categories": {
+"ware": 8
+},
+"airfield": "Kerman",
+"airfield_km": 7.4
+},
+{
+"kind": "air base",
+"lat": 26.52977,
+"lon": 54.8274,
+"radius_m": 443,
+"buildings": 7,
+"types": {
+"AIRBASE_ANTENNA_01": 2,
+"HUNGAR_021": 3,
+"HUNGAR_03": 2
+},
+"categories": {
+"comms": 2,
+"ware": 5
+},
+"airfield": "Bandar Lengeh",
+"airfield_km": 0.4
+},
+{
+"kind": "army base",
+"lat": 25.20847,
+"lon": 55.33239,
+"radius_m": 89,
+"buildings": 7,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 2,
+"HUNGAR_011": 3,
+"HUNGAR_035": 1,
+"HUNGAR_025": 1
+},
+"categories": {
+"factory": 2,
+"ware": 5
+},
+"airfield": "Dubai Intl",
+"airfield_km": 6.2
+},
+{
+"kind": "air base",
+"lat": 23.6599,
+"lon": 53.7939,
+"radius_m": 112,
+"buildings": 7,
+"types": {
+"HUNGAR_021": 6,
+"HUNGAR_022": 1
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Liwa AFB",
+"airfield_km": 3.3
+},
+{
+"kind": "army base",
+"lat": 24.35468,
+"lon": 54.70735,
+"radius_m": 189,
+"buildings": 7,
+"types": {
+"HUNGAR_035": 1,
+"HUNGAR_06": 3,
+"HUNGAR_07": 3
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 12.2
+},
+{
+"kind": "army base",
+"lat": 24.54944,
+"lon": 54.83398,
+"radius_m": 148,
+"buildings": 7,
+"types": {
+"HUNGAR_024": 2,
+"HUNGAR_011": 2,
+"HUNGAR_035": 1,
+"HUNGAR_026": 1,
+"HUNGAR_010": 1
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 21.1
+},
+{
+"kind": "army base",
+"lat": 24.76893,
+"lon": 54.72743,
+"radius_m": 242,
+"buildings": 7,
+"types": {
+"HUNGAR_035": 2,
+"HUNGAR_028": 5
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 35.6
+},
+{
+"kind": "army base",
+"lat": 24.77856,
+"lon": 54.72173,
+"radius_m": 400,
+"buildings": 7,
+"types": {
+"HUNGAR_035": 1,
+"HUNGAR_028": 2,
+"HUNGAR_025": 3,
+"HUNGAR_01": 1
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 36.6
+},
+{
+"kind": "army base",
+"lat": 25.03462,
+"lon": 55.09688,
+"radius_m": 128,
+"buildings": 7,
+"types": {
+"HUNGAR_021": 2,
+"HUNGAR_010": 2,
+"HUNGAR_011": 2,
+"HUNGAR_02": 1
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Al Maktoum Intl",
+"airfield_km": 16.5
+},
+{
+"kind": "army base",
+"lat": 25.1114,
+"lon": 55.25849,
+"radius_m": 195,
+"buildings": 7,
+"types": {
+"HUNGAR_010": 2,
+"HUNGAR_011": 2,
+"HUNGAR_020": 3
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Al Minhad AFB",
+"airfield_km": 14.3
+},
+{
+"kind": "army base",
+"lat": 25.11422,
+"lon": 55.32704,
+"radius_m": 266,
+"buildings": 7,
+"types": {
+"HUNGAR_026": 5,
+"HUNGAR_019": 2
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Al Minhad AFB",
+"airfield_km": 10.4
+},
+{
+"kind": "army base",
+"lat": 25.16722,
+"lon": 55.29287,
+"radius_m": 191,
+"buildings": 7,
+"types": {
+"HUNGAR_024": 2,
+"HUNGAR_028": 1,
+"HUNGAR_022": 2,
+"HUNGAR_06": 1,
+"HUNGAR_035": 1
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Dubai Intl",
+"airfield_km": 12.3
+},
+{
+"kind": "army base",
+"lat": 25.18431,
+"lon": 55.30856,
+"radius_m": 66,
+"buildings": 7,
+"types": {
+"HUNGAR_027": 1,
+"HUNGAR_010": 2,
+"HUNGAR_026": 2,
+"HUNGAR_021": 2
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Dubai Intl",
+"airfield_km": 9.8
+},
+{
+"kind": "air base",
+"lat": 25.25984,
+"lon": 55.36951,
+"radius_m": 379,
+"buildings": 7,
+"types": {
+"HUNGAR_035": 1,
+"HUNGAR_01_MIR": 1,
+"HUNGAR_022": 1,
+"HUNGAR_032": 4
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Dubai Intl",
+"airfield_km": 0.6
+},
+{
+"kind": "army base",
+"lat": 25.56186,
+"lon": 55.98546,
+"radius_m": 250,
+"buildings": 7,
+"types": {
+"HUNGAR_024": 1,
+"HUNGAR_021": 2,
+"HUNGAR_027": 1,
+"HUNGAR_020": 1,
+"HUNGAR_09": 1,
+"HUNGAR_08": 1
+},
+"categories": {
+"ware": 7
+},
+"airfield": "Ras Al Khaimah Intl",
+"airfield_km": 7.4
+},
+{
+"kind": "air base",
+"lat": 27.21134,
+"lon": 56.36738,
+"radius_m": 386,
+"buildings": 6,
+"types": {
+"AIRBASE_ANTENNA_01": 1,
+"HUNGAR_03": 3,
+"HUNGAR_021": 1,
+"HUNGAR_06": 1
+},
+"categories": {
+"comms": 1,
+"ware": 5
+},
+"airfield": "Bandar Abbas Intl",
+"airfield_km": 1.3
+},
+{
+"kind": "air base",
+"lat": 28.73091,
+"lon": 57.67272,
+"radius_m": 376,
+"buildings": 6,
+"types": {
+"AIRBASE_ANTENNA_01": 1,
+"HUNGAR_020": 2,
+"HUNGAR_013": 1,
+"HUNGAR_02": 1,
+"HUNGAR_019": 1
+},
+"categories": {
+"comms": 1,
+"ware": 5
+},
+"airfield": "Jiroft",
+"airfield_km": 0.8
+},
+{
+"kind": "air base",
+"lat": 23.65538,
+"lon": 53.81017,
+"radius_m": 150,
+"buildings": 6,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 2,
+"HUNGAR_038": 1,
+"HUNGAR_022": 1,
+"HUNGAR_021": 2
+},
+"categories": {
+"factory": 2,
+"ware": 4
+},
+"airfield": "Liwa AFB",
+"airfield_km": 1.5
+},
+{
+"kind": "air base",
+"lat": 24.22601,
+"lon": 54.57362,
+"radius_m": 51,
+"buildings": 6,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 1,
+"HUNGAR_021": 4,
+"HUNGAR_020": 1
+},
+"categories": {
+"factory": 1,
+"ware": 5
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 3.6
+},
+{
+"kind": "air base",
+"lat": 24.42657,
+"lon": 54.65103,
+"radius_m": 413,
+"buildings": 6,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 3,
+"HUNGAR_01": 1,
+"HUNGAR_014": 1,
+"DHAFRA_HUNGAR_01": 1
+},
+"categories": {
+"factory": 3,
+"ware": 3
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 3.0
+},
+{
+"kind": "army base",
+"lat": 25.26712,
+"lon": 55.26368,
+"radius_m": 242,
+"buildings": 6,
+"types": {
+"US_AFB_STEEL_BOX_PACK": 2,
+"HUNGAR_04": 1,
+"HUNGAR_026": 2,
+"HUNGAR_038": 1
+},
+"categories": {
+"factory": 2,
+"ware": 4
+},
+"airfield": "Dubai Intl",
+"airfield_km": 10.3
+},
+{
+"kind": "air base",
+"lat": 23.63622,
+"lon": 53.82106,
+"radius_m": 201,
+"buildings": 6,
+"types": {
+"HUNGAR_013": 3,
+"HUNGAR_02": 1,
+"HUNGAR_019": 1,
+"HUNGAR_010": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Liwa AFB",
+"airfield_km": 1.6
+},
+{
+"kind": "air base",
+"lat": 23.64048,
+"lon": 53.83018,
+"radius_m": 302,
+"buildings": 6,
+"types": {
+"HUNGAR_021": 4,
+"HUNGAR_06": 1,
+"HUNGAR_04": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Liwa AFB",
+"airfield_km": 1.3
+},
+{
+"kind": "army base",
+"lat": 23.66177,
+"lon": 53.75027,
+"radius_m": 153,
+"buildings": 6,
+"types": {
+"HUNGAR_019": 1,
+"HUNGAR_02": 1,
+"HUNGAR_024": 2,
+"HUNGAR_010": 1,
+"HUNGAR_032": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Liwa AFB",
+"airfield_km": 7.7
+},
+{
+"kind": "army base",
+"lat": 24.17798,
+"lon": 55.69656,
+"radius_m": 62,
+"buildings": 6,
+"types": {
+"HUNGAR_020": 1,
+"HUNGAR_011": 1,
+"HUNGAR_021": 1,
+"HUNGAR_027": 1,
+"HUNGAR_06": 1,
+"HUNGAR_03": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Al Ain Intl",
+"airfield_km": 12.8
+},
+{
+"kind": "army base",
+"lat": 24.20598,
+"lon": 54.62361,
+"radius_m": 232,
+"buildings": 6,
+"types": {
+"HUNGAR_04": 3,
+"HUNGAR_028": 2,
+"HUNGAR_032": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 9.0
+},
+{
+"kind": "army base",
+"lat": 24.21365,
+"lon": 54.82467,
+"radius_m": 214,
+"buildings": 6,
+"types": {
+"HUNGAR_028": 1,
+"HUNGAR_032": 1,
+"HUNGAR_027": 1,
+"HUNGAR_026": 3
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 28.4
+},
+{
+"kind": "air base",
+"lat": 24.25272,
+"lon": 54.51145,
+"radius_m": 233,
+"buildings": 6,
+"types": {
+"HUNGAR_021": 2,
+"HUNGAR_027": 1,
+"HUNGAR_019": 2,
+"HUNGAR_026": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 3.7
+},
+{
+"kind": "air base",
+"lat": 24.2656,
+"lon": 54.53608,
+"radius_m": 260,
+"buildings": 6,
+"types": {
+"DHAFRA_HUNGAR_01": 4,
+"HUNGAR_010": 1,
+"HUNGAR_06": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 2.2
+},
+{
+"kind": "army base",
+"lat": 24.2755,
+"lon": 54.46497,
+"radius_m": 284,
+"buildings": 6,
+"types": {
+"HUNGAR_038": 1,
+"HUNGAR_08": 2,
+"HUNGAR_032": 1,
+"HUNGAR_029": 1,
+"HUNGAR_028": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Al Dhafra AFB",
+"airfield_km": 8.9
+},
+{
+"kind": "army base",
+"lat": 24.38481,
+"lon": 54.67936,
+"radius_m": 147,
+"buildings": 6,
+"types": {
+"HUNGAR_01_MIR": 1,
+"HUNGAR_020": 3,
+"HUNGAR_02": 2
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 8.0
+},
+{
+"kind": "army base",
+"lat": 24.44152,
+"lon": 54.60685,
+"radius_m": 402,
+"buildings": 6,
+"types": {
+"HUNGAR_035": 3,
+"HUNGAR_029": 3
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 5.0
+},
+{
+"kind": "army base",
+"lat": 24.50786,
+"lon": 54.40502,
+"radius_m": 132,
+"buildings": 6,
+"types": {
+"HUNGAR_010": 3,
+"HUNGAR_011": 1,
+"HUNGAR_028": 1,
+"HUNGAR_020": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Al-Bateen",
+"airfield_km": 10.4
+},
+{
+"kind": "army base",
+"lat": 24.77076,
+"lon": 54.69179,
+"radius_m": 60,
+"buildings": 6,
+"types": {
+"HUNGAR_019": 4,
+"HUNGAR_020": 2
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Abu Dhabi Intl",
+"airfield_km": 35.3
+},
+{
+"kind": "army base",
+"lat": 25.02326,
+"lon": 55.09274,
+"radius_m": 298,
+"buildings": 6,
+"types": {
+"HUNGAR_02": 2,
+"HUNGAR_037": 4
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Al Maktoum Intl",
+"airfield_km": 15.5
+},
+{
+"kind": "army base",
+"lat": 25.11727,
+"lon": 55.33595,
+"radius_m": 86,
+"buildings": 6,
+"types": {
+"HUNGAR_019": 2,
+"HUNGAR_08": 2,
+"HUNGAR_026": 1,
+"HUNGAR_010": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Al Minhad AFB",
+"airfield_km": 10.4
+},
+{
+"kind": "army base",
+"lat": 25.1883,
+"lon": 55.3071,
+"radius_m": 57,
+"buildings": 6,
+"types": {
+"HUNGAR_025": 1,
+"HUNGAR_028": 1,
+"HUNGAR_07": 1,
+"HUNGAR_013": 1,
+"HUNGAR_021": 2
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Dubai Intl",
+"airfield_km": 9.5
+},
+{
+"kind": "army base",
+"lat": 25.34811,
+"lon": 56.36291,
+"radius_m": 193,
+"buildings": 6,
+"types": {
+"HUNGAR_019": 3,
+"HUNGAR_038": 1,
+"HUNGAR_021": 2
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Fujairah Intl",
+"airfield_km": 26.5
+},
+{
+"kind": "army base",
+"lat": 26.92708,
+"lon": 56.21594,
+"radius_m": 97,
+"buildings": 6,
+"types": {
+"HUNGAR_021": 5,
+"HUNGAR_020": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Havadarya",
+"airfield_km": 25.9
+},
+{
+"kind": "army base",
+"lat": 27.14954,
+"lon": 56.12054,
+"radius_m": 377,
+"buildings": 6,
+"types": {
+"HUNGAR_03": 2,
+"HUNGAR_021": 4
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Havadarya",
+"airfield_km": 5.2
+},
+{
+"kind": "air base",
+"lat": 29.56103,
+"lon": 52.59128,
+"radius_m": 232,
+"buildings": 6,
+"types": {
+"HUNGAR_011": 3,
+"DHAFRA_HUNGAR_01": 1,
+"HUNGAR_010": 1,
+"HUNGAR_026": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Shiraz Intl",
+"airfield_km": 2.2
+},
+{
+"kind": "air base",
+"lat": 30.26035,
+"lon": 56.96104,
+"radius_m": 324,
+"buildings": 6,
+"types": {
+"HUNGAR_021": 1,
+"HUNGAR_019": 2,
+"HUNGAR_011": 1,
+"HUNGAR_012": 1,
+"HUNGAR_010": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Kerman",
+"airfield_km": 1.7
+},
+{
+"kind": "air base",
+"lat": 30.26979,
+"lon": 56.96189,
+"radius_m": 259,
+"buildings": 6,
+"types": {
+"HUNGAR_025": 2,
+"HUNGAR_013": 1,
+"HUNGAR_027": 1,
+"HUNGAR_021": 1,
+"HUNGAR_024": 1
+},
+"categories": {
+"ware": 6
+},
+"airfield": "Kerman",
+"airfield_km": 1.1
+}
+]
+}

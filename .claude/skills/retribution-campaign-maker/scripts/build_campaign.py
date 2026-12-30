@@ -3,6 +3,11 @@ one spec file. The spec format is in ../references/spec-format.md.
 
     python build_campaign.py SPEC.yaml [--out FOLDER] [--install] [--osm]
 
+DCS's own things come first (ingame.py; campaign.ingame: false turns it off): a FOB at a DCS
+heliport uses that heliport's pads, a FOB in a DCS barracks uses its buildings, and a
+placeholder building next to a map building of its kind becomes that building (IN-GAME lines
+in build_report.txt).
+
 Placement checks (objectives, FOB compounds, FARP pads): the DCS map's own raster charts
 (dcs_landclass.py: no chart town, forest or water in the footprint) and Retribution's
 landmap; OpenStreetMap via Overpass only with --osm or campaign.use_osm: true. Every route
@@ -40,6 +45,8 @@ from typing import Any, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _ret  # noqa: E402
+import ingame  # noqa: E402
+import pad_ground  # noqa: E402
 import pad_site  # noqa: E402
 
 import yaml  # noqa: E402
@@ -87,6 +94,8 @@ FOB_STANDOFF_NM = 20.0
 
 #: Retribution refuses motorpools inside a base's ~2 NM capture zone.
 MOTORPOOL_MIN_M = 3300
+#: what may stand on one of DCS's prepared SAM sites (sam_emplacements.py)
+AIR_DEFENCE = ("lorad", "lorad_west", "merad", "merad_west", "shorad", "shorad_west", "ewr", "aaa")
 
 BLUE = "Combined Joint Task Forces Blue"
 RED = "Combined Joint Task Forces Red"
@@ -118,6 +127,10 @@ class Builder:
         self.iads: list[Any] = []
         self.pad_sites: list[dict[str, Any]] = []
         self.scenery_sites: list[dict[str, Any]] = []
+        # DCS's own heliports and buildings first (ingame.py)
+        self.use_ingame = str(c.get("ingame", True)).lower() not in ("false", "none", "off")
+        self.ingame_bases: dict[str, dict[str, Any]] = {}  # FOB name -> retrocampaign_ingame_bases entry
+        self.fob_building_ids: set[str] = set()  # map buildings that are a FOB's own compound
         self._faction_cache: dict[str, Any] = {}
         # Placement checks: the DCS map's own raster charts (dcs_landclass.py) and
         # Retribution's landmap; OpenStreetMap (Overpass) only with campaign.use_osm: true
@@ -260,11 +273,16 @@ class Builder:
             self.names.add(name)
             side = f["side"].lower()
             pos = self.point(f["at"], f"FOB {name}")
+            self.off_sam_site(pos, f"FOB {name}", fob=True)
             import site_check
 
-            chk = site_check.find_clear(pos, site_check.HALF_M["fob"], self.terrain, self.landmap, self.osm_cache,
-                                        use_osm=self.use_osm, charts=self.charts)
-            if chk["moved_m"] or not chk["clear"]:
+            plan = self.ingame_fob(name, f, pos)
+            chk = None if plan and plan["buildings"] else \
+                site_check.find_clear(pos, site_check.HALF_M["fob"], self.terrain, self.landmap, self.osm_cache,
+                                      use_osm=self.use_osm, charts=self.charts)
+            if chk is None:
+                pass  # its compound is the map's own barracks: nothing is placed
+            elif chk["moved_m"] or not chk["clear"]:
                 sug = chk["pos"].latlng()
                 self.warn(f"FOB {name}: its compound (barracks, command centre, warehouse) would stand in "
                           f"{chk['why'] or 'blocked ground'}; " + (
@@ -275,13 +293,17 @@ class Builder:
                 self.report.append(f"CLEAR     FOB {name} compound ({chk['source']})")
             if side == "neutral":
                 unit, country = Unarmed.KrAZ6322, self.red
-            elif f.get("invisible"):
+            elif f.get("invisible") or (plan and plan["buildings"]):
+                # (Retribution's invisible FOB: no barracks, command centre or garages of its own)
                 unit, country = Unarmed.M_818, self.country(side)
             else:
                 unit, country = Unarmed.SKP_11, self.country(side)
             g = self.m.vehicle_group(country, name, unit, pos, heading=float(f.get("heading", 0)))
             g.late_activation = bool(f.get("invert", False))
             self.cps[name] = {"side": side, "pos": pos, "kind": "fob", "spec": f}
+            if plan and plan["heliport"]:
+                self.heliport_pads(name, f, side, pos, plan)
+                continue
             pads = max(0, min(6, int(f.get("pads", 6))))
             self.report.append(f"FOB {name} {side} pads={pads}" + (" invisible" if f.get("invisible") else ""))
             if not pads:
@@ -305,8 +327,16 @@ class Builder:
                             heading=heading, farp_type=dcs.unit.SingleHeliPad)
                 ll = pad_pos.latlng()
                 placed.append([round(ll.lat, 6), round(ll.lng, 6)])
-            six = [[round(p.latlng().lat, 6), round(p.latlng().lng, 6)]
-                   for p, _ in pad_site.pad_points(site["centre"], site["heading"], pad_site.SUBSET[6])]
+            six_pts = [p for p, _ in pad_site.pad_points(site["centre"], site["heading"], pad_site.SUBSET[6])]
+            six = [[round(p.latlng().lat, 6), round(p.latlng().lng, 6)] for p in six_pts]
+            zell, supply = [], None
+            if self.use_ingame:
+                # Our own pads: the ZELL launchers and the warehouse beside them, still clear of
+                # what the map has there (the converter alone knows only the landmap).
+                zell, supply = ingame.beside_pads(self.spec["campaign"]["theater"], self.terrain, site["centre"].x,
+                                                  site["centre"].y, [(p.x, p.y) for p in six_pts])
+                entry = self.ingame_bases.setdefault(name, {})
+                entry.update({k: v for k, v in (("zell", zell), ("supply", supply)) if v})
             c = site["centre"].latlng()
             self.pad_sites.append({"fob": name, "side": side, "pads": pads, "lat": c.lat, "lon": c.lng,
                                    "heading": round(site["heading"], 1), "how": site["how"],
@@ -317,6 +347,10 @@ class Builder:
                                    "open_share": site["open_share"],
                                    "landmap_strict": site["landmap_strict"], "warning": site["warning"],
                                    "campaign_pads": placed, "converter_pads": six,
+                                   "zell": [self.lat_lon(z[0], z[1]) for z in zell],
+                                   "supply": self.lat_lon(*supply) if supply else None,
+                                   "buildings": [[q["lat"], q["lon"], q["type"], q["role"]]
+                                                 for q in (plan["buildings"] if plan else [])],
                                    "footprint": [list(x) for x in pad_site.footprint(site["centre"], site["heading"])]})
             state = (f"OSM NOT reachable ({site['source']})" if site.get("osm_error") else
                      f"clear of towns/woods/water ({site['source']})" if site["osm_clear"] else
@@ -327,6 +361,131 @@ class Builder:
                                + ("clear" if site["landmap_strict"] else "exclusion zone: converter moves them"))
             if site["warning"]:
                 self.warn(f"{name} pads: {site['warning']}")
+            self.test_pad_ground(name, pad_site.pad_points(site["centre"], site["heading"], pad_site.SUBSET[6]))
+
+    def test_pad_ground(self, name: str, pads: list) -> None:
+        """Warns when DCS would refuse the ground under our own pads (too steep, on a road:
+        pad_ground.py). It only tells: the pads stay, whoever writes the spec picks another spot
+        (Magman102, 2026-12-28: "only warn, don't move")."""
+        line, warning = pad_ground.summary(pad_ground.check_pads(
+            self.spec["campaign"]["theater"], [(p.x, p.y, h) for p, h in pads]))
+        self.report.append(f"PADGROUND {name}: {line}")
+        if warning:
+            self.warn(f"{name} pads: {warning}")
+
+    def lat_lon(self, x: float, y: float) -> list[float]:
+        from dcs.mapping import Point
+
+        q = Point(x, y, self.terrain).latlng()
+        return [round(q.lat, 6), round(q.lng, 6)]
+
+    def ingame_fob(self, name: str, f: dict[str, Any], pos) -> Optional[dict[str, Any]]:
+        """What DCS itself has where this FOB stands (ingame.py plan_fob): its heliport, its
+        barracks, and clear ground for what the map has no counterpart of. None when there is
+        neither, or with campaign.ingame: false."""
+        if not self.use_ingame:
+            return None
+        taken = {str(a["airport"]) for a in self.spec.get("airfields", [])} | set(self.cps) | {
+            e["heliport"] for e in self.ingame_bases.values() if e.get("heliport")}
+        plan = ingame.plan_fob(self.spec["campaign"]["theater"], self.terrain, f, pos, taken, self.fob_building_ids)
+        for note in plan["notes"]:
+            self.report.append(f"IN-GAME   {name}: {note}")
+        h = plan["heliport"]
+        if h is None and not plan["buildings"]:
+            self.report.append(f"IN-GAME   {name}: DCS has no heliport within {ingame.HELIPORT_M:.0f} m and no barracks "
+                               f"within {ingame.BUILDINGS_M:.0f} m; its own pads and compound are placed")
+            return None
+        self.ingame_bases[name] = ingame.campaign_entry(plan, self.terrain)
+        if h is not None:
+            self.report.append(f"IN-GAME   {name}: DCS heliport {h['name']} ({len(h['pads'])} pads, "
+                               f"{plan['heliport_m']:.0f} m from the FOB); no FARP placed")
+        if plan["buildings"]:
+            self.fob_building_ids |= {str(b["id"]) for b in plan["buildings"]}
+            self.report.append(f"IN-GAME   {name}: compound = the map's own "
+                               + ", ".join(f"{b['type']} ({b['role']})" for b in plan["buildings"]))
+        return plan
+
+    def heliport_pads(self, name: str, f: dict[str, Any], side: str, pos, plan: dict[str, Any]) -> None:
+        """A FOB on a DCS heliport: one Invisible FARP on each of the map's own pads, so that
+        Retribution (which knows no heliport FOB) counts them as parking and starts helicopters
+        on the painted pads. The converter drops these and uses the heliport itself. Squadrons
+        that need more parking than the heliport has get more invisible pads on open ground
+        beside it, for Retribution's books only."""
+        import dcs.unit
+        from dcs.mapping import Point
+
+        h = plan["heliport"]
+        points = [Point(p[0], p[1], self.terrain) for p in h["pads"]]
+        need = sum(int(s.get("size", 12)) for s in f.get("squadrons") or [])
+        centre = Point(h["x"], h["y"], self.terrain)
+        extra = max(0, min(12, need) - len(points))
+        if extra:
+            ground = ingame.Ground(self.spec["campaign"]["theater"], self.terrain, h["x"], h["y"], 900.0, h["pads"])
+            taken = [(z[0], z[1], 60.0) for z in plan["zell"]] + ([(*plan["supply"], 45.0)] if plan["supply"] else [])
+            for dx, dy in ingame._ring(600.0, start=40.0):
+                if extra <= 0:
+                    break
+                x, y = h["x"] + dx, h["y"] + dy
+                if ground.clear(x, y, 14.0, 45.0, 35.0, taken):
+                    points.append(Point(x, y, self.terrain))
+                    taken.append((x, y, 38.0))
+                    extra -= 1
+        pad_side = "blue" if side == "neutral" else side
+        for i, p in enumerate(points):
+            self.m.farp(self.country(pad_side), self.unique(f"{name} Pad {i + 1}"), p, heading=0,
+                        farp_type=dcs.unit.InvisibleFARP)
+        self.report.append(f"FOB {name} {side} pads={len(h['pads'])} on {h['name']}"
+                           + (f" (+{len(points) - len(h['pads'])} invisible for Retribution's parking count)"
+                              if len(points) > len(h["pads"]) else ""))
+        if need > len(h["pads"]):
+            self.report.append(f"IN-GAME   {name}: {need} helicopters on {len(h['pads'])} pads: they take turns "
+                               "(`extra_pads: N` on the FOB adds N of our own beside the heliport)")
+        entry = self.ingame_bases[name]
+        own = max(0, min(6, int(f.get("extra_pads", 0))))
+        if own:
+            site = pad_site.find_site(centre, float(f.get("pad_bearing", 90)), self.terrain, self.landmap,
+                                      self.osm_cache, f.get("pad_at"), use_osm=self.use_osm, charts=self.charts)
+            entry["extra_pads"] = [[round(p.x, 1), round(p.y, 1), round(hd, 1)] for p, hd in
+                                   pad_site.pad_points(site["centre"], site["heading"], pad_site.SUBSET[own])]
+            self.report.append(f"PADS {name}: {own} of our own besides (extra_pads)")
+            self.test_pad_ground(name, pad_site.pad_points(site["centre"], site["heading"], pad_site.SUBSET[own]))
+
+        ll = self.lat_lon
+        own_ll = [ll(p[0], p[1]) for p in h["pads"]]
+        xs, ys = [p[0] for p in h["pads"]], [p[1] for p in h["pads"]]
+        box = [(min(xs) - 25, min(ys) - 25), (min(xs) - 25, max(ys) + 25), (max(xs) + 25, max(ys) + 25),
+               (max(xs) + 25, min(ys) - 25)]
+        c = centre.latlng()
+        self.pad_sites.append({"fob": name, "side": side, "pads": len(h["pads"]), "lat": c.lat, "lon": c.lng,
+                               "heading": 0, "how": f"DCS heliport {h['name']}", "heliport": h["name"],
+                               "osm_clear": True, "chart_clear": True, "source": "the map's own pads",
+                               "open_share": 1.0, "landmap_strict": True, "warning": "",
+                               "campaign_pads": own_ll,
+                               "converter_pads": own_ll + [ll(p[0], p[1]) for p in entry.get("extra_pads", [])],
+                               "zell": [ll(z[0], z[1]) for z in plan["zell"]],
+                               "supply": ll(*plan["supply"]) if plan["supply"] else None,
+                               "buildings": [[b["lat"], b["lon"], b["type"], b["role"]] for b in plan["buildings"]],
+                               "footprint": [ll(*q) for q in box]})
+
+    def ingame_target(self, o: dict[str, Any], otype: str, label: str) -> Optional[dict[str, Any]]:
+        """A placeholder building close to a map building of its kind becomes a `scenery`
+        objective on that building (and its neighbours of the same kind); None: stays."""
+        if not self.use_ingame or otype not in ingame.TARGET_CATEGORIES or o.get("fixed") or o.get("ingame") is False:
+            return None
+        theater = self.spec["campaign"]["theater"]
+        pos = self.point(o["at"], f"objective {label}")
+        ll = pos.latlng()
+        used = self.fob_building_ids | {str(b.get("id")) for st in self.scenery_sites for b in st["buildings"]}
+        got = ingame.target_building(theater, otype, ll.lat, ll.lng, used=used)
+        if got is None:
+            return None
+        d, cat, b = got
+        before, after = self.nearest_cp(pos)[0], self.nearest_cp(self.terrain_point(b))[0]
+        if not before or self.cps[before]["side"] != self.cps[after]["side"]:
+            return None  # the real one belongs to the other side
+        self.report.append(f"IN-GAME   {label}: the map's own {b['type']} {d:.0f} m away instead of a placed {otype}")
+        return dict(o, type="scenery", category=cat, at=[b["lat"], b["lon"]], radius_m=o.get("radius_m", 250),
+                    max_buildings=o.get("max_buildings", 6), fallback=otype)
 
     def naval_bases(self) -> None:
         from dcs.planes import F_15C
@@ -364,8 +523,14 @@ class Builder:
     def objectives(self) -> None:
         for i, o in enumerate(self.spec.get("objectives", [])):
             otype = str(o["type"]).lower()
+            real = self.ingame_target(o, otype, str(o.get("name", i)))
+            if real is not None:
+                o, otype = real, "scenery"
             if otype == "scenery":
                 if self.scenery_objective(i, o):
+                    if o.get("iads"):  # an HQ's own links to its power and comms nodes
+                        node = self.scenery_sites[-1]["name"]
+                        self.iads.append({node: list(o["iads"])} if isinstance(o["iads"], list) else node)
                     continue
                 fb = o.get("fallback", SCENERY_FALLBACK.get(str(o.get("category", "")).lower()))
                 if not fb or str(fb).lower() == "none":
@@ -379,6 +544,8 @@ class Builder:
             country_rule, kind, cls_path = OBJECTIVES[otype]
             side = str(o.get("side", "red")).lower()
             pos = self.point(o["at"], f"objective {o.get('name', i)}")
+            if otype not in AIR_DEFENCE:
+                self.off_sam_site(pos, str(o.get("name", i)))
             if otype not in ("ship", "oil") and not o.get("fixed"):
                 pos = self.clear_spot(pos, otype, str(o.get("name", i)), float(o.get("max_shift_m", 1500)))
             country_side = side if country_rule == "side" else country_rule
@@ -436,6 +603,20 @@ class Builder:
         d = math.hypot((best["lat"] - ll.lat) * 110.6, (best["lon"] - ll.lng) * k) * 1000
         return best if d <= within_m else None
 
+    def off_sam_site(self, pos, label: str, fob: bool = False) -> None:
+        """WARNS when a FOB, target or vehicle group stands on one of DCS's prepared SAM sites
+        (sam_emplacements.py): launcher pads, berms and shelters that belong to a SAM."""
+        import sam_emplacements
+
+        ll = pos.latlng()
+        got = sam_emplacements.pad_near(self.spec["campaign"]["theater"], ll.lat, ll.lng,
+                                        sam_emplacements.FOB_ON_SITE_M if fob else sam_emplacements.ON_SITE_M)
+        if got:
+            s = got[1]
+            self.warn(f"{label} stands on one of DCS's prepared SAM sites ({len(s['launchers'])} launcher pads round "
+                      f"[{s['lat']:.5f}, {s['lon']:.5f}]): only a SAM belongs there. Move it (ingame.py find), and "
+                      "give the site to a SAM (sam_emplacements.py snap)")
+
     def clear_spot(self, pos, otype: str, label: str, max_shift_m: float = 1500.0):
         """site_check.py: out of towns, woods and water (DCS terrain layers /
         charts + Retribution's landmap; + OSM with use_osm). A SAM or radar standing on one
@@ -443,10 +624,11 @@ class Builder:
         and pads are painted as town and road on the map, but they are where it belongs."""
         import site_check
 
-        if otype in ("lorad", "lorad_west", "merad", "merad_west", "shorad", "shorad_west", "ewr", "aaa"):
+        if otype in AIR_DEFENCE:
             site = self.emplacement_at(pos)
             if site is not None:
-                self.report.append(f"ON SITE   {label}: on a DCS prepared emplacement ({site.get('type', '?')}, "
+                what = f"the SAM template's {site['system']} site" if site.get("drawn") else "a DCS prepared emplacement"
+                self.report.append(f"ON SITE   {label}: on {what} ({site.get('type', '?')}, "
                                    f"{len(site.get('launchers', []))} launcher pads): kept")
                 return pos
 
@@ -470,12 +652,16 @@ class Builder:
 
         cat = str(o.get("category", "")).lower()
         name = self.unique(str(o.get("name") or f"{cat.upper()}-{i + 1}"))
-        if cat not in scenery.CATEGORIES:
-            raise SystemExit(f"objective {name}: scenery needs `category:` one of {', '.join(scenery.CATEGORIES)}")
+        known = tuple(scenery.CATEGORIES) + tuple(scenery.OWN_CATEGORIES)
+        for c in [cat] + [str(x).lower() for x in (o.get("categories") or [])]:
+            if c not in known:
+                raise SystemExit(f"objective {name}: scenery `category:` / `categories:` must be from "
+                                 f"{', '.join(known)} (got {c})")
         side = str(o.get("side", "red")).lower()
         centre = self.point(o["at"], f"objective {name}")
         ll = centre.latlng()
-        got = scenery.choose_buildings(self.spec["campaign"]["theater"], o, (ll.lat, ll.lng))
+        got = [b for b in scenery.choose_buildings(self.spec["campaign"]["theater"], o, (ll.lat, ll.lng))
+               if not b.get("id") or str(b["id"]) not in self.fob_building_ids]  # a FOB's own compound
         if not got:
             have = "no building dump for this map yet (scenery.py lua / import)" \
                 if not scenery.load(self.spec["campaign"]["theater"]) else \
@@ -488,6 +674,8 @@ class Builder:
                 self.warn(f"{name}: no buildings - {have}; objective skipped")
             return False
         pts = [Point.from_latlng(LatLng(b["lat"], b["lon"]), self.terrain) for b in got]
+        if any(b.get("sam_site") for b in got):
+            self.off_sam_site(pts[next(k for k, b in enumerate(got) if b.get("sam_site"))], name)
         # zones are written by place_scenery(), after the airfield targets join (overlaps settled)
         self.scenery_sites.append({"name": name, "category": cat, "side": side, "buildings": got, "pts": pts,
                                    "source": "spec"})
@@ -539,6 +727,7 @@ class Builder:
         aps = airport_cache.load(theater)
         srf = dcs_surface.for_theater(self.theater_key)
         used = {str(b.get("id")) for st in self.scenery_sites for b in st["buildings"] if b.get("id")}
+        used |= self.fob_building_ids
         roles_default = list(cfg.get("roles", scenery.AIRFIELD_DEFAULT_ROLES))
         max_b = int(cfg.get("max_buildings", 8))
         fields = [(n, cp) for n, cp in self.cps.items()
@@ -627,6 +816,7 @@ class Builder:
         building (Retribution game/scenery_group.py). A building serves one target only, and
         each blue zone holds only its own white zones: Retribution gives a white zone to the
         first blue zone that contains it, so an overlap would move buildings between targets."""
+        import scenery
         from dcs.mapping import Point
 
         sites = self.scenery_sites
@@ -671,7 +861,8 @@ class Builder:
                        default=float("inf"))
             r_def = min(own + 60, (own + near) / 2)
             self.m.triggers.add_triggerzone(mid, r_def, name=name, color={1: 0, 2: 0, 3: 1, 4: 0.15},
-                                            properties={1: {"key": "PROPERTY_1", "value": cat}})
+                                            properties={1: {"key": "PROPERTY_1",
+                                                            "value": scenery.retribution_category(cat)}})
             for b, p in zip(got, pts):
                 r = max(6.0, min(25.0, 0.3 * min(b.get("l") or 20, b.get("w") or 20)))
                 label, base = self.zone_label(b.get("type") or "building", taken)
@@ -740,6 +931,9 @@ class Builder:
         for b, cb in self.cps.items():
             if cb["kind"] != "fob" or cb["side"] not in ("blue", "red") or cb["spec"].get("military"):
                 continue
+            real = self.ingame_bases.get(b) or {}
+            if real.get("heliport") or real.get("buildings"):
+                continue  # it stands on DCS's own heliport or in its own barracks
             for a, ca in self.cps.items():
                 if ca["kind"] != "airfield" or ca["side"] in (cb["side"], "neutral"):
                     continue
@@ -1071,6 +1265,15 @@ class Builder:
             # (converter/sam_templates.py): `fixed: true` keeps them where the spec put them,
             # in the converted mission too. Retribution ignores the key.
             doc["retrocampaign_fixed_sites"] = fixed_sites
+        if any(self.ingame_bases.values()):
+            # FOBs on DCS's own heliports and in its own barracks (ingame.py): the converter
+            # bases them on the heliport and the map's buildings (converter/ingame.py) instead
+            # of placing a FARP and a compound. Retribution ignores the key.
+            doc["retrocampaign_ingame_bases"] = {k: v for k, v in self.ingame_bases.items() if v}
+        if c.get("merge_fronts_km") is not None:
+            # How close two fronts may be before the converter makes them one
+            # (converter/links.py merge_close_fronts). Retribution ignores the key.
+            doc["retrocampaign_merge_fronts_km"] = float(c["merge_fronts_km"])
         if c.get("runtime"):
             # RetroCampaign runtime settings for this campaign only (rc_config.lua sections,
             # merged over its defaults; the server's RetroCampaignConfig still wins).

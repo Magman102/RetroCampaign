@@ -57,7 +57,7 @@ local S = RC.state
 local T = RC.theater
 
 local NM = 1852
-local LINE_KINDS = { front = true, intercept = true, reinforce = true }
+local LINE_KINDS = { front = true, second = true, intercept = true, reinforce = true }
 local ADVANCE = { AGGRESSIVE = true, ELIMINATION = true, BREAKTHROUGH = true }
 local SIDE_KINDS = { front = true, reinforce = true, arty = true, infantry = true, intercept = true }
 
@@ -131,13 +131,14 @@ function FF.playerPoints()
 	return out
 end
 
--- Is a player (where they are now, not where they will be) within hideNm of `p`?
-function FF.seen(p)
+-- Is a player (where they are now, not where they will be) within hideNm of `p`, or
+-- within `metres` of it (a group leaving its base may be seen from farther off)?
+function FF.seen(p, metres)
 	if not FF.enabled() or not p then
 		return false
 	end
 	local players = FF.players or FF.playerPoints()
-	local r = (cfg().hideNm or 6) * NM
+	local r = metres or (cfg().hideNm or 6) * NM
 	for _, pp in ipairs(players) do
 		if not pp.lead then
 			local dx, dy = pp.x - p.x, pp.y - p.y
@@ -425,9 +426,11 @@ function FF.liveUnits()
 	for _, objective in ipairs(S.objectiveList or {}) do -- (what the culling left in DCS)
 		local n = 0
 		for _, group in ipairs(objective.groups or {}) do
-			if group.spawned or group.logSpawned then
+			-- (a group at rest costs next to nothing: rc_rest)
+			if (group.spawned or group.logSpawned) and not (RC.rest and RC.rest.isResting(group.name)) then
 				for _, unit in ipairs(group.units) do
-					if unit.alive and unit.kind ~= "static" and S.partSpawned(group, unit) then
+					if unit.alive and unit.kind ~= "static" and S.partSpawned(group, unit)
+						and not (unit.logistics and group.logSpawned and RC.rest and RC.rest.isResting(RC.world.logName(group))) then
 						n = n + 1
 					end
 				end
@@ -567,11 +570,12 @@ function FF.caps(cp, enemy)
 	if margin and not RC.ground.deploying then -- (a deploy gives both sides the same caps)
 		local theirs = 0
 		for _, record in pairs(RC.ground.groups) do
-			if (record.kind == "front" or record.kind == "reinforce") and record.cp == enemy.id and record.enemy == cp.id then
+			if (record.kind == "front" or record.kind == "reinforce" or record.kind == "second") and record.cp == enemy.id and record.enemy == cp.id then
 				theirs = theirs + 1
 			end
 		end
-		groups = math.max(math.max(1, cfg().thinGroups or 2), math.min(groups, theirs + margin))
+		local extra = RC.balance and RC.balance.extraGroups(cp.owner) or 0
+		groups = math.max(math.max(1, cfg().thinGroups or 2), math.min(groups, theirs + margin) + extra)
 	end
 	return groups, units
 end
@@ -601,123 +605,213 @@ function FF.realTime()
 	return nil, why
 end
 
--- How far mission time runs behind real time tells the frame time. (Counting the jumps of
--- the real clock between calls does not: a frame simulates its time bit by bit, so on a
--- full server real time creeps on from call to call. The owner's log of 2026-12-23 had 80
--- "fps" that way while DKS-Telemetry measured 6, and the cap climbed to 950.) A call due at
--- mission time t runs when the frame after t gets to it: the longer the frames, the later.
--- `best`, the smallest real - mission seen, is the server at its quickest; the lag is what
--- a call has over it. On the owner's five logs (39 windows of 5 minutes, 6 to 76 fps) the
--- median lag of DCS's own events + lagOffsetMs is close to DKS-Telemetry's frame time.
--- A second call paceMs after the first shows the pace: real ms per ms of mission time
--- within a frame. Near 1 the server has nothing left (0.8 to 1.1 in that log at 6 fps).
--- A freeze (a road search of a second, a new aircraft type loading) is not a slow server:
--- DCS drops the mission time it missed, so every call after it is late by the freeze for
--- the rest of the mission (owner's dcs.log 2026-12-28: "0 fps, longest lag 11040 ms" at 49 %
--- busy, the sum of the freezes; the cap stayed at its floor and the AI held back for 34
--- minutes). The notes start again after a freeze, and FF.lostTime moves `best` along.
--- notes: { due, real - due } of the last windowSeconds. paces: the same for the pace.
--- floor: low - best of the last reading without lost time. lost, freezes: for the log.
--- readings: looks since the last change of the cap. shown: s a frame. longest: ms.
-FF.clock = { notes = {}, paces = {}, readings = 0 }
+-- The server's frames, seen from inside. A frame simulates its mission time in one go; then
+-- come the rest of the frame (network, waiting, on a host the picture) and the next one. In a
+-- chain of calls a few ms of mission time apart the real clock goes a little from call to call
+-- and then 8 to 15 ms at once: a gap, the end of a frame. The real time from gap to gap is the
+-- frame. On the owner's dedicated server that gave 34 fps over the five minutes where
+-- DKS-Telemetry had 35.1, and on his PC about what his fps counter had (2026-12-28).
+-- A full server has next to no gaps, or loses them among heavy pieces of work (his log of
+-- 2026-12-23: counting jumps gave 80 "fps" where DKS-Telemetry measured 6, and the cap climbed
+-- to 950). So gaps count only while they come evenly. Without them the lag tells it: a call is
+-- late by a frame less half its rest, over a constant (`zero`) that the frames set while they
+-- can be seen. It stays the same for hours on a server, which makes up for a freeze within
+-- seconds. The looks for the lag lie between the chains: a chain slows the server, the lag
+-- climbs by 25 ms while it runs, and measured there 35 fps read as 20.
+-- (Until 2026-12-28 the lag was measured from the lowest one ever seen: one moment of mission
+-- time running ahead made 100 fps read as 9 for the rest of the mission, and the AI held back.)
+-- looks: { due, real - due }, chains: { due, FF.chainOf's }, of the last windowSeconds. recent:
+-- the lags since the last chain. zero, rest: s. pace: the share of a frame that simulating takes. shown: s a frame. longest: ms.
+-- readings: looks since the last change of the cap. reach: how long a chain is, s.
+FF.clock = { looks = {}, chains = {}, readings = 0 }
 
 function FF.newClock()
-	FF.clock = { notes = {}, paces = {}, readings = 0 }
+	FF.clock = { looks = {}, chains = {}, readings = 0 }
 	return FF.clock
 end
 
-function FF.noteLag(c, due, real)
-	local behind = real - due
-	if c.last and behind - c.last > (bcfg().pauseSeconds or 10) then
-		c.notes, c.paces, c.best, c.shifted = {}, {}, nil, 0 -- (the mission was paused)
-	end
-	-- (a server that jumps like this all the time is still read, every 45 s at least)
-	c.readAt = c.readAt or due
-	if c.last and behind - c.last > (bcfg().lostMs or 200) / 1000 and due - c.readAt < 45 then
-		c.notes, c.paces = {}, {}
-	end
-	c.last = behind
-	c.best = math.min(c.best or behind, behind)
-	c.notes[#c.notes + 1] = { due, behind }
-	while c.notes[1] and c.notes[1][1] < due - (bcfg().windowSeconds or 30) do
-		table.remove(c.notes, 1)
+-- (sorts the list)
+local function middle(list)
+	table.sort(list)
+	return list[math.max(1, math.ceil(#list / 2))]
+end
+
+local function keep(list, entry, seconds)
+	list[#list + 1] = entry
+	while list[1][1] < entry[1] - seconds do
+		table.remove(list, 1)
 	end
 end
 
-local function middle(list, share)
-	return list[math.max(1, math.min(#list, math.ceil(#list * share)))]
-end
-
--- Mission time lost in freezes since the last reading, in seconds (0: none). A long frame
--- makes calls late too, but such a frame is nearly all simulation: at a frame of F s and a
--- pace p the calls are F x p late at least and spread over F x (1 - p). A lag far over what
--- its own spread and pace account for is time that is gone.
-function FF.lostTime(c, low, high)
-	local over = low - c.best
-	if not c.pace or c.pace >= (bcfg().noReservePace or 0.8) or over <= (bcfg().lostMs or 200) / 1000 then
-		return 0
-	end
-	local frames = 2 * (high - low) * c.pace / (1 - c.pace)
-	if over <= frames then
-		return 0
-	end
-	return over - math.min(c.floor or 0, frames)
-end
-
--- Reads the notes and judges the cap (every everySeconds). False: too few of them.
-function FF.readLag(c)
+function FF.noteLook(c, due, real)
 	local b = bcfg()
-	if #c.notes < (b.minNotes or 40) then
+	local lag = real - due
+	if c.lag and math.abs(lag - c.lag) > (b.pauseSeconds or 10) then
+		c.looks, c.chains, c.recent, c.zero, c.maybe = {}, {}, nil, nil, nil -- (the mission was paused)
+	end
+	c.lag = lag
+	c.recent = c.recent or {}
+	c.recent[#c.recent + 1] = lag
+	keep(c.looks, { due, lag }, b.windowSeconds or 30)
+end
+
+-- The gaps of a chain of calls `step` s of mission time apart, with their real times: frames
+-- (real s from gap to gap), rests (s a gap is longer than the usual step), pace (real s per s
+-- inside a frame).
+function FF.chainOf(step, reals)
+	local steps, sorted = {}, {}
+	for i = 1, #reals - 1 do
+		steps[i] = reals[i + 1] - reals[i]
+		sorted[i] = steps[i]
+	end
+	local usual = middle(sorted)
+	local o = { frames = {}, rests = {}, pace = usual / step }
+	-- Short and long steps: the line lies a third of the way between the middle ones of both kinds.
+	local line = usual + math.max(0.001, 0.15 * usual)
+	for _ = 1, 4 do
+		local long = {}
+		for _, s in ipairs(steps) do
+			if s > line then
+				long[#long + 1] = s
+			end
+		end
+		if not long[1] then
+			return o
+		end
+		line = math.max(usual + math.max(0.001, 0.15 * usual), usual + (middle(long) - usual) / 3)
+	end
+	local last
+	for i, s in ipairs(steps) do
+		if s > line then
+			o.rests[#o.rests + 1] = s - usual
+			if last then
+				o.frames[#o.frames + 1] = reals[i + 1] - reals[last + 1]
+			end
+			last = i
+		end
+	end
+	return o
+end
+
+-- The frame time and the rest of a frame in seconds, from the gaps of some chains. Nil when they
+-- do not come evenly: the ends of frames do, pieces of work come at any time. (On the owner's
+-- server 96 % of the frames were within 40 % of the middle one, 77 % at worst.)
+function FF.frameByGaps(chains, least)
+	local frames, rests, seen = {}, {}, 0
+	for _, chain in ipairs(chains) do
+		if #chain.frames >= 3 then
+			seen = seen + 1
+			for _, f in ipairs(chain.frames) do
+				frames[#frames + 1] = f
+			end
+			for _, r in ipairs(chain.rests) do
+				rests[#rests + 1] = r
+			end
+		end
+	end
+	if #frames < least or 2 * seen < #chains then
+		return nil
+	end
+	local mid, sum, even = middle(frames), 0, 0
+	for _, f in ipairs(frames) do
+		if f >= mid * 0.6 and f <= mid * 1.4 then
+			sum, even = sum + f, even + 1
+		end
+	end
+	if even < (bcfg().evenShare or 0.75) * #frames then
+		return nil
+	end
+	local frame = sum / even
+	return frame, math.min(middle(rests), frame)
+end
+
+function FF.noteChain(c, due, step, reals)
+	if #reals < 21 then
+		return
+	end
+	local o = FF.chainOf(step, reals)
+	o[1] = due
+	keep(c.chains, o, bcfg().windowSeconds or 30)
+	-- `zero` from this chain's frames and the looks just before it, while all the chains agree on
+	-- the frames (a dozen pieces of work can look even by chance): the mean of many, unless it has
+	-- really moved, which two chains have to say.
+	local lags = c.recent or {}
+	c.recent = {}
+	local all = FF.frameByGaps(c.chains, 12)
+	local frame, rest = FF.frameByGaps({ o }, 5)
+	if all and frame and math.abs(frame - all) < 0.3 * all and #lags >= 5 then
+		local zero, near = middle(lags) - frame + rest / 2, math.max(0.01, frame / 2)
+		c.rest = c.rest and c.rest + (rest - c.rest) / 4 or rest
+		if c.zero and math.abs(zero - c.zero) < near then
+			c.zero, c.maybe = c.zero + (zero - c.zero) / 4, nil
+		elseif not c.zero or c.maybe and math.abs(zero - c.maybe) < near then
+			c.zero, c.maybe = zero, nil
+		else
+			c.maybe = zero
+		end
+	end
+	-- A dozen frames a chain. Without gaps to see: longer, and from the shortest again (the steps
+	-- of a long chain are longer than a quick server's frames).
+	if #o.frames >= 3 then
+		local frames = {}
+		for i, f in ipairs(o.frames) do
+			frames[i] = f
+		end
+		c.reach = math.max(0.1, math.min(3, 12 * middle(frames)))
+	else
+		c.reach = (c.reach or 0.1) < 3 and math.min(3, (c.reach or 0.1) * 2) or 0.1
+	end
+end
+
+-- Reads the chains and looks and judges the cap (every everySeconds). False: no reading.
+function FF.readFrames(c)
+	local b = bcfg()
+	if #c.chains < (b.minChains or 4) or #c.looks < 20 then
 		return false
 	end
-	local lags = {}
-	for i, n in ipairs(c.notes) do
-		lags[i] = n[2]
+	local lags, paces = {}, {}
+	for i, look in ipairs(c.looks) do
+		lags[i] = look[2]
 	end
-	table.sort(lags)
-	c.pace = nil
-	if #c.paces >= 20 then
-		local p = {}
-		for i, v in ipairs(c.paces) do
-			p[i] = v
-		end
-		table.sort(p)
-		c.pace = math.max(0, middle(p, 0.5) - (c.lookMs or 0) / (b.paceMs or 4))
+	for i, chain in ipairs(c.chains) do
+		paces[i] = chain.pace
 	end
-	-- Mission time that DCS dropped in a freeze stays lost, so `best` can be out of reach.
-	-- The lags of a quick server lie close together: five minutes of that, all well over
-	-- `best`, on a server that is not busy, and it starts from there.
-	local low, high = lags[1], middle(lags, 0.9)
-	c.readAt = c.notes[#c.notes][1]
-	local lost = FF.lostTime(c, low, high)
-	if lost > 0 then
-		c.best = c.best + lost
-		c.lost, c.freezes = (c.lost or 0) + lost, (c.freezes or 0) + 1
-	elseif low - c.best <= (b.lostMs or 200) / 1000 then
-		c.floor = low - c.best
+	local lag, pace = middle(lags), middle(paces)
+	local frame, rest = FF.frameByGaps(c.chains, 12)
+	c.byGaps = frame ~= nil
+	if not frame and c.zero then
+		rest = c.rest
+		frame = lag - c.zero + rest / 2
+		frame = frame >= 0.001 and frame or nil
 	end
-	if low - c.best > 0.015 and high - low < 0.014 and c.pace and c.pace < (b.fullPace or 0.6) then
-		c.shifted = (c.shifted or 0) + 1
-		if c.shifted >= 20 then
-			c.best, c.shifted = low, 0
-		end
-	else
-		c.shifted = 0
+	c.pace = math.max(0, frame and rest and 1 - rest / frame or pace)
+	-- (Full since before the first look, or since a pause: there may be nothing to measure
+	-- from. Without a reserve it is tight, whatever the reading.)
+	if not c.byGaps and pace >= (b.noReservePace or 0.8) then
+		frame = math.max(frame or 0, (b.lowerMs or 30) / 1000)
+		c.pace = math.max(c.pace, math.min(1, pace))
 	end
-	c.shown = middle(lags, 0.5) - c.best + (b.lagOffsetMs or 8) / 1000
-	c.longest = (lags[#lags] - c.best) * 1000 + (b.lagOffsetMs or 8)
-	-- (Full since before the first look, or since a pause: there was no quick moment to
-	-- measure the lag from. Without a reserve it is tight, whatever the lag.)
-	if c.pace and c.pace >= (b.noReservePace or 0.8) then
-		c.shown = math.max(c.shown, (b.lowerMs or 30) / 1000)
+	if not frame then
+		return false
 	end
+	c.shown = frame
+	-- (for FF.airRoom, over about a minute)
+	c.load = c.load and c.load + (c.pace - c.load) / 3 or c.pace
+	if rest and (not c.restSeen or frame * 1000 > (b.cappedMs or 17.5)) then
+		c.restSeen = rest -- (at the server's own limit of 62 fps the rest is mostly waiting)
+	end
+	local flying, now = FF.flying(), D.now()
+	c.others = c.others or {}
+	keep(c.others, { now, c.load - FF.aircraftCost() * flying }, b.peakSeconds or 600)
+	c.flying = flying
+	c.longest = math.max(frame, c.zero and lags[#lags] - c.zero or 0) * 1000
 	c.readings = c.readings + 1
 	FF.judge()
-	local now = D.now()
 	if now - (c.loggedAt or -math.huge) >= (b.logSeconds or 300) then
 		c.loggedAt = now
-		D.log("frontfocus: server " .. FF.frameText() .. ", unit cap " .. tostring(FF.budgetUnits())
-			.. (c.lost and string.format("; %.1f s of mission time lost in freezes so far", c.lost) or ""))
+		local room = FF.airRoom()
+		D.log("frontfocus: server " .. FF.frameText() .. ", unit cap " .. tostring(FF.budgetUnits()) .. ", " .. FF.liveText()
+			.. (room and string.format(", %d aircraft in the air, room for %.0f", c.flying, room) or ""))
 	end
 	return true
 end
@@ -727,10 +821,11 @@ function FF.frameTime()
 	return FF.clock.readings >= 2 and FF.clock.shown or nil
 end
 
--- Starts the chain of looks (from FF.tick); it keeps itself going.
+-- Starts the looks and chains (from FF.tick); they keep themselves going.
 function FF.watchFrames()
 	local b, c, now = bcfg(), FF.clock, D.now()
-	if b.adaptive == false or c.running or now < (c.retryAt or -math.huge) then
+	-- (The start's spawning and road searches freeze DCS for half a minute: no reading then.)
+	if b.adaptive == false or c.running or now < math.max(c.retryAt or 0, b.settleSeconds or 90) then
 		return
 	end
 	local t, why = FF.realTime()
@@ -748,11 +843,10 @@ function FF.watchFrames()
 			FF.realTime()
 		end
 		D.realClock = FF.realTime -- (the timer lines of rc_dcs measure with it)
-		c.lookMs = ((FF.realTime() or t) - t) * 1000 / 51
-		D.log(string.format("frontfocus: DCS's real clock works (%.3f ms a look): the unit cap follows how far the server runs behind it", c.lookMs))
+		D.log(string.format("frontfocus: DCS's real clock works (%.3f ms a look): the unit cap follows the server's frames", ((FF.realTime() or t) - t) * 1000 / 51))
 	end
 	c.running = true
-	local first, looked = nil, now
+	local looked, chained, from, step, reals = now, now, nil, nil, nil
 	timer.scheduleFunction(function(_, due)
 		if FF.clock ~= c then
 			return nil -- (another clock runs)
@@ -760,33 +854,37 @@ function FF.watchFrames()
 		local ok, nextTime = pcall(function()
 			local real = FF.realTime()
 			if not real then
-				c.running = false
 				return nil
 			end
-			local pace = (b.paceMs or 4) / 1000
-			if not first then
-				first = real
-				FF.noteLag(c, due, real)
-				return due + pace
+			if not reals and due - chained < (b.chainSeconds or 2.5) then
+				FF.noteLook(c, due, real)
+				if due - looked >= (b.everySeconds or 15) then
+					looked = due
+					FF.readFrames(c)
+				end
+				-- (not in step with the frames)
+				return due + (b.lookSeconds or 0.25) * (0.8 + 0.4 * math.random())
 			end
-			c.paces[#c.paces + 1] = (real - first) / pace
-			if #c.paces > 120 then
-				table.remove(c.paces, 1)
+			if not reals then
+				from, reals = due, {}
+				step = math.max(0.001, (c.reach or 0.1) / 100)
 			end
-			first = nil
-			if due - looked >= (b.everySeconds or 15) then
-				looked = due
-				FF.readLag(c)
+			reals[#reals + 1] = real
+			if due - from < (c.reach or 0.1) then
+				return due + step
 			end
-			-- (not in step with the frames)
-			return due + (b.lookSeconds or 0.25) * (0.8 + 0.4 * math.random())
+			FF.noteChain(c, from, step, reals)
+			reals, chained = nil, due
+			return due + (b.lookSeconds or 0.25)
 		end)
-		if not ok then
-			c.running, c.retryAt = false, D.now() + 600
-			D.err("frontfocus clock: " .. tostring(nextTime))
-			return nil
+		if ok and nextTime then
+			return nextTime
 		end
-		return nextTime
+		c.running, c.retryAt = false, D.now() + 600
+		if not ok then
+			D.err("frontfocus clock: " .. tostring(nextTime))
+		end
+		return nil
 	end, nil, now + 0.5)
 end
 
@@ -797,6 +895,75 @@ function FF.frameText()
 	end
 	return string.format("%.0f fps, longest lag %.0f ms%s", 1 / math.max(c.shown, 0.001), c.longest or 0,
 		c.pace and string.format(", %.0f %% busy", c.pace * 100) or "")
+end
+
+-- Aircraft and helicopters in the air, the players' too.
+function FF.flying()
+	local n = 0
+	if coalition and coalition.getGroups then
+		for side = 1, 2 do
+			for _, category in ipairs({ Group.Category.AIRPLANE, Group.Category.HELICOPTER }) do
+				local ok, groups = pcall(coalition.getGroups, side, category)
+				for _, group in ipairs(ok and groups or {}) do
+					local okU, units = pcall(function() return group:isExist() and group:getUnits() or {} end)
+					for _, unit in ipairs(okU and units or {}) do
+						-- (a late activated template that has not come yet reads as in the air too: the
+						-- playtest of 2026-12-30 had "94 aircraft in the air" with about 16)
+						local okA, up = pcall(function() return unit:inAir() and not (unit.isActive and not unit:isActive()) end)
+						n = n + (okA and up and 1 or 0)
+					end
+				end
+			end
+		end
+	end
+	return n
+end
+
+-- What an aircraft in the air takes of the server's time: more with more ground units awake,
+-- since they all look for each other.
+function FF.aircraftCost()
+	local b = bcfg()
+	if (b.loadPerWatch or 0) <= 0 then
+		return b.loadPerAircraft or 0.03
+	end
+	local ahead, fronts, behind = FF.liveUnits()
+	return math.max(0.008, math.min(b.loadPerAircraft or 0.03, b.loadPerWatch * (ahead + fronts + behind)))
+end
+
+-- How many more AI aircraft the server has time for (negative: too many already), nil
+-- before a reading. What is up is never called back, and it costs most once it is over the
+-- front, so it has to be known before the launch: LAG_TEST_3 on the owner's server
+-- (2026-12-28, 700 ground units) had 55 fps with none in the air, 35 with 7 and 14 with 15.
+-- All the rest of the load (ground units, shooting) is taken as high as it was lately.
+function FF.airRoom()
+	local b, c = bcfg(), FF.clock
+	if not FF.budgetOn() or b.adaptive == false or not c.load or not (c.others and c.others[1]) then
+		return nil
+	end
+	local others = {}
+	for i, o in ipairs(c.others) do
+		others[i] = o[2]
+	end
+	local newest = others[#others]
+	table.sort(others)
+	local high = math.max(newest, others[math.max(1, math.floor(#others * (1 - (b.peakShare or 0.2))))])
+	local start = (b.startReserve or 0) * math.max(0, 1 - D.now() / ((b.startMinutes or 15) * 60))
+	local full = math.max(0.3, math.min(0.85, 1 - (c.restSeen or 0.013) / ((b.fillMs or 60) / 1000)))
+	local room = (full - high - start) / FF.aircraftCost() - (c.flying or 0)
+	-- (none on a server that is there already: c.load follows over a minute)
+	return (c.shown or 0) * 1000 >= (b.fillMs or 60) and math.min(room, 0) or room
+end
+
+-- At the owner's hard limit: nothing new comes until the server is clear of it again.
+function FF.full()
+	return FF.budgetOn() and FF.budget.full == true
+end
+
+-- What is really live, for the log: whether a cut took units away, and whether that helped.
+function FF.liveText()
+	local ahead, fronts, behind = FF.liveUnits()
+	local resting = RC.rest and RC.rest.units() or 0
+	return string.format("%d units awake, %d of them on hot fronts, %d at rest", ahead + fronts + behind, fronts, resting)
 end
 
 -- How the server is doing: "ok", "tight" (over lowerMs a frame) or "slow" (over slowMs).
@@ -813,16 +980,16 @@ local function setCap(units, why)
 	end
 	local was = B.units
 	B.units, B.adjustedAt, B.cache, B.slowSeen = units, D.now(), nil, 0
-	FF.clock.readings, FF.clock.notes = 0, {} -- (the next change is judged on what the server does with this cap)
+	FF.clock.readings, FF.clock.looks, FF.clock.chains = 0, {}, {} -- (the next change is judged on what the server does with this cap)
 	S.frontBudget, S.frontBudgetStart = units, b.liveUnits or 500
-	D.log(string.format("frontfocus: server %s: the unit cap is now %d (was %d%s)", FF.frameText(), units, was, why and (", " .. why) or ""))
+	D.log(string.format("frontfocus: server %s: the unit cap is now %d (was %d%s), %s", FF.frameText(), units, was, why and (", " .. why) or "", FF.liveText()))
 	return true
 end
 
 -- Moves the cap on the newest frame time (looked at every 15 s).
--- Down early: over lowerMs (30 ms, 33 fps) twice in a row one step, over slowMs (40 ms,
--- 25 fps) two, over 1.7 x slowMs three, from what is really live; then a wait, as the
--- culling needs a minute or two to take the units away. Up only on a full minute's
+-- Down: over lowerMs (50 ms, 20 fps) twice in a row one step, over slowMs (57 ms, 17.5
+-- fps) two, over 1.7 x slowMs three, from what is really live; then a wait. A lower cap
+-- takes nothing out of DCS (cull.keepSpawned), less comes. Up only on a full minute's
 -- readings under raiseMs (20 ms, 50
 -- fps), while the cap is nearly used, by raiseUnits at a time. A raise the server felt
 -- (raiseFeltMs longer frames) is taken back, and the cap it could not carry is not tried
@@ -848,6 +1015,13 @@ function FF.judge()
 	if B.level ~= was and (B.level == "slow" or was == "slow") then
 		D.log(string.format("frontfocus: server %s: %s", FF.frameText(), B.level == "slow"
 			and "AI flights and reinforcements hold back until it recovers" or "AI flights and reinforcements go on"))
+	end
+	local hard = b.hardMs or 62
+	local wasFull = B.full or false
+	B.full = ms >= hard * (wasFull and 0.92 or 1)
+	if B.full ~= wasFull then
+		D.log(string.format("frontfocus: server %s: %s", FF.frameText(), B.full
+			and "the hard limit: no new AI flights or reinforcements" or "clear of the hard limit"))
 	end
 	B.slowSeen = ms >= lower and (B.slowSeen or 0) + 1 or 0
 	B.easeSince = ms >= (b.easeMs or 24) and (B.easeSince or now) or nil
@@ -945,12 +1119,26 @@ function FF.edges(cp, enemy, slots, points)
 	return left, right
 end
 
+-- Edges drawn in so that `count` groups stand at most frontfocus.maxGap apart (owner,
+-- 2026-12-28, "it does look kind of thin": 5 groups were spread over the width of 13,
+-- and two groups up to a joined front 5 km apart).
+local function drawnIn(left, right, count)
+	local gap = cfg().maxGap
+	local width = right - left
+	if not gap or width <= 0 or width <= (count - 1) * gap then
+		return left, right
+	end
+	local share = (count - 1) * gap / width
+	return left * share, right * share
+end
+
 -- The lateral place of line slot `slot` of `slots` (rc_ground's lateralFor).
 function FF.lateral(cp, enemy, slot, slots)
 	if not FF.enabled() then
 		return nil
 	end
 	local left, right = FF.edges(cp, enemy, slots)
+	left, right = drawnIn(left, right, slots)
 	local jitter = (RC.ground.random() - 0.5) * 0.3 * RC.config.ground.groupSpacing
 	if slots <= 1 then
 		return (left + right) / 2 + jitter
@@ -994,6 +1182,7 @@ function FF.spread(cp, enemy)
 	end
 	local slots = math.max(#names, (FF.caps(cp, enemy)))
 	local left, right = FF.edges(cp, enemy, slots)
+	left, right = drawnIn(left, right, #names)
 	local key = cp.id .. "|" .. enemy.id
 	local sig = string.format("%d|%.0f|%.0f", #names, left / 100, right / 100)
 	if FF.layouts[key] == sig then
@@ -1174,7 +1363,7 @@ function FF.trim(cp, enemy)
 	local keep = (cfg().thinGroups or 2) + ((g.momentum and g.momentum.surgeGroups) or 0)
 	local names = sideLine(cp, enemy, true)
 	for name, record in pairs(RC.ground.groups) do -- (and reinforcements still on the way)
-		if record.kind == "reinforce" and record.cp == cp.id and record.enemy == enemy.id then
+		if (record.kind == "reinforce" or record.kind == "second") and record.cp == cp.id and record.enemy == enemy.id then
 			names[#names + 1] = name
 		end
 	end
@@ -1355,6 +1544,9 @@ function FF.summary()
 end
 
 function FF.start()
+	if RC.rest then
+		D.try("rest", RC.rest.start) -- (ground units with nothing to do switch their AI off)
+	end
 	if not FF.enabled() then
 		D.log("frontfocus: off (every front at the fixed caps)")
 		return

@@ -244,6 +244,8 @@ function L.tierOf(cp)
 	end
 	if T.hasActiveFront(cp) then
 		return 0
+	elseif cp.mapField then
+		return 1 -- (no roads: supply flights only)
 	end
 	for _, id in ipairs(cp.connected or {}) do
 		local other = S.cps[id]
@@ -375,7 +377,45 @@ end
 
 local function isBridge(typeName)
 	local lowered = string.lower(tostring(typeName))
+	if string.find(lowered, "telebridge", 1, true) then
+		return false -- an airport's jet bridge (Persian Gulf AIRFIELD_TELEBRIDGE_*)
+	end
 	return string.find(lowered, "bridge", 1, true) ~= nil or string.find(lowered, "most", 1, true) ~= nil
+end
+L.isBridge = isBridge
+
+-- A repaired road brings its bridge back as a target: every dead campaign target that is a
+-- bridge (its zone is named for the map object's type: the campaign maker's "most(road)big",
+-- "bridge_primary50") within bridgeDistance of where the cut was. It counts as alive from
+-- now, so the next mission load leaves the bridge standing (no ruin trigger) and its
+-- MapObjectIsDead trigger can fire again. (DCS cannot rebuild a map object before then.)
+function L.reviveBridges(pos)
+	if not (pos and S.sceneryTargets) then
+		return 0
+	end
+	local within = cfg().bridgeDistance or 250
+	local n = 0
+	for _, entry in ipairs(S.sceneryTargets) do
+		local unit = entry.unit
+		local zone = unit.src and unit.src.zone
+		local p = zone and zone.pos
+		if not unit.alive and p and isBridge(zone.name or "") then
+			local dx, dy = p.x - pos.x, p.y - pos.y
+			if dx * dx + dy * dy <= within * within then
+				unit.alive = true
+				n = n + 1
+				if RC.draw and RC.draw.siteChanged then
+					RC.draw.siteChanged(entry.objective)
+				end
+			end
+		end
+	end
+	if n > 0 then
+		S.aliveChanged()
+		S.dirty = true
+		D.log("logistics: " .. n .. " bridge target(s) rebuilt with the road")
+	end
+	return n
 end
 
 -- A map object died (rc_events). A bridge on a supply road cuts that road - every
@@ -636,6 +676,7 @@ function L.repairTick(now)
 			L.cut[routeId] = nil
 			repaired = repaired + 1
 			D.log("logistics: a bridge is repaired, road " .. routeId .. " is open again")
+			L.reviveBridges(cut.pos)
 		end
 	end
 	return repaired
@@ -817,6 +858,11 @@ function L.onCapture(cp)
 	local stock = L.stockOf(cp)
 	stock.fuel, stock.ammo = stock.fuel * c.stockShare, stock.ammo * c.stockShare
 	L.lastSet[cp.id] = nil -- the DCS warehouse is set afresh at the next sync
+	if cp.mapField then
+		stock.fuel, stock.ammo = L.target(cp)
+		D.log(string.format("logistics: %s holds %.0f t fuel; supply flights keep it up", cp.name, stock.fuel))
+		return -- (a neutral airfield players took: theirs at once, no AI squadrons to wait for)
+	end
 	cp.securing = { since = D.now() }
 	L.stats.captures = (L.stats.captures or 0) + 1
 	D.log(string.format("logistics: %s holds %.0f t fuel and %.0f t ammo after its capture; waiting for a delivery",

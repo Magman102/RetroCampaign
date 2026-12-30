@@ -196,6 +196,7 @@ class GenerateOptions:
     #: its ids are uuid4. Keep the written data file (or its .json twin) as the fixture.
     seed: Optional[int] = None
     add_links: bool = True  # link bases when the campaign has no front line
+    merge_fronts: bool = True  # fronts close together become one (links.merge_close_fronts)
     add_fob_pads: bool = True  # pads for FOBs that have none
     standard_fob_pads: bool = True  # every FOB's pads: the owner's six-pad FARP (links.py)
     #: SAM sites onto the map's built-in SAM emplacements, where it has them (emplacements.py;
@@ -316,11 +317,20 @@ def generate_game(opts: GenerateOptions) -> "Game":
     theater = campaign.load_theater(advanced_iads)
     # Before the generator, so that Retribution builds fronts, ground units and
     # helicopter squadrons from them itself (converter/links.py).
-    from . import links
+    from . import ingame, links
 
+    campaign_data = _campaign_yaml(Path(campaign.path))
+    # FOBs on DCS's own heliports and in its own barracks (ingame.py): no pads of ours there.
+    ingame_warnings: list[str] = []
+    ingame_bases = ingame.parse(campaign_data.get(ingame.KEY), ingame_warnings)
+    for line in ingame_warnings:
+        log.warning(line)
     added_pads = links.add_fob_pads(theater) if opts.add_fob_pads else []
-    standard_pads = links.standard_fob_pads(theater) if opts.standard_fob_pads else []
+    standard_pads = (links.standard_fob_pads(theater, keep=ingame.heliport_fobs(ingame_bases))
+                     if opts.standard_fob_pads else [])
     added_links = links.add_missing_links(theater) if opts.add_links else []
+    if opts.merge_fronts:
+        links.merge_close_fronts(theater, links.merge_distance(campaign_data))
 
     mod_fields = {f.name for f in dataclasses.fields(ModSettings)}
     unknown = set(opts.mods) - mod_fields
@@ -384,7 +394,6 @@ def generate_game(opts: GenerateOptions) -> "Game":
     air_wing_config = campaign.load_air_wing_config(theater)
     keys: dict[str, Any] = {}
     key_lines: list[str] = []
-    campaign_data = _campaign_yaml(Path(campaign.path))
     for side, faction in (("blue", blue), ("red", red)):
         key = faction_keys.read_key(
             faction_keys.raw_faction(faction.name, campaign_data, retribution_root(), _user_dir)
@@ -439,6 +448,7 @@ def generate_game(opts: GenerateOptions) -> "Game":
         template_sites = sam_templates.fit_template_sites(game, {s["name"] for s in sam_sites} | kept)
 
     game._rc_faction_keys = keys  # type: ignore[attr-defined]
+    game._rc_ingame_bases = ingame_bases  # type: ignore[attr-defined]
     # Remembered for the export's meta block; not Retribution fields.
     game._rc_source = {  # type: ignore[attr-defined]
         "kind": "generated",

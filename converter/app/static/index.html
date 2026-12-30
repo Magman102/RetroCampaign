@@ -230,7 +230,7 @@ async function pickCampaign(id) {
     $('blue').placeholder = d.blue || "campaign's own"; $('red').placeholder = d.red || "campaign's own";
     $('facHint').textContent = 'Empty = the campaign\'s own factions' + (d.blue ? ` (${d.blue} against ${d.red}).` : '.');
     $('style').options[0].textContent = d.style === 'ace_combat'
-      ? "campaign's own (Ace Combat" + (d.story ? ', with its story briefing)' : ')') : "campaign's own (normal)";
+      ? "campaign's own (Ace Combat" + (d.aiOnly ? ', AI part only' : '') + (d.story ? ', with its story briefing)' : ')') : "campaign's own (normal)";
     for (const side of ['blue', 'red']) {
       const sel = $(side + 'Personality');
       sel.options[0].textContent = d.personality && d.personality[side] ? `campaign's (${d.personality[side]})` : 'auto (best fit for the faction)';

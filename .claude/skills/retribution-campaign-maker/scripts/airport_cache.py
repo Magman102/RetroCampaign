@@ -1,7 +1,10 @@
 """Caches every DCS map's airfields (id, name, DCS x/y, lat/lon, parking) to
 <skill>/data/airports/<map>.json, so other scripts never wait for a terrain to load.
+Heliports (every stand is for helicopters only: Germany's "H FRG 04", Syria's "HC01") also
+get `heliport: true` and `pads`, the DCS x/y and stand name of each of DCS's own pads
+(ingame.py bases FOBs on them).
 
-    python airport_cache.py [THEATER ...]     (default: every map; big maps take minutes)
+    python airport_cache.py [--refresh] [THEATER ...]   (default: every map; big maps take minutes)
 """
 
 from __future__ import annotations
@@ -35,18 +38,26 @@ def build(theater: str) -> None:
     rows = []
     for ap in terrain.airport_list():
         ll = ap.position.latlng()
-        rows.append({"id": ap.id, "name": ap.name, "x": ap.position.x, "y": ap.position.y,
-                     "lat": ll.lat, "lon": ll.lng, "parking": len(ap.parking_slots),
-                     "runways": len(ap.runways)})
+        row = {"id": ap.id, "name": ap.name, "x": ap.position.x, "y": ap.position.y,
+               "lat": ll.lat, "lon": ll.lng, "parking": len(ap.parking_slots),
+               "runways": len(ap.runways)}
+        slots = ap.parking_slots
+        if slots and all(s.helicopter and not s.airplanes for s in slots):
+            row["heliport"] = True
+            row["pads"] = [[round(s.position.x, 2), round(s.position.y, 2), str(s.slot_name)]
+                           for s in sorted(slots, key=lambda s: str(s.slot_name))]
+        rows.append(row)
     DATA.mkdir(parents=True, exist_ok=True)
     cache_path(theater).write_text(json.dumps(rows, indent=1), encoding="utf-8")
     print(f"{theater}: {len(rows)} airfields ({time.time() - t0:.0f} s)", flush=True)
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(_ret.THEATER_YAML_NAME.values())
+    args = sys.argv[1:]
+    refresh = "--refresh" in args
+    names = [a for a in args if a != "--refresh"] or list(_ret.THEATER_YAML_NAME.values())
     for n in names:
-        if cache_path(n).is_file():
+        if cache_path(n).is_file() and not refresh:
             print(f"{n}: cached")
             continue
         build(n)

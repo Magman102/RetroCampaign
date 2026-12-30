@@ -1,33 +1,32 @@
 {
-"theater": "Sinai",
+"theater": "sinai",
 "bases": [
 {
 "kind": "army base",
-"lat": 30.12078,
-"lon": 31.51827,
-"radius_m": 5453,
-"buildings": 697,
+"lat": 30.12073,
+"lon": 31.51907,
+"radius_m": 5381,
+"buildings": 684,
 "types": {
-"BARRACK_01": 36,
+"BARRACK_01": 33,
 "BARRACK_03": 99,
-"ARMY_FUEL_TANK_02": 83,
+"ARMY_FUEL_TANK_02": 76,
 "TANK_HANGAR_01": 313,
 "BARRACK_02": 71,
 "CHECKPOINT": 55,
 "BARRACK_04": 4,
 "BARRACK_05": 8,
-"ARMY_FUEL_TANK_01": 25,
-"AIRBASE_ANTENNA_01": 1,
+"ARMY_FUEL_TANK_01": 23,
 "NDB_HIGH_TOWER": 2
 },
 "categories": {
-"allycamp": 218,
-"fuel": 108,
+"allycamp": 215,
+"fuel": 99,
 "ware": 313,
-"comms": 3
+"comms": 2
 },
 "airfield": "Cairo International Airport",
-"airfield_km": 8.1
+"airfield_km": 8.2
 },
 {
 "kind": "army base",
@@ -904,17 +903,17 @@
 },
 {
 "kind": "air base",
-"lat": 30.59607,
-"lon": 32.21168,
-"radius_m": 727,
-"buildings": 110,
+"lat": 30.59647,
+"lon": 32.21157,
+"radius_m": 740,
+"buildings": 103,
 "types": {
 "BARRACK_05": 16,
-"ARMY_FUEL_TANK_02": 24,
-"ARMY_FUEL_TANK_01": 5,
 "BARRACK_03": 16,
 "BARRACK_02": 11,
 "TANK_HANGAR_01": 11,
+"ARMY_FUEL_TANK_02": 19,
+"ARMY_FUEL_TANK_01": 3,
 "BARRACK_01": 16,
 "CHECKPOINT": 6,
 "BARRACK_04": 4,
@@ -922,38 +921,12 @@
 },
 "categories": {
 "allycamp": 63,
-"fuel": 29,
 "ware": 11,
+"fuel": 22,
 "comms": 1
 },
 "airfield": "Al Ismailiyah",
 "airfield_km": 2.2
-},
-{
-"kind": "air base",
-"lat": 30.04993,
-"lon": 31.84835,
-"radius_m": 1564,
-"buildings": 101,
-"types": {
-"BARRACK_02": 11,
-"BARRACK_05": 12,
-"BARRACK_01": 10,
-"BARRACK_03": 9,
-"ARMY_FUEL_TANK_02": 19,
-"ARMY_FUEL_TANK_01": 4,
-"TANK_HANGAR_01": 11,
-"CHECKPOINT": 24,
-"AIRBASE_ANTENNA_01": 1
-},
-"categories": {
-"allycamp": 42,
-"fuel": 23,
-"ware": 11,
-"comms": 1
-},
-"airfield": "Wadi al Jandali",
-"airfield_km": 2.9
 },
 {
 "kind": "air base",
@@ -1098,28 +1071,28 @@
 "airfield_km": 0.4
 },
 {
-"kind": "army base",
-"lat": 30.07029,
-"lon": 32.14693,
-"radius_m": 881,
-"buildings": 89,
+"kind": "air base",
+"lat": 30.05024,
+"lon": 31.84702,
+"radius_m": 1562,
+"buildings": 87,
 "types": {
-"BARRACK_05": 42,
-"BARRACK_03": 3,
-"BARRACK_01": 3,
-"ARMY_FUEL_TANK_01": 6,
-"TANK_HANGAR_01": 20,
-"ARMY_FUEL_TANK_02": 13,
-"NDB_HIGH_TOWER": 2
+"BARRACK_02": 11,
+"BARRACK_05": 12,
+"BARRACK_01": 6,
+"BARRACK_03": 9,
+"ARMY_FUEL_TANK_02": 12,
+"ARMY_FUEL_TANK_01": 2,
+"TANK_HANGAR_01": 11,
+"CHECKPOINT": 24
 },
 "categories": {
-"allycamp": 48,
-"fuel": 19,
-"ware": 20,
-"comms": 2
+"allycamp": 38,
+"fuel": 14,
+"ware": 11
 },
 "airfield": "Wadi al Jandali",
-"airfield_km": 30.2
+"airfield_km": 2.8
 },
 {
 "kind": "army base",
@@ -1210,31 +1183,6 @@
 "airfield_km": 17.3
 },
 {
-"kind": "army base",
-"lat": 30.42392,
-"lon": 32.2153,
-"radius_m": 789,
-"buildings": 77,
-"types": {
-"BARRACK_03": 31,
-"BARRACK_02": 4,
-"TANK_HANGAR_01": 14,
-"BARRACK_05": 13,
-"ARMY_FUEL_TANK_02": 9,
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 51,
-"ware": 14,
-"fuel": 11,
-"comms": 1
-},
-"airfield": "Difarsuwar Airfield",
-"airfield_km": 11.5
-},
-{
 "kind": "air base",
 "lat": 32.43941,
 "lon": 35.00711,
@@ -1286,55 +1234,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.10694,
-"lon": 31.50719,
-"radius_m": 1179,
-"buildings": 73,
-"types": {
-"BARRACK_05": 3,
-"BARRACK_03": 29,
-"BARRACK_02": 4,
-"CHECKPOINT": 9,
-"ARMY_FUEL_TANK_02": 18,
-"BARRACK_01": 6,
-"ARMY_FUEL_TANK_01": 3,
-"AIRBASE_ANTENNA_01": 1
-},
-"categories": {
-"allycamp": 42,
-"fuel": 21,
-"comms": 1
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 7.0
-},
-{
-"kind": "air base",
-"lat": 30.55699,
-"lon": 30.55215,
-"radius_m": 1041,
-"buildings": 73,
-"types": {
-"BARRACK_05": 4,
-"TANK_HANGAR_01": 12,
-"BARRACK_03": 20,
-"ARMY_FUEL_TANK_02": 10,
-"BARRACK_01": 12,
-"BARRACK_02": 12,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_01": 1
-},
-"categories": {
-"allycamp": 48,
-"ware": 12,
-"fuel": 11,
-"comms": 2
-},
-"airfield": "Gebel El Basur Air Base",
-"airfield_km": 2.1
-},
-{
-"kind": "army base",
 "lat": 30.74374,
 "lon": 29.30535,
 "radius_m": 325,
@@ -1371,6 +1270,29 @@
 },
 "airfield": "Ben-Gurion",
 "airfield_km": 1.7
+},
+{
+"kind": "army base",
+"lat": 30.06953,
+"lon": 32.14839,
+"radius_m": 692,
+"buildings": 70,
+"types": {
+"BARRACK_05": 42,
+"BARRACK_03": 3,
+"BARRACK_01": 1,
+"ARMY_FUEL_TANK_01": 2,
+"TANK_HANGAR_01": 20,
+"NDB_HIGH_TOWER": 2
+},
+"categories": {
+"allycamp": 46,
+"fuel": 2,
+"ware": 20,
+"comms": 2
+},
+"airfield": "Wadi al Jandali",
+"airfield_km": 30.4
 },
 {
 "kind": "army base",
@@ -1486,46 +1408,6 @@
 },
 "airfield": "Ovda",
 "airfield_km": 1.9
-},
-{
-"kind": "army base",
-"lat": 30.44523,
-"lon": 30.31036,
-"radius_m": 592,
-"buildings": 66,
-"types": {
-"BARRACK_01": 18,
-"ARMY_FUEL_TANK_02": 36,
-"ARMY_FUEL_TANK_01": 9,
-"AIRBASE_ANTENNA_01": 3
-},
-"categories": {
-"allycamp": 18,
-"fuel": 45,
-"comms": 3
-},
-"airfield": "Gebel El Basur Air Base",
-"airfield_km": 25.4
-},
-{
-"kind": "army base",
-"lat": 30.45594,
-"lon": 32.29853,
-"radius_m": 606,
-"buildings": 66,
-"types": {
-"BARRACK_01": 17,
-"AIRBASE_ANTENNA_01": 4,
-"ARMY_FUEL_TANK_02": 35,
-"ARMY_FUEL_TANK_01": 10
-},
-"categories": {
-"allycamp": 17,
-"comms": 4,
-"fuel": 45
-},
-"airfield": "Difarsuwar Airfield",
-"airfield_km": 4.9
 },
 {
 "kind": "air base",
@@ -1823,6 +1705,27 @@
 "airfield_km": 21.5
 },
 {
+"kind": "army base",
+"lat": 30.4224,
+"lon": 32.21488,
+"radius_m": 658,
+"buildings": 58,
+"types": {
+"BARRACK_03": 29,
+"BARRACK_02": 3,
+"TANK_HANGAR_01": 11,
+"BARRACK_05": 13,
+"ARMY_FUEL_TANK_02": 2
+},
+"categories": {
+"allycamp": 45,
+"ware": 11,
+"fuel": 2
+},
+"airfield": "Fayed",
+"airfield_km": 11.5
+},
+{
 "kind": "air base",
 "lat": 30.1019,
 "lon": 31.81939,
@@ -1906,6 +1809,28 @@
 },
 "airfield": "Al Ismailiyah",
 "airfield_km": 0.9
+},
+{
+"kind": "air base",
+"lat": 30.55515,
+"lon": 30.55337,
+"radius_m": 809,
+"buildings": 56,
+"types": {
+"BARRACK_05": 4,
+"TANK_HANGAR_01": 12,
+"BARRACK_03": 20,
+"ARMY_FUEL_TANK_02": 4,
+"BARRACK_01": 6,
+"BARRACK_02": 10
+},
+"categories": {
+"allycamp": 40,
+"ware": 12,
+"fuel": 4
+},
+"airfield": "Gebel El Basur Air Base",
+"airfield_km": 1.9
 },
 {
 "kind": "army base",
@@ -2037,6 +1962,27 @@
 "airfield_km": 1.4
 },
 {
+"kind": "army base",
+"lat": 30.10707,
+"lon": 31.5043,
+"radius_m": 900,
+"buildings": 53,
+"types": {
+"BARRACK_05": 3,
+"BARRACK_03": 29,
+"BARRACK_02": 4,
+"CHECKPOINT": 9,
+"ARMY_FUEL_TANK_02": 5,
+"BARRACK_01": 3
+},
+"categories": {
+"allycamp": 39,
+"fuel": 5
+},
+"airfield": "Cairo International Airport",
+"airfield_km": 6.7
+},
+{
 "kind": "air base",
 "lat": 30.3988,
 "lon": 31.59951,
@@ -2094,28 +2040,6 @@
 },
 "airfield": "Ben-Gurion",
 "airfield_km": 1.2
-},
-{
-"kind": "army base",
-"lat": 30.39647,
-"lon": 31.99058,
-"radius_m": 723,
-"buildings": 51,
-"types": {
-"BARRACK_03": 23,
-"TANK_HANGAR_01": 5,
-"BARRACK_05": 10,
-"ARMY_FUEL_TANK_02": 10,
-"ARMY_FUEL_TANK_01": 2,
-"BARRACK_02": 1
-},
-"categories": {
-"allycamp": 34,
-"ware": 5,
-"fuel": 12
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 22.2
 },
 {
 "kind": "army base",
@@ -2278,31 +2202,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.01654,
-"lon": 32.50923,
-"radius_m": 597,
-"buildings": 47,
-"types": {
-"BARRACK_03": 6,
-"BARRACK_02": 1,
-"ARMY_FUEL_TANK_01": 6,
-"TANK_HANGAR_01": 1,
-"CHECKPOINT": 1,
-"BARRACK_01": 11,
-"ARMY_FUEL_TANK_02": 18,
-"AIRBASE_ANTENNA_01": 3
-},
-"categories": {
-"allycamp": 18,
-"fuel": 24,
-"ware": 1,
-"comms": 3
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 25.2
-},
-{
-"kind": "army base",
 "lat": 30.04302,
 "lon": 32.58069,
 "radius_m": 121,
@@ -2391,6 +2290,27 @@
 },
 {
 "kind": "army base",
+"lat": 30.39584,
+"lon": 31.98975,
+"radius_m": 655,
+"buildings": 42,
+"types": {
+"BARRACK_03": 23,
+"TANK_HANGAR_01": 5,
+"BARRACK_05": 10,
+"ARMY_FUEL_TANK_02": 3,
+"BARRACK_02": 1
+},
+"categories": {
+"allycamp": 34,
+"ware": 5,
+"fuel": 3
+},
+"airfield": "Abu Suwayr",
+"airfield_km": 22.3
+},
+{
+"kind": "army base",
 "lat": 30.39675,
 "lon": 32.0275,
 "radius_m": 653,
@@ -2408,26 +2328,6 @@
 },
 "airfield": "Abu Suwayr",
 "airfield_km": 20.8
-},
-{
-"kind": "army base",
-"lat": 30.47647,
-"lon": 32.21745,
-"radius_m": 513,
-"buildings": 42,
-"types": {
-"BARRACK_01": 8,
-"AIRBASE_ANTENNA_01": 4,
-"ARMY_FUEL_TANK_02": 23,
-"ARMY_FUEL_TANK_01": 7
-},
-"categories": {
-"allycamp": 8,
-"comms": 4,
-"fuel": 30
-},
-"airfield": "Difarsuwar Airfield",
-"airfield_km": 12.6
 },
 {
 "kind": "air base",
@@ -2550,26 +2450,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.36324,
-"lon": 32.28234,
-"radius_m": 441,
-"buildings": 40,
-"types": {
-"BARRACK_01": 9,
-"AIRBASE_ANTENNA_01": 4,
-"ARMY_FUEL_TANK_02": 20,
-"ARMY_FUEL_TANK_01": 7
-},
-"categories": {
-"allycamp": 9,
-"comms": 4,
-"fuel": 27
-},
-"airfield": "Fayed",
-"airfield_km": 4.0
-},
-{
-"kind": "army base",
 "lat": 32.46874,
 "lon": 34.88662,
 "radius_m": 661,
@@ -2647,29 +2527,6 @@
 },
 "airfield": "El Arish",
 "airfield_km": 34.8
-},
-{
-"kind": "army base",
-"lat": 31.1312,
-"lon": 29.79394,
-"radius_m": 1028,
-"buildings": 39,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2,
-"CHECKPOINT": 19,
-"TANK_HANGAR_01": 3
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 9,
-"ware": 3
-},
-"airfield": "Borg El Arab International Airport",
-"airfield_km": 25.5
 },
 {
 "kind": "army base",
@@ -2840,26 +2697,6 @@
 },
 {
 "kind": "army base",
-"lat": 33.43549,
-"lon": 36.5128,
-"radius_m": 395,
-"buildings": 36,
-"types": {
-"BARRACK_01": 12,
-"AIRBASE_ANTENNA_01": 3,
-"ARMY_FUEL_TANK_02": 16,
-"ARMY_FUEL_TANK_01": 5
-},
-"categories": {
-"allycamp": 12,
-"comms": 3,
-"fuel": 21
-},
-"airfield": "Damascus Intl",
-"airfield_km": 4.4
-},
-{
-"kind": "army base",
 "lat": 30.28082,
 "lon": 31.39448,
 "radius_m": 1452,
@@ -2913,26 +2750,6 @@
 },
 "airfield": "Fayed",
 "airfield_km": 1.3
-},
-{
-"kind": "army base",
-"lat": 30.30333,
-"lon": 31.50453,
-"radius_m": 367,
-"buildings": 34,
-"types": {
-"BARRACK_01": 12,
-"AIRBASE_ANTENNA_01": 4,
-"ARMY_FUEL_TANK_02": 14,
-"ARMY_FUEL_TANK_01": 4
-},
-"categories": {
-"allycamp": 12,
-"comms": 4,
-"fuel": 18
-},
-"airfield": "Inshas Airbase",
-"airfield_km": 6.5
 },
 {
 "kind": "army base",
@@ -3117,26 +2934,6 @@
 "airfield_km": 5.0
 },
 {
-"kind": "army base",
-"lat": 30.04301,
-"lon": 30.9075,
-"radius_m": 506,
-"buildings": 31,
-"types": {
-"BARRACK_01": 7,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 16,
-"ARMY_FUEL_TANK_01": 6
-},
-"categories": {
-"allycamp": 7,
-"comms": 2,
-"fuel": 22
-},
-"airfield": "Cairo West",
-"airfield_km": 7.3
-},
-{
 "kind": "air base",
 "lat": 30.53305,
 "lon": 30.56149,
@@ -3209,26 +3006,6 @@
 },
 "airfield": "Wadi al Jandali",
 "airfield_km": 51.3
-},
-{
-"kind": "army base",
-"lat": 30.17877,
-"lon": 32.20337,
-"radius_m": 350,
-"buildings": 30,
-"types": {
-"BARRACK_01": 9,
-"AIRBASE_ANTENNA_01": 3,
-"ARMY_FUEL_TANK_02": 14,
-"ARMY_FUEL_TANK_01": 4
-},
-"categories": {
-"allycamp": 9,
-"comms": 3,
-"fuel": 18
-},
-"airfield": "Fayed",
-"airfield_km": 17.7
 },
 {
 "kind": "army base",
@@ -3654,22 +3431,21 @@
 },
 {
 "kind": "army base",
-"lat": 30.53857,
-"lon": 31.17429,
-"radius_m": 1127,
+"lat": 30.44672,
+"lon": 30.3121,
+"radius_m": 540,
 "buildings": 27,
 "types": {
-"BARRACK_02": 2,
-"CHECKPOINT": 16,
-"ARMY_FUEL_TANK_01": 2,
-"ARMY_FUEL_TANK_02": 7
+"BARRACK_01": 9,
+"ARMY_FUEL_TANK_02": 15,
+"ARMY_FUEL_TANK_01": 3
 },
 "categories": {
-"allycamp": 2,
-"fuel": 9
+"allycamp": 9,
+"fuel": 18
 },
-"airfield": "Quwaysina",
-"airfield_km": 6.2
+"airfield": "Gebel El Basur Air Base",
+"airfield_km": 25.2
 },
 {
 "kind": "army base",
@@ -3690,26 +3466,6 @@
 },
 "airfield": "Jiyanklis Air Base",
 "airfield_km": 22.3
-},
-{
-"kind": "army base",
-"lat": 33.09949,
-"lon": 35.92946,
-"radius_m": 343,
-"buildings": 27,
-"types": {
-"BARRACK_01": 6,
-"ARMY_FUEL_TANK_02": 15,
-"ARMY_FUEL_TANK_01": 5,
-"AIRBASE_ANTENNA_01": 1
-},
-"categories": {
-"allycamp": 6,
-"fuel": 20,
-"comms": 1
-},
-"airfield": "Mezzeh Air Base",
-"airfield_km": 50.0
 },
 {
 "kind": "army base",
@@ -3761,26 +3517,6 @@
 "airfield_km": 42.0
 },
 {
-"kind": "army base",
-"lat": 30.09213,
-"lon": 32.39442,
-"radius_m": 346,
-"buildings": 26,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 14,
-"ARMY_FUEL_TANK_01": 4
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 18
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 19.2
-},
-{
 "kind": "air base",
 "lat": 30.09572,
 "lon": 31.82977,
@@ -3799,29 +3535,6 @@
 },
 "airfield": "Wadi al Jandali",
 "airfield_km": 2.6
-},
-{
-"kind": "air base",
-"lat": 30.09899,
-"lon": 31.46902,
-"radius_m": 507,
-"buildings": 26,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_01": 3,
-"ARMY_FUEL_TANK_02": 10,
-"TANK_HANGAR_01": 3,
-"BARRACK_03": 2
-},
-"categories": {
-"allycamp": 8,
-"comms": 2,
-"fuel": 13,
-"ware": 3
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 3.5
 },
 {
 "kind": "army base",
@@ -3861,47 +3574,6 @@
 },
 "airfield": "Difarsuwar Airfield",
 "airfield_km": 7.9
-},
-{
-"kind": "army base",
-"lat": 30.78905,
-"lon": 30.2219,
-"radius_m": 414,
-"buildings": 26,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 14,
-"ARMY_FUEL_TANK_01": 4
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 18
-},
-"airfield": "Jiyanklis Air Base",
-"airfield_km": 4.6
-},
-{
-"kind": "army base",
-"lat": 31.08294,
-"lon": 29.75248,
-"radius_m": 981,
-"buildings": 26,
-"types": {
-"BARRACK_01": 5,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 10,
-"ARMY_FUEL_TANK_01": 3,
-"CHECKPOINT": 6
-},
-"categories": {
-"allycamp": 5,
-"comms": 2,
-"fuel": 13
-},
-"airfield": "Borg El Arab International Airport",
-"airfield_km": 19.2
 },
 {
 "kind": "air base",
@@ -4026,28 +3698,6 @@
 "airfield_km": 60.6
 },
 {
-"kind": "army base",
-"lat": 28.04791,
-"lon": 33.3377,
-"radius_m": 359,
-"buildings": 25,
-"types": {
-"BARRACK_01": 5,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 11,
-"ARMY_FUEL_TANK_01": 2,
-"CHECKPOINT": 3,
-"BARRACK_05": 3
-},
-"categories": {
-"allycamp": 8,
-"comms": 1,
-"fuel": 13
-},
-"airfield": "Abu Rudeis",
-"airfield_km": 95.1
-},
-{
 "kind": "air base",
 "lat": 29.18326,
 "lon": 31.02032,
@@ -4066,48 +3716,6 @@
 },
 "airfield": "Beni Suef",
 "airfield_km": 1.6
-},
-{
-"kind": "army base",
-"lat": 30.10327,
-"lon": 31.5255,
-"radius_m": 580,
-"buildings": 25,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 8,
-"ARMY_FUEL_TANK_01": 3,
-"BARRACK_05": 4,
-"BARRACK_02": 2
-},
-"categories": {
-"allycamp": 12,
-"comms": 2,
-"fuel": 11
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 8.8
-},
-{
-"kind": "army base",
-"lat": 30.32319,
-"lon": 31.57109,
-"radius_m": 427,
-"buildings": 25,
-"types": {
-"BARRACK_01": 5,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 13,
-"ARMY_FUEL_TANK_01": 5
-},
-"categories": {
-"allycamp": 5,
-"comms": 2,
-"fuel": 18
-},
-"airfield": "Bilbeis Air Base",
-"airfield_km": 9.0
 },
 {
 "kind": "air base",
@@ -4148,26 +3756,6 @@
 },
 "airfield": "Fayed",
 "airfield_km": 12.5
-},
-{
-"kind": "army base",
-"lat": 33.35504,
-"lon": 36.48454,
-"radius_m": 457,
-"buildings": 25,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_01": 5,
-"ARMY_FUEL_TANK_02": 15
-},
-"categories": {
-"allycamp": 3,
-"comms": 2,
-"fuel": 20
-},
-"airfield": "Damascus Intl",
-"airfield_km": 5.1
 },
 {
 "kind": "air base",
@@ -4272,26 +3860,6 @@
 },
 {
 "kind": "army base",
-"lat": 29.7037,
-"lon": 32.36297,
-"radius_m": 390,
-"buildings": 24,
-"types": {
-"BARRACK_01": 5,
-"ARMY_FUEL_TANK_02": 14,
-"ARMY_FUEL_TANK_01": 4,
-"AIRBASE_ANTENNA_01": 1
-},
-"categories": {
-"allycamp": 5,
-"fuel": 18,
-"comms": 1
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 61.0
-},
-{
-"kind": "army base",
 "lat": 30.07001,
 "lon": 31.30378,
 "radius_m": 1042,
@@ -4324,29 +3892,6 @@
 },
 "airfield": "Inshas Airbase",
 "airfield_km": 4.9
-},
-{
-"kind": "air base",
-"lat": 30.3158,
-"lon": 31.42252,
-"radius_m": 562,
-"buildings": 24,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2,
-"CHECKPOINT": 10,
-"TANK_HANGAR_01": 1
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9,
-"ware": 1
-},
-"airfield": "Inshas Airbase",
-"airfield_km": 3.1
 },
 {
 "kind": "army base",
@@ -4613,21 +4158,6 @@
 },
 {
 "kind": "army base",
-"lat": 33.16376,
-"lon": 35.94435,
-"radius_m": 276,
-"buildings": 23,
-"types": {
-"BARRACK_05": 23
-},
-"categories": {
-"allycamp": 23
-},
-"airfield": "Mezzeh Air Base",
-"airfield_km": 43.4
-},
-{
-"kind": "army base",
 "lat": 31.89506,
 "lon": 35.95929,
 "radius_m": 789,
@@ -4657,26 +4187,6 @@
 },
 "airfield": "Wadi al Jandali",
 "airfield_km": 23.2
-},
-{
-"kind": "army base",
-"lat": 30.06323,
-"lon": 32.46759,
-"radius_m": 349,
-"buildings": 22,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_01": 4,
-"ARMY_FUEL_TANK_02": 10
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 14
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 20.1
 },
 {
 "kind": "army base",
@@ -4724,26 +4234,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.82624,
-"lon": 30.14464,
-"radius_m": 288,
-"buildings": 22,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 14,
-"ARMY_FUEL_TANK_01": 4
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 18
-},
-"airfield": "Jiyanklis Air Base",
-"airfield_km": 4.6
-},
-{
-"kind": "army base",
 "lat": 31.52025,
 "lon": 34.43295,
 "radius_m": 321,
@@ -4765,26 +4255,6 @@
 },
 {
 "kind": "army base",
-"lat": 33.40616,
-"lon": 36.40138,
-"radius_m": 349,
-"buildings": 22,
-"types": {
-"BARRACK_01": 6,
-"ARMY_FUEL_TANK_02": 10,
-"ARMY_FUEL_TANK_01": 4,
-"AIRBASE_ANTENNA_01": 2
-},
-"categories": {
-"allycamp": 6,
-"fuel": 14,
-"comms": 2
-},
-"airfield": "Damascus Intl",
-"airfield_km": 10.2
-},
-{
-"kind": "army base",
 "lat": 29.91074,
 "lon": 30.89261,
 "radius_m": 977,
@@ -4801,6 +4271,22 @@
 },
 {
 "kind": "army base",
+"lat": 31.13426,
+"lon": 29.79704,
+"radius_m": 802,
+"buildings": 22,
+"types": {
+"TANK_HANGAR_01": 3,
+"CHECKPOINT": 19
+},
+"categories": {
+"ware": 3
+},
+"airfield": "Borg El Arab International Airport",
+"airfield_km": 26.0
+},
+{
+"kind": "army base",
 "lat": 28.23355,
 "lon": 33.61914,
 "radius_m": 409,
@@ -4813,24 +4299,6 @@
 },
 "airfield": "St Catherine",
 "airfield_km": 66.2
-},
-{
-"kind": "army base",
-"lat": 28.40592,
-"lon": 36.64344,
-"radius_m": 388,
-"buildings": 21,
-"types": {
-"BARRACK_01": 4,
-"ARMY_FUEL_TANK_02": 13,
-"ARMY_FUEL_TANK_01": 4
-},
-"categories": {
-"allycamp": 4,
-"fuel": 17
-},
-"airfield": "Tabuk",
-"airfield_km": 5.3
 },
 {
 "kind": "army base",
@@ -5071,28 +4539,6 @@
 },
 {
 "kind": "army base",
-"lat": 31.3089,
-"lon": 30.05179,
-"radius_m": 297,
-"buildings": 21,
-"types": {
-"BARRACK_05": 3,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 4,
-"BARRACK_01": 5,
-"BARRACK_02": 1,
-"TANK_HANGAR_01": 1
-},
-"categories": {
-"allycamp": 9,
-"fuel": 11,
-"ware": 1
-},
-"airfield": "Borg El Arab International Airport",
-"airfield_km": 55.1
-},
-{
-"kind": "army base",
 "lat": 31.70861,
 "lon": 35.58787,
 "radius_m": 200,
@@ -5205,26 +4651,6 @@
 },
 {
 "kind": "army base",
-"lat": 29.78858,
-"lon": 31.16141,
-"radius_m": 334,
-"buildings": 20,
-"types": {
-"BARRACK_01": 5,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 9,
-"ARMY_FUEL_TANK_01": 4
-},
-"categories": {
-"allycamp": 5,
-"comms": 2,
-"fuel": 13
-},
-"airfield": "Kom Awshim",
-"airfield_km": 36.7
-},
-{
-"kind": "army base",
 "lat": 29.81352,
 "lon": 31.16038,
 "radius_m": 523,
@@ -5240,46 +4666,6 @@
 },
 "airfield": "Kom Awshim",
 "airfield_km": 38.6
-},
-{
-"kind": "army base",
-"lat": 30.13212,
-"lon": 31.53234,
-"radius_m": 382,
-"buildings": 20,
-"types": {
-"BARRACK_01": 7,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 8,
-"ARMY_FUEL_TANK_01": 3
-},
-"categories": {
-"allycamp": 7,
-"comms": 2,
-"fuel": 11
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 9.7
-},
-{
-"kind": "army base",
-"lat": 30.20423,
-"lon": 32.4917,
-"radius_m": 382,
-"buildings": 20,
-"types": {
-"BARRACK_01": 7,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 8,
-"ARMY_FUEL_TANK_01": 3
-},
-"categories": {
-"allycamp": 7,
-"comms": 2,
-"fuel": 11
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 4.3
 },
 {
 "kind": "army base",
@@ -5563,26 +4949,6 @@
 },
 {
 "kind": "army base",
-"lat": 28.31365,
-"lon": 33.0447,
-"radius_m": 283,
-"buildings": 19,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 8,
-"ARMY_FUEL_TANK_01": 3
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 11
-},
-"airfield": "Abu Rudeis",
-"airfield_km": 66.6
-},
-{
-"kind": "army base",
 "lat": 29.81963,
 "lon": 31.20589,
 "radius_m": 444,
@@ -5623,26 +4989,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.09548,
-"lon": 32.41977,
-"radius_m": 283,
-"buildings": 19,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 8,
-"ARMY_FUEL_TANK_01": 3
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 11
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 17.8
-},
-{
-"kind": "army base",
 "lat": 30.10828,
 "lon": 31.35511,
 "radius_m": 1165,
@@ -5658,27 +5004,6 @@
 },
 "airfield": "Cairo International Airport",
 "airfield_km": 7.7
-},
-{
-"kind": "army base",
-"lat": 30.12501,
-"lon": 30.94552,
-"radius_m": 254,
-"buildings": 19,
-"types": {
-"BARRACK_01": 9,
-"BARRACK_04": 2,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 6,
-"ARMY_FUEL_TANK_01": 1
-},
-"categories": {
-"allycamp": 11,
-"comms": 1,
-"fuel": 7
-},
-"airfield": "Cairo West",
-"airfield_km": 5.1
 },
 {
 "kind": "army base",
@@ -5740,26 +5065,6 @@
 "airfield_km": 43.2
 },
 {
-"kind": "air base",
-"lat": 30.81155,
-"lon": 30.18232,
-"radius_m": 544,
-"buildings": 19,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 8,
-"ARMY_FUEL_TANK_01": 3
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 11
-},
-"airfield": "Jiyanklis Air Base",
-"airfield_km": 1.5
-},
-{
 "kind": "army base",
 "lat": 30.91639,
 "lon": 32.34708,
@@ -5779,26 +5084,6 @@
 },
 "airfield": "Baluza",
 "airfield_km": 21.7
-},
-{
-"kind": "army base",
-"lat": 31.27498,
-"lon": 32.2453,
-"radius_m": 293,
-"buildings": 19,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 9,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 11
-},
-"airfield": "Baluza",
-"airfield_km": 42.2
 },
 {
 "kind": "army base",
@@ -5886,26 +5171,6 @@
 },
 "airfield": "Cairo West",
 "airfield_km": 33.0
-},
-{
-"kind": "army base",
-"lat": 29.89153,
-"lon": 30.42269,
-"radius_m": 295,
-"buildings": 18,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 8,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 10
-},
-"airfield": "Cairo West",
-"airfield_km": 51.6
 },
 {
 "kind": "army base",
@@ -6074,6 +5339,22 @@
 },
 {
 "kind": "army base",
+"lat": 30.54115,
+"lon": 31.17248,
+"radius_m": 929,
+"buildings": 18,
+"types": {
+"BARRACK_02": 2,
+"CHECKPOINT": 16
+},
+"categories": {
+"allycamp": 2
+},
+"airfield": "Quwaysina",
+"airfield_km": 5.9
+},
+{
+"kind": "army base",
 "lat": 30.66073,
 "lon": 29.33369,
 "radius_m": 297,
@@ -6092,46 +5373,6 @@
 },
 "airfield": "Borg El Arab International Airport",
 "airfield_km": 44.6
-},
-{
-"kind": "army base",
-"lat": 30.76207,
-"lon": 29.36305,
-"radius_m": 317,
-"buildings": 18,
-"types": {
-"BARRACK_01": 6,
-"ARMY_FUEL_TANK_02": 8,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 6,
-"fuel": 10,
-"comms": 2
-},
-"airfield": "Borg El Arab International Airport",
-"airfield_km": 36.0
-},
-{
-"kind": "army base",
-"lat": 31.47567,
-"lon": 31.81983,
-"radius_m": 350,
-"buildings": 18,
-"types": {
-"BARRACK_01": 4,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 10,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 4,
-"comms": 2,
-"fuel": 12
-},
-"airfield": "Al Mansurah",
-"airfield_km": 67.4
 },
 {
 "kind": "army base",
@@ -6215,26 +5456,6 @@
 },
 {
 "kind": "army base",
-"lat": 27.12016,
-"lon": 31.26109,
-"radius_m": 246,
-"buildings": 17,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 9
-},
-"airfield": "El Minya",
-"airfield_km": 120.6
-},
-{
-"kind": "army base",
 "lat": 27.19836,
 "lon": 30.99747,
 "radius_m": 1041,
@@ -6248,44 +5469,6 @@
 },
 "airfield": "El Minya",
 "airfield_km": 103.3
-},
-{
-"kind": "army base",
-"lat": 27.23732,
-"lon": 31.14044,
-"radius_m": 317,
-"buildings": 17,
-"types": {
-"BARRACK_01": 2,
-"ARMY_FUEL_TANK_01": 3,
-"ARMY_FUEL_TANK_02": 12
-},
-"categories": {
-"allycamp": 2,
-"fuel": 15
-},
-"airfield": "El Minya",
-"airfield_km": 103.8
-},
-{
-"kind": "army base",
-"lat": 27.65223,
-"lon": 33.47794,
-"radius_m": 246,
-"buildings": 17,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 9
-},
-"airfield": "Hurghada International Airport",
-"airfield_km": 61.0
 },
 {
 "kind": "army base",
@@ -6331,26 +5514,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.01568,
-"lon": 32.52795,
-"radius_m": 246,
-"buildings": 17,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 9
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 25.4
-},
-{
-"kind": "army base",
 "lat": 30.01805,
 "lon": 31.85409,
 "radius_m": 231,
@@ -6366,46 +5529,6 @@
 },
 "airfield": "Wadi al Jandali",
 "airfield_km": 6.4
-},
-{
-"kind": "army base",
-"lat": 30.3455,
-"lon": 32.03332,
-"radius_m": 246,
-"buildings": 17,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 9
-},
-"airfield": "Fayed",
-"airfield_km": 22.6
-},
-{
-"kind": "army base",
-"lat": 30.49787,
-"lon": 32.05686,
-"radius_m": 246,
-"buildings": 17,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 9
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 9.4
 },
 {
 "kind": "army base",
@@ -6440,26 +5563,6 @@
 },
 "airfield": "Kedem",
 "airfield_km": 10.5
-},
-{
-"kind": "army base",
-"lat": 33.40337,
-"lon": 36.41186,
-"radius_m": 246,
-"buildings": 17,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 9
-},
-"airfield": "Damascus Intl",
-"airfield_km": 9.2
 },
 {
 "kind": "air base",
@@ -6577,26 +5680,6 @@
 },
 "airfield": "Rafic Hariri Intl",
 "airfield_km": 36.6
-},
-{
-"kind": "army base",
-"lat": 27.15178,
-"lon": 31.1506,
-"radius_m": 261,
-"buildings": 16,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 6,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "El Minya",
-"airfield_km": 113.0
 },
 {
 "kind": "army base",
@@ -6725,27 +5808,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.01711,
-"lon": 31.3061,
-"radius_m": 544,
-"buildings": 16,
-"types": {
-"BARRACK_01": 6,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 4,
-"ARMY_FUEL_TANK_01": 1,
-"CHECKPOINT": 3
-},
-"categories": {
-"allycamp": 6,
-"comms": 2,
-"fuel": 5
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 16.0
-},
-{
-"kind": "army base",
 "lat": 30.04613,
 "lon": 31.23389,
 "radius_m": 534,
@@ -6793,26 +5855,6 @@
 },
 "airfield": "Fayed",
 "airfield_km": 9.9
-},
-{
-"kind": "army base",
-"lat": 30.43635,
-"lon": 32.09318,
-"radius_m": 377,
-"buildings": 16,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_01": 3,
-"ARMY_FUEL_TANK_02": 9
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 12
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 15.4
 },
 {
 "kind": "army base",
@@ -6870,26 +5912,6 @@
 },
 "airfield": "Abu Suwayr",
 "airfield_km": 1.6
-},
-{
-"kind": "army base",
-"lat": 30.629,
-"lon": 32.1215,
-"radius_m": 278,
-"buildings": 16,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 8,
-"ARMY_FUEL_TANK_01": 3
-},
-"categories": {
-"allycamp": 3,
-"comms": 2,
-"fuel": 11
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 6.4
 },
 {
 "kind": "army base",
@@ -6962,27 +5984,6 @@
 },
 "airfield": "Hatzor",
 "airfield_km": 1.2
-},
-{
-"kind": "army base",
-"lat": 33.08373,
-"lon": 35.90519,
-"radius_m": 513,
-"buildings": 16,
-"types": {
-"BARRACK_05": 1,
-"BARRACK_03": 3,
-"ARMY_FUEL_TANK_01": 4,
-"ARMY_FUEL_TANK_02": 7,
-"AIRBASE_ANTENNA_01": 1
-},
-"categories": {
-"allycamp": 4,
-"fuel": 11,
-"comms": 1
-},
-"airfield": "Mezzeh Air Base",
-"airfield_km": 52.7
 },
 {
 "kind": "army base",
@@ -7199,26 +6200,6 @@
 },
 {
 "kind": "army base",
-"lat": 28.30621,
-"lon": 33.08133,
-"radius_m": 275,
-"buildings": 15,
-"types": {
-"BARRACK_01": 4,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 4,
-"comms": 2,
-"fuel": 9
-},
-"airfield": "Abu Rudeis",
-"airfield_km": 66.7
-},
-{
-"kind": "army base",
 "lat": 28.66388,
 "lon": 33.20423,
 "radius_m": 71,
@@ -7328,6 +6309,28 @@
 },
 {
 "kind": "army base",
+"lat": 30.01281,
+"lon": 32.5092,
+"radius_m": 273,
+"buildings": 15,
+"types": {
+"BARRACK_03": 6,
+"BARRACK_02": 1,
+"ARMY_FUEL_TANK_01": 2,
+"TANK_HANGAR_01": 1,
+"CHECKPOINT": 1,
+"ARMY_FUEL_TANK_02": 4
+},
+"categories": {
+"allycamp": 7,
+"fuel": 6,
+"ware": 1
+},
+"airfield": "Kibrit Air Base",
+"airfield_km": 25.6
+},
+{
+"kind": "army base",
 "lat": 30.11678,
 "lon": 32.18978,
 "radius_m": 262,
@@ -7347,26 +6350,6 @@
 },
 "airfield": "Fayed",
 "airfield_km": 24.6
-},
-{
-"kind": "army base",
-"lat": 30.19086,
-"lon": 30.86157,
-"radius_m": 350,
-"buildings": 15,
-"types": {
-"BARRACK_01": 3,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 3,
-"AIRBASE_ANTENNA_01": 2
-},
-"categories": {
-"allycamp": 3,
-"fuel": 10,
-"comms": 2
-},
-"airfield": "Cairo West",
-"airfield_km": 9.7
 },
 {
 "kind": "air base",
@@ -7427,26 +6410,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.41884,
-"lon": 32.23551,
-"radius_m": 340,
-"buildings": 15,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_01": 3,
-"ARMY_FUEL_TANK_02": 8
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 11
-},
-"airfield": "Difarsuwar Airfield",
-"airfield_km": 9.6
-},
-{
-"kind": "army base",
 "lat": 30.59731,
 "lon": 31.74447,
 "radius_m": 966,
@@ -7504,46 +6467,6 @@
 "airfield_km": 39.9
 },
 {
-"kind": "army base",
-"lat": 30.77364,
-"lon": 29.36347,
-"radius_m": 350,
-"buildings": 15,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_01": 3,
-"ARMY_FUEL_TANK_02": 7
-},
-"categories": {
-"allycamp": 3,
-"comms": 2,
-"fuel": 10
-},
-"airfield": "Borg El Arab International Airport",
-"airfield_km": 35.3
-},
-{
-"kind": "army base",
-"lat": 30.83912,
-"lon": 32.27133,
-"radius_m": 341,
-"buildings": 15,
-"types": {
-"BARRACK_01": 5,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 5,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "As Salihiyah",
-"airfield_km": 22.4
-},
-{
 "kind": "air base",
 "lat": 31.00195,
 "lon": 32.54534,
@@ -7561,26 +6484,6 @@
 },
 "airfield": "Baluza",
 "airfield_km": 0.7
-},
-{
-"kind": "army base",
-"lat": 31.13528,
-"lon": 29.93777,
-"radius_m": 350,
-"buildings": 15,
-"types": {
-"BARRACK_01": 3,
-"ARMY_FUEL_TANK_01": 3,
-"ARMY_FUEL_TANK_02": 7,
-"AIRBASE_ANTENNA_01": 2
-},
-"categories": {
-"allycamp": 3,
-"fuel": 10,
-"comms": 2
-},
-"airfield": "Borg El Arab International Airport",
-"airfield_km": 33.5
 },
 {
 "kind": "army base",
@@ -7602,26 +6505,6 @@
 },
 "airfield": "Jiyanklis Air Base",
 "airfield_km": 53.9
-},
-{
-"kind": "army base",
-"lat": 31.31122,
-"lon": 30.34005,
-"radius_m": 350,
-"buildings": 15,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_01": 3,
-"ARMY_FUEL_TANK_02": 7
-},
-"categories": {
-"allycamp": 3,
-"comms": 2,
-"fuel": 10
-},
-"airfield": "Al Rahmaniyah Air Base",
-"airfield_km": 42.8
 },
 {
 "kind": "army base",
@@ -7692,25 +6575,6 @@
 },
 "airfield": "Megiddo",
 "airfield_km": 0.4
-},
-{
-"kind": "army base",
-"lat": 33.16921,
-"lon": 35.71755,
-"radius_m": 282,
-"buildings": 15,
-"types": {
-"BARRACK_03": 2,
-"BARRACK_02": 3,
-"BARRACK_01": 3,
-"ARMY_FUEL_TANK_02": 7
-},
-"categories": {
-"allycamp": 8,
-"fuel": 7
-},
-"airfield": "Mezzeh Air Base",
-"airfield_km": 58.2
 },
 {
 "kind": "army base",
@@ -7864,26 +6728,6 @@
 "categories": {},
 "airfield": "Cairo International Airport",
 "airfield_km": 14.3
-},
-{
-"kind": "army base",
-"lat": 27.15143,
-"lon": 31.16873,
-"radius_m": 293,
-"buildings": 14,
-"types": {
-"BARRACK_01": 4,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 4,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "El Minya",
-"airfield_km": 113.7
 },
 {
 "kind": "army base",
@@ -8080,26 +6924,6 @@
 },
 {
 "kind": "air base",
-"lat": 30.08557,
-"lon": 31.44433,
-"radius_m": 331,
-"buildings": 14,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 2,
-"fuel": 9
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 2.7
-},
-{
-"kind": "air base",
 "lat": 30.2575,
 "lon": 32.47613,
 "radius_m": 204,
@@ -8118,26 +6942,6 @@
 },
 "airfield": "Kibrit Air Base",
 "airfield_km": 2.1
-},
-{
-"kind": "army base",
-"lat": 30.27212,
-"lon": 31.26443,
-"radius_m": 270,
-"buildings": 14,
-"types": {
-"BARRACK_01": 2,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 8,
-"ARMY_FUEL_TANK_01": 3
-},
-"categories": {
-"allycamp": 2,
-"comms": 1,
-"fuel": 11
-},
-"airfield": "Inshas Airbase",
-"airfield_km": 18.8
 },
 {
 "kind": "army base",
@@ -8179,66 +6983,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.58436,
-"lon": 32.01025,
-"radius_m": 362,
-"buildings": 14,
-"types": {
-"BARRACK_01": 4,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 4,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 8.3
-},
-{
-"kind": "army base",
-"lat": 30.69939,
-"lon": 29.3016,
-"radius_m": 270,
-"buildings": 14,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_01": 3,
-"ARMY_FUEL_TANK_02": 7
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 10
-},
-"airfield": "Borg El Arab International Airport",
-"airfield_km": 44.6
-},
-{
-"kind": "army base",
-"lat": 30.73407,
-"lon": 32.14289,
-"radius_m": 270,
-"buildings": 14,
-"types": {
-"BARRACK_01": 2,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 8,
-"ARMY_FUEL_TANK_01": 3
-},
-"categories": {
-"allycamp": 2,
-"comms": 1,
-"fuel": 11
-},
-"airfield": "As Salihiyah",
-"airfield_km": 11.7
-},
-{
-"kind": "army base",
 "lat": 30.97293,
 "lon": 29.75918,
 "radius_m": 723,
@@ -8269,6 +7013,28 @@
 },
 "airfield": "Baluza",
 "airfield_km": 34.0
+},
+{
+"kind": "army base",
+"lat": 31.30968,
+"lon": 30.05276,
+"radius_m": 66,
+"buildings": 14,
+"types": {
+"BARRACK_05": 3,
+"BARRACK_01": 5,
+"BARRACK_02": 1,
+"ARMY_FUEL_TANK_02": 2,
+"ARMY_FUEL_TANK_01": 2,
+"TANK_HANGAR_01": 1
+},
+"categories": {
+"allycamp": 9,
+"fuel": 4,
+"ware": 1
+},
+"airfield": "Borg El Arab International Airport",
+"airfield_km": 55.2
 },
 {
 "kind": "army base",
@@ -8563,26 +7329,6 @@
 },
 {
 "kind": "army base",
-"lat": 28.08402,
-"lon": 30.79761,
-"radius_m": 226,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_01": 2,
-"ARMY_FUEL_TANK_02": 7
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "El Minya",
-"airfield_km": 6.9
-},
-{
-"kind": "army base",
 "lat": 28.48794,
 "lon": 32.97423,
 "radius_m": 297,
@@ -8614,26 +7360,6 @@
 },
 {
 "kind": "army base",
-"lat": 28.68116,
-"lon": 32.82685,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Abu Rudeis",
-"airfield_km": 43.9
-},
-{
-"kind": "army base",
 "lat": 29.00804,
 "lon": 31.69358,
 "radius_m": 90,
@@ -8649,86 +7375,6 @@
 },
 "airfield": "Wadi Abu Rish",
 "airfield_km": 4.1
-},
-{
-"kind": "army base",
-"lat": 29.8277,
-"lon": 31.19382,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 38.9
-},
-{
-"kind": "army base",
-"lat": 29.92264,
-"lon": 31.38313,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 21.2
-},
-{
-"kind": "army base",
-"lat": 30.03339,
-"lon": 32.54801,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 23.9
-},
-{
-"kind": "army base",
-"lat": 30.05242,
-"lon": 31.54651,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 12.4
 },
 {
 "kind": "army base",
@@ -8763,46 +7409,6 @@
 },
 "airfield": "Wadi al Jandali",
 "airfield_km": 13.1
-},
-{
-"kind": "army base",
-"lat": 30.08945,
-"lon": 31.78456,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Wadi al Jandali",
-"airfield_km": 5.1
-},
-{
-"kind": "army base",
-"lat": 30.09971,
-"lon": 31.54483,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 10.6
 },
 {
 "kind": "army base",
@@ -8845,26 +7451,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.15985,
-"lon": 32.44813,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 10.1
-},
-{
-"kind": "army base",
 "lat": 30.18491,
 "lon": 31.78848,
 "radius_m": 49,
@@ -8900,26 +7486,6 @@
 "airfield_km": 14.2
 },
 {
-"kind": "army base",
-"lat": 30.25695,
-"lon": 32.40649,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 8.3
-},
-{
 "kind": "air base",
 "lat": 30.34426,
 "lon": 36.12917,
@@ -8935,26 +7501,6 @@
 },
 "airfield": "King Feisal Air Base",
 "airfield_km": 1.8
-},
-{
-"kind": "army base",
-"lat": 30.40394,
-"lon": 31.67976,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Bilbeis Air Base",
-"airfield_km": 7.0
 },
 {
 "kind": "air base",
@@ -8990,206 +7536,6 @@
 },
 "airfield": "Ramon Airbase",
 "airfield_km": 0.8
-},
-{
-"kind": "army base",
-"lat": 30.78448,
-"lon": 30.89323,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Birma Air Base",
-"airfield_km": 7.1
-},
-{
-"kind": "army base",
-"lat": 30.86987,
-"lon": 30.80311,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2,
-"AIRBASE_ANTENNA_01": 1
-},
-"categories": {
-"allycamp": 3,
-"fuel": 9,
-"comms": 1
-},
-"airfield": "Birma Air Base",
-"airfield_km": 13.2
-},
-{
-"kind": "army base",
-"lat": 30.89743,
-"lon": 30.93477,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Birma Air Base",
-"airfield_km": 6.7
-},
-{
-"kind": "army base",
-"lat": 30.90446,
-"lon": 30.8497,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2,
-"AIRBASE_ANTENNA_01": 1
-},
-"categories": {
-"allycamp": 3,
-"fuel": 9,
-"comms": 1
-},
-"airfield": "Birma Air Base",
-"airfield_km": 11.1
-},
-{
-"kind": "army base",
-"lat": 30.93988,
-"lon": 31.32093,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Al Mansurah",
-"airfield_km": 10.9
-},
-{
-"kind": "army base",
-"lat": 31.00619,
-"lon": 31.42228,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Al Mansurah",
-"airfield_km": 4.6
-},
-{
-"kind": "army base",
-"lat": 31.01185,
-"lon": 32.85838,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Baluza",
-"airfield_km": 29.2
-},
-{
-"kind": "army base",
-"lat": 31.0167,
-"lon": 30.61001,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Al Rahmaniyah Air Base",
-"airfield_km": 6.0
-},
-{
-"kind": "army base",
-"lat": 31.05268,
-"lon": 31.92414,
-"radius_m": 146,
-"buildings": 13,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "As Salihiyah",
-"airfield_km": 30.6
-},
-{
-"kind": "army base",
-"lat": 31.08562,
-"lon": 31.45571,
-"radius_m": 253,
-"buildings": 13,
-"types": {
-"BARRACK_01": 5,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 5,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 5,
-"comms": 1,
-"fuel": 7
-},
-"airfield": "Al Mansurah",
-"airfield_km": 13.5
 },
 {
 "kind": "army base",
@@ -9509,42 +7855,22 @@
 },
 {
 "kind": "army base",
-"lat": 27.21096,
-"lon": 33.82343,
-"radius_m": 146,
+"lat": 28.04957,
+"lon": 33.33946,
+"radius_m": 288,
 "buildings": 12,
 "types": {
+"BARRACK_05": 3,
+"CHECKPOINT": 3,
 "BARRACK_01": 2,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
+"ARMY_FUEL_TANK_02": 4
 },
 "categories": {
-"allycamp": 2,
-"comms": 1,
-"fuel": 9
+"allycamp": 5,
+"fuel": 4
 },
-"airfield": "Hurghada International Airport",
-"airfield_km": 4.9
-},
-{
-"kind": "army base",
-"lat": 28.40125,
-"lon": 36.6525,
-"radius_m": 432,
-"buildings": 12,
-"types": {
-"BARRACK_03": 2,
-"BARRACK_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"fuel": 9
-},
-"airfield": "Tabuk",
-"airfield_km": 5.6
+"airfield": "Abu Rudeis",
+"airfield_km": 95.0
 },
 {
 "kind": "air base",
@@ -9603,26 +7929,6 @@
 },
 "airfield": "Beni Suef",
 "airfield_km": 1.7
-},
-{
-"kind": "army base",
-"lat": 29.62215,
-"lon": 31.21558,
-"radius_m": 146,
-"buildings": 12,
-"types": {
-"BARRACK_01": 2,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 2,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Kom Awshim",
-"airfield_km": 32.1
 },
 {
 "kind": "army base",
@@ -9737,23 +8043,23 @@
 },
 {
 "kind": "army base",
-"lat": 30.38987,
-"lon": 32.24314,
-"radius_m": 146,
+"lat": 30.3233,
+"lon": 31.57285,
+"radius_m": 362,
 "buildings": 12,
 "types": {
 "BARRACK_01": 2,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
+"ARMY_FUEL_TANK_01": 3,
+"ARMY_FUEL_TANK_02": 6,
+"AIRBASE_ANTENNA_01": 1
 },
 "categories": {
 "allycamp": 2,
-"comms": 1,
-"fuel": 9
+"fuel": 9,
+"comms": 1
 },
-"airfield": "Fayed",
-"airfield_km": 7.1
+"airfield": "Bilbeis Air Base",
+"airfield_km": 9.0
 },
 {
 "kind": "air base",
@@ -9913,26 +8219,6 @@
 },
 {
 "kind": "army base",
-"lat": 33.01311,
-"lon": 35.98354,
-"radius_m": 146,
-"buildings": 12,
-"types": {
-"BARRACK_01": 2,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 2,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Khalkhalah Air Base",
-"airfield_km": 52.5
-},
-{
-"kind": "army base",
 "lat": 33.05618,
 "lon": 35.77952,
 "radius_m": 61,
@@ -9945,26 +8231,6 @@
 },
 "airfield": "Mezzeh Air Base",
 "airfield_km": 62.4
-},
-{
-"kind": "army base",
-"lat": 33.13232,
-"lon": 35.92903,
-"radius_m": 146,
-"buildings": 12,
-"types": {
-"BARRACK_01": 2,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 2,
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Mezzeh Air Base",
-"airfield_km": 47.0
 },
 {
 "kind": "army base",
@@ -9983,25 +8249,6 @@
 "airfield_km": 4.8
 },
 {
-"kind": "army base",
-"lat": 30.30107,
-"lon": 32.32719,
-"radius_m": 417,
-"buildings": 12,
-"types": {
-"ARMY_FUEL_TANK_02": 4,
-"ARMY_FUEL_TANK_01": 2,
-"TANK_HANGAR_01": 2,
-"CHECKPOINT": 4
-},
-"categories": {
-"fuel": 6,
-"ware": 2
-},
-"airfield": "Fayed",
-"airfield_km": 6.5
-},
-{
 "kind": "air base",
 "lat": 30.4065,
 "lon": 33.13717,
@@ -10016,22 +8263,6 @@
 },
 "airfield": "Melez",
 "airfield_km": 1.3
-},
-{
-"kind": "army base",
-"lat": 33.08826,
-"lon": 35.88852,
-"radius_m": 237,
-"buildings": 12,
-"types": {
-"ARMY_FUEL_TANK_02": 9,
-"ARMY_FUEL_TANK_01": 3
-},
-"categories": {
-"fuel": 12
-},
-"airfield": "Mezzeh Air Base",
-"airfield_km": 53.2
 },
 {
 "kind": "army base",
@@ -10238,26 +8469,6 @@
 },
 {
 "kind": "army base",
-"lat": 29.17456,
-"lon": 32.64356,
-"radius_m": 142,
-"buildings": 11,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 6,
-"ARMY_FUEL_TANK_01": 1
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 7
-},
-"airfield": "Abu Rudeis",
-"airfield_km": 62.2
-},
-{
-"kind": "army base",
 "lat": 29.48156,
 "lon": 32.4488,
 "radius_m": 34,
@@ -10273,24 +8484,6 @@
 },
 "airfield": "Kibrit Air Base",
 "airfield_km": 84.4
-},
-{
-"kind": "army base",
-"lat": 29.77538,
-"lon": 31.34671,
-"radius_m": 137,
-"buildings": 11,
-"types": {
-"BARRACK_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 2,
-"fuel": 9
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 37.9
 },
 {
 "kind": "army base",
@@ -10363,24 +8556,6 @@
 },
 "airfield": "Cairo International Airport",
 "airfield_km": 18.7
-},
-{
-"kind": "army base",
-"lat": 30.04047,
-"lon": 32.49962,
-"radius_m": 137,
-"buildings": 11,
-"types": {
-"BARRACK_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 2,
-"fuel": 9
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 22.5
 },
 {
 "kind": "army base",
@@ -10506,24 +8681,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.19664,
-"lon": 31.00071,
-"radius_m": 159,
-"buildings": 11,
-"types": {
-"BARRACK_01": 2,
-"ARMY_FUEL_TANK_01": 2,
-"ARMY_FUEL_TANK_02": 7
-},
-"categories": {
-"allycamp": 2,
-"fuel": 9
-},
-"airfield": "Cairo West",
-"airfield_km": 14.1
-},
-{
-"kind": "army base",
 "lat": 30.31938,
 "lon": 31.78182,
 "radius_m": 554,
@@ -10626,26 +8783,6 @@
 "airfield_km": 11.2
 },
 {
-"kind": "army base",
-"lat": 30.63479,
-"lon": 32.00834,
-"radius_m": 191,
-"buildings": 11,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 6,
-"ARMY_FUEL_TANK_01": 1
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 7
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 10.7
-},
-{
 "kind": "air base",
 "lat": 30.75841,
 "lon": 34.65963,
@@ -10660,26 +8797,6 @@
 },
 "airfield": "Ramon Airbase",
 "airfield_km": 2.2
-},
-{
-"kind": "army base",
-"lat": 30.82832,
-"lon": 30.24466,
-"radius_m": 145,
-"buildings": 11,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 5,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 7
-},
-"airfield": "Jiyanklis Air Base",
-"airfield_km": 5.0
 },
 {
 "kind": "air base",
@@ -10900,24 +9017,6 @@
 "airfield_km": 62.3
 },
 {
-"kind": "army base",
-"lat": 33.03416,
-"lon": 35.97222,
-"radius_m": 110,
-"buildings": 11,
-"types": {
-"BARRACK_05": 5,
-"BARRACK_03": 3,
-"ARMY_FUEL_TANK_02": 3
-},
-"categories": {
-"allycamp": 8,
-"fuel": 3
-},
-"airfield": "Khalkhalah Air Base",
-"airfield_km": 53.3
-},
-{
 "kind": "air base",
 "lat": 33.08235,
 "lon": 36.55545,
@@ -10934,24 +9033,6 @@
 },
 "airfield": "Khalkhalah Air Base",
 "airfield_km": 1.4
-},
-{
-"kind": "army base",
-"lat": 33.34906,
-"lon": 36.46847,
-"radius_m": 136,
-"buildings": 11,
-"types": {
-"BARRACK_01": 2,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 2,
-"fuel": 9
-},
-"airfield": "Damascus Intl",
-"airfield_km": 6.4
 },
 {
 "kind": "army base",
@@ -10984,23 +9065,6 @@
 },
 "airfield": "Wadi Abu Rish",
 "airfield_km": 1.6
-},
-{
-"kind": "army base",
-"lat": 30.03465,
-"lon": 31.3293,
-"radius_m": 341,
-"buildings": 11,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2,
-"CHECKPOINT": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 13.1
 },
 {
 "kind": "army base",
@@ -11049,6 +9113,22 @@
 },
 "airfield": "Inshas Airbase",
 "airfield_km": 3.5
+},
+{
+"kind": "air base",
+"lat": 30.31438,
+"lon": 31.42471,
+"radius_m": 445,
+"buildings": 11,
+"types": {
+"TANK_HANGAR_01": 1,
+"CHECKPOINT": 10
+},
+"categories": {
+"ware": 1
+},
+"airfield": "Inshas Airbase",
+"airfield_km": 3.0
 },
 {
 "kind": "army base",
@@ -11440,42 +9520,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.35176,
-"lon": 32.22568,
-"radius_m": 147,
-"buildings": 10,
-"types": {
-"BARRACK_01": 3,
-"ARMY_FUEL_TANK_01": 1,
-"ARMY_FUEL_TANK_02": 6
-},
-"categories": {
-"allycamp": 3,
-"fuel": 7
-},
-"airfield": "Fayed",
-"airfield_km": 4.7
-},
-{
-"kind": "army base",
-"lat": 30.39652,
-"lon": 32.07017,
-"radius_m": 147,
-"buildings": 10,
-"types": {
-"BARRACK_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 1,
-"fuel": 9
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 19.9
-},
-{
-"kind": "army base",
 "lat": 30.51817,
 "lon": 32.34856,
 "radius_m": 88,
@@ -11529,24 +9573,6 @@
 },
 "airfield": "Borg El Arab International Airport",
 "airfield_km": 48.2
-},
-{
-"kind": "army base",
-"lat": 30.7061,
-"lon": 32.0706,
-"radius_m": 147,
-"buildings": 10,
-"types": {
-"BARRACK_01": 2,
-"ARMY_FUEL_TANK_01": 2,
-"ARMY_FUEL_TANK_02": 6
-},
-"categories": {
-"allycamp": 2,
-"fuel": 8
-},
-"airfield": "As Salihiyah",
-"airfield_km": 10.2
 },
 {
 "kind": "air base",
@@ -11799,77 +9825,6 @@
 },
 "airfield": "Khalkhalah Air Base",
 "airfield_km": 1.2
-},
-{
-"kind": "army base",
-"lat": 30.43693,
-"lon": 31.68243,
-"radius_m": 160,
-"buildings": 10,
-"types": {
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Bilbeis Air Base",
-"airfield_km": 8.4
-},
-{
-"kind": "air base",
-"lat": 30.82213,
-"lon": 32.05101,
-"radius_m": 160,
-"buildings": 10,
-"types": {
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"comms": 1,
-"fuel": 9
-},
-"airfield": "As Salihiyah",
-"airfield_km": 3.1
-},
-{
-"kind": "army base",
-"lat": 31.5195,
-"lon": 31.15342,
-"radius_m": 160,
-"buildings": 10,
-"types": {
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"comms": 1,
-"fuel": 9
-},
-"airfield": "Al Mansurah",
-"airfield_km": 66.7
-},
-{
-"kind": "army base",
-"lat": 30.36418,
-"lon": 31.54238,
-"radius_m": 305,
-"buildings": 10,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2,
-"CHECKPOINT": 1
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Bilbeis Air Base",
-"airfield_km": 7.3
 },
 {
 "kind": "air base",
@@ -12374,26 +10329,6 @@
 },
 {
 "kind": "army base",
-"lat": 29.87093,
-"lon": 31.05751,
-"radius_m": 154,
-"buildings": 9,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 4,
-"ARMY_FUEL_TANK_01": 1
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 5
-},
-"airfield": "Cairo West",
-"airfield_km": 30.6
-},
-{
-"kind": "army base",
 "lat": 30.02752,
 "lon": 34.93183,
 "radius_m": 44,
@@ -12412,26 +10347,6 @@
 },
 "airfield": "Ovda",
 "airfield_km": 9.6
-},
-{
-"kind": "army base",
-"lat": 30.08085,
-"lon": 32.53482,
-"radius_m": 176,
-"buildings": 9,
-"types": {
-"BARRACK_01": 3,
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 4,
-"ARMY_FUEL_TANK_01": 1
-},
-"categories": {
-"allycamp": 3,
-"comms": 1,
-"fuel": 5
-},
-"airfield": "Kibrit Air Base",
-"airfield_km": 18.5
 },
 {
 "kind": "air base",
@@ -12483,24 +10398,6 @@
 },
 "airfield": "Abu Suwayr",
 "airfield_km": 0.7
-},
-{
-"kind": "army base",
-"lat": 30.61832,
-"lon": 32.18419,
-"radius_m": 173,
-"buildings": 9,
-"types": {
-"BARRACK_01": 1,
-"ARMY_FUEL_TANK_01": 2,
-"ARMY_FUEL_TANK_02": 6
-},
-"categories": {
-"allycamp": 1,
-"fuel": 8
-},
-"airfield": "Al Ismailiyah",
-"airfield_km": 5.3
 },
 {
 "kind": "army base",
@@ -12569,24 +10466,6 @@
 },
 "airfield": "Nevatim",
 "airfield_km": 39.1
-},
-{
-"kind": "army base",
-"lat": 31.10125,
-"lon": 30.98091,
-"radius_m": 129,
-"buildings": 9,
-"types": {
-"BARRACK_01": 2,
-"ARMY_FUEL_TANK_02": 5,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"allycamp": 2,
-"fuel": 7
-},
-"airfield": "Birma Air Base",
-"airfield_km": 29.5
 },
 {
 "kind": "air base",
@@ -12784,22 +10663,6 @@
 "airfield_km": 8.2
 },
 {
-"kind": "air base",
-"lat": 30.12095,
-"lon": 30.91989,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Cairo West",
-"airfield_km": 2.7
-},
-{
 "kind": "army base",
 "lat": 30.13043,
 "lon": 32.54079,
@@ -12816,70 +10679,6 @@
 "airfield_km": 13.4
 },
 {
-"kind": "army base",
-"lat": 30.14128,
-"lon": 32.18428,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Fayed",
-"airfield_km": 22.3
-},
-{
-"kind": "army base",
-"lat": 30.1578,
-"lon": 31.13176,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Cairo West",
-"airfield_km": 23.4
-},
-{
-"kind": "army base",
-"lat": 30.2796,
-"lon": 31.47196,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Inshas Airbase",
-"airfield_km": 6.5
-},
-{
-"kind": "army base",
-"lat": 30.51165,
-"lon": 32.24835,
-"radius_m": 132,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Al Ismailiyah",
-"airfield_km": 9.7
-},
-{
 "kind": "air base",
 "lat": 30.56108,
 "lon": 32.09676,
@@ -12893,54 +10692,6 @@
 },
 "airfield": "Abu Suwayr",
 "airfield_km": 1.6
-},
-{
-"kind": "army base",
-"lat": 30.58862,
-"lon": 31.7782,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "AzZaqaziq",
-"airfield_km": 10.9
-},
-{
-"kind": "air base",
-"lat": 30.59113,
-"lon": 32.13233,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 3.9
-},
-{
-"kind": "army base",
-"lat": 30.63497,
-"lon": 32.30843,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Al Ismailiyah",
-"airfield_km": 8.1
 },
 {
 "kind": "air base",
@@ -12959,22 +10710,6 @@
 "airfield_km": 1.2
 },
 {
-"kind": "army base",
-"lat": 31.25316,
-"lon": 30.04668,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Jiyanklis Air Base",
-"airfield_km": 49.6
-},
-{
 "kind": "air base",
 "lat": 31.90588,
 "lon": 34.69104,
@@ -12990,54 +10725,6 @@
 },
 "airfield": "Palmachim",
 "airfield_km": 0.5
-},
-{
-"kind": "army base",
-"lat": 33.12,
-"lon": 35.92961,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Mezzeh Air Base",
-"airfield_km": 48.1
-},
-{
-"kind": "army base",
-"lat": 33.12253,
-"lon": 35.93472,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Mezzeh Air Base",
-"airfield_km": 47.6
-},
-{
-"kind": "army base",
-"lat": 33.35348,
-"lon": 36.54825,
-"radius_m": 131,
-"buildings": 9,
-"types": {
-"ARMY_FUEL_TANK_02": 7,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 9
-},
-"airfield": "Damascus Intl",
-"airfield_km": 5.8
 },
 {
 "kind": "army base",
@@ -13578,6 +11265,22 @@
 },
 {
 "kind": "army base",
+"lat": 30.1236,
+"lon": 30.94497,
+"radius_m": 117,
+"buildings": 8,
+"types": {
+"BARRACK_01": 6,
+"BARRACK_04": 2
+},
+"categories": {
+"allycamp": 8
+},
+"airfield": "Cairo West",
+"airfield_km": 5.0
+},
+{
+"kind": "army base",
 "lat": 30.27952,
 "lon": 31.74802,
 "radius_m": 35,
@@ -13999,22 +11702,21 @@
 "airfield_km": 52.7
 },
 {
-"kind": "air base",
-"lat": 30.57753,
-"lon": 32.05496,
-"radius_m": 144,
+"kind": "army base",
+"lat": 33.17106,
+"lon": 35.71728,
+"radius_m": 139,
 "buildings": 8,
 "types": {
-"AIRBASE_ANTENNA_01": 1,
-"ARMY_FUEL_TANK_02": 6,
-"ARMY_FUEL_TANK_01": 1
+"BARRACK_01": 1,
+"ARMY_FUEL_TANK_02": 7
 },
 "categories": {
-"comms": 1,
+"allycamp": 1,
 "fuel": 7
 },
-"airfield": "Abu Suwayr",
-"airfield_km": 4.0
+"airfield": "Mezzeh Air Base",
+"airfield_km": 58.1
 },
 {
 "kind": "army base",
@@ -14049,22 +11751,6 @@
 "airfield_km": 5.8
 },
 {
-"kind": "army base",
-"lat": 30.26913,
-"lon": 31.19039,
-"radius_m": 144,
-"buildings": 8,
-"types": {
-"ARMY_FUEL_TANK_02": 6,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 8
-},
-"airfield": "Inshas Airbase",
-"airfield_km": 25.7
-},
-{
 "kind": "air base",
 "lat": 30.3967,
 "lon": 33.15793,
@@ -14079,22 +11765,6 @@
 },
 "airfield": "Melez",
 "airfield_km": 1.7
-},
-{
-"kind": "air base",
-"lat": 30.60057,
-"lon": 32.12596,
-"radius_m": 123,
-"buildings": 8,
-"types": {
-"ARMY_FUEL_TANK_02": 6,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 8
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 4.0
 },
 {
 "kind": "army base",
@@ -14924,6 +12594,26 @@
 },
 {
 "kind": "army base",
+"lat": 30.43677,
+"lon": 32.09568,
+"radius_m": 196,
+"buildings": 7,
+"types": {
+"BARRACK_01": 3,
+"AIRBASE_ANTENNA_01": 1,
+"ARMY_FUEL_TANK_01": 1,
+"ARMY_FUEL_TANK_02": 2
+},
+"categories": {
+"allycamp": 3,
+"comms": 1,
+"fuel": 3
+},
+"airfield": "Abu Suwayr",
+"airfield_km": 15.3
+},
+{
+"kind": "army base",
 "lat": 30.51439,
 "lon": 34.94898,
 "radius_m": 38,
@@ -15397,20 +13087,20 @@
 "airfield_km": 1.6
 },
 {
-"kind": "air base",
-"lat": 30.08526,
-"lon": 31.81875,
+"kind": "army base",
+"lat": 30.10458,
+"lon": 31.51604,
 "radius_m": 80,
 "buildings": 7,
 "types": {
-"ARMY_FUEL_TANK_02": 6,
-"ARMY_FUEL_TANK_01": 1
+"ARMY_FUEL_TANK_01": 1,
+"ARMY_FUEL_TANK_02": 6
 },
 "categories": {
 "fuel": 7
 },
-"airfield": "Wadi al Jandali",
-"airfield_km": 2.0
+"airfield": "Cairo International Airport",
+"airfield_km": 7.8
 },
 {
 "kind": "army base",
@@ -15431,54 +13121,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.16742,
-"lon": 32.16322,
-"radius_m": 137,
-"buildings": 7,
-"types": {
-"ARMY_FUEL_TANK_02": 5,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 7
-},
-"airfield": "Fayed",
-"airfield_km": 20.5
-},
-{
-"kind": "army base",
-"lat": 30.20062,
-"lon": 31.36601,
-"radius_m": 114,
-"buildings": 7,
-"types": {
-"ARMY_FUEL_TANK_02": 5,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 7
-},
-"airfield": "Cairo International Airport",
-"airfield_km": 12.1
-},
-{
-"kind": "army base",
-"lat": 30.43426,
-"lon": 32.27332,
-"radius_m": 114,
-"buildings": 7,
-"types": {
-"ARMY_FUEL_TANK_02": 5,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 7
-},
-"airfield": "Difarsuwar Airfield",
-"airfield_km": 6.0
-},
-{
-"kind": "army base",
 "lat": 30.47363,
 "lon": 32.31792,
 "radius_m": 80,
@@ -15492,38 +13134,6 @@
 },
 "airfield": "Difarsuwar Airfield",
 "airfield_km": 5.6
-},
-{
-"kind": "army base",
-"lat": 30.51718,
-"lon": 31.96337,
-"radius_m": 80,
-"buildings": 7,
-"types": {
-"ARMY_FUEL_TANK_02": 6,
-"ARMY_FUEL_TANK_01": 1
-},
-"categories": {
-"fuel": 7
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 14.3
-},
-{
-"kind": "army base",
-"lat": 30.71656,
-"lon": 32.13286,
-"radius_m": 80,
-"buildings": 7,
-"types": {
-"ARMY_FUEL_TANK_02": 6,
-"ARMY_FUEL_TANK_01": 1
-},
-"categories": {
-"fuel": 7
-},
-"airfield": "As Salihiyah",
-"airfield_km": 12.3
 },
 {
 "kind": "air base",
@@ -15540,22 +13150,6 @@
 },
 "airfield": "Nevatim",
 "airfield_km": 3.4
-},
-{
-"kind": "air base",
-"lat": 33.10619,
-"lon": 36.55591,
-"radius_m": 113,
-"buildings": 7,
-"types": {
-"ARMY_FUEL_TANK_02": 5,
-"ARMY_FUEL_TANK_01": 2
-},
-"categories": {
-"fuel": 7
-},
-"airfield": "Khalkhalah Air Base",
-"airfield_km": 3.3
 },
 {
 "kind": "army base",
@@ -16732,6 +14326,41 @@
 "airfield_km": 12.3
 },
 {
+"kind": "air base",
+"lat": 30.10252,
+"lon": 31.46935,
+"radius_m": 115,
+"buildings": 6,
+"types": {
+"BARRACK_03": 2,
+"ARMY_FUEL_TANK_02": 1,
+"TANK_HANGAR_01": 3
+},
+"categories": {
+"allycamp": 2,
+"fuel": 1,
+"ware": 3
+},
+"airfield": "Cairo International Airport",
+"airfield_km": 3.4
+},
+{
+"kind": "army base",
+"lat": 30.10528,
+"lon": 31.52956,
+"radius_m": 180,
+"buildings": 6,
+"types": {
+"BARRACK_02": 2,
+"BARRACK_05": 4
+},
+"categories": {
+"allycamp": 6
+},
+"airfield": "Cairo International Airport",
+"airfield_km": 9.1
+},
+{
 "kind": "army base",
 "lat": 30.11379,
 "lon": 31.26704,
@@ -16795,24 +14424,6 @@
 },
 {
 "kind": "army base",
-"lat": 30.38713,
-"lon": 32.02139,
-"radius_m": 131,
-"buildings": 6,
-"types": {
-"BARRACK_02": 2,
-"BARRACK_03": 3,
-"TANK_HANGAR_01": 1
-},
-"categories": {
-"allycamp": 5,
-"ware": 1
-},
-"airfield": "Abu Suwayr",
-"airfield_km": 22.0
-},
-{
-"kind": "army base",
 "lat": 30.39569,
 "lon": 33.10721,
 "radius_m": 36,
@@ -16828,6 +14439,24 @@
 },
 "airfield": "Melez",
 "airfield_km": 4.4
+},
+{
+"kind": "army base",
+"lat": 30.42582,
+"lon": 32.21899,
+"radius_m": 171,
+"buildings": 6,
+"types": {
+"BARRACK_03": 2,
+"BARRACK_02": 1,
+"TANK_HANGAR_01": 3
+},
+"categories": {
+"allycamp": 3,
+"ware": 3
+},
+"airfield": "Difarsuwar Airfield",
+"airfield_km": 11.2
 },
 {
 "kind": "army base",
@@ -17000,6 +14629,25 @@
 },
 {
 "kind": "army base",
+"lat": 31.47699,
+"lon": 31.81718,
+"radius_m": 75,
+"buildings": 6,
+"types": {
+"BARRACK_01": 2,
+"AIRBASE_ANTENNA_01": 1,
+"ARMY_FUEL_TANK_02": 3
+},
+"categories": {
+"allycamp": 2,
+"comms": 1,
+"fuel": 3
+},
+"airfield": "Al Mansurah",
+"airfield_km": 67.4
+},
+{
+"kind": "army base",
 "lat": 31.65043,
 "lon": 35.1252,
 "radius_m": 25,
@@ -17167,6 +14815,24 @@
 },
 "airfield": "Khalkhalah Air Base",
 "airfield_km": 52.5
+},
+{
+"kind": "army base",
+"lat": 33.08683,
+"lon": 35.90274,
+"radius_m": 320,
+"buildings": 6,
+"types": {
+"BARRACK_05": 1,
+"BARRACK_03": 3,
+"ARMY_FUEL_TANK_01": 2
+},
+"categories": {
+"allycamp": 4,
+"fuel": 2
+},
+"airfield": "Mezzeh Air Base",
+"airfield_km": 52.6
 },
 {
 "kind": "air base",
@@ -17344,35 +15010,37 @@
 },
 {
 "kind": "air base",
-"lat": 30.58016,
-"lon": 31.67361,
-"radius_m": 129,
+"lat": 30.36075,
+"lon": 32.27966,
+"radius_m": 155,
 "buildings": 6,
 "types": {
+"AIRBASE_ANTENNA_01": 1,
 "ARMY_FUEL_TANK_02": 4,
-"ARMY_FUEL_TANK_01": 2
+"ARMY_FUEL_TANK_01": 1
 },
 "categories": {
-"fuel": 6
+"comms": 1,
+"fuel": 5
 },
-"airfield": "AzZaqaziq",
-"airfield_km": 1.8
+"airfield": "Fayed",
+"airfield_km": 3.7
 },
 {
 "kind": "army base",
-"lat": 30.75112,
-"lon": 32.02427,
-"radius_m": 129,
+"lat": 27.23535,
+"lon": 31.14183,
+"radius_m": 108,
 "buildings": 6,
 "types": {
-"ARMY_FUEL_TANK_01": 2,
-"ARMY_FUEL_TANK_02": 4
+"ARMY_FUEL_TANK_02": 5,
+"ARMY_FUEL_TANK_01": 1
 },
 "categories": {
 "fuel": 6
 },
-"airfield": "As Salihiyah",
-"airfield_km": 5.2
+"airfield": "El Minya",
+"airfield_km": 104.1
 },
 {
 "kind": "air base",
@@ -17451,6 +15119,22 @@
 },
 "airfield": "Cairo International Airport",
 "airfield_km": 24.8
+},
+{
+"kind": "army base",
+"lat": 30.30276,
+"lon": 32.32575,
+"radius_m": 222,
+"buildings": 6,
+"types": {
+"TANK_HANGAR_01": 2,
+"CHECKPOINT": 4
+},
+"categories": {
+"ware": 2
+},
+"airfield": "Fayed",
+"airfield_km": 6.3
 },
 {
 "kind": "army base",
@@ -17861,6 +15545,19 @@
 "categories": {},
 "airfield": "Borg El Arab International Airport",
 "airfield_km": 17.2
+},
+{
+"kind": "army base",
+"lat": 31.07861,
+"lon": 29.74847,
+"radius_m": 460,
+"buildings": 6,
+"types": {
+"CHECKPOINT": 6
+},
+"categories": {},
+"airfield": "Borg El Arab International Airport",
+"airfield_km": 18.6
 },
 {
 "kind": "army base",

@@ -81,6 +81,22 @@ local function pointAlong(points, distance)
 	return points[#points], 0
 end
 
+local function alongDistance(route, p)
+	local best, bestAlong, walked = math.huge, 0, 0
+	for i = 1, #route - 1 do
+		local a, b = route[i], route[i + 1]
+		local dx, dy = b.x - a.x, b.y - a.y
+		local len = math.sqrt(dx * dx + dy * dy)
+		local t = (len > 0) and math.max(0, math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (len * len))) or 0
+		local d = T.distance(p, { x = a.x + dx * t, y = a.y + dy * t })
+		if d < best then
+			best, bestAlong = d, walked + t * len
+		end
+		walked = walked + len
+	end
+	return bestAlong
+end
+
 local function routeLength(points)
 	local total = 0
 	for i = 1, #points - 1 do
@@ -151,7 +167,8 @@ end
 
 ---------------------------------------------------------------------------
 -- Live ground groups. kind: "front" (line units), "arty", "roadblock",
--- "reinforce" (driving up from the base, becomes "front"), "convoy" (supply trucks).
+-- "reinforce" (driving up from the base, becomes "front"), "second" (the second wave
+-- waiting behind the line, becomes "reinforce"), "convoy" (supply trucks).
 ---------------------------------------------------------------------------
 
 local ADVANCE = { AGGRESSIVE = true, ELIMINATION = true, BREAKTHROUGH = true }
@@ -597,7 +614,7 @@ function G.searchRoad(a, b)
 			table.remove(G.roadPaths, 1)
 		end
 	end
-	return total
+	return total, total and path or nil
 end
 
 local function roadLength(a, b)
@@ -1325,6 +1342,7 @@ local function fielded(cp)
 	end
 	return byVariant, total
 end
+G.fielded = fielded
 
 -- A random variant of one of `classes` that the base still has in reserve.
 local function pickVariant(cp, classes, used)
@@ -1980,7 +1998,10 @@ local function squadTick(name, record)
 			return
 		end
 		local ahead = aheadOfLine(cp, enemy, p)
-		if ahead > cfg.squads.cutOff then
+		if record.fallingBack and ahead <= cfg.squads.fallBack then
+			record.fallingBack, record.retreating = nil, nil
+		end
+		if ahead > cfg.squads.cutOff and not record.fallingBack then -- (its base fell: it walks back to the next line)
 			return loseSquad(name, record, string.format("cut off %.1f km beyond its own line", ahead / 1000))
 		end
 		local stance = cp.stances[enemy.id] or "DEFENSIVE"
@@ -2062,48 +2083,6 @@ local function squadTick(name, record)
 end
 G.squadTick = squadTick
 
--- A base is lost: carriers with a squad out turn into withdrawing groups that pick
--- it up and drive to `retreat`; squads with no carrier, and everything if there is
--- nowhere to go, are cut off. Returns the soldiers lost.
-local function withdrawFrom(cp, retreat)
-	local lost = 0
-	local names = {}
-	for name, record in pairs(G.groups) do
-		if record.cp == cp.id and record.side == cp.owner then
-			names[#names + 1] = name
-		end
-	end
-	table.sort(names)
-	for _, name in ipairs(names) do
-		local record = G.groups[name]
-		local sq = record and record.squad
-		if record and sq and sq.state ~= "mounted" and retreat and sq.group and G.groups[sq.group] then
-			local squad = G.groups[sq.group]
-			record.kind, record.cp, record.enemy = "withdraw", retreat.id, nil
-			record.home, record.sentAt, record.homeBound = retreat.id, D.now(), nil
-			squad.withdraw, squad.cp, squad.enemy = true, retreat.id, nil
-			if sq.state == "dismounted" then
-				startPickup(name, record, "its base was lost")
-			end
-		end
-	end
-	-- What is left on foot (no carrier, or nowhere to withdraw to) is cut off; the
-	-- redeploy after the capture removes it.
-	for _, name in ipairs(names) do
-		local record = G.groups[name]
-		if record and record.kind == "infantry" and not record.withdraw then
-			local n = liveCount(record)
-			if not record.airborne then
-				lost = lost + n
-			end
-			G.stats.squadsLost = G.stats.squadsLost + 1
-			D.log(string.format("ground: a %s squad (%d men) is cut off as the base falls", cp.name, n))
-		end
-	end
-	return lost
-end
-G.withdrawFrom = withdrawFrom
-
 -- How one base's deployable vehicles (T.deployable: front-line capacity, armour,
 -- supply) are shared between its fronts. Live log, Syria North: CEYHAN FOB had 5
 -- deployable and two fronts; the first front in its list took every vehicle and the
@@ -2163,72 +2142,286 @@ function G.frontShares(cp, fronts)
 	return shares
 end
 
+-- Vehicles for one new line group: a size the side's stance allows, at least
+-- ground.waves.minUnits, at most `most`; one for SHORAD.
+local function groupSize(cp, enemy, class, most)
+	local sizes = S.data.rules.groupSizesByStance[cp.stances[enemy.id] or "DEFENSIVE"] or { 2, 4 }
+	local size = sizes[G.random(1, #sizes)]
+	local waves = RC.config.ground.waves or {}
+	if waves.enabled then
+		size = math.max(size, waves.minUnits or 1)
+	end
+	local _, maxUnits = frontCaps(cp, enemy)
+	return (class == "SHORAD") and 1 or math.min(size, maxUnits, most)
+end
+
+---------------------------------------------------------------------------
+-- Leaving a base (owner, 2026-12-28: "make sure the ai never just spawn in they should
+-- all have to drive from their motor pool, airbase, or fob"). Whatever joins a front
+-- during a mission (refills, reinforcements, artillery, the lines of
+-- a base that changed hands, a new motorpool's crew) starts here and drives the supply road. Only the
+-- lines a mission starts with stand at the front (ground.leave.opening).
+---------------------------------------------------------------------------
+
+-- The supply road from the edge of `cp` toward `enemy`, and how far along it that edge is
+-- (m). The campaigns' roads mostly begin 3 to 6 km outside the base: the road from the base
+-- to there is searched once (land.findPathOnRoads) and kept. The edge: leave.fobM from a
+-- FOB's centre, logistics.airfieldConvoyStart from an airfield's (clear of its runways), at
+-- most 40 % of the way to the line.
+G.exits = {}
+function G.exitRoute(cp, enemy)
+	local cfg = RC.config.ground.leave or {}
+	local road = routeBetween(cp, enemy, true)
+	local want = cfg.fobM or 800
+	if cp.type == "airbase" then
+		want = RC.config.logistics.airfieldConvoyStart or want
+	end
+	want = math.max(400, math.floor(math.min(want, 0.4 * T.distance(cp.pos, (lineOf(cp, enemy)))) / 400 + 0.5) * 400)
+	local checked = G.roadPoints[cp.routes[enemy.id] or ""] and "+" or ""
+	local key = cp.id .. "|" .. enemy.id .. "|" .. want .. checked
+	local kept = G.exits[key]
+	if kept then
+		return kept.route, kept.at
+	end
+	local route, at = road, 0
+	local first = T.distance(road[1], cp.pos)
+	if first <= want + 200 then
+		local most = 0.4 * routeLength(road)
+		while at < most and T.distance((pointAlong(road, at)), cp.pos) < want do
+			at = at + 100
+		end
+	else
+		local edge = offset(cp.pos, math.atan2(road[1].y - cp.pos.y, road[1].x - cp.pos.x), want, 0)
+		local exit = roadNear(edge, cfg.roadM or 1500)
+		local path = nil
+		if exit and land.findPathOnRoads then
+			local length, points = G.searchRoad(exit, road[1])
+			if length and length <= 3 * T.distance(exit, road[1]) + 500 then
+				path = points
+			end
+		elseif exit then
+			path = { exit } -- (the test stub has no road search)
+		end
+		if path then -- (else no road from the base: from where the campaign's road begins)
+			route = {}
+			for _, p in ipairs(path) do
+				route[#route + 1] = { x = p.x, y = p.y }
+			end
+			for _, p in ipairs(road) do
+				route[#route + 1] = p
+			end
+		end
+	end
+	G.exits[key] = { route = route, at = at }
+	return route, at
+end
+
+-- A place on the road out of the nearest open motorpool or forward FOB, else of the
+-- base, for a group of `count` vehicles leaving now: { route, at (metres along it),
+-- lineAt, start, heading, slots }. Those that left it in the last leave.clearSeconds are
+-- still in front of it: it stands behind the last of them, a place farther out. Nil while a
+-- player is within leave.hideM of every such place or an enemy near it. `baseOnly`: not from a motorpool.
+G.left = {} -- place -> { at = when a group last left it, n = how many just did }
+function G.leaveFrom(cp, enemy, count, baseOnly)
+	local cfg = RC.config.ground.leave or {}
+	local route, edge = G.exitRoute(cp, enemy)
+	local line = lineOf(cp, enemy)
+	local lineAt = alongDistance(route, line)
+	local places = { { id = cp.id, at = edge } }
+	if not baseOnly then
+		local _, from = G.supportDistance(cp, enemy, line)
+		local at = from ~= cp.pos and alongDistance(route, from)
+		if at and at < lineAt - 2500 then -- (not one the line has fallen back to, or past)
+			table.insert(places, 1, { id = string.format("%.0f|%.0f", from.x, from.y), at = at })
+		end
+	end
+	for _, place in ipairs(places) do
+		local left = G.left[place.id]
+		local n = left and D.now() - left.at < (cfg.clearSeconds or 60) and left.n or 0
+		-- (one behind the other along the road, never up to the line itself)
+		local at = math.max(0, math.min(place.at + n * (cfg.stepM or 130), lineAt - 2500 - n * 20))
+		local start, heading = pointAlong(route, at)
+		start = roadNear(start, 400) or start
+		local seen = RC.frontfocus and RC.frontfocus.seen(start, cfg.hideM or 2500)
+		if not seen and not G.enemyNear(cp.owner, start, (RC.config.ground.refill or {}).clearRadius or 1500) then
+			local slots = {}
+			for k = 1, count do
+				local p, h = pointAlong(route, at + (count - k) * (cfg.gapM or 22))
+				p = roadNear(p, 60) or p
+				slots[k] = { x = p.x, y = p.y, h = h }
+			end
+			G.left[place.id] = { at = D.now(), n = n + 1 }
+			return { route = route, at = at, lineAt = lineAt, start = start, heading = heading, slots = slots }
+		end
+		if seen then
+			RC.frontfocus.stats.held = RC.frontfocus.stats.held + 1
+		end
+	end
+	return nil
+end
+
+-- Its way: the supply road to 3 km short of the line, then across country to `stand`.
+local function driveUp(leave, stand)
+	local cfg = RC.config.ground
+	local points = { waypoint(leave.start, 0, "On Road") }
+	if leave.lineAt - 3000 > leave.at + 500 then
+		points[2] = waypoint((pointAlong(leave.route, leave.lineAt - 3000)), cfg.convoySpeed, "On Road")
+	end
+	points[#points + 1] = waypoint(stand, cfg.advanceSpeed, "Rank")
+	return points
+end
+
+-- A new line group of `size` that drives up: its name, or nil when it cannot leave. It counts as on the line once it is near it.
+local function sendUp(cp, enemy, variant, size, class, lateral, more)
+	local leave = G.leaveFrom(cp, enemy, size)
+	local stand, _, good = standPoint(cp, enemy, class, lateral, false)
+	if not leave or not good then
+		return nil
+	end
+	local record = { kind = "reinforce", cp = cp.id, enemy = enemy.id, class = class, lateral = lateral, slots = leave.slots,
+		onRoad = true, moveSpeed = RC.config.ground.advanceSpeed, moveAction = "Rank", sentAt = D.now() } -- (G.moveTick: off the road in trouble)
+	for k, v in pairs(more or {}) do
+		record[k] = v
+	end
+	attachSquad(cp, enemy, record) -- an IFV/APC group brings its squad up mounted
+	return spawnGroup(cp.owner, variant, size, leave.start, leave.heading, driveUp(leave, stand), record)
+end
+
+-- A battery that drives up to its place behind the line; it fires once it is there.
+local function sendBattery(cp, enemy, variant, size)
+	local leave = G.leaveFrom(cp, enemy, size)
+	local lateral = rand(-1, 1) * RC.config.ground.groupSpacing
+	local place, _, good = standPoint(cp, enemy, "ARTILLERY", lateral, false)
+	if not leave or not good then
+		return nil
+	end
+	-- (its place may be no farther than the base: then it stays on the road out of it)
+	local points = { waypoint(leave.start, 0, "On Road") }
+	local placeAt = alongDistance(leave.route, place)
+	if placeAt > leave.at + 1000 then
+		points[2] = waypoint((pointAlong(leave.route, placeAt)), RC.config.ground.convoySpeed, "On Road")
+		points[3] = waypoint(place, 10, "Off Road")
+	end
+	return spawnGroup(cp.owner, variant, size, leave.start, leave.heading, points,
+		{ kind = "arty", cp = cp.id, enemy = enemy.id, class = "ARTILLERY", lateral = lateral, slots = leave.slots,
+			arriving = #points > 1 or nil, sentAt = D.now() })
+end
+
+-- Is a side's second wave, or the new line of a base that changed hands, still on its way?
+function G.waveComing(cp, enemy)
+	local limit = ((RC.config.ground.leave or {}).arriveMinutes or 25) * 60
+	for _, record in pairs(G.groups) do
+		if record.wave and record.kind == "reinforce" and record.cp == cp.id and record.enemy == enemy.id
+			and D.now() - (record.sentAt or 0) < limit and liveCount(record) > 0 then
+			return true
+		end
+	end
+	return false
+end
+
 -- The line of one front: up to `budget` vehicles in combined-arms groups.
-local function deployLine(cp, enemy, budget)
+-- `driving`: they leave the base for it (G.leaveFrom), else they stand there.
+local function deployLine(cp, enemy, budget, driving)
 	if T.armorTotal(cp) == 0 or budget <= 0 then
 		return
 	end
 	local cfg = RC.config.ground
-	local stance = cp.stances[enemy.id] or "DEFENSIVE"
-	local sizes = S.data.rules.groupSizesByStance[stance] or { 2, 4 }
 	local used = fielded(cp)
 	local _, maxUnits, slots = frontCaps(cp, enemy)
-	for slot = 1, slots do
+	-- (at a mission's start part of the line waits behind it: ground.waves)
+	local first, second = slots, 0
+	if not driving then
+		local extra
+		first, second, extra = G.planWaves(cp, enemy, slots, budget, used)
+		budget = budget + extra
+	end
+	for slot = 1, first + second do
+		local behind = slot > first
+		local i, n = slot, first
+		if behind then
+			i, n = slot - first, second
+		end
 		local variant, free = nil, 0
 		if budget > 0 then
-			variant, free = pickVariant(cp, slotClasses(slot), used)
+			variant, free = pickVariant(cp, slotClasses(i), used)
+			if not variant and (cfg.waves or {}).enabled then -- (no such vehicle here: another, not a gap)
+				variant, free = pickVariant(cp, { "TANK", "IFV", "APC", "ATGM", "RECON" }, used)
+			end
 		end
 		if variant then
 			local class = S.data.unitTypes.ground[variant].unitClass
-			local size = math.min(free, sizes[G.random(1, #sizes)], maxUnits, budget)
-			if class == "SHORAD" then
-				size = 1
-			end
-			local lateral = lateralFor(slot, slots, cp, enemy)
-			local start, heading, good = standPoint(cp, enemy, class, lateral, false)
-			local place = nil
-			-- Spawned farther back, it drives up into its place: ground.deployBack m on
-			-- every front (owner, 2026-12-02: "unit spawns a little further away to account
-			-- to them immediately moving"), rc_frontfocus's main front startBack when that
-			-- is farther (no line appears inside the other's guns).
-			local back = good and math.max(cfg.deployBack or 0,
-				RC.frontfocus and RC.frontfocus.startBack(cp, enemy) or 0) or 0
-			if back > 0 then
-				back = math.min(back, T.distance(start, cp.pos) * 0.6)
-				local farBack, farGood = G.groundPoint(offset(start, heading, -back, 0))
-				if farGood then
-					place, start = start, farBack
+			local size = groupSize(cp, enemy, class, math.min(free, budget))
+			local lateral = lateralFor(i, n, cp, enemy)
+			if driving then
+				if sendUp(cp, enemy, variant, size, class, lateral, { slot = slot, wave = true }) then
+					used[variant] = (used[variant] or 0) + size
+					budget = budget - size
 				end
-			end
-			if good then
-				-- Never under enemy units or players (a redeploy after a capture).
-				local clear = G.clearStart(cp.owner, start, heading, 1500)
-				good, start = clear ~= nil, clear or start
-			end
-			-- IFV/APC groups bring a mechanised squad (it gets out once in place).
-			local record = { kind = "front", cp = cp.id, enemy = enemy.id, class = class, lateral = lateral, slot = slot }
-			local points = frontRoute(cp, enemy, class, lateral, start, record, place)
-			attachSquad(cp, enemy, record)
-			if not good then
-				G.stats.noGround = (G.stats.noGround or 0) + 1 -- sea or cliff all around: stays at the base
-			elseif spawnGroup(cp.owner, variant, size, start, heading, points, record) then
-				used[variant] = (used[variant] or 0) + size
-				budget = budget - size
+			else
+				local start, heading, good = standPoint(cp, enemy, class, lateral, false)
+				local place = nil
+				-- Spawned farther back, it drives up into its place: ground.deployBack m on
+				-- every front (owner, 2026-12-02: "unit spawns a little further away to account
+				-- to them immediately moving"), rc_frontfocus's main front startBack when that
+				-- is farther (no line appears inside the other's guns).
+				local back = good and math.max(cfg.deployBack or 0,
+					RC.frontfocus and RC.frontfocus.startBack(cp, enemy) or 0) or 0
+				if behind and good then
+					back = cfg.waves.behind or 5000 -- (the second wave: it stays there until it is called)
+				end
+				if back > 0 then
+					back = math.min(back, T.distance(start, cp.pos) * 0.6)
+					local farBack, farGood = G.groundPoint(offset(start, heading, -back, 0))
+					if farGood then
+						place, start = start, farBack
+					elseif behind then
+						good = false
+					end
+				end
+				if good then
+					-- Never under enemy units or players (a redeploy after a capture).
+					local clear = G.clearStart(cp.owner, start, heading, 1500)
+					good, start = clear ~= nil, clear or start
+				end
+				-- IFV/APC groups bring a mechanised squad (it gets out once in place).
+				local record = { kind = behind and "second" or "front", cp = cp.id, enemy = enemy.id, class = class, lateral = lateral, slot = slot }
+				local points
+				if behind then
+					points = { waypoint(start, 0) } -- (its infantry mounts when it is called)
+				else
+					points = frontRoute(cp, enemy, class, lateral, start, record, place)
+					attachSquad(cp, enemy, record)
+				end
+				if not good then
+					G.stats.noGround = (G.stats.noGround or 0) + 1 -- sea or cliff all around: stays at the base
+				elseif spawnGroup(cp.owner, variant, size, start, heading, points, record) then
+					used[variant] = (used[variant] or 0) + size
+					budget = budget - size
+				end
 			end
 		end
 	end
 end
 
 -- Fire support and the roadblock of one front, from what the lines left.
-local function deploySupport(cp, enemy)
+-- `noGuns`: the roadblock only (topUpFront has seen to the artillery).
+local function deploySupport(cp, enemy, driving, noGuns)
 	if T.armorTotal(cp) == 0 then
 		return
 	end
 	local cfg = RC.config.ground
 	local used = fielded(cp)
 	-- Fire support: one artillery group well behind the line.
-	local variant, free = pickVariant(cp, { "ARTILLERY" }, used)
-	if variant and cfg.artillery then
+	local variant, free = nil, 0
+	if not noGuns then
+		variant, free = pickVariant(cp, { "ARTILLERY" }, used)
+	end
+	if variant and cfg.artillery and driving then
+		local size = math.min(free, 3)
+		if sendBattery(cp, enemy, variant, size) then
+			used[variant] = (used[variant] or 0) + size
+		end
+	elseif variant and cfg.artillery then
 		local lateral = rand(-1, 1) * cfg.groupSpacing
 		local start, heading = standPoint(cp, enemy, "ARTILLERY", lateral, false)
 		local size = math.min(free, 3)
@@ -2263,7 +2456,16 @@ local function deploySupport(cp, enemy)
 			else
 				p = offset(p, heading, 0, rand(-60, 60))
 			end
-			if not spawnGroup(cp.owner, rbVariant, math.min(rbFree, 2), p, heading, { waypoint(p, 0) }, record)
+			local count, start, points = math.min(rbFree, 2), p, { waypoint(p, 0) }
+			if driving then
+				local leave = G.leaveFrom(cp, enemy, count, true)
+				start, points, record.slots = nil, nil, nil
+				if leave then
+					start, record.slots = leave.start, leave.slots
+					points = { waypoint(start, 0, "On Road"), waypoint(p, cfg.convoySpeed, "On Road") }
+				end
+			end
+			if not (start and spawnGroup(cp.owner, rbVariant, count, start, heading, points, record))
 				and record.dress then
 				RC.dress.removeSite(siteId)
 			end
@@ -2278,7 +2480,7 @@ end
 -- fighting or not, was despawned and the whole line spawned again in place, so a
 -- vehicle killed since the last cycle was back at once. Now live groups stay where they
 -- are; a slot of the line that has no live group is refilled from the base's pool,
--- spawned ground.refill.behind metres behind its place and driving up. A SHORAD slot
+-- driving up from the base or its motorpool (G.leaveFrom). A SHORAD slot
 -- waits ground.refill.shoradMinutes after its vehicle was lost. Artillery is refilled
 -- the same way; roadblocks only at a full deploy (mission start, a capture).
 G.shoradLostAt = {} -- front key -> mission time a SHORAD vehicle of that front was lost
@@ -2337,30 +2539,18 @@ local function clearStart(side, p, heading, step)
 end
 G.clearStart = clearStart
 
--- Where a refill starts: `behind` metres behind its place in the line, on usable
--- ground, never past the own base, clear of enemy units. Nil when there is none.
-local function refillStart(cp, place, heading)
-	local cfg = RC.config.ground.refill or {}
-	local behind = cfg.behind or 4000
-	local toBase = T.distance(place, cp.pos)
-	behind = math.min(behind, toBase * 0.8)
-	if behind < 500 then
-		return nil
-	end
-	local p, good = G.groundPoint(offset(place, heading, -behind, 0))
-	if good and RC.frontfocus and RC.frontfocus.seen(p) then
-		RC.frontfocus.stats.held = RC.frontfocus.stats.held + 1
-		return nil -- (not in sight of a player: a reinforcement drives up instead)
-	end
-	return good and clearStart(cp.owner, p, heading, 2000) or nil
-end
-
 -- One front's missing line slots and artillery. Returns groups sent.
-local function topUpFront(cp, enemy, budget)
+-- `wave`: the new line of a base that changed hands (no breakthrough while it is on its way).
+local function topUpFront(cp, enemy, budget, wave)
 	local cfg = RC.config.ground
 	local refill = cfg.refill or {}
 	local key = frontKey(cp, enemy)
 	local live = liveFrontGroups(cp, enemy, "front")
+	for _, kind in ipairs({ "reinforce", "second" }) do
+		for _, record in ipairs(liveFrontGroups(cp, enemy, kind)) do
+			live[#live + 1] = record -- (those on the road and the second wave fill a slot too)
+		end
+	end
 	local onFront = 0
 	for _, record in ipairs(live) do
 		onFront = onFront + liveCount(record)
@@ -2410,19 +2600,10 @@ local function topUpFront(cp, enemy, budget)
 					if class == "SHORAD" then
 						size = 1
 					end
-					local lateral = lateralFor(slot, slots, cp, enemy)
-					local place, heading, good = standPoint(cp, enemy, class, lateral, false)
-					local start = good and refillStart(cp, place, heading)
-					if start then
-						local record = { kind = "front", cp = cp.id, enemy = enemy.id, class = class, lateral = lateral, slot = slot }
-						-- (A refill drives up to its place even when its side holds.)
-						local points = frontRoute(cp, enemy, class, lateral, start, record, place)
-						attachSquad(cp, enemy, record)
-						if spawnGroup(cp.owner, variant, size, start, heading, points, record) then
-							used[variant] = (used[variant] or 0) + size
-							budget = budget - size
-							sent = sent + 1
-						end
+					if sendUp(cp, enemy, variant, size, class, lateralFor(slot, slots, cp, enemy), { slot = slot, wave = wave }) then
+						used[variant] = (used[variant] or 0) + size
+						budget = budget - size
+						sent = sent + 1
 					end
 				end
 			end
@@ -2431,18 +2612,161 @@ local function topUpFront(cp, enemy, budget)
 	-- Artillery: one group behind the line if none is left.
 	if cfg.artillery and #liveFrontGroups(cp, enemy, "arty") == 0 then
 		local variant, free = pickVariant(cp, { "ARTILLERY" }, used)
-		if variant then
-			local lateral = rand(-1, 1) * cfg.groupSpacing
-			local place, heading, good = standPoint(cp, enemy, "ARTILLERY", lateral, false)
-			local start = good and refillStart(cp, place, heading)
-			local record = { kind = "arty", cp = cp.id, enemy = enemy.id, class = "ARTILLERY", lateral = lateral }
-			if start and spawnGroup(cp.owner, variant, math.min(free, 3), start, heading,
-				G.legPoints(start, place, 10, "Off Road", record), record) then
-				sent = sent + 1
-			end
+		if variant and sendBattery(cp, enemy, variant, math.min(free, 3)) then
+			sent = sent + 1
 		end
 	end
 	return sent
+end
+
+---------------------------------------------------------------------------
+-- The second wave (owner, 2026-12-28: "almost all of the first frontline fighting happens
+-- in the first 10 minutes", "only 2 waves that can randomly reinforce when the ai
+-- commander feels like it or 40%", "the second wave should already be spawned at the
+-- beginning of the mission and this should only be a beginning of the mission thing the
+-- reinforcements for the front should come from bases"). At a mission's start a line stands with waves.first of
+-- its groups; the rest wait waves.behind m behind it (kind "second"). They move up
+-- together when the line is down to waves.callAt of its vehicles, when the commander
+-- calls them (G.commanderCalls), or when the fight comes to them. While they wait or
+-- move up the side is not broken through. Everything later comes from the bases
+-- (G.leaveFrom). Not saved: every mission start deploys the lines anew.
+---------------------------------------------------------------------------
+G.waves = {} -- frontKey -> { full = the most vehicles its line had, at = when it was deployed }
+
+-- How many of a line's groups stand in it and how many wait behind, of `slots` in all.
+-- What counts are the groups the base has vehicles for (`budget` at most, `used`: those
+-- out already): of 18 slots Golan 1973's bases fill 7. A line kept to waves.minGroups or
+-- fewer by the unit budget stands whole; its second wave comes on top, from what the
+-- base has beyond its other fronts' lines (the third value: vehicles over `budget`). A
+-- quiet front has none.
+function G.planWaves(cp, enemy, slots, budget, used)
+	local cfg = RC.config.ground.waves or {}
+	local key = frontKey(cp, enemy)
+	G.waves[key] = nil
+	if not cfg.enabled or (RC.frontfocus and RC.frontfocus.enabled() and RC.frontfocus.isQuiet(cp, enemy)) then
+		return slots, 0, 0
+	end
+	local free = 0
+	for variant, n in pairs(cp.armor) do
+		local info = S.data.unitTypes.ground[variant]
+		if info and info.unitClass ~= "ARTILLERY" and info.unitClass ~= "LOGISTICS" then
+			free = free + math.max(0, n - (used[variant] or 0))
+		end
+	end
+	local sizes = S.data.rules.groupSizesByStance[cp.stances[enemy.id] or "DEFENSIVE"] or { 2, 4 }
+	local _, maxUnits = frontCaps(cp, enemy)
+	local mean = 0
+	for _, size in ipairs(sizes) do
+		mean = mean + math.min(math.max(size, cfg.minUnits or 1), maxUnits) / #sizes
+	end
+	local groups = math.max(1, math.min(slots, math.ceil(math.min(free, budget) / mean)))
+	local first = math.min(groups, math.max(cfg.minGroups or 1, math.ceil(groups * (cfg.first or 0.6))))
+	G.waves[key] = { full = 0, at = D.now() }
+	if first < groups then
+		return first, groups - first, 0
+	end
+	local others = (#T.frontEnemies(cp) - 1) * ((RC.config.frontfocus or {}).thinGroups or 2) * maxUnits
+	local spare = free - budget - others
+	local second = math.min(math.ceil(slots * (1 / (cfg.first or 0.6) - 1)), math.floor(spare / math.max(1, mean)))
+	if slots > groups or second < 1 then
+		return slots, 0, 0 -- (the base has no more)
+	end
+	return slots, second, math.min(spare, second * maxUnits)
+end
+
+-- The groups of a side's second wave still waiting behind its line.
+function G.secondWave(cp, enemy)
+	local names = {}
+	for name, record in pairs(G.groups) do
+		if record.kind == "second" and record.cp == cp.id and record.enemy == enemy.id and liveCount(record) > 0 then
+			names[#names + 1] = name
+		end
+	end
+	table.sort(names)
+	return names
+end
+
+-- Vehicles of the base that are not out. Counted per type, so infantry and other groups
+-- that are not base armour do not use it up (Syria North: 10 to 20 vehicles per base,
+-- and none were ever sent).
+function G.spareVehicles(cp)
+	local out, spare = fielded(cp), 0
+	for variant, n in pairs(cp.armor) do
+		spare = spare + math.max(0, n - (out[variant] or 0))
+	end
+	return spare
+end
+
+-- Does `cp`'s commander send the second wave now, line or no line? By chance, about once
+-- in waves.commanderMinutes; his stance, main effort and doctrine move the odds.
+local CALLS = { BREAKTHROUGH = 1.5, ELIMINATION = 1.25, AGGRESSIVE = 1.25, RETREAT = 0.5 }
+function G.commanderCalls(cp, enemy, waited)
+	local cfg = RC.config.ground.waves or {}
+	local minutes = cfg.commanderMinutes
+	if not minutes or minutes <= 0 or waited < (cfg.commanderFirst or 0) * 60
+		or (RC.frontfocus and RC.frontfocus.load() == "slow") then
+		return false
+	end
+	local chance = RC.config.ground.liveSeconds / (minutes * 60) * (CALLS[cp.stances[enemy.id]] or 1)
+	local focus = S.commander and S.commander.focus and S.commander.focus[cp.owner]
+	if focus and focus.cp == enemy.id then
+		chance = chance * 1.5
+	end
+	chance = chance * (1 + (RC.personality.of(cp.owner).aggressiveness or 0) / 20)
+	return G.random() < chance
+end
+
+-- One live tick of a side's second wave; `mine`: the vehicles on its line. Returns true
+-- when it moves up now.
+function G.secondTick(cp, enemy, mine)
+	local cfg = RC.config.ground.waves or {}
+	local names = G.secondWave(cp, enemy)
+	if #names == 0 then
+		return false
+	end
+	local key = frontKey(cp, enemy)
+	local w = G.waves[key] or { full = 0, at = D.now() }
+	G.waves[key] = w
+	w.full = math.max(w.full, mine)
+	local line = lineOf(cp, enemy)
+	local why = nil
+	if mine <= w.full * (cfg.callAt or 0.4) then
+		why = "the line is down to"
+	else
+		for _, name in ipairs(names) do
+			local p = leadPosition(name)
+			local d = p and T.distance(p, line)
+			if d and d < 2500 then
+				why = "the fight has come to it, on the line"
+			elseif d and d > (cfg.behind or 5000) * 2 + 2500 then
+				why = "the line has moved on, with"
+			end
+		end
+	end
+	if not why and G.commanderCalls(cp, enemy, D.now() - w.at) then
+		why = "its commander calls it, on the line"
+	end
+	if not why then
+		return false
+	end
+	local vehicles = 0
+	for _, name in ipairs(names) do
+		local record = G.groups[name]
+		vehicles = vehicles + liveCount(record)
+		record.kind, record.wave, record.sentAt = "reinforce", true, D.now()
+		record.moveSpeed, record.moveAction = RC.config.ground.advanceSpeed, "Rank"
+		attachSquad(cp, enemy, record) -- an IFV/APC group brings its squad up mounted
+		G.nextFrame("second wave", name, function() -- (one group a frame: a road search each)
+			local r = G.groups[name]
+			if r and r.enemy == enemy.id and (r.kind == "reinforce" or r.kind == "front") then
+				G.moveTo(name, (standPoint(cp, enemy, r.class, r.lateral, false)), RC.config.ground.advanceSpeed, "Rank")
+			end
+		end)
+	end
+	G.stats.waves = (G.stats.waves or 0) + 1
+	D.log(string.format("ground: the second wave of %s moves up to the %s front: %d groups (%d vehicles); %s %d vehicles",
+		cp.name, enemy.name, #names, vehicles, why, mine))
+	return true
 end
 
 -- Vehicles each front of one base may field, and the order to field them in. With
@@ -2484,6 +2808,7 @@ G.lineBudgets = lineBudgets
 -- The front cycle's end: refill what is missing, keep what lives (see above).
 function G.topUp()
 	local sent, fronts = 0, 0
+	D.try("holding groups", G.wakeHolds)
 	G.shares = G.shares or {}
 	for _, cp in ipairs(S.cpList) do
 		if cp.owner ~= "neutral" and cp.src.canDeployGroundUnits then
@@ -2523,6 +2848,12 @@ local function settleEmplacements(only)
 			elseif not cp or not enemy or enemy.owner == e.side then
 				table.remove(S.emplacements, i) -- its front no longer exists (the enemy base was taken)
 				G.forgetEmplacementDress(e)
+				for name, record in pairs(G.groups) do
+					if record.kind == "emplacement" and record.emplacement == e.id then
+						G.sendHome(name, "the front has moved on") -- (its trucks drive back to the base)
+						break
+					end
+				end
 			else
 				D.try("emplacement", G.spawnEmplacement, e)
 			end
@@ -2550,7 +2881,7 @@ end
 
 function G.deployAll()
 	despawnAll(true)
-	G.push, G.movedSince = {}, {}
+	G.push, G.movedSince, G.waves = {}, {}, {}
 	G.blockedSince, G.siegeLogged, G.lastLineDist = {}, {}, {}
 	local fronts = 0
 	G.shares = {}
@@ -2566,11 +2897,11 @@ function G.deployAll()
 				for _, i in ipairs(order) do
 					local enemy = enemies[i]
 					G.shares[frontKey(cp, enemy)] = shares[i]
-					D.try("deploy " .. cp.name, deployLine, cp, enemy, budgets[i])
+					D.try("deploy " .. cp.name, deployLine, cp, enemy, budgets[i], (RC.config.ground.leave or {}).opening == false)
 					fronts = fronts + 1
 				end
 				for _, enemy in ipairs(enemies) do
-					D.try("deploy support " .. cp.name, deploySupport, cp, enemy)
+					D.try("deploy support " .. cp.name, deploySupport, cp, enemy, (RC.config.ground.leave or {}).opening == false)
 				end
 			end
 		end
@@ -2598,28 +2929,265 @@ function G.deployAll()
 	end
 end
 
--- After a capture only the fronts of the captured base have changed. Before, a
--- capture ran G.deploy: every line group on the map (and the assaults, the
--- airborne and mechanised infantry, the interceptors) was despawned and spawned
--- again at its base, and every front lost its push. Now only the groups tied to
--- the captured base go (their units return to their base's pool); the bases on
--- either side of its fronts deploy lines and support for those fronts only, and
--- every other front keeps its groups and its push.
-function G.redeployAfterCapture(captured)
-	local id = captured.id
-	local names = {}
+---------------------------------------------------------------------------
+-- A captured base: nobody despawns (owner, 2026-12-29: "When zones are captured none of
+-- the units should despawn, they should continue on to the next one"). Until then every
+-- group tied to the base was taken out and new ones drove up from the bases. Now, one
+-- group a frame:
+--   the side that took it  its groups at that front go on to the captured base's next
+--                          front (spread over its fronts), else to the nearest own front;
+--                          their vehicles are the captured base's from then on
+--   the side that lost it  its groups fall back to the line of the base they retreat to
+--   supply trucks          turn round and drive home
+-- With no front to go to within capture.carryOnKm (men on foot: carryOnFootKm) a group
+-- holds where it is, and goes on when its base has a front again (G.wakeHolds). Carriers
+-- pick their squad up first. The base's own sites (SAMs, armour: never inside the
+-- captured zone, or it could not fall) stay and fight on: G.capture.
+---------------------------------------------------------------------------
+
+-- Off the script's books; its units stay in DCS (a side that has no base left).
+local function letGo(name)
+	local record = G.groups[name]
+	for unitName in pairs(record and record.units or {}) do
+		G.unitGroup[unitName] = nil
+	end
+	G.groups[name] = nil
+end
+
+-- The front a group standing at `p` goes to from base `cp`: base, enemy. `sent`: vehicles
+-- sent to each front so far; every front of `cp` gets its part, the nearest first.
+function G.nextFront(side, cp, p, sent, reach)
+	local function pick(base, balance)
+		local best, bestScore = nil, math.huge
+		if base and base.owner == side and base.src.canDeployGroundUnits then
+			for _, enemy in ipairs(T.frontEnemies(base)) do
+				local d = T.distance(p, (lineOf(base, enemy)))
+				local score = d + (balance and (sent[frontKey(base, enemy)] or 0) * 1e6 / (4 + T.deployable(enemy)) or 0)
+				if d <= reach and score < bestScore then
+					best, bestScore = enemy, score
+				end
+			end
+		end
+		return best, bestScore
+	end
+	local enemy = pick(cp, true)
+	if enemy then
+		return cp, enemy
+	end
+	local best, bestEnemy, bestScore = nil, nil, math.huge
+	for _, other in ipairs(T.cpsOf(side)) do
+		local e, score = pick(other, false)
+		if e and score < bestScore then
+			best, bestEnemy, bestScore = other, e, score
+		end
+	end
+	return best, bestEnemy
+end
+
+local FOOT = { infantry = true, assault = true }
+local GUNS = { arty = true, artyconvoy = true }
+
+-- Moves a group's vehicles (or men) from one base's books to another's.
+local function rebook(record, from, to)
+	if not from or not to or from == to then
+		return
+	end
+	if FOOT[record.kind] then
+		local n = record.airborne and 0 or liveCount(record)
+		if from.infantry then
+			from.infantry = math.max(0, from.infantry - n)
+		end
+		if to.infantry then
+			to.infantry = to.infantry + n
+		end
+		return
+	end
+	for _, variant in pairs(record.units) do
+		if (from.armor[variant] or 0) > 0 then
+			from.armor[variant] = (from.armor[variant] > 1) and (from.armor[variant] - 1) or nil
+			to.armor[variant] = (to.armor[variant] or 0) + 1
+		end
+	end
+	local sq = record.squad
+	if sq and sq.state == "mounted" and from.infantry and to.infantry then
+		from.infantry, to.infantry = math.max(0, from.infantry - sq.size), to.infantry + sq.size
+	end
+end
+
+-- Sends one group to the front `base` - `enemy` (nil: it holds where it is, as `base`'s).
+local function sendOn(name, record, base, enemy)
+	local cfg = RC.config.ground
+	for _, field in ipairs({ "slot", "hunting", "flank", "flankTarget", "target", "routeLater", "roadPick", "noWay", "mvPos", "mvAt",
+		"stuckFlips", "lastPos", "lastMoveAt", "stuckTries", "road", "to", "state", "station", "home", "homeBound", "withdraw",
+		"roadUntil", "directUntil", "troubleUntil", "arriving", "arrived", "fallingBack", "retreating" }) do
+		record[field] = nil
+	end
+	record.cp, record.enemy = base.id, enemy and enemy.id or nil
+	if record.kind == "assault" then
+		record.airborne = true -- (landed by helicopter: not drawn from a base's men)
+	end
+	local foot, guns = FOOT[record.kind] or record.class == "INFANTRY", GUNS[record.kind] or record.class == "ARTILLERY"
+	if not enemy then
+		record.kind = "hold"
+		return
+	end
+	record.lateral = rand(-1.5, 1.5) * cfg.groupSpacing
+	record.sentAt = D.now()
+	if foot then
+		record.kind, record.class, record.fallingBack = "infantry", "INFANTRY", true
+	elseif guns then
+		record.kind, record.class, record.arriving = "arty", "ARTILLERY", true
+	else
+		-- (`wave`: until it is there, or for leave.arriveMinutes, the enemy does not break through)
+		record.kind, record.wave = "reinforce", true
+		record.moveSpeed, record.moveAction = cfg.advanceSpeed, "Rank"
+	end
+	G.nextFrame("carry on", name, function()
+		local r = G.groups[name]
+		if r ~= record or r.enemy ~= enemy.id or r.cp ~= base.id then
+			return
+		end
+		if foot then
+			if not (r.carrier and G.groups[r.carrier]) then -- (its carrier comes for it)
+				walk(name, infantryTarget(base, enemy, r.lateral))
+			end
+			return
+		end
+		local sq = r.squad
+		if sq and sq.state == "dismounted" and sq.group and G.groups[sq.group] and startPickup(name, r, "it moves on") then
+			return
+		elseif sq and sq.state == "pickup" then
+			return -- (afterPickup sends it to its new place)
+		end
+		G.moveTo(name, (standPoint(base, enemy, r.class, r.lateral, false)), cfg.advanceSpeed, guns and "Off Road" or "Rank")
+	end)
+end
+
+-- Every group tied to a base that just changed hands (cp.owner is the new side already).
+-- `retreat`: the base its old side falls back to, or nil. Returns the vehicles that came
+-- to the captured base's books: { [base id] = { [variant] = n } } by where they came from.
+function G.carryOn(cp, oldOwner, retreat)
+	local ccfg = RC.config.capture
+	local names, came, sent = {}, {}, {}
 	for name, record in pairs(G.groups) do
-		local kept = record.kind == "convoy" or record.kind == "emplacement" or record.kind == "repair"
-			or record.kind == "withdraw" or record.withdraw
-		if not kept and (record.cp == id or record.enemy == id) then
+		if liveCount(record) > 0 and (record.cp == cp.id or record.enemy == cp.id or record.to == cp.id or record.home == cp.id) then
 			names[#names + 1] = name
 		end
 	end
+	table.sort(names)
+	local n = { on = 0, back = 0, hold = 0, home = 0 }
 	for _, name in ipairs(names) do
-		despawn(name)
+		local record = G.groups[name]
+		local p = leadPosition(name) or cp.pos
+		local reach = ((FOOT[record.kind] or record.class == "INFANTRY") and (ccfg.carryOnFootKm or 25) or (ccfg.carryOnKm or 120)) * 1000
+		local won = record.side == cp.owner
+		if RC.convoyOps and (record.kind == "attackconvoy" or record.kind == "artyconvoy") then
+			local took = won and record.kind == "attackconvoy"
+			G.stats.attackCaptures = (G.stats.attackCaptures or 0) + (took and 1 or 0)
+			RC.convoyOps.finished(name, record, took and "took" or "recalled")
+		end
+		if record.kind == "emplacement" or (record.kind == "convoy" and record.to ~= cp.id) then
+			n.other = (n.other or 0) + 1 -- (settleEmplacements sees to a motorpool's trucks; a convoy to another base drives on)
+		elseif record.kind == "convoy" or record.kind == "repair" or (record.kind == "withdraw" and record.home == cp.id) then
+			if not won then
+				-- Its base, or where it was going, is lost: its load and its trucks go home.
+				local source = S.cps[record.cp]
+				local home = (source and source.owner == record.side) and source or retreat
+				G.returnLoad(record)
+				if record.big and RC.convoyOps then
+					RC.convoyOps.finished(name, record, "recalled")
+				end
+				if home then
+					record.kind, record.home, record.sentAt, record.homeBound, record.enemy = "withdraw", home.id, D.now(), nil, nil
+					record.cp, record.fuel, record.ammo, record.road = home.id, 0, 0, nil
+					homeward(name, record)
+					n.home = n.home + 1
+				else
+					letGo(name)
+				end
+			end
+		elseif record.kind ~= "withdraw" then
+			local start = won and cp or retreat
+			if not start then
+				letGo(name) -- (the side holds nothing any more)
+			else
+				local from = S.cps[record.cp]
+				local base, enemy
+				if not won then
+					for _, other in ipairs(T.frontEnemies(retreat)) do
+						if other == cp and retreat.src.canDeployGroundUnits then
+							base, enemy = retreat, cp
+						end
+					end
+				end
+				if not base then
+					base, enemy = G.nextFront(record.side, start, p, sent, reach)
+				end
+				base = base or start
+				if won then
+					rebook(record, from, base)
+					if base == cp and from and from ~= cp and not FOOT[record.kind] then
+						came[from.id] = came[from.id] or {}
+						for _, variant in pairs(record.units) do
+							came[from.id][variant] = (came[from.id][variant] or 0) + 1
+						end
+					end
+				else
+					rebook(record, retreat, base) -- (the lost base's vehicles are `retreat`'s already)
+				end
+				if enemy then
+					local key = frontKey(base, enemy)
+					sent[key] = (sent[key] or 0) + liveCount(record)
+					n[won and "on" or "back"] = n[won and "on" or "back"] + 1
+				else
+					n.hold = n.hold + 1
+				end
+				sendOn(name, record, base, enemy)
+				if not won then
+					record.retreating = cp.id -- (on its way out through the base it does not take it back: captureCheck)
+				end
+			end
+		end
 	end
+	D.log(string.format("ground: %s changed hands: %d %s groups go on to the next front, %d %s groups fall back, %d hold where they are, %d drive home",
+		cp.name, n.on, cp.owner, n.back, tostring(oldOwner), n.hold, n.home))
+	return came
+end
+
+-- Groups that held for want of a front: off to their base's front once it has one.
+function G.wakeHolds()
+	local names, sent = {}, {}
+	for name, record in pairs(G.groups) do
+		if record.kind == "hold" and liveCount(record) > 0 then
+			names[#names + 1] = name
+		end
+	end
+	table.sort(names)
+	for _, name in ipairs(names) do
+		local record = G.groups[name]
+		local cp, p = S.cps[record.cp], leadPosition(name)
+		if cp and cp.owner == record.side and p then
+			local ccfg = RC.config.capture
+			local base, enemy = G.nextFront(record.side, cp, p, sent,
+				(record.class == "INFANTRY" and (ccfg.carryOnFootKm or 25) or (ccfg.carryOnKm or 120)) * 1000)
+			if enemy then
+				rebook(record, cp, base)
+				record.kind = (record.class == "INFANTRY") and "infantry" or "front"
+				sendOn(name, record, base, enemy)
+				sent[frontKey(base, enemy)] = (sent[frontKey(base, enemy)] or 0) + liveCount(record)
+			end
+		end
+	end
+	return #names
+end
+
+-- After a capture only the fronts of the captured base have changed: the bases on
+-- either side of them make up what their lines miss, by road, once the groups that were
+-- there have their new places (G.carryOn); every other front keeps its groups and its push.
+function G.redeployAfterCapture(captured)
+	local id = captured.id
 	G.shares = G.shares or {}
-	for _, field in ipairs({ "push", "movedSince", "blockedSince", "siegeLogged", "lastLineDist", "shares" }) do
+	for _, field in ipairs({ "push", "movedSince", "blockedSince", "siegeLogged", "lastLineDist", "shares", "waves" }) do
 		local list = G[field] or {}
 		local stale = {}
 		for key in pairs(list) do
@@ -2645,23 +3213,24 @@ function G.redeployAfterCapture(captured)
 			for i, enemy in ipairs(enemies) do
 				if cp == captured or enemy == captured then
 					G.shares[frontKey(cp, enemy)] = shares[i]
-					D.try("deploy " .. cp.name, deployLine, cp, enemy, shares[i])
+					D.try("deploy " .. cp.name, topUpFront, cp, enemy, shares[i], true)
 					changed[#changed + 1] = enemy
 					fronts = fronts + 1
 				end
 			end
 			for _, enemy in ipairs(changed) do
-				D.try("deploy support " .. cp.name, deploySupport, cp, enemy)
+				D.try("deploy support " .. cp.name, deploySupport, cp, enemy, true, true)
 			end
 		end
 	end
 	settleEmplacements(id)
+	D.try("holding groups", G.wakeHolds)
 	local counts = {}
 	for _, record in pairs(G.groups) do
 		counts[record.kind] = (counts[record.kind] or 0) + 1
 	end
-	D.log(string.format("ground: capture of %s: %d groups removed, %d new front sides deployed; %d line groups, %d artillery, %d roadblocks, %d convoys on the map",
-		captured.name, #names, fronts, counts.front or 0, counts.arty or 0, counts.roadblock or 0, counts.convoy or 0))
+	D.log(string.format("ground: capture of %s: %d new front sides made up; %d line groups (%d on the way), %d artillery, %d roadblocks, %d convoys on the map",
+		captured.name, fronts, counts.front or 0, counts.reinforce or 0, counts.arty or 0, counts.roadblock or 0, counts.convoy or 0))
 end
 
 ---------------------------------------------------------------------------
@@ -2735,6 +3304,26 @@ local function hasConvoyTo(cp)
 		end
 	end
 	return false
+end
+
+-- Bought vehicles on the way to `cp`: how many of each type, and when the last convoy left.
+local function vehiclesOnRoad(cp)
+	local out, last = {}, nil
+	local function add(record, at)
+		if record.kind == "convoy" and record.to == cp.id then
+			last = math.max(last or -1e9, at or 0)
+			for variant, n in pairs(record.cargo or {}) do
+				out[variant] = (out[variant] or 0) + n
+			end
+		end
+	end
+	for _, record in pairs(G.groups) do
+		add(record, record.sentAt)
+	end
+	for _, job in ipairs(G.convoyQueue) do
+		add(job.record, job.at)
+	end
+	return out, last
 end
 
 -- Road points for a chain of bases, and the ids of the routes it uses.
@@ -3010,6 +3599,7 @@ local function baseStartDistance(base, route)
 	if base and base.type == "airbase" then
 		d = RC.config.logistics.airfieldConvoyStart or d
 	end
+	d = math.max(0, d - T.distance(base and base.pos or route[1], route[1])) -- (most roads begin outside the base)
 	return math.min(d, 0.4 * routeLength(route))
 end
 G.baseStartDistance = baseStartDistance
@@ -3061,8 +3651,8 @@ end
 -- Bought vehicles on a drive longer than maxConvoySeconds (owner, Dust To Dust: red's
 -- 25 vehicles for FOB Fars Border rode an 83-minute convoy that started over at every
 -- mission start): a transport helicopter flies one light vehicle to the base, a cargo
--- plane flies up to logistics.vehicleAirlift.planeTons (or one tank) to an own airfield
--- within airfieldKm of it (the last leg is not driven). The vehicles stay on order
+-- plane up to logistics.vehicleAirlift.planeTons (or one tank) if the base is an
+-- airfield (owner, 2026-12-29: no planes for FARPs and FOBs). The vehicles stay on order
 -- until the flight arrives; a flight that is lost loses nothing but the flight.
 -- Returns true if a flight was sent.
 local function vehicleTons(variant)
@@ -3111,20 +3701,10 @@ function G.flyVehicles(cp, seconds)
 		return false
 	end
 	local side = cp.owner
-	local airfield, best = nil, (cfg.airfieldKm or 0) * 1000
-	for _, other in ipairs(T.cpsOf(side)) do
-		if other.type == "airbase" and not other.securing then
-			local d = T.distance(other.pos, cp.pos)
-			if d <= best then
-				airfield, best = other, d
-			end
-		end
-	end
 	local minutes = math.floor(seconds / 60 + 0.5)
 	local loaded = {}
 	local sent = RC.air.airlift({
 		side = side, pos = cp.pos, destination = cp, kind = "vehicles",
-		planePos = airfield and airfield.pos or nil, planeAllowed = airfield ~= nil,
 		heliTons = cfg.heliTons, planeTons = cfg.planeTons,
 		name = string.format("vehicles for %s (%d min by road)", cp.name, minutes),
 		canSource = function(base, tons)
@@ -3496,6 +4076,17 @@ end
 -- base, and fuel and ammo from the nearest base with a surplus (rc_logistics).
 -- Most supply convoys load at one of the sending base's supply sites; a haul of
 -- more than logistics.maxConvoySeconds on the road is flown instead (owner).
+-- With convoyOps.supply.vehiclesEvery: may another convoy of bought vehicles follow the one
+-- that is on its way to `cp`?
+local function nextVehicles(cp)
+	local every = ((G.bigSupply() or {}).vehiclesEvery or 0)
+	if every <= 0 then
+		return false
+	end
+	local _, last = vehiclesOnRoad(cp)
+	return last ~= nil and D.now() - last >= every
+end
+
 function G.dispatchConvoys()
 	if not (G.started and RC.config.ground.convoys) then
 		return 0
@@ -3524,26 +4115,35 @@ function G.dispatchConvoys()
 		-- simulated rear flow, rc_logistics); without logistics, to any base as before.
 		local drivable = not logistics.enabled() or T.hasActiveFront(cp) or cp.securing
 		if running[cp.owner] and drivable and cp.type ~= "offmap" and cp.type ~= "carrier" and cp.type ~= "lha"
-			and not hasConvoyTo(cp) then
-			local cargoCount = 0
+			and (not hasConvoyTo(cp) or nextVehicles(cp)) then
+			local cargoCount, cargo, another = 0, {}, hasConvoyTo(cp)
 			-- (bought vehicles leave after economy.groundDeliveryMinutes, rc_economy)
 			local ready = not RC.economy.ordersReady or RC.economy.ordersReady(cp)
-			for _, n in pairs(ready and cp.pendingOrders or {}) do
-				cargoCount = cargoCount + n
+			local onRoad = vehiclesOnRoad(cp)
+			for variant, n in pairs(ready and cp.pendingOrders or {}) do
+				if n > (onRoad[variant] or 0) then
+					cargo[variant] = n - (onRoad[variant] or 0)
+					cargoCount = cargoCount + cargo[variant]
+				end
 			end
 			local level = logistics.enabled() and logistics.level(cp) or 1
-			if cp.securing then
+			if another then
+				-- (a convoy is on the way: the next one brings vehicles only)
+				if cargoCount > 0 then
+					wants[#wants + 1] = { cp = cp, cargoCount = cargoCount, cargo = cargo, level = level, key = level - 0.2 }
+				end
+			elseif cp.securing then
 				-- A newly taken base comes first: it does not work until supplied.
-				wants[#wants + 1] = { cp = cp, cargoCount = cargoCount, level = -1 }
+				wants[#wants + 1] = { cp = cp, cargoCount = cargoCount, cargo = cargo, level = -1 }
 			elseif G.demandOf(cp) then
 				-- A front that could not afford an interception asked for supplies: next after
 				-- newly taken bases, topped up to the storage limit.
-				wants[#wants + 1] = { cp = cp, cargoCount = cargoCount, level = level, key = -0.5, demanded = G.demandOf(cp) }
+				wants[#wants + 1] = { cp = cp, cargoCount = cargoCount, cargo = cargo, level = level, key = -0.5, demanded = G.demandOf(cp) }
 			elseif cargoCount > 0 or level < lcfg.resupplyBelow then
 				-- The commander's priorities (main effort, defensive plan) go first: a
 				-- base twice as important is treated as half as well supplied.
 				local need = level - (cargoCount > 0 and 0.2 or 0)
-				wants[#wants + 1] = { cp = cp, cargoCount = cargoCount, level = need,
+				wants[#wants + 1] = { cp = cp, cargoCount = cargoCount, cargo = cargo, level = need,
 					key = need / RC.commander.supplyPriority(cp) }
 			elseif logistics.enabled() and lcfg.routineConvoySeconds and T.hasActiveFront(cp)
 				and (big or D.now() >= (G.nextRoutine[cp.id] or 0)) then
@@ -3564,8 +4164,16 @@ function G.dispatchConvoys()
 		return a.cp.id < b.cp.id
 	end)
 	local sent = 0
+	local bigOne = big
 	for _, want in ipairs(wants) do
 		local cp = want.cp
+		big = bigOne
+		-- Bought vehicles do not wait for the next big convoy: a small one with them alone.
+		local apart = big and big.vehiclesApart and want.cargoCount > 0
+			and (D.now() < G.nextBigAt(cp.owner) or running[cp.owner] >= 1)
+		if apart then
+			big = nil
+		end
 		local trucks = S.data.factions[cp.owner] and S.data.factions[cp.owner].logisticsUnits or {}
 		local supplier, path = nil, nil
 		if logistics.enabled() then
@@ -3616,9 +4224,13 @@ function G.dispatchConvoys()
 				end
 			end
 		end
-		if supplier and #trucks > 0 and running[cp.owner] < cap and bigDue and not flightInbound(cp) then
+		if RC.DBG and cp.name=="FOB Deraa" then D.log(string.format("TRACE want cargo %d big %s due %s running %d cap %d sup %s flight %s path %s ready %s lvl %.2f", want.cargoCount, tostring(big~=nil), tostring(bigDue), running[cp.owner], cap, supplier and supplier.name or "nil", tostring(flightInbound(cp)), tostring(path~=nil), tostring(RC.economy.ordersReady(cp)), want.level)) end
+		if apart then
+			cap = cap + (bigOne.vehiclesExtra or 0)
+		end
+		if supplier and #trucks > 0 and running[cp.owner] < cap and bigDue and (apart or not flightInbound(cp)) then
 			local fuelNeed, ammoNeed = 0, 0
-			if logistics.enabled() then
+			if logistics.enabled() and not apart then
 				fuelNeed, ammoNeed = logistics.deficit(cp, fill)
 			end
 			-- The road: from a supply site of the sending base, else from the base
@@ -3669,16 +4281,13 @@ function G.dispatchConvoys()
 					count = G.random(big.vehicles[1], big.vehicles[2]) -- (escorts included)
 				end
 				local fuel, ammo = 0, 0
-				if logistics.enabled() and supplier ~= cp then
+				if logistics.enabled() and supplier ~= cp and not apart then
 					fuel, ammo = logistics.load(supplier, cp, count, fill)
 				end
 				if want.routine then
 					G.nextRoutine[cp.id] = D.now() + lcfg.routineConvoySeconds * (RC.balance and RC.balance.convoyFactor(cp.owner) or 1)
 				end
-				local cargo = {}
-				for variant, n in pairs(want.cargoCount > 0 and cp.pendingOrders or {}) do
-					cargo[variant] = n
-				end
+				local cargo = want.cargo or {}
 				local points = { waypoint(start, 0, "On Road") }
 				for i = 2, #route do
 					points[#points + 1] = waypoint(route[i], RC.config.ground.convoySpeed, "On Road")
@@ -3829,22 +4438,6 @@ local function pickVehicles(cp, classes, want, share)
 end
 
 -- Distance along `route` of the point of it nearest `p`.
-local function alongDistance(route, p)
-	local best, bestAlong, walked = math.huge, 0, 0
-	for i = 1, #route - 1 do
-		local a, b = route[i], route[i + 1]
-		local dx, dy = b.x - a.x, b.y - a.y
-		local len = math.sqrt(dx * dx + dy * dy)
-		local t = (len > 0) and math.max(0, math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (len * len))) or 0
-		local d = T.distance(p, { x = a.x + dx * t, y = a.y + dy * t })
-		if d < best then
-			best, bestAlong = d, walked + t * len
-		end
-		walked = walked + len
-	end
-	return bestAlong
-end
-
 -- The fronts a side could send a convoy across: { cp, enemy } with roads.
 local function opFronts(side)
 	local out = {}
@@ -3862,11 +4455,10 @@ end
 
 -- The road from `cp` toward `enemy` and its start (clear of the base).
 local function opRoad(cp, enemy)
-	local route = routeBetween(cp, enemy, true)
+	local route, startAt = G.exitRoute(cp, enemy)
 	if #route < 2 then
 		return nil
 	end
-	local startAt = baseStartDistance(cp, route)
 	local start, heading = pointAlong(route, startAt)
 	start = roadNear(start, 2000) or start
 	return route, start, heading, startAt
@@ -4176,7 +4768,7 @@ function G.airBridge()
 		if worst then
 			local cp = worst
 			if RC.air.airlift({
-				side = side, pos = cp.pos, name = "supplies for " .. cp.name, kind = "supplies",
+				side = side, pos = cp.pos, name = "supplies for " .. cp.name, kind = "supplies", destination = cp,
 				onArrive = function(tons)
 					if cp.owner == side then
 						logistics.deliver(cp, tons * 0.5, tons * 0.5)
@@ -4193,7 +4785,7 @@ function G.airBridge()
 end
 
 -- A load flown to `cp` from the stock of a base behind the front (helicopter to a FOB
--- or airfield, transport plane over an airfield). Returns true if a flight left.
+-- or airfield, transport plane to an airfield). Returns true if a flight left.
 function G.flySupplies(cp, name)
 	local logistics = RC.logistics
 	local side = cp.owner
@@ -4221,7 +4813,7 @@ end
 -- Supply flights to the front (owner, after the Golan Heights run): per side, every
 -- logistics.frontAirSupplySeconds, the front base with the most room in its stores
 -- gets a load flown in from a rear base's stock: a helicopter lands it at a FOB or
--- airfield, a transport plane drops it over an airfield.
+-- airfield, a transport plane at an airfield.
 G.nextAirSupply = {}
 
 function G.frontAirSupply()
@@ -4591,12 +5183,16 @@ local function reinforce(cp, enemy, groups, assault)
 		surge = math.min(cfg.momentum.surgeGroups, math.ceil(lead * 2 * cfg.momentum.surgeGroups))
 	end
 	local maxGroups, maxUnits = frontCaps(cp, enemy)
+	local have = #groups + #G.secondWave(cp, enemy) -- (they are part of the line)
 	if assault then
-		if #groups >= maxGroups + 2 + surge then
+		if have >= maxGroups + 2 + surge then
 			return
 		end
-	elseif #groups >= maxGroups + surge or D.now() < (G.nextReinforce[key] or 0) then
+	elseif have >= maxGroups + surge or D.now() < (G.nextReinforce[key] or 0) then
 		return
+	end
+	if RC.frontfocus and RC.frontfocus.full and RC.frontfocus.full() then
+		return -- (the server is at its hard limit: rc_frontfocus)
 	end
 	local used = fielded(cp)
 	local variant, free = pickVariant(cp, SLOT_CLASSES[G.random(1, #SLOT_CLASSES - 1)], used)
@@ -4617,33 +5213,40 @@ local function reinforce(cp, enemy, groups, assault)
 	G.nextReinforce[key] = D.now() + pause
 	local class = S.data.unitTypes.ground[variant].unitClass
 	local lateral = (RC.frontfocus and RC.frontfocus.reinforceLateral(cp, enemy)) or rand(-1.5, 1.5) * cfg.groupSpacing
-	local route = routeBetween(cp, enemy, true)
-	local start, heading = pointAlong(route, 600)
-	local _, from = G.supportDistance(cp, enemy, (lineOf(cp, enemy)))
-	if from ~= cp.pos then
-		start = offset(from, heading, 0, rand(60, 120)) -- from the forward motorpool or FOB
-	end
-	if RC.frontfocus and RC.frontfocus.seen(start) then
-		-- Not in sight of a player: it leaves once nobody is near its start.
-		RC.frontfocus.stats.held = RC.frontfocus.stats.held + 1
-		G.nextReinforce[key] = D.now() + 60
-		return
-	end
-	local stand = standPoint(cp, enemy, class, lateral, false)
-	-- (measured along the road: on a bending one the straight distance left it many km early)
-	local roadEnd = pointAlong(route, math.max(700, alongDistance(route, (lineOf(cp, enemy))) - 3000))
-	local points = {
-		waypoint(start, 0, "On Road"), waypoint(roadEnd, cfg.convoySpeed, "On Road"),
-		waypoint(stand, cfg.advanceSpeed, "Rank"),
-	}
-	local record = { kind = "reinforce", cp = cp.id, enemy = enemy.id, class = class, lateral = lateral,
-		onRoad = true, moveSpeed = cfg.advanceSpeed, moveAction = "Rank" } -- (G.moveTick: off the road in trouble)
-	attachSquad(cp, enemy, record) -- an IFV/APC group brings its squad up mounted
-	if spawnGroup(cp.owner, variant, math.min(free, maxUnits, G.random(2, 4)), start, heading, points, record) then
+	local size = math.min(free, maxUnits, G.random(2, 4))
+	if sendUp(cp, enemy, variant, size, class, lateral) then
 		D.detail("ground: " .. cp.name .. " sends " .. (assault and "an assault group" or "reinforcements")
 			.. " to the front (" .. variant .. ")"
 			.. ((surge > 0) and string.format(" on momentum (lead %.2f, %d extra groups allowed)", lead, surge) or ""))
 		return true
+	end
+	G.nextReinforce[key] = D.now() + 60 -- (a player is near its start: it leaves once nobody is)
+end
+
+-- A side that answers the players (balance.answer) and holds less than `gatherBelow` of the
+-- enemy's line does not feed its reserve in group by group, which only loses it group by
+-- group: it waits for gatherUnits vehicles at the base, then sends them off together.
+local function reinforceTogether(cp, enemy, groups)
+	local a = RC.balance and RC.balance.answers(cp.owner)
+	if not a or (a.gatherGroups or 0) <= 1 or not (RC.frontfocus and RC.frontfocus.isHot(cp, enemy)) then
+		return reinforce(cp, enemy, groups)
+	end
+	local _, _, mine = sideAtFront(cp, enemy)
+	local _, _, theirs = sideAtFront(enemy, cp)
+	if mine >= theirs * a.gatherBelow then
+		return reinforce(cp, enemy, groups)
+	end
+	local free = G.spareVehicles(cp)
+	if mine > 0 and free < a.gatherUnits and next(cp.pendingOrders) then
+		return -- (more are on their way to the base)
+	end
+	local key = frontKey(cp, enemy)
+	for _ = 1, a.gatherGroups do
+		G.nextReinforce[key] = 0
+		if not reinforce(cp, enemy, groups) then
+			break
+		end
+		groups = (sideAtFront(cp, enemy))
 	end
 end
 
@@ -4802,10 +5405,30 @@ G.rerouteFront = rerouteFront
 
 -- Distance from the line to the nearest place a push can draw men and vehicles
 -- from: the base itself, or one of the side's own forward motorpools or FOBs.
+-- A motorpool or FOB set up during the mission opens when its crew, sent from the
+-- base by road, is there (or after 40 minutes).
+function G.emplacementOpening(e)
+	if not e.opening then
+		return false
+	end
+	local p = nil
+	for name, record in pairs(G.groups) do
+		if record.kind == "emplacement" and record.emplacement == e.id then
+			p = leadPosition(name)
+		end
+	end
+	local waited = D.now() - e.opening
+	if (p and T.distance(p, e.pos) < 600) or waited > 2400 or waited < 0 then
+		e.opening = nil
+		return false
+	end
+	return true
+end
+
 local function supportDistance(cp, enemy, line)
 	local best, from = T.distance(cp.pos, line), cp.pos
 	for _, e in ipairs(S.emplacements) do
-		if e.side == cp.owner and e.cp == cp.id and e.enemy == enemy.id then
+		if e.side == cp.owner and e.cp == cp.id and e.enemy == enemy.id and not G.emplacementOpening(e) then
 			local d = T.distance(e.pos, line)
 			if d < best then
 				best, from = d, e.pos
@@ -4920,7 +5543,7 @@ local function advanceLine(cp, enemy, groups, units, enemyUnits, mine)
 		end
 	end
 	-- Momentum is carried by units: a strong push brings an assault group forward.
-	if m >= cfg.assaultAt and reinforce(cp, enemy, groups, true) then
+	if m >= cfg.assaultAt and G.spareVehicles(cp) > 0 and reinforce(cp, enemy, groups, true) then
 		G.momentum[key] = math.max(0, (G.momentum[key] or 0) - cfg.assaultCost)
 	end
 end
@@ -5019,7 +5642,8 @@ local function dressEmplacement(e)
 	return fit.live
 end
 
-local function spawnEmplacement(e)
+-- `driving`: its trucks leave the base for it; false when they cannot leave now.
+local function spawnEmplacement(e, driving)
 	local trucks = S.data.factions[e.side] and S.data.factions[e.side].logisticsUnits or {}
 	if #trucks == 0 or emplacementGroup(e) then
 		return
@@ -5035,7 +5659,19 @@ local function spawnEmplacement(e)
 		record.slots, record.dress, record.dressForget = live, emplacementSites(e), false
 		start = { x = live[1].x, y = live[1].y }
 	end
-	spawnGroup(e.side, trucks[G.random(1, #trucks)], count, start, e.heading or 0, { waypoint(start, 0) }, record, false)
+	local points = { waypoint(start, 0) }
+	local cp, enemy = S.cps[e.cp], S.cps[e.enemy]
+	if driving and cp and enemy then
+		local leave = G.leaveFrom(cp, enemy, count, true)
+		if not leave then
+			return false
+		end
+		points = { waypoint(leave.start, 0, "On Road"), waypoint(start, RC.config.ground.convoySpeed, "On Road") }
+		start, record.slots = leave.start, leave.slots
+	else
+		e.opening = nil -- (there since the mission started)
+	end
+	spawnGroup(e.side, trucks[G.random(1, #trucks)], count, start, e.heading or 0, points, record, false)
 end
 
 G.spawnEmplacement = spawnEmplacement
@@ -5131,8 +5767,8 @@ local function manageEmplacements(cp, enemy)
 	-- on the enemy's side of the line. A line that merely fell back past it leaves it
 	-- standing (it can be retaken by the line coming forward again).
 	for i = #S.emplacements, 1, -1 do
-		local e = S.emplacements[i]
-		if e.side == cp.owner and e.cp == cp.id and e.enemy == enemy.id then
+		local e = S.emplacements[i] -- (nil: an overrun took two out of the list)
+		if e and e.side == cp.owner and e.cp == cp.id and e.enemy == enemy.id then
 			local behindLine = T.distance(e.pos, cp.pos) < T.distance(line, cp.pos)
 			local beyond = behindLine and 0 or T.distance(e.pos, line)
 			local radius = cfg.overrunRadius or 1500
@@ -5141,6 +5777,12 @@ local function manageEmplacements(cp, enemy)
 			elseif beyond > (cfg.overrunDepth or 3000) then
 				overrunEmplacement(e, string.format("was overrun (%.1f km inside enemy ground)", beyond / 1000))
 			end
+		end
+	end
+	-- A crew that could not leave its base yet (a player near) tries again.
+	for _, e in ipairs(S.emplacements) do
+		if e.opening and e.side == cp.owner and e.cp == cp.id and e.enemy == enemy.id and not emplacementGroup(e) and D.now() > e.opening then
+			spawnEmplacement(e, true)
 		end
 	end
 	local support = supportDistance(cp, enemy, line)
@@ -5182,7 +5824,7 @@ function G.placeEmplacement(cp, enemy, line, kind, behind, cost)
 	S.budget[cp.owner] = (S.budget[cp.owner] or 0) - paid
 	G.serial = G.serial + 1
 	local e = { id = cp.owner .. "-" .. kind .. "-" .. G.serial .. "-" .. math.floor(D.now()),
-		kind = kind, side = cp.owner, cp = cp.id, enemy = enemy.id, pos = pos, heading = heading }
+		kind = kind, side = cp.owner, cp = cp.id, enemy = enemy.id, pos = pos, heading = heading, opening = D.now() }
 	S.emplacements[#S.emplacements + 1] = e
 	if G.emplaceBudget then
 		G.emplaceBudget = G.emplaceBudget - 1
@@ -5193,13 +5835,13 @@ function G.placeEmplacement(cp, enemy, line, kind, behind, cost)
 		perGroup("emplacement dress", cp.name .. " " .. kind, function()
 			for _, other in ipairs(S.emplacements) do
 				if other == e then
-					spawnEmplacement(e)
+					spawnEmplacement(e, true)
 					return
 				end
 			end
 		end)
 	else
-		spawnEmplacement(e)
+		spawnEmplacement(e, true)
 	end
 	S.touch()
 	D.log(string.format("ground: %s sets up a %s %.0f km behind the %s front (cost %d, paid %d)",
@@ -5321,7 +5963,7 @@ local function counterBattery(record, from)
 	end
 	local best, bestD = nil, cfg.maxRange
 	for name, other in pairs(G.groups) do
-		if other.kind == "arty" and other.side == side and liveCount(other) > 0 and not G.counterFire[name] then
+		if other.kind == "arty" and not other.arriving and other.side == side and liveCount(other) > 0 and not G.counterFire[name] then
 			local p = leadPosition(name)
 			local d = p and T.distance(p, from)
 			if d and d <= bestD then
@@ -5919,19 +6561,18 @@ function G.interceptTick(cp, enemy)
 		return
 	end
 	local target = intruders[1]
-	local _, from = supportDistance(cp, enemy, target.pos)
-	local start
-	if from == cp.pos then
-		start = (pointAlong(routeBetween(cp, enemy, true), 600))
-	else
-		start = offset(from, 0, rand(60, 120), rand(60, 120)) -- from the forward motorpool or FOB
-	end
-	local heading = math.atan2(target.pos.y - start.y, target.pos.x - start.x)
 	local size = math.min(free, cfg.maxUnitsPerGroup, G.random(icfg.groupSize[1], icfg.groupSize[2]))
+	local leave = G.leaveFrom(cp, enemy, size) -- (from the base or its forward motorpool)
+	if not leave then
+		G.nextIntercept[key] = D.now() + 60 -- (a player is near its start)
+		return
+	end
+	local start = leave.start
+	local heading = math.atan2(target.pos.y - start.y, target.pos.x - start.x)
 	local class = S.data.unitTypes.ground[variant].unitClass
 	local name = spawnGroup(cp.owner, variant, size, start, heading,
 		{ waypoint(start, 0, "Off Road"), waypoint(target.pos, cfg.advanceSpeed, "Off Road") },
-		{ kind = "intercept", cp = cp.id, enemy = enemy.id, class = class, lateral = 0, target = target.name })
+		{ kind = "intercept", cp = cp.id, enemy = enemy.id, class = class, lateral = 0, target = target.name, slots = leave.slots })
 	if not name then
 		return
 	end
@@ -6088,6 +6729,11 @@ local function addFront(job, cp, enemy)
 	local function same()
 		return cp.owner == owner and enemy.owner ~= owner
 	end
+	addStep(job, "exit road", label, function()
+		if same() then
+			G.exitRoute(cp, enemy) -- (searched once, in the first pass: not when a wave leaves)
+		end
+	end)
 	addStep(job, "intercept", label, function()
 		if same() then
 			-- Enemy groups past this side's line, or no line at all: intercept them first.
@@ -6101,16 +6747,10 @@ local function addFront(job, cp, enemy)
 		local groups, units, mine = sideAtFront(cp, enemy)
 		local _, _, enemyUnits = sideAtFront(enemy, cp) -- only what stands on the line
 		ctx = { groups = groups, units = units, mine = mine, enemyUnits = enemyUnits }
-		-- Reserve: vehicles of the base that are not out. Counted per type, so
-		-- infantry and other groups that are not base armour do not use it up
-		-- (Syria North: 10 to 20 vehicles per base, and none were ever sent).
-		local out = fielded(cp)
-		local reserve = 0
-		for variant, n in pairs(cp.armor) do
-			reserve = reserve + math.max(0, n - (out[variant] or 0))
-		end
-		if reserve > 0 then
-			reinforce(cp, enemy, groups)
+		G.secondTick(cp, enemy, mine)
+		-- Losses are made good from the base, group by group.
+		if G.spareVehicles(cp) > 0 then
+			reinforceTogether(cp, enemy, groups)
 		end
 	end)
 	addStep(job, "push", label, function()
@@ -6125,7 +6765,8 @@ local function addFront(job, cp, enemy)
 		local overwhelmed = mine > 0 and mine >= mcfg.breakthroughRatio * enemyUnits
 			and G.momentumLead(cp, enemy) >= mcfg.breakthroughLead
 		local besieging = G.siegeDue(cp, enemy, stance, units, mine, enemyUnits)
-		if units > 0 and ADVANCE[stance] and (enemyUnits == 0 or overwhelmed or besieging) then
+		if units > 0 and ADVANCE[stance]
+			and (besieging or ((enemyUnits == 0 or overwhelmed) and #G.secondWave(enemy, cp) == 0 and not G.waveComing(enemy, cp))) then -- (not while its second wave is to come)
 			push(cp, enemy, groups, mine, enemyUnits) -- (its routes: the next steps)
 		end
 	end)
@@ -6149,6 +6790,19 @@ local function addFront(job, cp, enemy)
 				{ side = cp.owner, pos = (lineOf(cp, enemy)), name = "the " .. cp.name .. " front" })
 		end
 	end)
+end
+
+-- Has a convoy at `p` arrived? Near the base, or at the end of its road: the roads of a
+-- campaign end outside the bases (The Ramtha Line: 4 to 7 km from the centre), and its
+-- convoys stood there until they were recalled as stuck (owner's logs, 2026-12-28 and 30:
+-- 9 departures, no arrival).
+function G.convoyThere(record, p, destination, radius)
+	if T.distance(p, destination.pos) <= radius then
+		return true
+	end
+	local last = record.road and record.road[#record.road]
+	return last ~= nil and T.distance(p, last) <= (RC.config.ground.roadEndRadius or 500)
+		and T.distance(last, destination.pos) <= (RC.config.ground.roadEndKm or 10) * 1000
 end
 
 -- A new live pass: its steps, not run yet.
@@ -6188,7 +6842,7 @@ function G.beginLive()
 				despawn(name)
 			else
 				local p = leadPosition(name)
-				if p and T.distance(p, destination.pos) <= arrivalRadius then
+				if p and G.convoyThere(record, p, destination, arrivalRadius) then
 					finishConvoy(name, record, true)
 				elseif G.stuckCheck(name, record, p) == "stuck" then
 					-- Stuck for good: recalled like a convoy out of time, its load goes back.
@@ -6212,7 +6866,8 @@ function G.beginLive()
 			local p = leadPosition(name)
 			local cp, enemy = S.cps[record.cp], S.cps[record.enemy]
 			if p and cp and enemy and T.distance(p, (lineOf(cp, enemy))) < 6000 then
-				record.kind = "front" -- it has reached the line
+				record.kind, record.retreating = "front", nil -- it has reached the line: to its place in it as it stands now
+				rerouteFront(cp, enemy, { [name] = true })
 			elseif G.stuckCheck(name, record, p) == "stuck" and not record.squad then
 				-- Stuck for good: back to its base (its slot frees for another group).
 				D.log("ground: " .. (cp and cp.name or "?") .. " reinforcement is stuck on the way and went back")
@@ -6220,6 +6875,11 @@ function G.beginLive()
 			end
 		elseif record and record.kind == "intercept" then
 			D.try("intercept " .. name, huntTick, name, record)
+		elseif record and record.arriving and record.kind == "arty" then
+			local p = leadPosition(name)
+			if p and (T.distance(p, record.dest or p) < 1000 or G.stuckCheck(name, record, p) == "stuck") then
+				record.arriving, record.retreating = nil, nil -- in place: it fires from the next pass on
+			end
 		elseif record and record.kind == "arty" and RC.config.ground.artillery then
 			local cp = S.cps[record.cp]
 			local stance = cp and cp.stances[record.enemy] or "DEFENSIVE"
@@ -6640,7 +7300,7 @@ end
 local function nearestFriendly(cp, side, wantAirbase)
 	local best, bestD = nil, math.huge
 	for _, other in ipairs(S.cpList) do
-		if other ~= cp and other.owner == side and (not wantAirbase or other.type == "airbase") then
+		if other ~= cp and other.owner == side and not other.mapField and (not wantAirbase or other.type == "airbase") then
 			local d = T.distance(cp.pos, other.pos)
 			if d < bestD then
 				best, bestD = other, d
@@ -6665,18 +7325,27 @@ function G.capture(cp, newOwner)
 			break
 		end
 	end
-	-- Infantry: carriers with a squad out pick it up and withdraw to `retreat`;
-	-- squads with no carrier are cut off. The soldiers go with the vehicles.
+	-- The soldiers go with the vehicles.
 	local soldiers = G.manpower(cp)
-	local cutOff = withdrawFrom(cp, retreat)
 	if retreat then
 		G.manpower(retreat)
-		retreat.infantry = retreat.infantry + math.max(0, soldiers - cutOff)
+		retreat.infantry = retreat.infantry + soldiers
 	end
 	cp.infantry = nil -- the new owner's garrison brings its own
+	local fallBack = retreat
 	if retreat then
 		for variant, n in pairs(cp.armor) do
 			retreat.armor[variant] = (retreat.armor[variant] or 0) + n
+		end
+	else
+		-- Cut off: what is in the field makes for the nearest base its side has left.
+		fallBack = nearestFriendly(cp, oldOwner)
+		if fallBack then
+			for variant, n in pairs((fielded(cp))) do
+				if S.data.unitTypes.ground[variant] and (cp.armor[variant] or 0) > 0 then
+					fallBack.armor[variant] = (fallBack.armor[variant] or 0) + math.min(n, cp.armor[variant])
+				end
+			end
 		end
 	end
 	cp.armor = {}
@@ -6692,9 +7361,10 @@ function G.capture(cp, newOwner)
 			D.try("rebase " .. sq.name, RC.air.rebase, sq)
 		end
 	end
-	-- Objectives: buildings change hands (in DCS too, the undamaged ones); everything
-	-- else is removed.
-	local removed, switched, damaged, failed = 0, 0, 0, 0
+	-- Objectives: buildings change hands (in DCS too, the undamaged ones). The rest of the
+	-- old owner's sites (SAMs, armour, guns) stay his and fight on behind the line (owner,
+	-- 2026-12-29: "none of the units should despawn"); they were removed until then.
+	local left, switched, damaged, failed = 0, 0, 0, 0
 	for _, id in ipairs(cp.objectives) do
 		local objective = S.objectives[id]
 		if objective then
@@ -6705,19 +7375,7 @@ function G.capture(cp, newOwner)
 					switched, damaged, failed = switched + (s or 0), damaged + (k or 0), failed + (f or 0)
 				end
 			else
-				for _, group in ipairs(objective.groups) do
-					for _, unit in ipairs(group.units) do
-						if unit.alive then
-							unit.alive = false
-							S.aliveChanged()
-							removed = removed + 1
-						end
-					end
-					local ok, live = pcall(Group.getByName, group.name)
-					if ok and live and live:isExist() then
-						pcall(live.destroy, live)
-					end
-				end
+				left = left + ((objective.owner == oldOwner) and (S.unitCounts(objective)) or 0)
 			end
 		end
 	end
@@ -6736,6 +7394,9 @@ function G.capture(cp, newOwner)
 	D.log(string.format("ground: %s: %d buildings handed to %s, %d damaged ones left as they are%s; %d helipads",
 		cp.name, switched, newOwner, damaged, failed > 0 and string.format(", %d did not spawn again", failed) or "",
 		#(cp.helipads or {})))
+	-- The groups at its fronts go on, or fall back.
+	local okOn, came = D.try("carry on at " .. cp.name, G.carryOn, cp, oldOwner, fallBack)
+	came = okOn and came or {}
 	-- Garrison (controlpoint.py redeploy_units): part of the vehicles of the
 	-- strongest connected base of the new owner moves in, so the next front has a line.
 	local donor, donorCount = nil, 0
@@ -6753,8 +7414,12 @@ function G.capture(cp, newOwner)
 	end
 	local garrison = 0
 	if donor then
+		-- (those that took it and went on from here are part of that share; not what the
+		-- donor has out at its other fronts)
+		local out, here = fielded(donor), came[donor.id] or {}
 		for variant, n in pairs(donor.armor) do
-			local take = math.floor(n * RC.config.capture.garrisonShare)
+			local take = math.floor((n + (here[variant] or 0)) * RC.config.capture.garrisonShare) - (here[variant] or 0)
+			take = math.min(take, n - (out[variant] or 0))
 			if take > 0 then
 				donor.armor[variant] = n - take
 				cp.armor[variant] = (cp.armor[variant] or 0) + take
@@ -6762,6 +7427,7 @@ function G.capture(cp, newOwner)
 			end
 		end
 	end
+	cp.infantry = math.max(G.manpowerCap(cp), G.soldiersOut(cp))
 	-- After the garrison has moved in: the new fronts start halfway only where the
 	-- new owner is the stronger (G.placeNewFronts).
 	D.try("new fronts of " .. cp.name, G.placeNewFronts, cp)
@@ -6774,7 +7440,7 @@ function G.capture(cp, newOwner)
 	D.log(string.format("ground: %d vehicles from %s garrison %s", garrison, donor and donor.name or "nowhere", cp.name))
 	G.stats.captures = G.stats.captures + 1
 	S.touch()
-	D.log(string.format("ground: %s captured by %s from %s (%d defending units removed)", cp.name, newOwner, oldOwner, removed))
+	D.log(string.format("ground: %s captured by %s from %s (%d units of its sites stay %s and fight on)", cp.name, newOwner, oldOwner, left, oldOwner))
 	D.messageAll(string.upper(newOwner) .. " has captured " .. cp.name, 30)
 	RC.commander.requestPlan()
 	D.try("commander capture", RC.commander.onBaseLost, cp, oldOwner, newOwner)
@@ -6782,7 +7448,11 @@ function G.capture(cp, newOwner)
 	RC.frontline.requestRedraw()
 	RC.persist.save(true)
 	-- Win check (game.py:422): a side without bases has lost (rc_main RC.endgame).
-	if #T.cpsOf(oldOwner) == 0 and (oldOwner == "blue" or oldOwner == "red") then
+	local zones = 0 -- (a taken neutral airfield is no zone of the campaign: S.addMapFields)
+	for _, other in ipairs(T.cpsOf(oldOwner)) do
+		zones = zones + (other.mapField and 0 or 1)
+	end
+	if zones == 0 and (oldOwner == "blue" or oldOwner == "red") then
 		D.try("endgame", RC.endgame.won, newOwner, oldOwner)
 	end
 end
@@ -6853,7 +7523,19 @@ function G.captureCheck()
 		if assault == cp.owner then
 			assault = nil -- (the troops' side holds it now)
 		end
-		if cp.capturable and cp.captureRadius and (cp.owner ~= "neutral" or assault)
+		if cp.owner == "neutral" and not assault and anyPlaced and cp.capturable and cp.captureRadius then
+			-- A neutral base goes to the side whose players put units down in it (owner,
+			-- 2026-12-29: "Make the neutral airfields on the map capturable with CTLD
+			-- units"), once that side is alone there.
+			local inside = { blue = 0, red = 0 }
+			for name, side in pairs(placed) do
+				inside[side] = (inside[side] or 0) + unitsInside(points, name, cp.pos, cp.captureRadius)
+			end
+			local side = (inside.blue > 0 and inside.red == 0) and "blue" or (inside.red > 0 and inside.blue == 0) and "red" or nil
+			if side then
+				G.capture(cp, side)
+			end
+		elseif cp.capturable and cp.captureRadius and (cp.owner ~= "neutral" or assault)
 			and (anyPlaced or assault or T.hasActiveFront(cp)) then
 			local attacker = (cp.owner == "neutral") and assault or T.enemy(cp.owner)
 			local attackers, defenders = 0, 0
@@ -6878,9 +7560,10 @@ function G.captureCheck()
 				for name, group in pairs(G.groups) do
 					-- Supply trucks and motorpool camps neither take nor hold a base (a red
 					-- convoy just leaving Damascus took it straight back after blue's capture).
-					-- Nor do carriers and squads withdrawing from a base that just fell.
+					-- Nor do carriers and squads withdrawing, or groups that fall back from the
+					-- base that just fell.
 					local inside = (group.kind == "convoy" or group.kind == "emplacement"
-						or group.kind == "withdraw" or group.withdraw) and 0
+						or group.kind == "withdraw" or group.withdraw or group.retreating == cp.id) and 0
 						or unitsInside(points, name, cp.pos, cp.captureRadius)
 					if group.side == attacker then
 						attackers = attackers + inside

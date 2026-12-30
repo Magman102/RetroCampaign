@@ -153,7 +153,8 @@ local function setup(side)
 	local zones = 0
 	local color = (side == "blue") and SMOKECOLOR.Blue or SMOKECOLOR.Red
 	for _, cp in ipairs(S.cpList) do
-		if cp.type == "airbase" or cp.type == "fob" then
+		-- (a neutral airfield of the map gets its zone when it is taken: C.baseCaptured)
+		if (cp.type == "airbase" or cp.type == "fob") and not (cp.mapField and cp.owner == "neutral") then
 			-- Registered for both sides, active for the owner; captures switch them.
 			ctld:AddCTLDZone(zoneFor(cp), CTLD.CargoZoneType.LOAD, color, cp.owner == side, false)
 			zones = zones + ((cp.owner == side) and 1 or 0)
@@ -323,13 +324,14 @@ function C.nearestEnemy(side, p, radius)
 end
 
 -- The nearest enemy base `side` can take (the capture check's rule: capturable, with a
--- capture radius, not neutral) within `range` of `p`: cp, distance.
+-- capture radius; a neutral one only when they were put down at it, so that they stay
+-- until it is taken) within `range` of `p`: cp, distance.
 function C.nearestZone(side, p, range)
 	local best, bestD = nil, math.huge
 	for _, cp in ipairs(S.cpList) do
-		if cp.capturable and cp.captureRadius and cp.owner ~= side and cp.owner ~= "neutral" then
+		if cp.capturable and cp.captureRadius and cp.owner ~= side then
 			local d = RC.theater.distance(p, cp.pos)
-			if d <= range and d < bestD then
+			if d <= ((cp.owner == "neutral") and cp.captureRadius * 1.5 or range) and d < bestD then
 				best, bestD = cp, d
 			end
 		end
@@ -725,6 +727,12 @@ end
 function C.baseCaptured(cp)
 	local name = C.zones[cp.id]
 	if not name then
+		if cp.type == "airbase" or cp.type == "fob" then
+			for side, ctld in pairs(C.instances) do
+				D.try("ctld zone", ctld.AddCTLDZone, ctld, zoneFor(cp), CTLD.CargoZoneType.LOAD,
+					(side == "blue") and SMOKECOLOR.Blue or SMOKECOLOR.Red, side == cp.owner, false)
+			end
+		end
 		return
 	end
 	for side, ctld in pairs(C.instances) do

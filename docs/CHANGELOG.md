@@ -2,6 +2,199 @@
 
 Newest first for 0.3; the older sections below are in the order they were written. "Not run in DCS" in an old section was true when it was written; the status table in the README is current.
 
+### 0.6.0: more aircraft with more players, fronts that keep going, a red commander that answers (2026-12-30)
+
+Owner: "fix the aircraft scaling and the fronts running out trying a few different methods in the simulation to find the most performant method", and "players would also be doing strikes, clearing sams, and bombing armor groups away from the front, and the red ai commander should match that to makeup the balance". About 40 variants were compared in the simulator (The Ramtha Line). Runtime only: a refresh (`tools/refresh_runtime.py`) brings it and the save carries on. **Not run in DCS yet.**
+
+| 90 minutes, medium, before and after | 0 players | 2 | 6 | 12 |
+|---|---|---|---|---|
+| red aircraft up, average | 4.8, 4.7 | 4.8, 7.7 | 5.9, 7.4 | 5.0, 8.1 |
+| red aircraft up, most | 8, 9 | 9, 13 | 10, 15 | 9, 16 |
+| red vehicles on its main line, average | 9, 11 | 10, 21 | 9, 21 | 8, 17 |
+| minutes red's main front had nobody | 16, 0 | 15, 0 | 17, 2 | 20, 0 |
+| fps, average | 55, 54 | 45, 43 | 39, 40 | 34, 33 |
+
+- **Convoys arrive** (`G.convoyThere`, `ground.roadEndRadius`): a convoy had to come within 2 km of the base's centre, and on The Ramtha Line every supply road ends 4 to 7 km from it. No convoy ever arrived there, in any of the owner's four logs, so no bought vehicle reached a front. The end of its road counts now.
+- **Bought vehicles go in small convoys of their own** (`convoyOps.supply.vehiclesApart`), every 5 minutes at most, up to two more convoys a side. They waited for the hourly big convoy. Supplies still go with the big one only.
+- **Rear bases send their vehicles forward** (`procurement.reserves`), all but four each.
+- **The AI side answers the players** (`balance.answer`, `rc_balance`): its commander shares its attacks between the front, armour, SAM sites and strikes as the players share theirs; front vehicles it loses beyond the enemy's losses come again, by road from the rear; its line may be longer; a small line waits for a group of reinforcements instead of single ones; and it stops attacking while it loses far more than it kills. `balance.answer.enabled = false` turns it off.
+- **Aircraft cost what they cost** (`frontfocus.budget.loadPerWatch`): the script took 3 % of the server's time for each, the owner's log says about half with 300 ground units awake. `fillMs` 50 in place of 60 keeps the low points over 15 fps. `air.loadRoom.minShare` and `fit`: the least a side may fly grows with the players, and a pair goes where four would wait.
+- **Only CAPs that may launch are planned** (`commander.cap.planWithinLimit`): with many players near, red planned one over each of nine bases, could launch four, and had no plan left for attacks.
+- **Site trucks rest** (`rest.trucks`), and sites wake at 10 km from a player in place of 15.
+- **The drawn front line stays in front of the bases** (`draw.front.baseReach`, `edgeCrowd`; owner: "include the bases in calculating the drawing so the line doesnt fall way into the backline"). Forty groups together outweighed the one base they stood at, and the line ran up to 32 km behind it. A base counts for more now and a crowd for less.
+- **Templates that wait are not counted as flying** (`FF.flying`): the playtest log had "94 aircraft in the air" with about 16.
+- Tried and left out: free vehicles by the hour, more money for ground units, thinner lines when stocks are low, an aircraft cost learned while playing, not counting queued flights (more aircraft, but under 15 fps).
+- The simulator's players split their work now and can be shot down, and its server speed is fitted to the playtest too.
+- Tests: `answer` (new), `rest`, `logistics`, `convoyops`.
+
+### 0.6.0: a simulator that plays the mission outside DCS (2026-12-30)
+
+Owner: "take the simulation part of live theater but have it run the retro campaign runtime". A tool only. Guide: `docs/SIMULATOR.md`.
+
+- **`runtime/sim/simulate.py`** plays the real runtime against a simulated DCS (driving, fighting, AI flights, players who join and leave, server speed), 90 minutes in about 10 seconds. It compares player counts and settings, checks the owner's rules (reinforcements from bases, no despawning, 15 fps) and writes a report and a map replay.
+- Test: `runtime/sim/test_simulator.py`.
+
+### 0.6.0: seven changes from the big playtest (2026-12-29)
+
+From the owner's list after a two hour playtest of The Ramtha Line on his dedicated server (runtime 0.5.1, an earlier conversion) and its dcs.log. **Not run in DCS yet**; checked in the stubbed tests and on one real conversion.
+
+- **Captured zones: nothing despawns** (`rc_ground` `G.carryOn`; it took 33 units and 17 groups out at FOB Deraa). The groups that took the base go on to its next front, spread over its fronts, or to the nearest own front; the groups that lost it fall back to the line of the next base; supply trucks drive home. With no front within `capture.carryOnKm` (120; on foot 25) they hold, and go on when their base has one. SAMs, armour and guns of the lost base outside its zone stay with their side and fight on. Groups falling back through the lost base do not take it back. A forward motorpool of the lost base is still overrun.
+- **Strike targets that are map buildings count when they are destroyed** (`rc_state`, `rc_events`). Since the Dec 1 review their death was left to the mission's MapObjectIsDead triggers; in the playtest 2106 map objects died and no trigger fired. The death event decides now, the trigger is the second chance, and the log names each target with what is left of its site. A site is dead when all its buildings are. Targets still in the save's list of dead map objects are marked at the next start.
+- **Neutral airfields can be taken with CTLD** (`capture.neutralAirfields`, `S.addMapFields`): every airfield of the map with a runway that is no campaign base is a neutral zone. Troops or vehicles of one side alone inside it take it. It becomes a CTLD load zone, a place to bank kills and drop pilots, and supply flights keep it stocked; no income, no AI squadrons, and it does not count for winning. Saved. Aircraft slots there need a **new conversion**.
+- **Easy communication off**: it was off in the forced options and on in every mission's options table, copied from the settings mission. Both are off now.
+- **No planes for FARPs and FOBs** (`A.planeServes`): supplies and vehicles go there by helicopter or road. Planes serve airfields with a working runway.
+- **Downed pilots carry their money** (`St.hold`, `St.takeHeld`): a player's unbanked kills go with the ejected pilot, an AI crew's kills too. The player who brings the pilot back banks it on top of the rescue; it is on the F10 mark, in the menu and in the save. Score only, no budget. In the playtest DCS lost sight of a player in a crippled A-10 90 seconds before the ejection and $102.8M of kills were gone: they are kept for five minutes now, for the player or the downed pilot.
+- **Supply flights stand on the ground for three minutes** (`air.airlift.groundSeconds`), then the supplies count and the aircraft goes. Planes land at the airfield; before, they dropped from an orbit.
+- **Refresh or convert**: `tools/refresh_runtime.py` brings all of it but the slots at neutral airfields, and the save carries on.
+- Tests: `playtest` (new), `capturekeep`, `scenerytargets`, `fixes`, `squads`, `ground`, `vehicles`; converter `test_mods`, `test_ingame`.
+
+### 0.6.0: players are told the main effort and three top targets (2026-12-30)
+
+Owner, asked for "more player direction in the mission", picked "Only calls and top targets". Runtime only: a refresh (`tools/refresh_runtime.py`) brings it and the save carries on. **Not run in DCS yet**; checked in the stubbed tests.
+
+- **Joining** (new `rc_direction`, settings `direction`): a player who enters an aircraft reads the side's main effort and top targets, with bearing and distance from where they sit. Their own group only, and not again within 15 minutes unless the main effort has moved. Bearings are true.
+- **Main effort moved**: the whole side is told, once it has stayed on the new base for 30 seconds. Before, only the F10 label changed.
+- **Top targets**: three numbered purple circles on each side's own F10 map, near the main effort. A number stays on its target until 80 % of it is destroyed or the main effort moves; then the next best gets it.
+- **Fog of war**: strike sites are marked where they stand (they were on the map already). An armour group gets a 3 km circle that is 800 to 1,850 m off. SAM sites are not numbered.
+- Tests: new scenario `direction`.
+
+### 0.6.0: AI jets no longer sent to land on a FOB's helicopter pad (2026-12-29)
+
+From a crash of the owner's dedicated server (The Ramtha Line, 51 minutes in, `dcs.log-20261230-002319`). **Not run in DCS yet**; checked in the stubbed tests.
+
+- **The crash**: `ACCESS_VIOLATION`, a null pointer read in `DCS_server.exe +0x8CDE43`, while DCS worked on an F-104G of a ramp-started BAI flight. Six minutes before, that flight had turned back to FOB Umm al-Jimal instead of King Hussein. That the missing object is the pad's runway is inferred; the dump does not name it.
+- **Cause**: MOOSE's `FLIGHTGROUP:New` finds a flight's field by airbase id. DCS uses a pad's unit id as its airbase id, and FOB Umm al-Jimal Pad 1 had King Hussein's (19). `A.rampLaunch` put only the home base right, and MOOSE lands at the destination base.
+- **Runtime**: ramp flights get both bases. Needs only a refresh (`tools/refresh_runtime.py`); saves carry on.
+- **Converter**: unit ids start at 10001, above every airbase id. Needs a new conversion.
+- Tests: `ramp`, `test_unit_ids`.
+
+### 0.6.0: only the AI part of the Ace Combat style (2026-12-29)
+
+Owner: "only use the added ai from the ace combat mode and leave out the rest of the ace combat script". **Not run in DCS yet.**
+
+- **`retrocampaign_ace_combat: {ai_only: true}`** (with `retrocampaign_style: ace_combat`): AI fighters go home when their air-to-air missiles are gone, strikers when their bombs, rockets and air-to-ground missiles are gone. Weapons stay limited; no counter, loadouts, F10 menu, messages or mode text. The campaign's story still opens the briefing.
+- **Scripts**: that part of `rc_acecombat.lua` is now `rc_acecombat_ai.lua`. The full style loads both and does what it did.
+- **Campaign maker**: the validator no longer says a faction with the F-15E (Suite 4+) loses an F-15I it never listed.
+- Tests: `test_acecombat` (`AceCombatAiOnlyTest`).
+
+### 0.6.0: strike targets by target set and depth, Caucasus and Persian Gulf building dumps (2026-12-29)
+
+Owner: "take all ideas and add them into the skill, make sure the converter can handle these ideas, send me the .miz's for the scenery dumps" (the 20 ideas of the Doc "Campaign maker skill: ideas to improve it"). Campaign maker plus one runtime change. **Not built into a campaign or flown in DCS yet**; checked on the specs in `campaigns/` and in the stubbed tests.
+
+- **Strike targets** (`targets.py`, `layers.py`): 3 km between one side's strike targets and 1.5 km from anything but their own air defence (scenery targets used to skip the check); nothing but the base's own AAA / SHORAD within 3 km of a base, so the rear layer no longer turns an airfield's own tank farm and control tower into targets (it now looks 8-30 km out); depth bands behind the front by target set; AAA or SHORAD for operational and strategic targets; a 5 km ownership margin; 2+ buildings a target except power and comms nodes; one compound, one target (`categories:`); real bridges on the supply roads as tactical targets; an army base's ammo depot 3-8 km away by a road; armour 1.2 km apart, stepping out along the road.
+- **Checks**: `layers.py check` and the validator warn on each rule, and validate.log ends with a scorecard (graded against Starfighter 1968). `regress.py` writes the scorecard of every campaign to `campaigns/_compare/scorecard.md` and lists what got worse. `overlay.py` previews F10 labels that would overlap.
+- **Building dumps**: Caucasus (10,500 buildings: TEC power plants, cooling towers, factory halls, barracks, stations, 2,400 bridge pieces) and Persian Gulf (236,000) from the owner's flights, with their military bases. The dump missions are written without pydcs (`dump_miz.py --plain`, `data/dump_template`), so the cloud computer can make them; `scenery.py lua --with-types` adds the map's type survey to the same flight. New rules for the Russian-named Caucasus models and the Gulf's substations and tanks; a `bridge` category (written as Retribution's `ware`).
+- **Converter runtime** (`rc_logistics.lua`): a bridge that is a campaign target comes back with its road after the repair time, so the next mission load leaves it standing and it can be struck again; an airport's jet bridge no longer counts as a road bridge.
+- **Workflow**: `make_campaign.py SPEC` runs density, ingame, build, validate and overlay in order and stops at the first blocker. SKILL.md is down to 164 lines; the full workflow, rules and troubleshooting moved to `references/`. `research.md` has a step for the target list by target set. `tiles_export.py` (run on the PC with DCS) exports the terrain layers and road graph for the cloud, which then reads them instead of the coarse map export.
+- Tests: `test_campaign_maker_targets`, runtime `logistics`.
+
+### 0.6.0: Syria's prepared SAM sites are used by SAMs (2026-12-28)
+
+Owner: "figure out why it used the premade sam emplacements on syria as fobs or strike targets instead of placing sam sites in them".
+
+- **Cause**: the campaign maker had no list of Syria's prepared sites, and took their shelters for ammo depots and small barracks. 27 of the 148 ammo targets and 20 of the 152 army bases it offered on Syria were SAM sites, and 125 of 828 army bases on Sinai.
+- **Campaign maker** (`sam_emplacements.py scan`): reads the launcher pads painted on DCS's terrain, without a DCS run: 85 sites on Syria, 60 for a whole battery. SAMs are planned there first; a FOB, target or armour group on one is a warning.
+- **The Levant SAM template** (`templates/sam`): 26 of its 185 SAM sites use painted pads. On 15 its launchers stand on them, and its whole layout is used there; on the other 11 the pads are nearer the mark. Its 159 sites without pads are extra places for SAMs. 57 of the 85 prepared sites are not in the template at all.
+- **Converter** (`converter/data/emplacements/Syria.json`): a SAM the campaign puts within 1.5 km of a prepared site gets its launchers on the pads and its radar in the middle, as on Sinai. Campaigns converted before are as they were.
+- Tests: `test_sam_sites`.
+
+### 0.6.0: more AI aircraft, 15 fps is the limit, nothing taken out for the fps (2026-12-28)
+
+Owner, after LAG_TEST_4: "12 aircraft is only 6 per side and with higher player counts i still want more aircraft spawning in. since i dont want despawning of units after theyve been spawned make the lower limits now to be 15fps is the hard lower limit and dcs server can only go up to 62fps". Runtime only: a refresh (`tools/refresh_runtime.py`) brings it and the save carries on. **Not run in DCS yet**; tried on the load recorded in LAG_TEST_4, checked in the stubbed tests.
+
+- **Limits** (`frontfocus.budget`, fps in the scaler's reading, 1 to 2 above DKS-Telemetry's): at 16 (`hardMs`) no new AI flights and no reinforcement groups until it is clear of it; reinforcements half as often from 17.5 (was 25); the unit cap goes down from 20 (was 33), eased from 25 (was 42).
+- **AI flights** (`FF.airRoom`): they may fill the server up to 60 ms a frame (was 30). The load besides aircraft is taken as high as in the last 10 minutes, so a quiet minute does not send up more than a fight can carry; some is kept for the fronts in the first 15 minutes.
+- **By player count**: the room is shared as the two sides' aircraft caps are (`balance.stages`), so the side against many players gets more of it. It was half each.
+- **Nothing is taken out for the fps** (`cull.keepSpawned`): a lower cap or a slow server no longer shrinks the culling ranges or removes sooner. What still leaves DCS: sites with nobody near for 7 minutes, extra groups that drove home from a front that went quiet, the line of a base that was captured.
+- **Simulated** on LAG_TEST_4's load: 15 to 20 aircraft in the air on average, 24 at most, where the rule of that test gives 13. It stays over 15 fps if an aircraft costs up to 0.02 of the server's time (0.01 to 0.014 in that test). In LAG_TEST_3, without resting units, it was about 0.03, and that would go under in the worst fights.
+- **Log**: the fps line has the aircraft in the air and the room for more.
+- Tests: `rest`, `cull`, `frontfocus`.
+
+### 0.6.0: idle ground units rest, AI flights go by the server's spare time (2026-12-28)
+
+From LAG_TEST_3 on the owner's dedicated server (The Ramtha Line, dcs.log 2026-12-28, 45 minutes, one thing changed at a time; the fps agree with DKS-Telemetry). Runtime only: a refresh (`tools/refresh_runtime.py`) brings it and the save carries on. **Run on the owner's server for 30 minutes** (LAG_TEST_4, together with the first version of the waves), no script errors.
+
+| About 700 ground units and | fps |
+|---|---|
+| no aircraft in the air | 49 to 55 |
+| 5 to 7 aircraft | 33 to 40 |
+| 13 to 15 aircraft | 14 to 20 |
+| 13 aircraft, the ground units' AI off | 47 |
+
+- **LAG_TEST_4**: 48 fps on average over the first 18 minutes, 30 at the lowest, up to 12 AI aircraft in the air. The scaler's fps were 0.7 to 1.7 above DKS-Telemetry's in all five of its windows.
+- **What the rest is worth**: switched off, on and off again it was 0.06 of the server's time (0.04 to 0.09), 3 to 7 fps at 40. Less than expected from LAG_TEST_3; heavy shooting at the front still takes the server to about 33 fps.
+- **Cause**: AI aircraft over many ground units with their AI on. Holding fire changed little, the campaign's own scripts and the static objects next to nothing.
+- **The unit cap had nothing left to cut**: it went from 550 to 471 and about 700 units stayed. A third were tanks and APCs parked at bases near a front, which the culling keeps.
+- **Rest** (new `rc_rest`, settings `rest`): vehicle groups at bases, guards and guns outside the radar network have their AI off while no enemy ground group is within 10 km, no enemy player's aircraft within 15 km and, for guns, no enemy aircraft within their reach and 15 km. A hit wakes the group at once. They stay visible and can be killed. Front lines, convoys, batteries, ships and radar sites never rest. The unit cap counts only units that are awake.
+- **AI flights** (`FF.airRoom`, `A.loadRoom`, settings `air.loadRoom`, `frontfocus.budget.loadPerAircraft`): new ones only while there is time for them within 30 ms a frame, about 0.03 of the server's time each. Always up to 4 combat aircraft per side. Before, they were only cut to three quarters under 33 fps and half under 25, when too many were up already.
+- **Log**: the fps line has the units awake and at rest; a line every 10 minutes sums up the rest.
+- Tests: new scenario `rest`.
+
+### 0.6.0: ground units drive to the front from their base (2026-12-28)
+
+Owner: "make sure the ai never just spawn in they should all have to drive from their motor pool, airbase, or fob". Runtime only: a refresh (`tools/refresh_runtime.py`) brings it and the save carries on. **Not run in DCS yet**; simulated and checked in the stubbed tests.
+
+- **What appeared near the front during a mission**: the 30-minute refills of lines and batteries (4 km), and after a capture the new lines, batteries and roadblocks of both sides, in place.
+- **Now** (`rc_ground` `G.leaveFrom`, settings `ground.leave`): whatever joins a front during a mission starts in column on the road out of its side's nearest motorpool or forward FOB, else at the edge of its base, and drives the supply road. Groups that leave together stand one behind the other.
+- **The edge of the base** (`G.exitRoute`): 800 m from a FOB's centre, 3.5 km from an airfield's, clear of its runways. Most campaigns' supply roads begin 3 to 6 km outside the base, so reinforcements and convoys used to appear up to 9 km out. The missing piece of road is searched once per front, in the first minutes.
+- **Motorpools and forward FOBs** set up during a mission open when their trucks have driven there from the base (or after 40 minutes); until then groups leave from the base.
+- **In sight of players**: a group leaves its own base unless a player is within 2.5 km of that spot (it was 11 km, which would have held back everything of a side whose airfield has players on it).
+- **On the way**: a base's new line on the road after a capture holds off a breakthrough, for 25 minutes at most. A battery fires once it is in place. A group that arrives goes to its place in the line as it stands by then.
+- **Still in place**: the lines a mission starts with and their second waves (`ground.leave.opening = false`: whole lines drive up instead), troops set down by helicopters, a JTAC a player calls to a mark, and the units at objectives, which wake up out of sight as before.
+- **Fixed**: two motorpools lost to one overrun could stop the check with an error.
+- Tests: new scenario `driveup` follows every group that joins a front, from the call that adds it.
+
+### 0.6.0: front lines fight in two waves, and fewer of them (2026-12-28)
+
+Owner: "almost all of the first frontline fighting happens in the first 10 minutes of the mission, find a better way to make the fighting on the frontline last a little longer before a side breaks through". A first version with three waves flew once (WAVES_TEST, The Ramtha Line): "it does look kind of thin and i think its partly the 3 waves and partly how the frontlines spawn to begin with and partly because of the amount of fronts in close proximity ... only 2 waves that can randomly reinforce when the ai commander feels like it or 40% and edit either the converter or the campaign maker skill to merge frontlines more often or create less of them". **This version has not run in DCS yet**; chosen by simulation, checked in the stubbed tests.
+
+- **Cause of the short fight**: a deploy put the whole line out at once. In the owner's log red's main line went from 46 vehicles to 11 in 16 minutes, and what was left at the base could not come up in time.
+- **Two waves, at a mission's start only** (`ground.waves`, `rc_ground` `G.planWaves`, `G.secondTick`; owner: "the second wave should already be spawned at the beginning of the mission and this should only be a beginning of the mission thing the reinforcements for the front should come from bases"): 60 % of a line's groups, at least 5, stand at the front, the rest wait 5 km behind them. They move up together when the line is down to 40 % of its vehicles, when their commander calls them (`G.commanderCalls`: by chance, about once in 30 minutes, sooner when attacking, on his main effort and with an aggressive doctrine, not in the first 10 minutes nor on a slow server), or when the fight comes to them.
+- **Later losses** are made good from the bases, group by group, also while the second wave still waits. After a capture there is no second wave.
+- **No breakthrough** against a side whose second wave still waits or is moving up.
+- **Quiet fronts** (no player near, not the main front) keep two groups a side and have no second wave.
+- **Fuller lines**: line groups have at least 3 vehicles where the base has them (`minUnits`; they were often 2), a class the base lacks no longer leaves a gap, and neighbours stand at most 900 m apart (`frontfocus.maxGap`). Before, a few groups were spread over the width of a full line, or up to 5 km apart toward a joined front.
+- **Fewer fronts** (converter, `links.merge_close_fronts`): of two fronts under 30 km apart the one of the smaller bases goes, before Retribution shares out the ground units, if both its bases have a way to the other front's bases behind their own lines. The Ramtha Line and Starfighters over Jordan go from 3 to 2, Skyhawks over the Canal 6 to 3, Yom Kippur Golan 4 to 2, Yom Kippur Sinai 5 to 3. `--no-merge-fronts` keeps them all; `retrocampaign_merge_fronts_km` in a campaign's yaml changes the distance (0 = keep). **Needs a new conversion**, which is a new world; the rest only a refreshed runtime.
+- **Campaign maker**: rule "Few fronts, far apart", `campaign.merge_fronts_km`, and `validate_campaign.py` warns about fronts close together and more than four of them.
+- **Simulated** (`runtime/tests/battle_sim.py`, new; a model matched to the owner's log). Ramtha Line's main front starts with 35 blue and 40 red vehicles (12 and 26 with three waves, 39 and 52 all at once) on 7 to 8 km instead of 12. First breakthrough there, all at once and now: Ramtha Line 18 and 32 minutes, Starfighters over Jordan 17 and 30, Black Sea 25 and 51. The second waves are live from the start: about 15 to 35 more ground units than with the whole line at once.
+- **Also tried**: spawning 3 to 8 km farther apart only started the same fight later; stopping farther from the enemy helped less than waves.
+- **Settings**: `ground.waves.enabled = false` gives the old deploy, `commanderMinutes = 0` waits for the 40 %, `behind` is how far back the second wave stands.
+- Tests: new scenario `waves`, new `converter/tests/test_merge_fronts.py`. The older scenarios run with waves off, those with front focus on with them. `mainfront` compared a side's vehicles with the group limit; it compares groups now.
+
+### 0.6.0: map labels, bases stand out and targets are quieter (2026-12-28)
+
+Owner: "make the structure map labels look like the fob and airfield labels and lower their size a little and the airfield and fob labels look more like the structure labels, remove the long supply text from the labels". **Not seen in DCS yet**; checked in the stubbed `normal` scenario.
+
+- **Strike targets** (`draw.targetLook`): size 14 (was 16), the plain coalition colour on the lighter background.
+- **FOBs, ships and airfields** (new `draw.baseLook`): size 16, the darker colour on the near-solid background the targets had. `draw.fontSize` is gone.
+- **No supply figures on the map.** An airfield's label, for its own side, reads `Kutaisi  RUNWAY OK` (or `RUNWAY DAMAGED`); FOBs and ships have only their name. The figures are on the Supply page of the F10 menu.
+- **Needs**: only a refreshed runtime (`tools/refresh_runtime.py`).
+
+### 0.6.0: the server's fps read from its real frames (2026-12-28)
+
+Owner, on The Ramtha Line: "i was definitely feeling the lag but it wasnt 9 fps", later about 100 to 120 fps on his counter, and that the missions will mainly run on a dedicated server. The log had "server 9 fps, longest lag 136 ms, 49 % busy" for an hour, the unit cap at 300 and AI flights and reinforcements held back. Runtime only: a refresh (`tools/refresh_runtime.py`) brings it and the save carries on. **The method was checked on clock readings recorded in DCS on his PC and on his dedicated server; this version of the runtime has not run in DCS.**
+
+- **Cause**: lag was measured from the lowest one ever seen. Mission time sometimes runs up to 60 ms ahead for a moment, and that moment stayed the yardstick.
+- **Now** (`rc_frontfocus` `FF.chainOf`, `FF.frameByGaps`, `FF.readFrames`): every 2.5 s a chain of about 100 looks at the real clock, a few ms of mission time apart. The clock jumps where a frame ends; the real time from jump to jump is the frame.
+- **Against real fps**: his PC 96 to 103 fps at about 100 on the counter, then mostly 109 to 138 at about 120. His server 47 falling to 32 fps, about 37 on average, over the five minutes for which DKS-Telemetry had 35.1 (freezes included).
+- **Full server**: heavy work hides the jumps. When fewer than 75 % of the frames are about equally long (his server: 96 %, 77 % at worst), the lag of single looks between the chains counts instead, over a constant the frames set while they can be seen. On the server that constant stayed within 3 ms for a quarter of an hour. A chain itself makes the lag climb by 25 ms, so the first version, which read the lag inside the chains, had 20 fps there.
+- **Start**: no reading in the first 90 s (`settleSeconds`). The start's spawning and road searches used to cut the cap from 500 to 350.
+- **"% busy"** is now the share of a real frame that simulating takes. The rest was 12 to 14 ms a frame on the server at any load, so it is not all to spare.
+- **Known**: in single player DCS drops the time of a freeze. A single player game that is also overloaded can read far too slow until its frames are even again.
+- **Settings** (`frontfocus.budget`): new `settleSeconds`, `chainSeconds`, `minChains`, `evenShare`; gone `paceMs`, `minNotes`, `lagOffsetMs`, `lostMs`.
+- **Log**: the 5-minute fps line and every change of the cap also say how many units are live and how many of them are on hot fronts, to see whether a cut helps. In the server's log of 2026-12-28 the cap fell from 500 to 300 on wrong readings while the real fps kept falling.
+- Tests: `frontfocus` on Black Sea, Syria North and Ramtha Line with several seeds, and one real chain from the server.
+
+### 0.6.0: FOBs on DCS's own heliports and in its own barracks (2026-12-28)
+
+Owner, on Starfighter Summer: "it placed multiple fobs on real fob locations but didnt use the ingame spawns or map objects ... it should prioritize ingame objects instead of placing its own". Campaign maker and converter; the mission script is unchanged. **Not flown in DCS yet.**
+
+- **Heliports**: a FOB the campaign maker builds within 1.5 km of a DCS heliport has that heliport as its base: AI and players start on the map's painted pads, the slots are under the heliport's name (the briefing says which), and it is stocked like a FARP. No pads are placed. New `converter/ingame.py`, campaign key `retrocampaign_ingame_bases`; a campaign without the key converts as before.
+- **Barracks**: such a FOB's command post, barracks and garages are the map's own buildings, as targets that stay ruins after a restart, and no compound is placed.
+- **ZELL launchers and the airwing's warehouse** (the map has neither) stand on ground clear of the map's pads, buildings, roads and woods. At Schwarzenbek a launcher used to stand on pad 01.
+- **Campaign maker**: new `scripts/ingame.py` (`find`, `heliports`, `check --write`), and depots, HQs, radio masts and power sites next to a map building of their kind use that building. The reader of DCS's terrain layers took the grass of every German base for road and sometimes painted a coarse copy of the map over the fine one; both are fixed.
+- **Starfighter Summer rebuilt**: Schwarzenbek on H FRG 04, Dannenberg on H FRG 07, Hagenow on H GDR 01, Schwerin moved 840 m into a real barracks. DCS has nothing at Salzwedel, so that FOB keeps its own pads. **Needs a new conversion**, and a save of the old one does not carry over.
+
 ### 0.5.4: freezes no longer read as a slow server, no WWII Assets Pack (2026-12-28)
 
 **Not flown in DCS yet**; the stubbed tests replay the freezes of the dcs.log that showed it.

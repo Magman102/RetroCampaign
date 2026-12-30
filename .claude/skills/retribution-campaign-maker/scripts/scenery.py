@@ -44,6 +44,14 @@ DATA = Path(__file__).resolve().parent.parent / "data" / "scenery"
 #: Retribution's scenery categories (game/scenery_group.py group_task_for_scenery_group_category)
 CATEGORIES = ("allycamp", "ammo", "commandcenter", "comms", "derrick", "factory", "farp", "fob", "fuel", "oil",
               "power", "village", "ware", "ww2bunker")
+#: the skill's own categories and the Retribution category each is written as: a bridge is a
+#: `ware` target to Retribution (it has no bridge category); the dump keeps them apart so a
+#: river crossing never comes out as a "Depot" site
+OWN_CATEGORIES = {"bridge": "ware"}
+
+
+def retribution_category(cat: str) -> str:
+    return OWN_CATEGORIES.get(cat, cat)
 
 #: DCS scenery type name (upper case) -> category; first rule that matches wins.
 CATEGORY_RULES: list[tuple[str, str]] = [
@@ -63,8 +71,27 @@ CATEGORY_RULES: list[tuple[str, str]] = [
     (r"^SUBSTATION_(0\d|DOUBLE)$|^WIND_TURBINE_WINGS$", ""),  # wings: the rotor of each WIND_TURBINE
     (r"^POWER_STATION_0\d$|^GAS_GENERATOR_BUILDING_0\d$|^GAS_WATER_COOLING_0\d$|^GAS_ADMINISTRATION_0\d$",
      "factory"),
+    # bridges (any map; Retribution has no bridge category, so a crossing is a `ware` target that
+    # is_bridge() names; the converter's runtime cuts every road over a fallen bridge)
+    (r"(?<!TELE)BRIDGE|^MOST|^MST|MOSTIK", "bridge"),
+    # Caucasus (type survey 2026-12-29): TEC = thermal power plant, GRADIR = cooling tower,
+    # KORPUS_ATOM = the nuclear plant halls; TOPLIVO = fuel tank, HIM_BAK_BIG = big chemical tank,
+    # the Tuapse refinery; KAZARMA = barracks, AVIASHTAB = air-force HQ; VOKZ / VOK_SIM = stations,
+    # PRICHAL = pier, F_SKLAD = depot; TELE_BASH = TV tower, RLS = radar; UKRYTIE = aircraft
+    # shelter; CEH = factory hall. (KOTELNAYA boiler houses, SKLAD sheds and BAK tanks stand in
+    # every village: not targets.)
+    (r"^TEC_|^GRADIR|^KORPUS_ATOM", "power"),
+    (r"^TOPLIVO|^HIM_BAK_BIG|^TUAPSE_(PETROLEUM|DEOILER|TOWER)|^MBY_TANK|CHEMICAL_TANK", "fuel"),
+    (r"^KAZARMA", "allycamp"),
+    (r"^AVIASHTAB", "commandcenter"),
+    (r"^VOKZ|^VOK_SIM|^R_VOK|^MORVOK|^PRICHAL|^PIER_0|^F_SKLAD|^UKRYTIE", "ware"),
+    (r"^TELE_BASH|^RLS-|^LOKATOR|^RSP-\d|ETISALAT", "comms"),
+    (r"^CEH_", "factory"),
+    # Persian Gulf (type survey 2026-12-29): substations and power houses, the Minab dam
+    (r"^POWER_TRANS_HUB|^POWERHOUSE$|_DAM$", "power"),
+    (r"UNDEGRAUND_SHELTER", "ammo"),
     # Sinai unique landmarks (SuezUnique / CairoUnique): canal bridges and the Cairo TV centre
-    (r"PONTOON_BRIDGE|EL_FERDAN_BRIDGE", "ware"),  # crossings: Retribution has no bridge category
+    (r"PONTOON_BRIDGE|EL_FERDAN_BRIDGE", "bridge"),  # (caught by the bridge rule above too)
     (r"^TV_CENTER_0\d$", "comms"),
     # power grid: substations / power hubs, power plants, cooling towers (Retribution: power,
     # an IADS node with advanced_iads)
@@ -92,13 +119,30 @@ MILITARY_RX = re.compile(
     r"HELIPORT|CG_BUILDING|NDB_RADIO_MILITARY|NDB_HIGH_TOWER|RADAR_ANTENNA|AIRBASE_ANTENNA|US_AFB_|"
     r"MINISTRY_DEFENSE|GATE_USSR|CHECKPOINT|"
     # Sinai (survey 2026-12-04): army offices, army fuel tanks and SAM mounds mark its army bases
-    r"ARMY_OFFICE|ARMY_FUEL_TANK|SAM_MOUND")
+    r"ARMY_OFFICE|ARMY_FUEL_TANK|SAM_MOUND|"
+    # Caucasus (2026-12-29): barracks, air-force HQs, aircraft shelters, radars
+    r"^KAZARMA|^AVIASHTAB|^UKRYTIE|^RLS-|^RSP-\d")
 
 
 #: military-looking pieces that are scattered everywhere (small bunkers): never base-makers
-NOT_BASE_RX = re.compile(r"BUNKER_SMALL|_CRASH|AIRBASE_TBILISI_TANK|US_AFB_LIQ_TANK|HUNGAR_0(42|23|36|41)")
+NOT_BASE_RX = re.compile(r"BUNKER_SMALL|_CRASH|AIRBASE_TBILISI_TANK|US_AFB_LIQ_TANK|HUNGAR_0(42|23|36|41)|"
+                         r"US_AFB_HUNGAR_0[59]|US_AFB_BUILDING_1[67]")
 # ^ Syria reuses these airbase tanks / hangar models all over towns and industry (10,000s): targets, not
 #   base markers. Its bases show AIRFIELDS_BUILDING_*, BUNKERHILL, HANGARCOVERED*, HANGAR_COVER*, KDP, RSP.
+#   Persian Gulf (2026-12-29) does the same with US_AFB_HUNGAR_05/09 and US_AFB_BUILDING_16 (20,000 in
+#   the Emirates' industrial zones: 809 "army bases" before this line).
+
+
+#: map objects that are bridges (the converter's runtime reads the same words: rc_logistics isBridge)
+BRIDGE_RX = re.compile(r"(?<!TELE)BRIDGE|^MOST|^MST|MOSTIK", re.I)
+#: rail stations and depots: the rail-yard target set
+RAIL_RX = re.compile(r"TRAIN_DEPOT|RAILWAY_ROOFING|RAILWAY_STATION|RW_STATION|RAILSTATION|^VOKZ|^VOK_SIM|^R_VOK", re.I)
+#: ports: piers, port cranes and hangars
+PORT_RX = re.compile(r"PORT_HANGAR|PORT_CRANE|CARGO_CRANE|MBY_CRANE|^PIER_0|^PRICHAL|^MORVOK", re.I)
+
+
+def is_bridge(type_name: str) -> bool:
+    return bool(BRIDGE_RX.search(str(type_name)))
 
 
 def is_military(type_name: str) -> bool:
@@ -124,8 +168,23 @@ DEFAULT_MATCH = ["power_hub", "powerplant", "power_station", "powerstation", "su
                  # airfield-native targets (scenery.py airfield)
                  "fire_station", "safshungar", "hangar", "air_base_tower", "igloo",
                  # Sinai army bases and landmarks (survey 2026-12-04)
-                 "army_office", "sam_mound", "pontoon_bridge", "el_ferdan", "tv_center", "national_party"]
-DUMP_EXCLUDE = ["booth", "industrial_garage", "industrial_container", "gaz_station", "gas_station", "_crash",
+                 "army_office", "sam_mound", "pontoon_bridge", "el_ferdan", "tv_center", "national_party",
+                 # bridges and rail yards as targets (ideas Doc 2026-12-29: real bridges, not placeholder
+                 # factories); "most" is the Russian-named bridges' word, as the runtime reads it
+                 "bridge", "most", "mst", "railway_station", "rw_station", "vokz", "vok_", "depo",
+                 # ports and refineries (target sets)
+                 "port_crane", "cargo_crane", "mby_crane", "pier_", "prichal", "refinery",
+                 # Caucasus (Russian model names, type survey 2026-12-29): TEC power plants, cooling
+                 # towers, factory halls (tseh), barracks, air HQs, fuel / chemical tanks, the Tuapse
+                 # refinery, TV towers, radars, shelters
+                 "tec_", "gradir", "korpus_atom", "ceh_", "kazarma", "aviashtab", "toplivo", "him_bak_big",
+                 "tuapse_petroleum", "tuapse_deoiler", "tuapse_tower", "tele_bash", "rls-", "lokator", "rsp-",
+                 "ukrytie", "f_sklad",
+                 # Persian Gulf (type survey 2026-12-29): substations, power houses, refinery / chemical
+                 # tanks, chimneys, the Minab dam, the Etisalat tower, shelters
+                 "power_trans_hub", "powerhouse", "mby_tank", "chemical_tank", "chimney", "_dam",
+                 "etisalat", "control_tower", "afb_tower", "shelter"]
+DUMP_EXCLUDE = ["telebridge", "helicopter_crane", "constr_crane", "power_trans_line", "tbilisi_block", "booth", "industrial_garage", "industrial_container", "gaz_station", "gas_station", "_crash",
                 "airbase_warehouse_01", "airbase_airport_tbilisi_hangar", "granary", "helipad_omni"]
 
 LUA = r"""-- Infrastructure building dump for __MAP__ (retribution-campaign-maker scenery.py)
@@ -214,20 +273,29 @@ def category_of(type_name: str) -> str:
     return ""
 
 
-_LOADED: dict[str, tuple[tuple[int, int], list[dict[str, Any]]]] = {}
+_LOADED: dict[str, tuple[tuple, list[dict[str, Any]]]] = {}
 
 
 def load(theater: str) -> list[dict[str, Any]]:
     """The map's building dump, parsed once per process (the file is tens of MB and the builder
-    asks once per scenery objective); read again when the file changes (a new `import`)."""
+    asks once per scenery objective); read again when the file changes (a new `import`).
+    Buildings that belong to one of DCS's prepared SAM sites carry `sam_site: True`: a SAM
+    battery's shelters and huts, which are no ammo depot and no barracks."""
+    import sam_emplacements
+
     f = data_file(theater)
     if not f.is_file():
         return []
-    st = f.stat()
-    key, sig = str(f), (st.st_size, st.st_mtime_ns)
+    e = sam_emplacements.DATA / f.name
+    key, sig = str(f), tuple((s.st_size, s.st_mtime_ns) for s in (p.stat() for p in (f, e) if p.is_file()))
     hit = _LOADED.get(key)
     if hit is None or hit[0] != sig:
-        hit = (sig, json.loads(f.read_text(encoding="utf-8"))["buildings"])
+        rows = json.loads(f.read_text(encoding="utf-8"))["buildings"]
+        on_site = sam_emplacements.site_buildings(theater, rows)
+        for b in rows:
+            if str(b["id"]) in on_site:
+                b["sam_site"] = True
+        hit = (sig, rows)
         _LOADED[key] = hit
     return hit[1]
 
@@ -265,31 +333,54 @@ def spec_area(spec_path: Path, margin_km: float = 40) -> tuple[str, tuple[float,
 
 
 # ------------------------------------------------------------------- commands
-def cmd_lua(a) -> None:
+def map_box(theater: str, margin_km: float) -> tuple[int, int, int, int]:
+    """Whole-map dump box in DCS metres (x0, x1, z0, z1, on 10 km squares): every airfield of the
+    map plus margin_km. Straight from the airfields' own DCS x / z (data/airports): no
+    projection, so it needs no pydcs (the cloud computer can write a map's dump)."""
+    aps = airport_cache.load(theater)
+    if not aps:
+        sys.exit(f"no airfield data for {theater} (data/airports)")
+    m = margin_km * 1000
+    return (math.floor((min(p["x"] for p in aps) - m) / 10000) * 10000,
+            math.ceil((max(p["x"] for p in aps) + m) / 10000) * 10000,
+            math.floor((min(p["y"] for p in aps) - m) / 10000) * 10000,
+            math.ceil((max(p["y"] for p in aps) + m) / 10000) * 10000)
+
+
+def dump_box(a) -> tuple[str, tuple[int, int, int, int]]:
+    """(theater, box) for --spec (its area + margin) or --bbox S W N E, through the map's
+    projection (pydcs)."""
     import dcs_charts
+    from dcs.mapping import LatLng, Point
 
     if a.spec:
         theater, (s, w, n, e) = spec_area(Path(a.spec), a.margin_km)
-    elif a.bbox:
+    else:
         theater = a.theater
         s, w, n, e = a.bbox
+    lt = dcs_charts.LiteTerrain(theater)  # projection only: no terrain load
+    corners = [Point.from_latlng(LatLng(la, lo), lt) for la in (s, n) for lo in (w, e)]
+    return theater, (math.floor(min(p.x for p in corners) / 10000) * 10000,
+                     math.ceil(max(p.x for p in corners) / 10000) * 10000,
+                     math.floor(min(p.y for p in corners) / 10000) * 10000,
+                     math.ceil(max(p.y for p in corners) / 10000) * 10000)
+
+
+def types_script(theater: str, box: tuple[int, int, int, int]) -> str:
+    x0, x1, z0, z1 = box
+    return (TYPES_LUA.replace("__MAP__", map_folder(theater)).replace("__X0__", str(x0)).replace("__X1__", str(x1))
+            .replace("__Z0__", str(z0)).replace("__Z1__", str(z1)).replace("__CELLS__", ""))
+
+
+def cmd_lua(a) -> None:
+
+    if a.spec or a.bbox:
+        theater, (x0, x1, z0, z1) = dump_box(a)
     else:
         theater = a.theater
         if not theater:
             sys.exit("give THEATER (or --spec)")
-        aps = airport_cache.load(theater)
-        dla = a.margin_km / 110.6
-        s, n = min(p["lat"] for p in aps) - dla, max(p["lat"] for p in aps) + dla
-        dlo = a.margin_km / (111.3 * math.cos(math.radians((s + n) / 2)))
-        w, e = min(p["lon"] for p in aps) - dlo, max(p["lon"] for p in aps) + dlo
-    lt = dcs_charts.LiteTerrain(theater)  # projection only: no terrain load
-    from dcs.mapping import LatLng, Point
-
-    corners = [Point.from_latlng(LatLng(la, lo), lt) for la in (s, n) for lo in (w, e)]
-    x0 = math.floor(min(p.x for p in corners) / 10000) * 10000
-    x1 = math.ceil(max(p.x for p in corners) / 10000) * 10000
-    z0 = math.floor(min(p.y for p in corners) / 10000) * 10000
-    z1 = math.ceil(max(p.y for p in corners) / 10000) * 10000
+        x0, x1, z0, z1 = map_box(theater, a.margin_km)
     pats = a.match.split(",") if a.match else DEFAULT_MATCH
     text = (LUA.replace("__MAP__", map_folder(theater)).replace("__X0__", str(x0)).replace("__X1__", str(x1))
             .replace("__Z0__", str(z0)).replace("__Z1__", str(z1)).replace("__CELLS__", "")
@@ -298,7 +389,13 @@ def cmd_lua(a) -> None:
     out = Path(a.out) if a.out else DATA / f"dump_{map_folder(theater)}.lua"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
-    _write_miz(a, theater, out)
+    extra = []
+    if a.with_types:  # a new map: learn every building name in the same flight
+        tl = out.with_name(f"types_{map_folder(theater)}.lua")
+        tl.write_text(types_script(theater, (x0, x1, z0, z1)), encoding="utf-8")
+        extra.append(tl)
+        print(f"Wrote {tl} (type survey of the same area: `scenery.py types {theater} --read` after the flight)")
+    _write_miz(a, theater, out, extra)
     cells = (x1 - x0) // 10000 * ((z1 - z0) // 10000)
     print(f"Wrote {out}\n{cells} squares of 10 km ({(x1 - x0) / 1000:.0f} x {(z1 - z0) / 1000:.0f} km). Mission editor: "
           f"new mission on {theater}, TRIGGERS: MISSION START -> DO SCRIPT FILE -> this file; fly (not paused) until "
@@ -325,8 +422,8 @@ def cmd_import(a) -> None:
     old = {} if a.replace else {b["id"]: b for b in load(a.theater)}
     for oid, t, la, lo, L, W, H in rows:
         t = t.upper()
-        if t.endswith("_CRASH"):
-            continue  # a destroyed model
+        if t.endswith("_CRASH") or any(x in t.lower() for x in DUMP_EXCLUDE):
+            continue  # a destroyed model, or a not-a-target look-alike an older dump wrote
         old[oid] = {"id": oid, "type": t, "lat": round(float(la), 6), "lon": round(float(lo), 6),
                     "l": int(L), "w": int(W), "h": int(H), "category": category_of(t),
                     "military": is_military(t)}
@@ -347,7 +444,9 @@ def cmd_import(a) -> None:
 
 
 def nearby(theater: str, lat: float, lon: float, radius_km: float, category: Optional[str] = None,
-           types: Optional[list[str]] = None) -> list[tuple[float, dict]]:
+           types: Optional[list[str]] = None, sam_sites: bool = False) -> list[tuple[float, dict]]:
+    """(km, building) within radius_km, nearest first. The buildings of DCS's prepared SAM sites
+    are left out unless sam_sites (they are in the way, but they are nobody's target or barracks)."""
     out = []
     # a cheap lat/lon box first (km() is never less than either box distance), then the type regexes
     dlat = radius_km / 110.6 + 1e-9
@@ -355,6 +454,8 @@ def nearby(theater: str, lat: float, lon: float, radius_km: float, category: Opt
     rxs = [re.compile(t, re.I) for t in types] if types else None
     for b in load(theater):
         if category and b["category"] != category:
+            continue
+        if b.get("sam_site") and not sam_sites:
             continue
         if abs(b["lat"] - lat) > dlat or abs(b["lon"] - lon) > dlon:
             continue
@@ -369,13 +470,14 @@ def nearby(theater: str, lat: float, lon: float, radius_km: float, category: Opt
 def cmd_find(a) -> None:
     if not load(a.theater):
         sys.exit(f"no building data for {a.theater}: run `scenery.py lua` in DCS, then `import`")
-    rows = nearby(a.theater, a.lat, a.lon, a.km, a.category)
+    rows = nearby(a.theater, a.lat, a.lon, a.km, a.category, sam_sites=True)
     if not rows:
         print("nothing within", a.km, "km")
         return
     for d, b in rows[:a.limit]:
         print(f"  {d:5.2f} km  {b['category'] or '-':13} {b['type']:36} [{b['lat']:.5f}, {b['lon']:.5f}] "
-              f"{b['l']}x{b['w']}x{b['h']} m  id {b['id']}")
+              f"{b['l']}x{b['w']}x{b['h']} m  id {b['id']}"
+              + ("  PREPARED SAM SITE: for a SAM, not a target" if b.get("sam_site") else ""))
 
 
 def choose_buildings(theater: str, o: dict, center: tuple[float, float]) -> list[dict]:
@@ -394,7 +496,19 @@ def choose_buildings(theater: str, o: dict, center: tuple[float, float]) -> list
         return out
     radius = float(o.get("radius_m", 500)) / 1000
     types = o.get("types")
-    rows = nearby(theater, center[0], center[1], radius, None if types else cat, types)
+    # one compound, one target (ideas Doc 2026-12-29): `categories: [fuel, factory]` takes the
+    # buildings of every category listed (a refinery's tanks AND its sheds), `category:` names it
+    cats = [str(c).lower() for c in (o.get("categories") or [])] or [cat]
+
+    def look(sam_sites=False):
+        if types:
+            return nearby(theater, center[0], center[1], radius, None, types, sam_sites=sam_sites)
+        got = [r for c in cats for r in nearby(theater, center[0], center[1], radius, c, None, sam_sites=sam_sites)]
+        return sorted(got, key=lambda r: r[0])
+
+    # a prepared SAM site's shelters only when nothing else is there (a spec written before
+    # 2026-12-28; the builder warns about it)
+    rows = look() or look(sam_sites=True)
     # size 0 = unknown (DCS gives scenery no bounding box): keep those
     rows = [r for r in rows if not (r[1]["l"] and r[1]["w"]) or r[1]["l"] * r[1]["w"] >= float(o.get("min_area_m2", 60))]
     return [b for _, b in rows[: int(o.get("max_buildings", 6))]]
@@ -422,8 +536,10 @@ def cmd_pick(a) -> None:
 
 def sites(theater: str, link_m: float = 250.0, categories: Optional[set] = None) -> list[dict[str, Any]]:
     """Buildings of one category within link_m of each other, grouped into target sites:
-    [{category, lat, lon, buildings: [...], types: {type: n}}], biggest first."""
-    rows = [b for b in load(theater) if b["category"] and (categories is None or b["category"] in categories)]
+    [{category, lat, lon, buildings: [...], types: {type: n}}], biggest first. Not the shelters
+    of DCS's prepared SAM sites (Syria's 23 S-75 sites used to come out as "Ammo Bunkers")."""
+    rows = [b for b in load(theater) if b["category"] and not b.get("sam_site")
+            and (categories is None or b["category"] in categories)]
     by_cat: dict[str, list] = {}
     for b in rows:
         by_cat.setdefault(b["category"], []).append(b)
@@ -458,16 +574,78 @@ def sites(theater: str, link_m: float = 250.0, categories: Optional[set] = None)
     return out
 
 
+#: compound priority: a site with buildings of several categories is named for the first of these
+COMPOUND_RANK = ("power", "fuel", "commandcenter", "ammo", "comms", "factory", "ware", "allycamp", "derrick", "oil")
+
+
+def compounds(theater: str, link_m: float = 250.0, categories: Optional[set] = None) -> list[dict[str, Any]]:
+    """Target sites across categories (ideas Doc 2026-12-29, "one compound, one target"): every
+    categorised building within link_m of another is one compound, whatever its category, so a
+    refinery's tanks and its sheds are ONE target, not a "Fuel Depot" and a "Works" 70-300 m apart
+    (Ramtha: Jiza, Ghouta East, As-Samra, Hallabat). Bridges stay out (they are their own targets).
+    Each: {category (the main one, COMPOUND_RANK by building count), categories, lat, lon,
+    buildings, types}, biggest first."""
+    rows = [b for b in load(theater) if b["category"] and b["category"] != "bridge" and not b.get("sam_site")]
+    merged = sites_of(rows, link_m)
+    out = []
+    for st in merged:
+        counts: dict[str, int] = {}
+        for b in st["buildings"]:
+            counts[b["category"]] = counts.get(b["category"], 0) + 1
+        # the main category: the highest-ranked one that has enough buildings to count alone
+        main = next((c for c in COMPOUND_RANK if counts.get(c, 0) >= CAT_MIN.get(c, 2)), None) or \
+            max(counts, key=lambda c: counts[c])
+        if categories and main not in categories:
+            continue
+        out.append(dict(st, category=main, categories=sorted(counts, key=lambda c: -counts[c])))
+    return out
+
+
+def sites_of(rows: list[dict], link_m: float) -> list[dict[str, Any]]:
+    """Buildings chained within link_m of each other, as sites (any categories)."""
+    cell: dict[tuple[int, int], list[int]] = {}
+    for k, b in enumerate(rows):
+        cell.setdefault((int(b["lat"] * 200), int(b["lon"] * 120)), []).append(k)
+    seen = [False] * len(rows)
+    out = []
+    for k in range(len(rows)):
+        if seen[k]:
+            continue
+        seen[k] = True
+        group, todo = [k], [k]
+        while todo:
+            q = rows[todo.pop()]
+            ci, cj = int(q["lat"] * 200), int(q["lon"] * 120)
+            for di in (-1, 0, 1):
+                for dj in (-1, 0, 1):
+                    for m in cell.get((ci + di, cj + dj), []):
+                        if not seen[m] and km(q["lat"], q["lon"], rows[m]["lat"], rows[m]["lon"]) * 1000 <= link_m:
+                            seen[m] = True
+                            group.append(m)
+                            todo.append(m)
+        g = [rows[m] for m in group]
+        types: dict[str, int] = {}
+        for b in g:
+            types[b["type"]] = types.get(b["type"], 0) + 1
+        out.append({"lat": sum(b["lat"] for b in g) / len(g), "lon": sum(b["lon"] for b in g) / len(g),
+                    "buildings": g, "types": types})
+    out.sort(key=lambda x: -len(x["buildings"]))
+    return out
+
+
 #: least buildings for a site to count, per category (single industrial sheds and small
 #: bunkers are in every village; one power hub is a real substation)
 CAT_MIN = {"factory": 6, "ware": 3, "allycamp": 4, "ammo": 3, "commandcenter": 2, "power": 1, "fuel": 1,
-           "comms": 1, "derrick": 2}
+           "comms": 1, "derrick": 2, "bridge": 1}
+#: one-building targets are only for IADS nodes (ideas Doc: "one bomb ends them"): power and comms
+SINGLE_OK = {"power", "comms", "bridge"}
 #: suggestion order per base
 CAT_RANK = {"power": 0, "fuel": 1, "commandcenter": 2, "ammo": 3, "factory": 4, "ware": 5, "comms": 6,
-            "allycamp": 7, "derrick": 8}
+            "allycamp": 7, "derrick": 8, "bridge": 9}
 #: what a site of each category is called in a suggested objective name
 CAT_LABEL = {"power": "Power", "fuel": "Fuel Depot", "factory": "Industry", "ware": "Depot", "ammo": "Ammo Bunkers",
-             "comms": "Comms", "commandcenter": "HQ/Barracks", "allycamp": "Camp", "derrick": "Oil Field"}
+             "comms": "Comms", "commandcenter": "HQ/Barracks", "allycamp": "Camp", "derrick": "Oil Field",
+             "bridge": "Bridge"}
 
 
 def cmd_suggest(a) -> None:
@@ -629,18 +807,12 @@ def cmd_types(a) -> None:
         for n, t, la, lo in rows[: a.limit]:
             print(f"  {n:8} {t:44} {category_of(t) or '-':14} [{la:.5f}, {lo:.5f}]")
         return
-    import dcs_charts
-    from dcs.mapping import LatLng, Point
-
-    s_, w_, n_, e_ = a.bbox
-    lt = dcs_charts.LiteTerrain(a.theater)
-    pts = [Point.from_latlng(LatLng(la, lo), lt) for la in (s_, n_) for lo in (w_, e_)]
-    x0 = math.floor(min(p.x for p in pts) / 10000) * 10000
-    x1 = math.ceil(max(p.x for p in pts) / 10000) * 10000
-    z0 = math.floor(min(p.y for p in pts) / 10000) * 10000
-    z1 = math.ceil(max(p.y for p in pts) / 10000) * 10000
-    text = (TYPES_LUA.replace("__MAP__", map_folder(a.theater)).replace("__X0__", str(x0)).replace("__X1__", str(x1))
-            .replace("__Z0__", str(z0)).replace("__Z1__", str(z1)).replace("__CELLS__", ""))
+    if a.bbox:
+        a.spec = None
+        _t, (x0, x1, z0, z1) = dump_box(a)
+    else:  # the whole map (every airfield + 30 km)
+        x0, x1, z0, z1 = map_box(a.theater, 30.0)
+    text = types_script(a.theater, (x0, x1, z0, z1))
     out = Path(a.out) if a.out else DATA / f"types_{map_folder(a.theater)}.lua"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
@@ -653,8 +825,9 @@ def cmd_types(a) -> None:
 
 def military_bases(theater: str, link_m: float = 400.0, min_buildings: int = 6) -> list[dict[str, Any]]:
     """Military buildings within link_m of each other grouped into bases; 'air base' when
-    within 4 km of an airfield, else 'army base'. Biggest first."""
-    pts = [b for b in load(theater) if is_military(b["type"])]
+    within 4 km of an airfield, else 'army base'. Biggest first. DCS's prepared SAM sites are
+    left out: nine buildings round six launcher pads are a SAM site, not a barracks for a FOB."""
+    pts = [b for b in load(theater) if is_military(b["type"]) and not b.get("sam_site")]
     cell: dict[tuple[int, int], list[int]] = {}
     for k, b in enumerate(pts):
         cell.setdefault((int(b["lat"] * 100), int(b["lon"] * 80)), []).append(k)
@@ -871,13 +1044,15 @@ def cmd_airfields_lua(a) -> None:
           f"'Building dump done', then `scenery.py import {a.theater}` (merges into the map's dump).")
 
 
-def _write_miz(a, theater: str, lua: Path) -> None:
-    """--miz: wrap the script in a ready-to-fly mission (dump_miz.py), also in Saved Games/DCS/Missions."""
+def _write_miz(a, theater: str, lua: Path, extra: Optional[list] = None) -> None:
+    """--miz: wrap the script(s) in a ready-to-fly mission (dump_miz.py), also in Saved Games/DCS/Missions
+    (not with --no-install: the cloud computer)."""
     if not getattr(a, "miz", False):
         return
     import dump_miz
 
-    for f in dump_miz.write(theater, [lua], lua.with_name(f"DUMP_{lua.stem}.miz")):
+    for f in dump_miz.write(theater, [lua] + list(extra or []), lua.with_name(f"DUMP_{lua.stem}.miz"),
+                            not getattr(a, "no_install", False), getattr(a, "plain", False)):
         print(f"Wrote mission {f} (fly it: no mission editor steps)")
 
 
@@ -892,6 +1067,10 @@ def main() -> None:
     s.add_argument("--bbox", type=float, nargs=4, metavar=("S", "W", "N", "E"))
     s.add_argument("--match")
     s.add_argument("--out")
+    s.add_argument("--with-types", action="store_true",
+                   help="a new map: the type survey (scenery.py types) of the same area in the same mission")
+    s.add_argument("--no-install", action="store_true", help="--miz: not into Saved Games\\DCS\\Missions")
+    s.add_argument("--plain", action="store_true", help="--miz without pydcs (dump_miz.py --plain)")
     s = sub.add_parser("import")
     s.add_argument("theater")
     s.add_argument("log", nargs="?")
@@ -918,6 +1097,8 @@ def main() -> None:
     s.add_argument("--log")
     s.add_argument("--out")
     s.add_argument("--limit", type=int, default=150)
+    s.add_argument("--no-install", action="store_true", help="--miz: not into Saved Games\\DCS\\Missions")
+    s.add_argument("--plain", action="store_true", help="--miz without pydcs (dump_miz.py --plain)")
     s = sub.add_parser("suggest")
     s.add_argument("spec")
     s.add_argument("--km", type=float, default=25.0, help="only sites this close to a base")

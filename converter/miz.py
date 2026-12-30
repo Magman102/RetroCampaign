@@ -104,6 +104,12 @@ def pad_group_name(first_pad: str, taken: set) -> str:
     taken.add(name)
     return name
 
+#: Unit ids start above every airfield and heliport id of the maps (Syria's go past 200). DCS uses a
+#: pad's unit id as its airbase id, and MOOSE finds airbases by id: a pad with an airfield's id gets
+#: that airfield's aircraft.
+FIRST_UNIT_ID = 10001
+
+
 class MizWriter:
     def __init__(
         self,
@@ -151,6 +157,7 @@ class MizWriter:
         self.settings_source: Optional[str] = None
         self._settings: Optional[dict[str, Any]] = None
         self.m = Mission(game.theater.terrain)
+        self.m.current_unit_id = FIRST_UNIT_ID - 1
         self.wstypes: dict[str, dict[str, list[int]]] = json.loads(
             WSTYPE_FILE.read_text(encoding="utf-8")
         )
@@ -320,9 +327,16 @@ class MizWriter:
                 self.m.groundControl.load_from_dict(ground)
             except Exception as exc:
                 self.warnings.append(f"Combined Arms seats of the settings mission not used ({type(exc).__name__})")
+        from . import acecombat
+
+        # Owner, 2026-12-29: "turn off easy comms". Off whatever the settings mission says,
+        # and in the options table too: every mission carried the owner's own
+        # "easyCommunication = true" there (options.difficulty).
+        self.m.forced_options.easy_communication = False
+        self.m.options.difficulty.easyCommunication = False
         # Plan pillar 5 / owner decision (question 2): always "Fog of war".
         self.m.forced_options.options_view = ForcedOptions.Views.Allies
-        if self.ace:
+        if self.ace and not acecombat.ai_only(self.ace):
             # DCS "Unlimited weapons": every player aircraft, dynamic slots included,
             # keeps its stores; rc_acecombat.lua counts the Ace Combat magazine on top.
             self.m.forced_options.weapons = True
@@ -428,15 +442,48 @@ class MizWriter:
             for cp in self.data["controlPoints"]
             if cp.get("dcsAirbaseId") is not None
         }
+        by_heliport = {
+            cp["ingameHeliport"]["id"]: cp for cp in self.data["controlPoints"] if cp.get("ingameHeliport")
+        }
+        self.ingame_heliports = 0
         for airport in self.m.terrain.airports.values():
+            if airport.id in by_heliport:
+                self._heliport_stock(airport, by_heliport[airport.id])
+                continue
             cp = by_airport.get(airport.id)
             if cp is None or cp["owner"] == "neutral":
                 airport.set_neutral()
                 airport.dynamic_spawn = False
+                if cp is None and airport.runways:
+                    # Players can take it with CTLD (rc_state S.addMapFields): stocked, so that
+                    # it has slots and fuel once it is theirs. Neutral it offers nobody a slot.
+                    airport.unlimited_aircrafts = True
+                    airport.unlimited_munitions = self.munitions == "unlimited"
+                    airport.aircrafts = {}
+                    airport.unlimited_fuel = False
+                    airport.jet_init = JET_FUEL_BASE_T
+                    airport.gasoline_init = airport.diesel_init = airport.methanol_mixture_init = OTHER_FUEL_T
+                    airport.dynamic_spawn = airport.allow_hot_start = airport.dynamic_cargo = True
                 continue
             airport.set_coalition(cp["owner"])
             self._apply_stock(airport, cp, is_dict=False)
             self.limited_airbases.append(airport.name)
+
+    def _heliport_stock(self, airport: Any, cp: dict[str, Any]) -> None:
+        """The map's own heliport as a FOB's pads (converter/ingame.py): stocked like the FARP
+        it replaces, dynamic spawn with unlimited fuel, munitions and aircraft for players."""
+        if cp["owner"] == "neutral":
+            airport.set_neutral()
+        else:
+            airport.set_coalition(cp["owner"])
+        airport.unlimited_aircrafts = True
+        airport.unlimited_fuel = True
+        airport.unlimited_munitions = True
+        airport.aircrafts = {}
+        airport.dynamic_spawn = True
+        airport.allow_hot_start = True
+        airport.dynamic_cargo = True
+        self.ingame_heliports += 1
 
     def _unit_warehouse(self, position: Any, cp: dict[str, Any], stocked: bool, farp: bool = False) -> dict:
         from dcs.terrain.terrain import Airport
@@ -541,6 +588,8 @@ class MizWriter:
             # FARP with dynamic spawn and the warehouse, the group facing as pad 1.
             groups: dict[str, unitgroup.StaticGroup] = {}
             for pad_data in cp.get("helipads", []):
+                if pad_data["kind"] == "ingame":
+                    continue  # the map's own heliport (setup_airports): nothing to place
                 pad = classes[pad_data["kind"]](
                     unit_id=self.m.next_unit_id(), name=pad_data["rcName"], terrain=terrain
                 )
@@ -646,11 +695,14 @@ class MizWriter:
                 continue
             centre = Point(cp["pos"]["x"], cp["pos"]["y"], self.m.terrain)
             if cp["type"] == "fob":
-                # Beside the pads: 150 m from the FOB's reference point, away from pad 1.
-                pad = cp["helipads"][0]
+                # Beside the pads: 150 m from the FOB's reference point, away from pad 1. On a
+                # DCS heliport: the clear spot the campaign maker found (converter/ingame.py).
+                at = cp.get("supplyAt")
+                pad = cp.get("ingameHeliport") or cp["helipads"][0]
                 dx, dy = centre.x - pad["x"], centre.y - pad["y"]
                 length = math.hypot(dx, dy) or 1.0
-                position = Point(centre.x + dx / length * 150, centre.y + dy / length * 150, self.m.terrain)
+                position = (Point(at["x"], at["y"], self.m.terrain) if at else
+                            Point(centre.x + dx / length * 150, centre.y + dy / length * 150, self.m.terrain))
                 group = self.m.static_group(self.countries[cp["owner"]], name, Warehouse.Warehouse, position)
                 group.units[0].name = name  # STATIC:FindByName looks for the unit's name
                 cp["mooseWarehousePos"] = {"x": round(position.x, 2), "y": round(position.y, 2)}
@@ -899,6 +951,8 @@ class MizWriter:
         from dcs.action import DoScriptFile
         from dcs.triggers import TriggerStart
 
+        from . import acecombat
+
         files = [self.moose, Path(data_lua), self.runtime]
         if self.splash != "off":
             # After the campaign: it only watches weapons and adds explosions.
@@ -912,7 +966,8 @@ class MizWriter:
                 raise FileNotFoundError(f"script for the .miz not found: {f}")
         trigger = TriggerStart(comment="RetroCampaign: load MOOSE, data, runtime"
                                + (", Splash Damage" if self.splash != "off" else "")
-                               + (", Ace Combat" if self.ace else ""))
+                               + ((", Ace Combat AI" if acecombat.ai_only(self.ace) else ", Ace Combat")
+                                  if self.ace else ""))
         for f in files:
             ref = self.m.map_resource.add_resource_file(str(f))
             trigger.add_action(DoScriptFile(ref))
@@ -943,14 +998,12 @@ class MizWriter:
         scripts = self.add_scripts(data_lua)
         campaign = self.data["meta"]["campaign"]
         factions = self.data["meta"]["factions"]
-        from . import briefing
+        from . import acecombat, briefing
         from . import weather as wx
 
         try:
             self.briefing = briefing.write(self.m, self.game, self.data, wx.CHOICES[self.weather])
             if self.ace:
-                from . import acecombat
-
                 self.briefing = acecombat.briefing(self.briefing, self.ace)
                 self.m.set_description_text(self.briefing["description"])
                 self.m.set_description_bluetask_text(self.briefing["blue"])
@@ -975,6 +1028,7 @@ class MizWriter:
             "navalGroups": ships,
             "helipads": pads,
             "helipadGroups": self.helipad_groups,
+            "ingameHeliports": self.ingame_heliports,
             "zellLaunchers": zell,
             "airwingWarehouses": air_warehouses,
             "aircraftTemplates": templates,
@@ -988,7 +1042,8 @@ class MizWriter:
             "sceneryTriggers": scenery,
             "splash": self.splash,
             "style": self.ace["style"] if self.ace else None,
-            "unlimitedWeapons": bool(self.ace),
+            "unlimitedWeapons": bool(self.ace) and not acecombat.ai_only(self.ace),
+            "aceAiOnly": acecombat.ai_only(self.ace),
             "briefingImage": self.briefing_image.name if self.briefing_image and self.briefing_image.is_file() else None,
         }
 
@@ -1064,6 +1119,10 @@ def verify_miz(path: Path, data: dict[str, Any], built: dict[str, Any]) -> dict[
                     for cp in data["controlPoints"]
                     if cp.get("dcsAirbaseId") is not None and cp["owner"] != "neutral"
                 }
+            ),
+            # FOBs on the map's own heliports (converter/ingame.py)
+            "heliports": lua.table_from(
+                {cp["ingameHeliport"]["id"]: cp["owner"] for cp in data["controlPoints"] if cp.get("ingameHeliport")}
             ),
             "scripts": lua.table_from(built["scripts"]),
             "csarTemplates": lua.table_from(
@@ -1141,8 +1200,20 @@ def verify_miz(path: Path, data: dict[str, Any], built: dict[str, Any]) -> dict[
                     if w.dynamicSpawn then r.dynamic = r.dynamic + 1 end
                 end
             end
+            r.heliports = 0
+            for id, side in pairs(expected.heliports) do
+                local w = warehouses.airports[id]
+                if not w then err("no warehouse for heliport " .. id)
+                else
+                    if string.lower(w.coalition) ~= side then err("heliport " .. id .. " owner") end
+                    if not (w.dynamicSpawn and w.allowHotStart and w.unlimitedFuel and w.unlimitedMunitions) then
+                        err("heliport " .. id .. " is not stocked like a FARP")
+                    end
+                    r.heliports = r.heliports + 1
+                end
+            end
             for id, w in pairs(warehouses.airports) do
-                if not expected.airbases[id] and string.lower(w.coalition) ~= "neutral" then
+                if not expected.airbases[id] and not expected.heliports[id] and string.lower(w.coalition) ~= "neutral" then
                     err("unused airport " .. id .. " is not neutral")
                 end
             end
@@ -1235,6 +1306,8 @@ def verify_miz(path: Path, data: dict[str, Any], built: dict[str, Any]) -> dict[
         raise AssertionError(f"{path.name}: {found} groups in mission, {placed} placed")
     if built.get("unlimitedWeapons") and not result.unlimitedWeapons:
         raise AssertionError(f"{path.name}: Ace Combat style but unlimited weapons is off")
+    if built.get("aceAiOnly") and result.unlimitedWeapons:
+        raise AssertionError(f"{path.name}: Ace Combat AI only but unlimited weapons is on")
     return {
         "optionsView": result.optionsView,
         "unlimitedWeapons": bool(result.unlimitedWeapons),
@@ -1246,6 +1319,7 @@ def verify_miz(path: Path, data: dict[str, Any], built: dict[str, Any]) -> dict[
         "dynamicSpawnAirbases": result.dynamic,
         "unitWarehouses": result.unitWarehouses,
         "dynamicFarps": result.farps,
+        "ingameHeliports": result.heliports,
         "airwingWarehouseObjects": result.warehouseObjects,
         "groupsInMission": found,
         "scriptActions": len(order),

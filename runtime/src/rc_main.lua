@@ -258,6 +258,30 @@ function RC.statsLine()
 		D.spawnRaised and (D.spawnRaised.groups + D.spawnRaised.statics) or 0)
 end
 
+-- The map's airfields that are no campaign base: neutral, for players to take
+-- (S.addMapFields). Airfields with a runway only, no heliports.
+function RC.addMapFields()
+	if not RC.config.capture.neutralAirfields then
+		return 0
+	end
+	local ok, airbases = pcall(world.getAirbases)
+	local list = {}
+	for _, airbase in ipairs(ok and type(airbases) == "table" and airbases or {}) do
+		local okA, name, point, category, runways = pcall(function()
+			local desc = airbase:getDesc()
+			return airbase:getName(), airbase:getPoint(), desc and desc.category, airbase:getRunways()
+		end)
+		if okA and name and point and category == ((Airbase.Category or {}).AIRDROME or 0) and type(runways) == "table" and #runways > 0 then
+			list[#list + 1] = { name = name, x = point.x, y = point.z }
+		end
+	end
+	local n = S.addMapFields(list)
+	if n > 0 then
+		D.log("airbases: " .. n .. " airfields of the map are neutral and can be taken with CTLD troops or vehicles")
+	end
+	return n
+end
+
 function RC.start()
 	D.log("RetroCampaign " .. RC.VERSION .. " starting")
 	-- MOOSE's per-player "Settings" F10 menu: off. It cluttered the F10 menu and raised
@@ -276,6 +300,7 @@ function RC.start()
 		tostring(meta.campaign), tostring(meta.theater), tostring(meta.factions.blue),
 		tostring(meta.factions.red), #S.cpList, #S.objectiveList))
 
+	D.try("neutral airfields", RC.addMapFields) -- before the save: some may have been taken
 	D.try("persistence load", RC.persist.load)
 	if S.clock.starts == 1 then
 		D.try("transport stock", RC.logistics.stockTransport) -- a new campaign only
@@ -317,6 +342,7 @@ function RC.start()
 			D.try("shop", RC.shop.start) -- after support and jtac: Request support uses both
 			D.try("csar", RC.csar.start) -- after players: Campaign > Downed pilots
 			D.try("menus", RC.players.finishMenus) -- Campaign > Ships, Map mark commands: last
+			D.try("direction", RC.direction.start) -- after the fronts, for the main effort
 			D.try("dress", RC.dress.start) -- after everything that fights
 			D.try("parked", RC.parked.start) -- after the air war: squadrons and their bases
 			D.log(RC.statsLine())

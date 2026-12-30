@@ -18,11 +18,16 @@ missiles, the flak is the threat. Tu-16s with iron bombs give the interceptors a
 
 ## Where the map data came from (all local)
 
-- Routes: DCS's own road graph (rn4), no web router: 1364 of 1364 points on DCS roads.
+- Routes: DCS's own road graph (rn4), no web router: 1363 of 1363 points on DCS roads.
+- FOBs (rebuilt 2026-12-28 after Magman102 saw our pads beside the map's own): Schwarzenbek is DCS's
+  heliport H FRG 04 (6 pads), Dannenberg H FRG 07 (2 pads), Hagenow H GDR 01 (3 pads); slots are
+  under those names. Their command posts, barracks and garages, and Schwerin's (moved 840 m into a
+  real barracks), are the map's own buildings. DCS has nothing at Salzwedel: pads and compound
+  there are ours. Everywhere the ZELL ramps and one warehouse are ours, on checked open ground.
 - Clear ground: DCS terrain layers (surface5) and Retribution's landmap; 0 builder warnings.
 - S-75, Hawk and radar positions: S3ntry's Germany SAM template. The S-75s end up on the drawn
   sites (Warin, Tramm, Ziegendorf, Steffenshagen, Retschow, Hinrichshagen, Barth, Abtshagen).
-- Power stations, shipyards, tank parks, barracks, radio sites: the DCS building dump.
+- Power stations, shipyards, tank parks, barracks, radio sites (Steinhude's is a real mast): the DCS building dump.
 - Runways and parking: Damgarten and Sittensen lengths checked against the DCS Runway layer.
   That layer also counts grass fields (Wismar), so it is only used where a second source agrees.
 

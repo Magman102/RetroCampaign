@@ -45,6 +45,38 @@ Collect, per side:
 - **Who held what**: which towns and airfields each side controlled at the start
   moment; that is the `side:` of every base.
 
+## 2b. The target list, by target set (before any strike objective)
+
+The order of battle gives the bases, units and SAMs; the strike targets need their own list.
+Without it the planner filled targets from whatever buildings stood near a base, which is how
+HQs came out as control towers and "Works" sheds (ideas Doc, 2026-12-29). Real air campaigns
+pick targets by target set and by depth: the Gulf War planners worked from 12 sets, among them
+leadership and C3, electricity, oil, railroads and bridges, military production and storage,
+ports, airfields and air defence.
+
+For each side, search and list (with a source per line) the real targets of each set:
+
+| Set | What to find | Depth band (targets.py) |
+|---|---|---|
+| Command (C3) | national and army HQs, division HQs, signal and radio sites | national: where they stood; division: tactical |
+| Electricity | the power plants and big substations that fed the area | strategic |
+| Oil | refineries, POL storage, pipeline pump stations | strategic (refineries), tactical (fuel dumps) |
+| Rail and bridges | junctions, marshalling yards, the bridges on the supply roads | operational (yards), tactical (bridges) |
+| Production and storage | arms factories, depots, ammunition storage | strategic (factories), operational (depots), tactical (field dumps) |
+| Ports | the harbours, piers and their cranes | operational |
+| Garrisons | the army bases behind the front | operational |
+
+Then map each to the DCS map object: `scenery.py find <map> LAT LON --km 3` (`--category
+power|fuel|bridge|...`); a bridge, a rail yard, a port or a refinery is the real map object
+(`type: scenery, category: bridge`, `ware`, `fuel`), never a placeholder factory beside it (the
+validator warns when a `strike` objective's name says bridge, rail, port or refinery and the
+map object is within 1 km). Keep the list in the spec's comments or NOTES.md: it is what the
+description's "Sources" line points to.
+
+Place them by the rules in `targets.py` (depth bands, 3 km between one side's strike targets,
+nothing but air defence within 3 km of a base, air defence for the operational and strategic
+ones). `layers.py plan` proposes the gaps by the same rules.
+
 ## 3. Equipment to Retribution names
 
 - Run `catalog.py aircraft|ground|ships|groups ... --year <start year> --stock` and pick

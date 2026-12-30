@@ -3,7 +3,7 @@
 -- before RetroCampaign.lua loads (same shape as RC.config; only the keys to change).
 
 RC = RC or {}
-RC.VERSION = "0.5.4"
+RC.VERSION = "0.6.0"
 RC.DATA_FORMAT = 1
 RC.SAVE_FORMAT = 1
 
@@ -105,6 +105,13 @@ RC.config = {
 		-- No new vehicles for a front base below this supply level: they would stand idle
 		-- (rc_theater.supplyFactor), so the money goes to supplies, aircraft or later.
 		reinforceMinSupply = 0.4,
+		-- Rear bases send their line vehicles, all but `keep`, to the front bases of their side
+		-- that have less than `below` x the vehicles they can field: at most perCheck a check,
+		-- on the road `minutes` later. (Red's seven rear bases on The Ramtha Line sat on 63
+		-- vehicles while its front ran dry. In the simulator, 4 players and 90 minutes: red's
+		-- main front had nobody for 1 minute instead of 26. Sent once the front was already
+		-- weak, below = 0.6, they came too late.)
+		reserves = { enabled = true, below = 1.5, keep = 4, perCheck = 40, minutes = 2 },
 		-- Bought supplies (a side short of fuel or ammo at a front base): delivered after
 		-- deliveryMinutes to the base that supplies it (so convoys still carry it, and
 		-- players can cut them off), or to the base itself if none. At most tonsPerCheck
@@ -137,6 +144,25 @@ RC.config = {
 		},
 		defaultStage = 4, -- (the row above that is the old caps)
 		groundPerStage = 0.05, -- each stage above defaultStage: +5 % front reserve for the AI side
+		-- The AI side answers what the players do (owner, 2026-12-30: "players would also be
+		-- doing strikes, clearing sams, and bombing armor groups away from the front, and the
+		-- red ai commander should match that to makeup the balance").
+		--   air     what the players destroyed lately (it halves in halfLifeMinutes; at least
+		--           minDeeds) by kind of job is the share of each kind of attack the commander
+		--           plans and launches, `floor` at least for each.
+		--   losses  for each front vehicle lost beyond the enemy's losses (maxBehind counted at
+		--           most) `share` come again: free, at most perCheck a check, `minutes` later
+		--           by road from the base behind the front, up to `below` x what it can field.
+		--   line    one more line group than frontfocus.evenMargin for every behindPerGroup of
+		--           them, extraGroups at most. The commander's stances count these losses too.
+		--   gather  with less than gatherBelow of the enemy's line the reserve is not fed in
+		--           group by group: it waits for gatherUnits vehicles and up to gatherGroups
+		--           groups leave together.
+		-- In the simulator (6 players, 3 hours) red's main line had 20 vehicles on average
+		-- against blue's 27, without it and procurement.reserves 4 against 21.
+		answer = { enabled = true, halfLifeMinutes = 30, minDeeds = 3, floor = 0.1, maxBehind = 80, share = 2.5,
+			minutes = 10, below = 1.6, perCheck = 36, extraGroups = 6, behindPerGroup = 6,
+			gatherGroups = 6, gatherUnits = 12, gatherBelow = 0.7 },
 		-- The players' side's own AI, by its own active players: a lone pilot gets help,
 		-- a full server keeps the targets for the players.
 		support = {
@@ -311,7 +337,12 @@ RC.config = {
 		motorpools = true,
 		-- fleetStanding: a carrier or LHA also keeps one standing CAP of its own.
 		cap = { onDemand = true, standing = 1, firstMinutes = { 10, 25 }, threatNm = 60, checkSeconds = 60,
-			escortOnThreat = true, escortThreatNm = 100, spreadNm = 40, reserveAircraft = 4, fleetStanding = true },
+			escortOnThreat = true, escortThreatNm = 100, spreadNm = 40, reserveAircraft = 4, fleetStanding = true,
+			-- planWithinLimit: no more CAPs are planned than may still launch
+			-- (air.maxCapPackagesPerSide, the balance stages). With many players near, the
+			-- commander planned one over each of nine bases, and those it could not launch
+			-- took the fighters and the plan's time from every attack.
+			planWithinLimit = true },
 	},
 
 	-- Air war executor (plan section 8.3): MOOSE AIRWING / SQUADRON / AUFTRAG.
@@ -344,7 +375,16 @@ RC.config = {
 		-- PRESSURE: +4. 0 = no limit.
 		-- Share of the AI aircraft allowed while the server is late (frontfocus.budget:
 		-- tight = over lowerMs a frame, slow = over slowMs).
-		loadShare = { tight = 0.75, slow = 0.5 },
+		loadShare = { tight = 1, slow = 0.75 },
+		-- And by the time it has to spare (FF.airRoom, shared by both sides as their aircraft
+		-- caps are, so the side against many players gets more): new combat flights only into
+		-- that room, but always up to minPerSide aircraft over 20 fps; with none left, one
+		-- helicopter or transport flight of a kind per side. At the hard limit nothing. pendingSeconds: how long after its
+		-- launch a flight still counts as to come (its cost shows once it is over the front).
+		-- minShare: minPerSide grows with the side's aircraft cap, so with the players (10
+		-- against 12 players). fit: a package is cut to the room there is, a pair at least,
+		-- in place of a big one that waits.
+		loadRoom = { enabled = true, minPerSide = 4, minShare = 0.25, pendingSeconds = 300, fit = true },
 		maxAircraftPerSide = 24,
 		-- Ramp starts (rc_air, owner 2026-11-29 "hybrid: next flight only"): a queued attack
 		-- package's flights from an airfield stand cold and uncontrolled on the ramp
@@ -427,7 +467,14 @@ RC.config = {
 			-- After the drop a helicopter is taken out of DCS where it landed and its
 			-- airframe goes back to its squadron (MOOSE OPSGROUP:ReturnToLegion), instead
 			-- of flying home (owner). Landed, or despawnSeconds after it arrived.
-			despawnHelicopters = true, despawnSeconds = 240 },
+			despawnHelicopters = true, despawnSeconds = 240,
+			-- Supply flights (owner, 2026-12-29: "supply helicopters or planes should sit on the
+			-- ground for 3 minutes before despawning and adding supplies to the zone", "dont have
+			-- planes resupply farps or fobs"): they land and stand groundSeconds; then the load
+			-- counts and the aircraft goes. Planes land at airfields only (landWithin m of the
+			-- field's centre counts), turning in to land planeTurnIn m out. A helicopter over
+			-- ground DCS will not land it on unloads after hoverSeconds near its place.
+			groundSeconds = 180, landWithin = 6000, planeTurnIn = 60000, hoverSeconds = 600 },
 		-- Squadrons move up (owner): every checkSeconds, per side, up to maxMoves idle
 		-- squadrons move to an own base at least minGain closer to the enemy that their
 		-- aircraft can use and that has parking room. Planes never move to a base on an
@@ -486,6 +533,11 @@ RC.config = {
 		-- 1500 left the same units live). Near a player nothing changes.
 		lowRangeNm = 25,
 		adMinRangeNm = 25,
+		-- What is in DCS is not taken out to spare the server (owner, 2026-12-28: no despawning
+		-- of units once they are spawned): the unit cap counts at the start and for what comes
+		-- later. Only what nobody is near any more still goes, after lingerSeconds. false: ranges
+		-- shrink over the cap, and slowSteps and slowLingerSeconds count.
+		keepSpawned = true,
 		slowSteps = 4, -- range steps per check while the server is slow (else 1)
 		slowLingerSeconds = 60, -- and lingerSeconds then
 		-- Only players bring things back beyond the front range (owner decision). AI
@@ -549,6 +601,7 @@ RC.config = {
 		evenMargin = 2, -- on a hot front neither side has more than this many line groups over the other
 		hideNm = 6,
 		joinNm = 15,
+		maxGap = 900, -- m between neighbours in a line at most: a line is no wider than its groups fill (nil: as wide as its caps and joined fronts ask)
 		spreadSeconds = 180, -- a line moves sideways into its spread places at most this often
 		flank = { enabled = true, minGroups = 6, outset = 1200, short = 200, swingBack = 2500, rerouteMeters = 700,
 			-- The ends of the enemy line: only groups within lineDepth m of it and lineWidth m to
@@ -625,8 +678,12 @@ RC.config = {
 			liveMaxUnitsPerGroup = 6,
 			adaptive = true,
 			raiseMs = 20, -- frame times, ms
-			lowerMs = 30,
-			slowMs = 40,
+			-- Owner, 2026-12-28: "15fps is the hard lower limit and dcs server can only go up to
+			-- 62fps", and more AI aircraft instead. The readings are 1 to 2 fps above DKS-Telemetry's.
+			lowerMs = 50, -- 20 fps: the cap goes down (which takes nothing away: cull.keepSpawned)
+			slowMs = 57, -- 17.5 fps: reinforcements come half as often
+			hardMs = 62, -- 16 fps here, 15 in telemetry: no new AI flights or reinforcements
+			cappedMs = 17.5, -- shorter frames wait for the server's own limit of 62 fps
 			raiseUnits = 50,
 			raiseFeltMs = 4,
 			adjustSeconds = 120, -- between raises
@@ -634,23 +691,54 @@ RC.config = {
 			slowSeconds = 75, -- the same while the server is slow
 			ceilingMinutes = 20,
 			step = 0.1,
-			-- Before it is slow: easeSeconds of readings at easeMs or more (42 fps) cut easeStep
+			-- Before it is slow: easeSeconds of readings at easeMs or more (25 fps) cut easeStep
 			-- of what is live, down to liveUnits at most (owner's log 2026-12-23: ten minutes at
 			-- 34 to 43 fps with the cap still at 800, then 13 fps).
-			easeMs = 24, easeSeconds = 60, easeStep = 0.05,
-			-- The fps readings (FF.watchFrames): two looks at the real clock, paceMs apart, every
-			-- lookSeconds; read every everySeconds over the last windowSeconds. lagOffsetMs:
-			-- median lag to frame time, from the owner's logs. No raise from fullPace on, tight
-			-- from noReservePace on (the share of real time that simulating takes). lostMs: a
-			-- jump of the lag this long is a freeze; the mission time DCS drops in one is not
-			-- counted as lag (FF.lostTime).
-			lookSeconds = 0.25, paceMs = 4, everySeconds = 15, windowSeconds = 30, minNotes = 40,
-			lagOffsetMs = 8, fullPace = 0.6, noReservePace = 0.8, pauseSeconds = 10,
-			lostMs = 200,
+			easeMs = 40, easeSeconds = 60, easeStep = 0.05,
+			-- The fps readings (FF.watchFrames), from settleSeconds into the mission on (the start's
+			-- spawning and road searches freeze DCS): a look at the real clock every
+			-- lookSeconds and a chain of looks every chainSeconds, read every everySeconds over the
+			-- last windowSeconds. evenShare: how many frames have to be about as long as the middle
+			-- one, or the gaps are not the ends of frames. No raise from fullPace on, tight from
+			-- noReservePace on (the share of a frame that simulating takes).
+			settleSeconds = 90,
+			lookSeconds = 0.25, chainSeconds = 2.5, evenShare = 0.75, everySeconds = 15, windowSeconds = 30, minChains = 4,
+			fullPace = 0.6, noReservePace = 0.8, pauseSeconds = 10,
+			-- New AI flights go up only while the server has time for them (FF.airRoom): an
+			-- aircraft in the air takes about loadPerAircraft of its time (LAG_TEST_3 and 4, 700
+			-- ground units: 0.01 to 0.03), and fillMs a frame is what it may fill up to when the
+			-- fronts fight as hard as in the last peakSeconds (without the peakShare highest
+			-- readings). startReserve: kept for the fronts until they fight, down to 0 at startMinutes.
+			-- Tried on the load recorded in LAG_TEST_4: 15 to 21 aircraft on average instead of 13.
+			-- loadPerWatch: that share is this x the ground units awake, loadPerAircraft at most.
+			-- (27 readings of the owner's server, the two hour playtest of 2026-12-30 and
+			-- LAG_TEST_3, fit it to 4 %: 0.014 an aircraft with 280 awake. With the fixed 0.03
+			-- half the aircraft the server could carry stayed at home.) fillMs 50 in place of 60
+			-- keeps the low points over 15 fps with them.
+			loadPerWatch = 0.00005,
+			loadPerAircraft = 0.03, fillMs = 50, peakSeconds = 600, peakShare = 0.2,
+			startReserve = 0.15, startMinutes = 15,
 			logSeconds = 300, -- the fps in the log
 		},
 	},
 
+
+	-- Ground units with nothing to do switch their AI off (rc_rest; LAG_TEST_3 on the owner's
+	-- server, 2026-12-28: every ground unit watching every aircraft is what costs most).
+	rest = {
+		enabled = true,
+		checkSeconds = 10, -- aircraft are read this often
+		groundSeconds = 30, -- and the ground groups this often
+		groundKm = 10, -- an enemy ground group this close keeps them awake
+		playerKm = 10, -- so does an enemy player's aircraft (10 and 8 km in place of 15 and 15: with 12 players over the map 30 units fewer awake)
+		airMarginKm = 8, -- anti-aircraft guns: any enemy aircraft within their reach and this
+		trucks = true, -- the trucks of the sites rest too (about 70 on The Ramtha Line): they never fight
+		maxReachKm = 15, -- sites that reach farther never rest
+		guardReachKm = 12, -- the reach taken for the guards of depots and the like
+		lingerSeconds = 120, -- awake this long after the last reason
+		hitSeconds = 600, -- and after a hit
+		perCheck = 10, -- groups put to rest per check at most (waking is never held back)
+	},
 
 	-- Air defences look after themselves (plan section 11, PositionAirDefenses).
 	defense = {
@@ -759,6 +847,13 @@ RC.config = {
 	capture = {
 		stockShare = 0.25, -- share of the fuel and ammo the new owner finds intact
 		garrisonShare = 0.4, -- share of the attacking base's vehicles that moves in
+		-- The groups at a captured base go on to the next front, or fall back to theirs, if
+		-- it is no farther than this; else they hold where they are (km; on foot).
+		carryOnKm = 120, carryOnFootKm = 25,
+		-- The map's airfields that are not in the campaign: neutral, and taken by landing
+		-- CTLD troops or vehicles there (owner, 2026-12-29). No income and no AI squadrons;
+		-- players get their slots there (missions converted since then) and it is a CTLD load zone.
+		neutralAirfields = true,
 		secureTimeout = 2 * 3600, -- without any delivery the base still opens after this
 		-- The new fronts of a captured base start this share of the road out from it
 		-- (0 = at the base's minimum distance, as Retribution places it by strength).
@@ -1206,9 +1301,35 @@ RC.config = {
 	ground = {
 		enabled = true,
 		-- Front cycle refills (owner 2026-11-30): a line slot without a live group gets one
-		-- from the base's pool, spawned `behind` m behind its place and driving up; a SHORAD
-		-- slot waits shoradMinutes after its vehicle was lost. Live groups are never respawned.
-		refill = { behind = 4000, shoradMinutes = 30, clearRadius = 1500 }, -- (no spawn within clearRadius m of an enemy unit or player)
+		-- from the base's pool, driving up (leave, below); a SHORAD slot waits shoradMinutes
+		-- after its vehicle was lost. Live groups are never respawned.
+		refill = { shoradMinutes = 30, clearRadius = 1500 }, -- (no spawn within clearRadius m of an enemy unit or player)
+		-- Leaving a base (owner, 2026-12-28: "make sure the ai never just spawn in they should
+		-- all have to drive from their motor pool, airbase, or fob"; rc_ground G.leaveFrom).
+		-- What joins a front during a mission starts on the supply road out of the nearest
+		-- motorpool or forward FOB, else at the edge of the base: fobM m from a FOB's centre,
+		-- logistics.airfieldConvoyStart m from an airfield's (clear of its runways), on a road
+		-- within roadM m of there. In column: gapM m between vehicles, stepM m between groups
+		-- that leave within clearSeconds. Not while a player is within hideM m of that place.
+		-- No breakthrough while a new line is on the road, for arriveMinutes at most.
+		-- opening: the lines a mission starts with stand at the front; false: they too drive up.
+		leave = { opening = true, fobM = 800, roadM = 1500, stepM = 130, gapM = 22, clearSeconds = 60, hideM = 2500, arriveMinutes = 25 },
+		-- The second wave (owner, 2026-12-28: "make the fighting on the frontline last a little
+		-- longer before a side breaks through", "only 2 waves that can randomly reinforce when the
+		-- ai commander feels like it or 40%", "the second wave should already be spawned at the
+		-- beginning of the mission and this should only be a beginning of the mission thing";
+		-- rc_ground G.planWaves, G.secondTick). At a mission's start a line stands with `first`
+		-- of its groups, at least minGroups; the rest wait `behind` m behind it (not at a quiet
+		-- front, which is kept thin). They move up
+		-- together when the line is down to callAt of its vehicles, or when the commander
+		-- calls them, by chance about once in commanderMinutes (nil: never), sooner when
+		-- attacking, on his main effort and with an aggressive doctrine, never before
+		-- commanderFirst minutes or on a slow server; also when the fight comes to them. Until they are in the line the
+		-- side is not broken through. Later losses are made good from the bases (leave).
+		-- minUnits: vehicles a line group has at least, as far as the base has them.
+		-- enabled = false: the whole line at the front at once, as before.
+		waves = { enabled = true, first = 0.6, minGroups = 5, minUnits = 3, behind = 5000, callAt = 0.4,
+			commanderMinutes = 30, commanderFirst = 10 },
 		-- At a deploy (mission start, a new front after a capture) every line group spawns
 		-- deployBack m behind its place, toward its base, and drives up into it (at most
 		-- 0.6 x the way back to the base; the main front's frontfocus.mainFront.startBack
@@ -1341,6 +1462,10 @@ RC.config = {
 		maxConvoyTrucks = 4,
 		convoyEscortChance = 0.15,
 		convoyArrivalRadius = 2000,
+		-- ...or roadEndRadius m from the end of its road, if that is within roadEndKm of the base.
+		-- (On The Ramtha Line every road ends 4 to 7 km from the base's centre: no convoy ever
+		-- arrived there, in any of the owner's four logs.)
+		roadEndRadius = 500, roadEndKm = 10,
 		convoyTimeout = 3 * 3600, -- a convoy still on the road after this is recalled
 		-- Convoys do not spawn on top of one another: one whose start is within
 		-- convoySpawnSpacing metres of a start used less than convoySpawnGap seconds ago
@@ -1558,9 +1683,9 @@ RC.config = {
 		maxConvoySeconds = 3600,
 		-- Bought vehicles on a drive longer than maxConvoySeconds are flown (owner): a
 		-- transport helicopter carries vehicles up to heliTons to the base itself, a cargo
-		-- plane up to planeTons (or one tank) to an own airfield within airfieldKm of it.
+		-- plane up to planeTons (or one tank) when the base is an airfield (no planes for FOBs).
 		-- Without a free aircraft the convoy drives. Weights by class (t).
-		vehicleAirlift = { enabled = true, heliTons = 12, planeTons = 40, airfieldKm = 40,
+		vehicleAirlift = { enabled = true, heliTons = 12, planeTons = 40,
 			tons = { TANK = 45, IFV = 14, APC = 12, ATGM = 10, RECON = 8, SHORAD = 12, ARTILLERY = 20, default = 15 } },
 		-- Convoys and helicopters together (owner): a convoy that lost trucks on the road
 		-- is made up by a supply flight at once (when the base is still below
@@ -1696,6 +1821,14 @@ RC.config = {
 			ringLines = 3, -- rings drawn side by side for a thicker line (1 = a single thin line)
 			ringStep = 5, -- metres between them
 			ringFillAlpha = 0.10, -- the inside is tinted in the owner's colour this strongly (0 = none)
+			-- The label is quieter than a base's (baseLook): the plain coalition colour on a
+			-- lighter background, a little smaller (owner 2026-12-28; it was the other way round).
+			labelFontSize = 14,
+			labelBack = { 1, 1, 1, 0.55 },
+			-- labelBlue, labelRed, labelNeutral: text colours (default: RC.colors)
+		},
+		-- FOB, ship and airfield labels ("Gori FOB", "Kutaisi  RUNWAY OK"): these stand out.
+		baseLook = {
 			labelFontSize = 16,
 			labelBack = { 1, 1, 1, 0.85 }, -- label background (more solid than other labels)
 			labelBlue = { 0.05, 0.22, 0.80, 1 }, -- label text, a shade darker than the coalition colour
@@ -1705,7 +1838,7 @@ RC.config = {
 		-- map_drawing_overhaul.md: in-place setters (U1). false = remove and redraw.
 		setters = true,
 		-- Bases (B1 to B3).
-		baseStatus = true, -- B1: the owner's own "supply / runway" line under each base
+		baseStatus = true, -- B1: the owner's own "Kutaisi  RUNWAY OK" label under each airfield
 		statusFontSize = 13,
 		statusOffset = 1200, -- status text this far below a base's ring (m)
 		statusSeconds = 600, -- a status line changes at most this often (s)
@@ -1778,6 +1911,10 @@ RC.config = {
 			-- one smooth red edge across all the fronts (rc_frontline F.edges).
 			edgeGap = 3000, -- the blue and red edges run this far apart, either side of the border (m)
 			edgeSoftness = 6000, -- how smoothly the border bends between groups and bases (m)
+			-- A base counts baseReach m nearer than a group, and at most edgeCrowd groups pull the
+			-- border together, so it stays in front of every base however many enemies stand there.
+			baseReach = 6000,
+			edgeCrowd = 2,
 			edgeReach = 45000, -- drawn only where both sides have a base or line group this close (m)
 			edgeMargin = 25000, -- the grid covers the fronts' bases and groups grown by this (m)
 			edgeMinLength = 6000, -- shorter edge pieces are not drawn (m)
@@ -1801,7 +1938,6 @@ RC.config = {
 		baseRadius = 3000, -- used when a base has no capture radius (carriers, off-map)
 		airfieldLabels = false, -- DCS already prints airfield names; ours would overlap
 		carrierMoveThreshold = 1500, -- redraw a carrier marker after it moved this far (m)
-		fontSize = 16,
 	},
 
 	-- Ground-controlled intercepts (rc_gci; owner: smarter AI by doctrine, after the
@@ -1975,6 +2111,33 @@ RC.config.parked = {
 	failPauseSeconds = 1800,
 }
 
+-- Player direction (rc_direction; owner 2026-12-30: calls and top targets).
+RC.config.direction = {
+	enabled = true,
+	joinCall = true, -- main effort and top targets for a player who enters an aircraft
+	joinDelaySeconds = 15,
+	joinRepeatSeconds = 900, -- the same main effort is not told to a player again within this
+	changeCall = true, -- the side is told when its main effort moves
+	settleSeconds = 30, -- ...once it has stayed there this long
+	messageSeconds = 25,
+	checkSeconds = 10,
+	-- Top targets: numbered on the side's own map.
+	targets = 3,
+	pickSeconds = 60, -- an open number is looked at this often
+	doneShare = 0.2, -- a target is done when this share of it or less is left
+	nearMeters = 25000, -- a target this far from the main effort's base counts half
+	ownBaseFactor = 1.5, -- belongs to that base
+	samFactor = 0.4, -- under a live radar SAM
+	sameKindFactor = 0.4, -- per number that already is the same kind
+	weights = { armour = 1, ammo = 1, fuel = 0.9, factory = 0.8, commandcenter = 0.8, power = 0.7, comms = 0.7,
+		ware = 0.7, warehouse = 0.7, oil = 0.7, derrick = 0.6, other = 0.4 },
+	armourOffset = { 800, 1850 }, -- an armour group's circle is this far off (m): units are never shown
+	armourRadius = 3000,
+	siteMargin = 250, -- a strike site's circle is this much wider than its ring (m)
+	look = { ring = { 0.55, 0.00, 0.75, 1 }, fill = { 0.55, 0.00, 0.75, 0.10 }, text = { 1, 1, 1, 1 },
+		back = { 0.45, 0.00, 0.65, 0.85 }, fontSize = 16 },
+}
+
 -- Convoys as objectives (owner, 2026-12-02: "make one big 10-15 vehicle convoy and have
 -- it as a sort of objective like the foothold supply, attack, and artillery convoys";
 -- "replace, default, 1 hour cooldown, default, attack and arty"). rc_ground sends and
@@ -1996,6 +2159,11 @@ RC.config.convoyOps = {
 		escorts = 2, -- faction AAA / SHORAD in the column (at most a third of it)
 		everySeconds = 3600, -- per side, from one departure to the next
 		firstSeconds = 300, -- the first one, after the mission starts
+		-- Bought vehicles do not wait for the next big convoy: they go in a small one of their
+		-- own (vehiclesApart), the next one at least vehiclesEvery seconds later, also while
+		-- one is on the road (0: never). vehiclesExtra: convoys a side may have on the road
+		-- for them over logistics.maxConvoysPerSide.
+		vehiclesApart = true, vehiclesEvery = 300, vehiclesExtra = 2,
 		arrivalStrength = 0.1, -- base strength added on arrival (on top of the supplies)
 		reward = 40, -- budget for the side that destroys it
 	},

@@ -1037,6 +1037,12 @@ def add_dressing(data: dict[str, Any], warnings: list[str]) -> None:
 def build_data(game: "Game") -> tuple[dict[str, Any], list[str]]:
     exporter = Exporter(game)
     data = exporter.build()
+    from . import ingame
+
+    # FOBs on DCS's own heliports, with the map's own buildings (before the names: an
+    # airwing's warehouse hangs on the pads).
+    data["meta"]["ingameBases"] = ingame.apply(
+        data, game.theater.terrain, getattr(game, "_rc_ingame_bases", None) or {}, ZELL_IN_MIZ, exporter.warnings)
     add_air_names(data)
     add_ctld(data)
     # Retribution fills a "start full" squadron only up to its base's free parking, so

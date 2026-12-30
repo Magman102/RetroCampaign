@@ -485,6 +485,195 @@ retrocampaign_payloads:
       6: '{3C612111-C7AD-476E-8A8E-2485812F4E5C}'
       7: KORD_12_7
       8: PKT_7_62
+retrocampaign_ingame_bases:
+  FOB Schwarzenbek:
+    heliport: H FRG 04
+    heliport_id: 56
+    pads: 6
+    zell:
+    - - -88933.1
+      - -659546.8
+      - 105.0
+    - - -89000.7
+      - -659564.9
+      - 105.0
+    supply:
+    - -88886.9
+    - -659475.9
+    buildings:
+    - type: KASERNE_FRG_02
+      role: command
+      id: '140478187'
+      x: -88801.4
+      y: -660063.7
+    - type: KASERNE_FRG_01
+      role: barracks
+      id: '140478182'
+      x: -88743.4
+      y: -660085.1
+    - type: KASERNE_FRG_01
+      role: barracks
+      id: '140478180'
+      x: -88786.8
+      y: -660122.6
+    - type: KASERNE_FRG_02
+      role: barracks
+      id: '140478185'
+      x: -88855.7
+      y: -660100.9
+    - type: TANK_HANGAR_FRG_01
+      role: garage
+      id: '79542615'
+      x: -88757.0
+      y: -659912.9
+    - type: TANK_HANGAR_FRG_01
+      role: garage
+      id: '79542603'
+      x: -88661.4
+      y: -659931.4
+  FOB Dannenberg:
+    heliport: H FRG 07
+    heliport_id: 59
+    pads: 2
+    zell:
+    - - -131340.5
+      - -620527.1
+      - 75.0
+    - - -131408.1
+      - -620508.9
+      - 75.0
+    supply:
+    - -131314.3
+    - -620758.0
+    buildings:
+    - type: MILITARY_BUILDING_01
+      role: command
+      id: '90652770'
+      x: -131569.7
+      y: -620982.9
+    - type: KASERNE_FRG_02
+      role: barracks
+      id: '135906537'
+      x: -131593.0
+      y: -620924.8
+    - type: MILITARY_BUILDING_02
+      role: barracks
+      id: '254591862'
+      x: -131606.8
+      y: -620973.4
+    - type: MILITARY_BUILDING_01
+      role: barracks
+      id: '90652769'
+      x: -131551.5
+      y: -621034.6
+    - type: TANK_HANGAR_FRG_01
+      role: garage
+      id: '78544976'
+      x: -131382.1
+      y: -620903.6
+    - type: TANK_HANGAR_FRG_01
+      role: garage
+      id: '78544982'
+      x: -131392.1
+      y: -620803.5
+  FOB Hagenow:
+    heliport: H GDR 01
+    heliport_id: 67
+    pads: 3
+    zell:
+    - - -94957.6
+      - -618084.9
+      - 30.0
+    - - -94992.6
+      - -618024.3
+      - 30.0
+    supply:
+    - -94915.1
+    - -618274.6
+    buildings:
+    - type: KASERNE_GDR_02
+      role: command
+      id: '139864074'
+      x: -95062.8
+      y: -618309.0
+    - type: KASERNE_GDR_02
+      role: barracks
+      id: '139864071'
+      x: -95094.4
+      y: -618330.6
+    - type: BARRACK_SMALL
+      role: barracks
+      id: '690184242'
+      x: -95043.2
+      y: -618265.4
+    - type: KASERNE_GDR_01
+      role: barracks
+      id: '139864081'
+      x: -95022.1
+      y: -618354.3
+    - type: TANK_HANGAR_USSR
+      role: garage
+      id: '79595681'
+      x: -95238.4
+      y: -618162.8
+    - type: TANK_HANGAR_USSR_02
+      role: garage
+      id: '79595656'
+      x: -95272.9
+      y: -618199.0
+  FOB Salzwedel:
+    zell:
+    - - -160882.0
+      - -624631.7
+      - 75.0
+    - - -160949.6
+      - -624613.6
+      - 75.0
+    supply:
+    - -160915.8
+    - -624842.6
+  FOB Schwerin:
+    buildings:
+    - type: MILITARY_BUILDING_01
+      role: command
+      id: '91635818'
+      x: -84784.1
+      y: -595942.4
+    - type: KASERNE_GDR_02
+      role: barracks
+      id: '140543896'
+      x: -84857.7
+      y: -595973.3
+    - type: MILITARY_BUILDING_04
+      role: barracks
+      id: '140542003'
+      x: -84815.7
+      y: -595991.6
+    - type: MILITARY_BUILDING_04
+      role: barracks
+      id: '140542004'
+      x: -84686.2
+      y: -595583.7
+    - type: TANKCOVER
+      role: garage
+      id: '140543892'
+      x: -84882.6
+      y: -595750.5
+    - type: TANK_HANGAR_USSR_02
+      role: garage
+      id: '79606008'
+      x: -84769.1
+      y: -595705.4
+    zell:
+    - - -85255.1
+      - -595118.5
+      - 120.0
+    - - -85315.7
+      - -595153.5
+      - 120.0
+    supply:
+    - -85105.4
+    - -595256.0
 ground_forces:
   NATO Hawk Reinfeld: Hawk
   NATO Hawk Ratzeburg: Hawk

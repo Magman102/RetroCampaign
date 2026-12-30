@@ -8,7 +8,8 @@ campaign's save still loads. It also repairs one Mission Editor incompatibility 
 older conversions: the scheduled-reset End Mission text gets a numbered dictionary
 key (DictKey_...) instead of its own text as the key. And it merges each FOB's
 helipads, one static group per pad in older conversions, into one FARP group per
-base, so helicopter groups can spawn there. Fixes in the converter itself (the mission file, the
+base, so helicopter groups can spawn there. And it turns easy communication off (owner,
+2026-12-29). Fixes in the converter itself (the mission file, the
 data file) need a real conversion, which is a new world.
 """
 
@@ -139,6 +140,14 @@ def merge_pads(mission: bytes) -> tuple[bytes, int]:
     return dcs.lua.dumps(table, "mission", 1).encode("utf-8"), removed + shaped
 
 
+EASY_COMMS = re.compile(rb'(\["easyCommunication"\]\s*=\s*)true')
+
+
+def easy_comms_off(data: bytes) -> tuple[bytes, int]:
+    """Easy communication off in the mission's forced options, or in its options table."""
+    return EASY_COMMS.subn(rb"\1false", data)
+
+
 def refresh(miz: Path, runtime: bytes) -> bool:
     with zipfile.ZipFile(miz) as src:
         names = src.namelist()
@@ -149,7 +158,10 @@ def refresh(miz: Path, runtime: bytes) -> bool:
         if DICTIONARY in names:
             mission, dictionary, repaired = repair_dictionary(mission, dictionary)
         mission, merged = merge_pads(mission)
-        if src.read(ENTRY) == runtime and not repaired and not merged:
+        mission, easy = easy_comms_off(mission)
+        options, easy_options = easy_comms_off(src.read("options") if "options" in names else b"")
+        easy += easy_options
+        if src.read(ENTRY) == runtime and not repaired and not merged and not easy:
             print(f"{miz}: already current")
             return True
         fd, tmp = tempfile.mkstemp(suffix=".miz", dir=miz.parent)
@@ -162,11 +174,14 @@ def refresh(miz: Path, runtime: bytes) -> bool:
                     data = mission
                 elif info.filename == DICTIONARY:
                     data = dictionary
+                elif info.filename == "options":
+                    data = options
                 else:
                     data = src.read(info.filename)
                 dst.writestr(info, data, compress_type=info.compress_type)
     shutil.move(tmp, miz)
     print(f"{miz}: runtime replaced" + ("; scheduled-reset text given a numbered dictionary key" if repaired else "")
+          + ("; easy communication off" if easy else "")
           + (f"; FOB helipad groups merged / shaped as the Mission Editor writes them ({merged})" if merged else ""))
     return True
 

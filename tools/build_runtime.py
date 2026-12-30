@@ -39,6 +39,7 @@ MODULES = [
     "rc_convoyops",
     "rc_frontline",
     "rc_frontfocus",
+    "rc_rest",
     "rc_defense",
     "rc_mobilesam",
     "rc_naval",
@@ -61,6 +62,7 @@ MODULES = [
     "rc_parked",
     "rc_events",
     "rc_draw",
+    "rc_direction",
     "rc_selftest",
     "rc_main",
 ]

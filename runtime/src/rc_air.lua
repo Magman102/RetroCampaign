@@ -1516,7 +1516,7 @@ A.ingressPoint = ingressPoint
 -- like any other, A.unitLost). At launch each is wrapped in a FLIGHTGROUP
 -- (FLIGHTGROUP:New), given its AUFTRAG (OPSGROUP:AddMission) and started
 -- (FLIGHTGROUP:StartUncontrolled); it lands at its home field and despawns there
--- (SetHomebase, SetDespawnAfterLanding). These flights skip the AIRWING; the
+-- (SetHomebase, SetDestinationbase, SetDespawnAfterLanding). These flights skip the AIRWING; the
 -- squadron's aircraft are committed from the spawn on. A flight that could not spawn,
 -- or whose aircraft were all destroyed on the ramp, launches through the airwing as
 -- before. Only a few groups per side at a time (maxGroupsPerSide), only where the
@@ -1675,8 +1675,12 @@ function A.rampLaunch(entry, flight, sq, mission, delay)
 	local ok, message = pcall(function()
 		local fg = FLIGHTGROUP:New(r.group)
 		local home = AIRBASE:FindByName(airfieldOf(S.cps[sq.cp]))
-		if home and fg.SetHomebase then
+		-- Both bases: FLIGHTGROUP:New looks its field up by id, and a FOB pad can have the
+		-- same id. With only the home base put right, F-104Gs were sent to land on a FOB's
+		-- helicopter pad and DCS crashed (The Ramtha Line, 2026-12-30).
+		if home then
 			fg:SetHomebase(home)
+			fg:SetDestinationbase(home)
 		end
 		if fg.SetDespawnAfterLanding then
 			fg:SetDespawnAfterLanding()
@@ -1988,6 +1992,17 @@ function A.nonViable(entry, now)
 	return nil
 end
 
+-- Ends the entry's missions that still run, with the reason for the log.
+local function cancelMissions(entry, why)
+	for _, mission in ipairs(entry.missions) do
+		local ok, over = pcall(mission.IsOver, mission)
+		if not (ok and over) then
+			mission.rcCancelReason = why
+			pcall(mission.Cancel, mission)
+		end
+	end
+end
+
 local function isOver(entry)
 	for _, mission in ipairs(entry.missions) do
 		local ok, over = pcall(mission.IsOver, mission)
@@ -2048,12 +2063,16 @@ function A.tick()
 				end
 			end
 			keep[#keep + 1] = entry
-		elseif entry.airlift and not entry.delivered and not isOver(entry)
+		elseif entry.airlift and not entry.delivered and (not isOver(entry) or (entry.unload and A.transportUnit(entry)))
 			and now - entry.launchedAt <= RC.config.air.packageTimeout then
-			A.checkAirlift(entry)
+			if entry.unload then
+				D.try("airlift unload", A.unloadTick, entry, now)
+			else
+				A.checkAirlift(entry)
+			end
 			keep[#keep + 1] = entry
-		elseif entry.airlift and entry.delivered and entry.heli and RC.config.air.airlift.despawnHelicopters
-			and not entry.despawnCancelled and not isOver(entry) then
+		elseif entry.airlift and entry.delivered and (entry.unload or (entry.heli and RC.config.air.airlift.despawnHelicopters))
+			and not entry.despawnCancelled and (entry.unload or not isOver(entry)) then
 			D.try("airlift despawn", A.despawnAirlift, entry, now)
 			keep[#keep + 1] = entry
 		elseif targetGone(entry) and not entry.cancelled then
@@ -2443,15 +2462,47 @@ function A.aircraftBudget(side)
 	-- in the air is called back; new flights wait.
 	local load = RC.frontfocus and RC.frontfocus.load and RC.frontfocus.load() or "ok"
 	local share = load ~= "ok" and (RC.config.air.loadShare or {})[load] or 1
-	return math.floor(budget * share + 0.5)
+	budget = math.floor(budget * share + 0.5)
+	local room = A.loadRoom(side)
+	if room then
+		local c = RC.config.air.loadRoom
+		local least = (load == "ok") and math.max(c.minPerSide or 0, math.floor((c.minShare or 0) * (A.cap("aircraft", side) or 0))) or 0
+		budget = math.min(budget, math.max(least, A.combatAircraftUsed(side) + room))
+	end
+	if RC.frontfocus and RC.frontfocus.full and RC.frontfocus.full() then
+		budget = math.min(budget, A.combatAircraftUsed(side)) -- (the hard limit: no new ones)
+	end
+	return math.max(0, budget)
+end
+
+-- How many more aircraft `side` may send up by the time the server has to spare
+-- (FF.airRoom), less those queued or launched a moment ago: its share is its aircraft cap's
+-- (more against many players). Nil: not known.
+function A.loadRoom(side)
+	local c = RC.config.air.loadRoom or {}
+	local room = c.enabled and RC.frontfocus and RC.frontfocus.airRoom and RC.frontfocus.airRoom()
+	if not room then
+		return nil
+	end
+	local now = D.now()
+	for _, entry in ipairs(A.active) do
+		if not entry.cancelled and (not entry.launched or now - (entry.launchedAt or now) < (c.pendingSeconds or 300)) then
+			room = room - aircraftOf(entry.package)
+		end
+	end
+	if room < 0 then
+		return math.floor(room)
+	end
+	local own, both = A.cap("aircraft", side) or 0, (A.cap("aircraft", "blue") or 0) + (A.cap("aircraft", "red") or 0)
+	return math.floor(room * (both > 0 and own / both or 0.5) + 0.5)
 end
 
 -- The personality's extra aircraft (rc_personality airBudget, owner 2026-12-01): its
 -- factor over the side's budget, rounded; 0 for a neutral profile or with no budget.
 function A.bonusAircraft(side)
 	local base = A.aircraftBudget(side)
-	if base == math.huge then
-		return 0
+	if base == math.huge or (RC.frontfocus and RC.frontfocus.load and RC.frontfocus.load() ~= "ok") then
+		return 0 -- (nor on a server that is behind)
 	end
 	local ab = RC.personality and RC.personality.of(side).airBudget or {}
 	local factor = tonumber(ab.factor) or 1
@@ -2569,7 +2620,11 @@ function A.assign(side, packages)
 	for _, planned in ipairs(packages) do
 		local package = planned
 		if not OFF_BUDGET[planned.task] and planned.task ~= "AIR_ASSAULT" then
-			package = A.fitPackage(planned, A.maxPackage(side, planned.task))
+			local most = A.maxPackage(side, planned.task)
+			if (RC.config.air.loadRoom or {}).fit and budget - used >= 2 then
+				most = math.min(most, budget - used) -- (a pair now rather than four that wait for ever)
+			end
+			package = A.fitPackage(planned, most)
 			package = A.loneGuardCut(side, package)
 		end
 		local loneHeld = package == nil
@@ -2938,7 +2993,9 @@ end
 
 function A.baseCaptured(cp)
 	A.retireWing(cp)
-	D.try("warehouse " .. cp.name, A.ensureWarehouse, cp)
+	if not cp.mapField then
+		D.try("warehouse " .. cp.name, A.ensureWarehouse, cp)
+	end
 	local set = A.stockDcsWarehouse(cp, true)
 	if RC.ctld then
 		D.try("ctld zone " .. cp.name, RC.ctld.baseCaptured, cp)
@@ -3168,8 +3225,9 @@ function A.manageBasing()
 end
 
 ---------------------------------------------------------------------------
--- Airlift (plan 10.4): troops to the front by helicopter, supplies by helicopter
--- (landing) or transport plane (drop from an orbit). `request`:
+-- Airlift (plan 10.4): troops to the front by helicopter, supplies by helicopter or, to
+-- an airfield, by transport plane; supply flights land and stand three minutes before
+-- the load counts (A.unloadTick). `request`:
 --   { side, pos, name, needsHelicopter, onArrive = function(tonsOrNil),
 --     canSource = function(baseCp, tons) (optional: may this base send the load),
 --     onLaunch = function(baseCp, tons) (optional: the flight is on its way) }
@@ -3276,10 +3334,7 @@ function A.despawnAirlift(entry, now)
 	if entry.despawned then
 		if not entry.despawnCancelled and now - entry.despawned >= 2 then
 			entry.despawnCancelled = true
-			for _, mission in ipairs(entry.missions) do
-				mission.rcCancelReason = "it delivered its cargo and was despawned where it landed"
-				pcall(mission.Cancel, mission)
-			end
+			cancelMissions(entry, "it delivered its cargo and was despawned where it landed")
 		end
 		return
 	end
@@ -3292,11 +3347,14 @@ function A.despawnAirlift(entry, now)
 			landed = landed or (okA and inAir == false)
 		end
 	end
-	if not landed and now - (entry.deliveredAt or now) < (cfg.despawnSeconds or 240) then
+	if not landed and not entry.unload and now - (entry.deliveredAt or now) < (cfg.despawnSeconds or 240) then
 		return
 	end
 	local returned = 0
-	for _, mission in ipairs(entry.missions) do
+	if entry.opsGroup then
+		returned = pcall(entry.opsGroup.ReturnToLegion, entry.opsGroup) and 1 or 0
+	end
+	for _, mission in ipairs(entry.opsGroup and {} or entry.missions) do
 		local okG, groups = pcall(mission.GetOpsGroups, mission)
 		for _, og in pairs((okG and type(groups) == "table") and groups or {}) do
 			if og.ReturnToLegion and pcall(og.ReturnToLegion, og) then
@@ -3306,8 +3364,8 @@ function A.despawnAirlift(entry, now)
 	end
 	entry.despawned = now
 	A.stats.airliftsDespawned = (A.stats.airliftsDespawned or 0) + returned
-	D.log(string.format("air: %s airlift helicopter to %s despawned after its drop (%s), back to its squadron",
-		entry.package.side, tostring(entry.airlift.name), landed and "landed" or "time up"))
+	D.log(string.format("air: %s airlift %s to %s despawned after its drop (%s), back to its squadron",
+		entry.package.side, entry.heli and "helicopter" or "plane", tostring(entry.airlift.name), landed and "landed" or "time up"))
 end
 A.liftNote = {} -- "side|kind" -> when "nothing available" was last logged
 
@@ -3321,6 +3379,19 @@ end
 -- the slots of attack helicopters and troop lifts (in Black Sea, where the gunship
 -- squadrons also lift troops, supply flights left no slot for helicopter CAS).
 local SUPPLY_KIND = { supplies = true, frontSupply = true, longHaul = true, vehicles = true } -- (vehicles: bought ones on a long drive)
+
+-- May a transport plane serve this request? Supplies: only an airfield, whose runway is
+-- in order (owner, 2026-12-29: "dont have planes resupply farps or fobs").
+function A.planeServes(request)
+	if request.planeAllowed == false then
+		return false
+	end
+	if not SUPPLY_KIND[request.kind or "supplies"] then
+		return true
+	end
+	local cp = request.destination
+	return cp ~= nil and cp.type == "airbase" and cp.airbaseName ~= nil and not cp.runwayDamaged
+end
 
 -- CAP on demand: aircraft kept free for `side`'s first CAP while it has none queued
 -- or flying (commander.cap.reserveAircraft), else 0.
@@ -3373,7 +3444,8 @@ local function extraFull(side, supply)
 	-- Helicopters and transports have their flight cap only: counted against the
 	-- combat aircraft budget they took the aircraft the planned strikes waited for
 	-- (dcs.log 2026-11-29; A.combatAircraftUsed).
-	return n >= cap
+	local room = n > 0 and A.loadRoom(side)
+	return n >= cap or (room and room < 0) or (RC.frontfocus and RC.frontfocus.full and RC.frontfocus.full()) or false
 end
 
 local function hasTask(sq, task)
@@ -3400,6 +3472,8 @@ function A.airlift(request)
 		return false
 	end
 	local best, bestD, bestHeli = nil, math.huge, false
+	local planes = A.planeServes(request)
+	local unload = SUPPLY_KIND[request.kind or "supplies"] or false
 	for _, sq in ipairs(S.squadronList) do
 		local squad = A.squads[sq.id]
 		local base = S.cps[sq.cp]
@@ -3409,10 +3483,9 @@ function A.airlift(request)
 		if squad and base and sq.side == request.side and can and not A.padResting(sq)
 			and sq.owned - (sq.committed or 0) >= 1 and RC.logistics.canFly(sq, 1, "TRANSPORT") then
 			local d = RC.theater.distance(base.pos, request.pos)
-			-- (A plane only where the request allows one: vehicles need an airfield near the base.)
 			local tons = info.helicopter and (request.heliTons or cfg.heliTons) or (request.planeTons or cfg.planeTons)
 			local ok = (not request.needsHelicopter or info.helicopter)
-				and (info.helicopter or request.planeAllowed ~= false)
+				and (info.helicopter or planes)
 				and (not info.helicopter or d <= cfg.troopRange) and d > 3000
 				and (not request.canSource or request.canSource(base, tons))
 			if ok and d < bestD then
@@ -3424,22 +3497,22 @@ function A.airlift(request)
 		if D.now() - (A.liftNote[slot] or -1e9) >= 1800 then
 			A.liftNote[slot] = D.now()
 			D.log(string.format("air: %s has no free %s for %s", request.side,
-				request.needsHelicopter and ("transport helicopter within " .. math.floor(cfg.troopRange / 1000) .. " km") or "transport aircraft",
+				(request.needsHelicopter or not planes) and ("transport helicopter within " .. math.floor(cfg.troopRange / 1000) .. " km") or "transport aircraft",
 				request.name))
 		end
 		return false
 	end
 	local squad = A.squads[best.id]
-	-- A plane goes to request.planePos when given (an airfield near the destination);
-	-- a helicopter lands beside an airfield, off its runways.
-	local goal = (not bestHeli and request.planePos) or request.pos
+	-- A helicopter lands beside an airfield, off its runways.
+	local goal = request.pos
 	if bestHeli then
 		goal = A.heliLandingPoint(goal)
 	end
 	clearSharedEnroute()
 	local okBuild, mission = pcall(function()
 		if bestHeli then
-			local land = AUFTRAG:NewLANDATCOORDINATE(coordinate(goal), nil, nil, 90)
+			-- (a supply flight stays down until it has unloaded: A.unloadTick takes it out first)
+			local land = AUFTRAG:NewLANDATCOORDINATE(coordinate(goal), nil, nil, unload and cfg.groundSeconds + 240 or 90)
 			-- What MOOSE meant to set, on the mission itself (km/h and metres, as
 			-- SetMissionSpeed/SetMissionAltitude store them); then off the class.
 			local speed, alt = rawget(AUFTRAG, "missionSpeed"), rawget(AUFTRAG, "missionAltitude")
@@ -3465,7 +3538,8 @@ function A.airlift(request)
 			target = { kind = "airlift", id = "airlift-" .. tostring(D.now()), name = request.name, pos = request.pos },
 			flights = { { squadron = best.id, task = "TRANSPORT", n = 1, base = best.cp } } },
 		at = D.now(), missions = {}, committed = {}, groups = {}, launched = true, launchedAt = D.now(),
-		airlift = request, arrivePos = goal, arriveWithin = bestHeli and 900 or 7000, heli = bestHeli,
+		airlift = request, arrivePos = goal, arriveWithin = bestHeli and 900 or cfg.landWithin, heli = bestHeli,
+		unload = unload,
 		tons = bestHeli and (request.heliTons or cfg.heliTons) or (request.planeTons or cfg.planeTons),
 	}
 	ownEnroute(mission)
@@ -3727,7 +3801,123 @@ function A.hunt(side, playerUnit, playerName)
 	return true
 end
 
--- Has an airlift's aircraft reached its destination? Then hand over what it carries.
+-- The transport of an airlift that is still flying (or standing): its DCS unit, or nil.
+function A.transportUnit(entry)
+	for _, name in ipairs(entry.groups) do
+		local ok, group = pcall(Group.getByName, name)
+		if ok and group and group:isExist() then
+			local units = group:getUnits()
+			if units and units[1] then
+				return units[1], name
+			end
+		end
+	end
+	return nil
+end
+
+local function opsGroupOf(entry)
+	for _, mission in ipairs(entry.missions) do
+		local ok, groups = pcall(mission.GetOpsGroups, mission)
+		for _, og in pairs((ok and type(groups) == "table") and groups or {}) do
+			return og
+		end
+	end
+	return nil
+end
+
+-- A supply plane near its airfield: its MOOSE flight gets that field as its destination
+-- and its mission ends, so MOOSE lands it there (FLIGHTGROUP:_CheckGroupDone -> RTB to
+-- the destination base). MOOSE takes a flight of an airwing out one second after it has
+-- parked (onafterArrived): not this one, A.unloadTick does when it has unloaded.
+function A.landTransport(entry, airbaseName, why)
+	local og = entry.opsGroup or opsGroupOf(entry)
+	local airbase = airbaseName and AIRBASE and AIRBASE:FindByName(airbaseName)
+	if not (og and airbase and og.SetDestinationbase) then
+		return false
+	end
+	entry.opsGroup = og
+	og:SetDestinationbase(airbase)
+	og.onafterArrived = function() end
+	entry.assets = entry.assets or {}
+	for _, mission in ipairs(entry.missions) do
+		for _, asset in pairs(type(mission.assets) == "table" and mission.assets or {}) do
+			table.insert(entry.assets, asset)
+		end
+	end
+	cancelMissions(entry, why)
+	for _, asset in ipairs(entry.assets) do
+		asset.isReserved = true -- (its mission is over: MOOSE would give it the next one in the air, COHORT:RecruitAssets)
+	end
+	return true
+end
+
+-- MOOSE may use the aircraft of a landed supply plane again.
+local function freeTransport(entry)
+	for _, asset in ipairs(entry.assets or {}) do
+		asset.isReserved = nil
+	end
+	entry.assets = nil
+end
+
+-- A supply flight (owner, 2026-12-29: "supply helicopters or planes should sit on the
+-- ground for 3 minutes before despawning and adding supplies to the zone"): what it
+-- carries counts once it has stood airlift.groundSeconds at its destination.
+function A.unloadTick(entry, now)
+	local cfg = RC.config.air.airlift
+	local unit = A.transportUnit(entry)
+	local p = unit and unit:getPoint()
+	if not p then
+		return
+	end
+	local request, cp = entry.airlift, entry.airlift.destination
+	local close = RC.theater.distance({ x = p.x, y = p.z }, entry.arrivePos)
+	local okA, inAir = pcall(unit.inAir, unit)
+	if okA and inAir ~= false then
+		entry.flew, entry.landedAt = true, nil
+		if not entry.heli then
+			if cp and cp.owner ~= request.side and entry.landing ~= "home" then
+				-- Its airfield fell: home, with what it carries. (MOOSE takes it in there.)
+				local home = S.cps[entry.package.flights[1].base]
+				if home and home.airbaseName and A.landTransport(entry, home.airbaseName, "its destination was lost") then
+					entry.opsGroup.onafterArrived = nil
+					freeTransport(entry)
+					entry.unload, entry.landing = false, "home"
+					local airbase = AIRBASE:FindByName(home.airbaseName)
+					pcall(entry.opsGroup.RTB, entry.opsGroup, airbase)
+				end
+			elseif not entry.landing and close <= cfg.planeTurnIn then
+				entry.landing = A.landTransport(entry, cp and cp.airbaseName, "it lands to unload") and "there" or nil
+			end
+			return
+		end
+		if close > entry.arriveWithin then
+			entry.nearAt = nil
+			return
+		end
+		entry.nearAt = entry.nearAt or now
+		if now - entry.nearAt < cfg.hoverSeconds then
+			return
+		end
+	elseif not entry.flew or close > entry.arriveWithin then
+		return -- (still at its own base)
+	else
+		if not entry.landedAt then
+			entry.landedAt = now
+			D.log(string.format("air: %s airlift %s to %s is down and unloads (%d s)", request.side,
+				entry.heli and "helicopter" or "plane", tostring(request.name), cfg.groundSeconds))
+		end
+		if now - entry.landedAt < cfg.groundSeconds then
+			return
+		end
+	end
+	entry.delivered, entry.deliveredAt = true, now
+	D.try("airlift arrival", request.onArrive, entry.tons)
+	A.stats.airliftsArrived = (A.stats.airliftsArrived or 0) + 1
+	freeTransport(entry)
+	A.despawnAirlift(entry, now) -- (with its mission over MOOSE would send it home)
+end
+
+-- Has a troop lift reached its destination? Then the troops are down.
 function A.checkAirlift(entry)
 	for _, name in ipairs(entry.groups) do
 		local ok, group = pcall(Group.getByName, name)

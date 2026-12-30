@@ -10,7 +10,8 @@
 -- falls back to that side's average, and with no units at all to the campaign's
 -- line position. The lines are smoothed (Chaikin) and never cross: the blue edge is
 -- kept at least minGap short of the red one.
--- Bases do not shape the line any more; only units do.
+-- Those lines follow the units alone. The drawn border (F.edges) counts the bases too, and
+-- no base is ever behind the enemy's side of it.
 --
 -- Cost: fronts x samples (about 20) x groups (about 20). No grid, no terrain calls
 -- except the optional water test when drawing. Redrawn every draw.front.seconds if a
@@ -135,9 +136,15 @@ function F.frontLines(blueCp, redCp)
 		flot[#flot + 1], blue[#blue + 1], red[#red + 1] = world((b + r) / 2, s), world(b, s), world(r, s)
 	end
 	local where = { blue = {}, red = {} }
+	-- (a group that got past the enemy's base counts at its height: the base still stands)
+	local function height(p)
+		return (p.x - centre.x) * ux + (p.y - centre.y) * uy
+	end
+	local blueEnd, redEnd = height(blueCp.pos), height(redCp.pos)
 	for side, list in pairs(units) do
 		for _, u in ipairs(list) do
-			where[side][#where[side] + 1] = world(u.t, u.s)
+			local t = (side == "blue") and math.min(u.t, redEnd) or (side == "red") and math.max(u.t, blueEnd)
+			where[side][#where[side] + 1] = world(t, u.s)
 		end
 	end
 	return flot, blue, red, { ux = ux, uy = uy }, #units.blue + #units.red, where
@@ -231,22 +238,28 @@ end
 -- (Called for every grid point and both sides, so it keeps no table and takes a square
 -- root only for the points near enough to count: the same sum as before, owner's
 -- dcs.log 2026-12-02: front line 20 ms a check, up to 57.)
+-- A point's `reach` (a base) makes it count that much nearer. `crowd`: at most this many
+-- points pull together. Without it 40 groups counted 6 ln 40 = 22 km nearer than the one
+-- base they stood at, and the line ran far behind the base (owner, 2026-12-30: "include the
+-- bases in calculating the drawing so the line doesnt fall way into the backline").
 local softNearest
-function F.softNearest(points, p, k)
-	return softNearest(points, p, k)
+function F.softNearest(points, p, k, crowd)
+	return softNearest(points, p, k, crowd)
 end
-softNearest = function(points, p, k)
+softNearest = function(points, p, k, crowd)
 	local px, py = p.x, p.y
-	local best2 = math.huge
+	local best2, bestBase = math.huge, math.huge
 	for i = 1, #points do
 		local q = points[i]
 		local dx, dy = q.x - px, q.y - py
 		local d2 = dx * dx + dy * dy
-		if d2 < best2 then
+		if q.reach then
+			bestBase = math.min(bestBase, math.sqrt(d2) - q.reach)
+		elseif d2 < best2 then
 			best2 = d2
 		end
 	end
-	local best = math.sqrt(best2)
+	local best = math.min(math.sqrt(best2), bestBase)
 	local reach = best + 6 * k + 1 -- (beyond this a point adds nothing: e >= 6)
 	local reach2 = reach * reach
 	local sum = 0
@@ -254,14 +267,14 @@ softNearest = function(points, p, k)
 		local q = points[i]
 		local dx, dy = q.x - px, q.y - py
 		local d2 = dx * dx + dy * dy
-		if d2 < reach2 then
-			local e = (math.sqrt(d2) - best) / k
+		if q.reach or d2 < reach2 then
+			local e = (math.sqrt(d2) - (q.reach or 0) - best) / k
 			if e < 6 then
 				sum = sum + math.exp(-e)
 			end
 		end
 	end
-	return best - k * math.log(sum)
+	return best - k * math.log(crowd and math.min(sum, crowd) or sum)
 end
 
 -- The line `offset` metres to one side of `line` (left of its direction for a
@@ -368,7 +381,8 @@ end
 
 -- The front as ONE drawing (owner: "smoothly denote blue and red battle lines, and
 -- maybe combining the two fronts into one bigger drawing"). Every point of the map
--- belongs to the side whose presence is nearer: presence = its bases and the live
+-- belongs to the side whose presence is nearer: presence = its bases (counted baseReach
+-- nearer than they are) and the live
 -- line groups of its fronts (a soft nearest distance, edgeSoftness, so the border
 -- curves smoothly). Where the two meet is the border: half-way between the facing
 -- units, between the bases elsewhere, running on from one front to the next. The
@@ -399,7 +413,7 @@ function F.edges(presence, area)
 	end
 	local k = cfg.edgeSoftness
 	local function field(p)
-		return softNearest(presence.red, p, k) - softNearest(presence.blue, p, k)
+		return softNearest(presence.red, p, k, cfg.edgeCrowd) - softNearest(presence.blue, p, k, cfg.edgeCrowd)
 	end
 	local f = {}
 	for i = 0, nx do
@@ -492,7 +506,7 @@ function F.compute()
 		for _, cp in ipairs(S.cpList) do
 			if (cp.owner == "blue" or cp.owner == "red") and cp.pos and cp.type ~= "offmap" then
 				local list = presence[cp.owner]
-				list[#list + 1] = cp.pos
+				list[#list + 1] = { x = cp.pos.x, y = cp.pos.y, reach = cfg.baseReach }
 			end
 		end
 		result.edges = F.edges(presence, area)

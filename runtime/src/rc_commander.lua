@@ -329,7 +329,7 @@ local LIST_FIELDS = {
 	"ocaTargets", "strikeTargets", "enemyBarcaps", "fleetCps", "darkDefenses",
 	"motorpoolTargets", "assaultTargets", "enemyShipping",
 }
-local MAP_FIELDS = { "barcapsNeeded", "recoveryTargets", "frontStances" }
+local MAP_FIELDS = { "barcapsNeeded", "recoveryTargets", "frontStances", "capRoom" }
 
 -- Shallow, like TheaterState.clone: lists are copied, the persistent lists
 -- (threatening, detecting, priorityQueue) stay shared references.
@@ -1864,8 +1864,21 @@ function C.buildState(side)
 		end
 	end
 	-- What is already queued or flying is covered (plan section 7, turnless note).
-	if RC.config.commander.planAgainstActive and RC.air and RC.air.activePackages then
-		C.applyActive(self, RC.air.activePackages(side))
+	local active = RC.config.commander.planAgainstActive and RC.air and RC.air.activePackages and RC.air.activePackages(side)
+	if active then
+		C.applyActive(self, active)
+	end
+	-- CAPs over land bases that may still launch (rc_air: the CAP limit and what is up).
+	self.capRoom = {}
+	if RC.config.commander.cap.planWithinLimit and RC.air and RC.air.cap then
+		local up = 0
+		for _, entry in ipairs(active or {}) do
+			local over = entry.package.task == "BARCAP" and S.cps[entry.package.target.id]
+			if over and not isFleet(over) then
+				up = up + 1
+			end
+		end
+		self.capRoom.land = math.max(0, RC.air.cap("cap", side) - up)
 	end
 	return self
 end
@@ -2514,10 +2527,17 @@ end
 
 local function PlanBarcap(cp, maxOrders)
 	return packageTask("BARCAP " .. cp.name, targetOfCp(cp), {
-		pre = function(state) return (state.barcapsNeeded[cp.id] or 0) > 0 end,
+		pre = function(state)
+			return (state.barcapsNeeded[cp.id] or 0) > 0 and (isFleet(cp) or not state.capRoom.land or state.capRoom.land > 0)
+		end,
 		propose = function() return { { task = "BARCAP", n = flightSize() } } end,
 		multiplier = maxOrders,
-		eff = function(state) state.barcapsNeeded[cp.id] = state.barcapsNeeded[cp.id] - 1 end,
+		eff = function(state)
+			state.barcapsNeeded[cp.id] = state.barcapsNeeded[cp.id] - 1
+			if state.capRoom.land and not isFleet(cp) then
+				state.capRoom.land = state.capRoom.land - 1
+			end
+		end,
 	})
 end
 
@@ -2774,6 +2794,7 @@ local function StanceTask(front, stance)
 		local enemy = T.lineDeployable(front.enemy)
 		local balance = (enemy == 0) and math.huge or (own / enemy)
 		balance = balance * (front.judgement or 1) * (state.trait and state.trait.stanceBias or 1)
+		balance = balance * (RC.balance and RC.balance.exchange(state.side) or 1)
 		if front.counterattack then
 			balance = balance * state.trait.counterattack.stanceBonus
 		end
@@ -3021,14 +3042,58 @@ local RecoverySupport = compound("RecoverySupport", function(state)
 	return each(state.fleetCps, PlanRecovery)
 end)
 
+-- Attack packages by the kind of job (rc_balance), added to `have`.
+function C.jobsOf(packages, have)
+	have = have or {}
+	for _, package in ipairs(packages) do
+		local job = RC.balance.TASK_JOB[package.task]
+		if job then
+			have[job] = (have[job] or 0) + 1
+		end
+	end
+	return have
+end
+
+function C.jobsActive(side)
+	local list = {}
+	for _, entry in ipairs(RC.air and RC.air.activePackages and RC.air.activePackages(side) or {}) do
+		list[#list + 1] = entry.package
+	end
+	return C.jobsOf(list)
+end
+
 -- nextaction.py order (all twelve roots).
-local ROOT = compound("PlanNextAction", function()
-	return {
+local ROOT = compound("PlanNextAction", function(state)
+	local roots = {
 		{ TheaterSupport }, { ProtectAirSpace }, { DefendBases }, { InterdictReinforcements },
 		{ AttackBattlePositions },
 		{ CaptureBases }, { AttackAirInfrastructure }, { AttackBuildings }, { AttackMotorpools },
 		{ AttackShips }, { DegradeIads }, { RecoverySupport },
 	}
+	-- The players' jobs are answered in kind (rc_balance): the kind of attack furthest behind
+	-- its share goes to the front of the list, the others keep Retribution's order.
+	local weights = state and RC.balance and RC.balance.answerWeights(state.side)
+	if weights then
+		local have = C.jobsOf(C.building or {}, C.jobsActive(state.side))
+		local by = { front = { DefendBases, CaptureBases }, armor = { AttackBattlePositions, AttackMotorpools },
+			sam = { DegradeIads }, strike = { AttackBuildings, AttackAirInfrastructure } }
+		local open = { front = true, armor = true, sam = true, strike = true }
+		local out, moved = { roots[1], roots[2] }, {}
+		for _ = 1, 4 do
+			local job = RC.balance.nextJob(weights, have, open)
+			open[job] = nil
+			for _, root in ipairs(by[job]) do
+				out[#out + 1], moved[root] = { root }, true
+			end
+		end
+		for i = 3, #roots do
+			if not moved[roots[i][1]] then
+				out[#out + 1] = roots[i]
+			end
+		end
+		return out
+	end
+	return roots
 end)
 
 ---------------------------------------------------------------------------
@@ -3404,6 +3469,39 @@ function C.launchOrder(side, packages)
 	local out = {}
 	for i, k in ipairs(keyed) do
 		out[i] = k.package
+	end
+	local answer = RC.balance and RC.balance.answerWeights(side)
+	return answer and C.answerOrder(side, out, answer) or out
+end
+
+-- The attack packages of `list` in turns by kind of job, so the launch slots are shared as
+-- the players share their own jobs (rc_balance).
+function C.answerOrder(side, list, weights)
+	local out, queues, open, have = {}, {}, {}, C.jobsActive(side)
+	local rest = {}
+	for _, package in ipairs(list) do
+		local job = RC.balance.TASK_JOB[package.task]
+		if SUPPORT_PACKAGE[package.task] then
+			out[#out + 1] = package
+		elseif job then
+			queues[job] = queues[job] or {}
+			table.insert(queues[job], package)
+			open[job] = true
+		else
+			rest[#rest + 1] = package
+		end
+	end
+	while true do
+		local job = RC.balance.nextJob(weights, have, open)
+		if not job then
+			break
+		end
+		out[#out + 1] = table.remove(queues[job], 1)
+		have[job] = (have[job] or 0) + 1
+		open[job] = queues[job][1] and true or nil
+	end
+	for _, package in ipairs(rest) do
+		out[#out + 1] = package
 	end
 	return out
 end

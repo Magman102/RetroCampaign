@@ -43,6 +43,18 @@ TYPES = ("track_combine", "motorway", "motorway_steep", "viaduct_motorway", "tra
          "viaduct_link", "viaduct_rail_m", "viaduct_rail_10", "viaduct_rail", "road_tunnel", "rail_tunnel",
          "viaduct_rail_branch", "viaduct_primary_4", "viaduct_primary_5")
 NOT_ROAD = {i for i, n in enumerate(TYPES) if "rail" in n or n == "tramway"}
+#: node ids that are no real junction join roads all over the map (Germany CW: 0xFFFFFFFF = "no
+#: node", and 14672 with 1,346 edges), so a route "teleported" from one airfield to another
+#: through them. A node whose edge ends lie farther apart than this is not a junction.
+NODE_SPREAD_M = 2000.0
+#: edges overshoot their junction (Germany CW: 45 m median, 167 m at the 90th percentile):
+#: stitched as they are, a way runs back and forth at each one and measures ~50 % too long
+JOIN_M = 450.0
+#: a connected piece of the graph with fewer nodes than this is an island (an airfield's own roads)
+ISLAND_NODES = 3000
+#: length factors for route(main_roads=True): convoys keep to the main roads (all >= 1)
+MAIN_FACTOR = {"secondary": 1.2, "secondary_steep": 1.2, "link": 1.1, "link_steep": 1.1, "track": 2.5,
+               "track_combine": 2.5}
 
 
 def rn4_path(theater: str) -> Optional[Path]:
@@ -124,10 +136,19 @@ class RoadNet:
         import numpy as np
 
         cp = cache_path(theater)
-        src = rn4_path(theater)
+        try:
+            src = rn4_path(theater)
+        except SystemExit:  # no DCS install
+            src = None
         if src is None:
-            raise FileNotFoundError("no rn4")
-        if cp.is_file():
+            # no DCS here: the road graph exported on the PC (tiles_export.py), if committed
+            import tiles_export
+
+            cp = tiles_export.rn4_file(theater)
+            if not cp.is_file():
+                raise FileNotFoundError("no rn4")
+            z = np.load(cp)
+        elif cp.is_file():
             z = np.load(cp)
             if str(z["src"][1]) != str(src.stat().st_size):
                 z = None
@@ -152,6 +173,7 @@ class RoadNet:
         self._order = order
         self._sorted = self._key[order]
         self._adj = None
+        self._elen = None
 
     def _segs_near(self, x: float, z: float, r: float):
         import numpy as np
@@ -166,11 +188,14 @@ class RoadNet:
                     out.append(self._order[lo:hi])
         return np.concatenate(out) if out else np.zeros(0, np.int64)
 
-    def nearest(self, x: float, z: float, within: float = 300.0) -> Optional[dict[str, Any]]:
-        """{dist, x, z, edge, seg (point index), t (0..1 along the segment)} of the nearest road."""
+    def nearest(self, x: float, z: float, within: float = 300.0, avoid=None) -> Optional[dict[str, Any]]:
+        """{dist, x, z, edge, seg (point index), t (0..1 along the segment)} of the nearest road
+        (not one of the edges in `avoid`)."""
         import numpy as np
 
         ss = self._segs_near(x, z, within)
+        if avoid:
+            ss = ss[~np.isin(self.seg_edge[ss], list(avoid))]
         if len(ss) == 0:
             return None
         i = self.seg[ss]
@@ -187,36 +212,92 @@ class RoadNet:
         return {"dist": float(dist[j]), "x": float(cx[j]), "z": float(cz[j]), "edge": int(self.seg_edge[ss[j]]),
                 "seg": int(i[j]), "t": float(t[j])}
 
-    def edge_len(self, e: int) -> float:
+    def _edge_lengths(self):
         import numpy as np
 
-        p = self.pts[self.off[e]:self.off[e + 1]].astype(np.float64)
-        return float(np.hypot(*np.diff(p, axis=0).T).sum())
+        if self._elen is None:
+            p = self.pts.astype(np.float64)
+            cum = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+            self._elen = cum[self.off[1:] - 1] - cum[self.off[:-1]]
+        return self._elen
+
+    def edge_len(self, e: int) -> float:
+        return float(self._edge_lengths()[e])
 
     def _graph(self):
+        """Edge ends sorted by node: (node ids, node at the other end, edge), without railways,
+        self-loops and the ids that are no real junction (NODE_SPREAD_M)."""
+        import numpy as np
+
         if self._adj is None:
-            adj: dict[int, list] = {}
-            for e in range(len(self.a)):
-                a, b = int(self.a[e]), int(self.b[e])
-                if a == b or int(self.t[e]) in NOT_ROAD:
-                    continue
-                L = self.edge_len(e)
-                adj.setdefault(a, []).append((b, e, L))
-                adj.setdefault(b, []).append((a, e, L))
-            self._adj = adj
+            a, b = self.a.astype(np.int64), self.b.astype(np.int64)
+            e = np.nonzero((a != b) & ~np.isin(self.t, list(NOT_ROAD)))[0]
+            node = np.concatenate([a[e], b[e]])
+            other = np.concatenate([b[e], a[e]])
+            edge = np.concatenate([e, e])
+            pos = np.concatenate([self.pts[self.off[e]], self.pts[self.off[e + 1] - 1]]).astype(np.float64)
+            o = np.argsort(node, kind="stable")
+            node, other, edge, pos = node[o], other[o], edge[o], pos[o]
+            st = np.concatenate([[0], np.nonzero(np.diff(node))[0] + 1])
+            spread = np.hypot(*(np.maximum.reduceat(pos, st) - np.minimum.reduceat(pos, st)).T)
+            bad = node[st][spread > NODE_SPREAD_M]
+            keep = ~np.isin(node, bad) & ~np.isin(other, bad)
+            self._adj = (node[keep], other[keep], edge[keep])
         return self._adj
+
+    def _neighbours(self, n: int):
+        """[(node, edge)] one road edge away from node n."""
+        import numpy as np
+
+        node, other, edge = self._graph()
+        lo, hi = np.searchsorted(node, n, "left"), np.searchsorted(node, n, "right")
+        return zip(other[lo:hi].tolist(), edge[lo:hi].tolist())
+
+    def _anchor(self, x: float, z: float, within: float) -> Optional[dict[str, Any]]:
+        """The nearest road that belongs to the connected network: an airfield's service roads
+        are islands in the graph (Lubeck, Wittstock, Damgarten...), no way leads off them. Falls
+        back to the nearest road when everything within reach is an island."""
+        avoid: set[int] = set()
+        first = None
+        for _ in range(40):
+            s = self.nearest(x, z, within, avoid)
+            if s is None:
+                return first
+            first = first or s
+            edges = self._island(s["edge"])
+            if edges is None:
+                return s
+            avoid |= edges
+        return first
+
+    def _island(self, edge: int) -> Optional[set[int]]:
+        """The edges of the cut-off piece of the graph this edge is in; None when it is in the
+        connected network (ISLAND_NODES or more)."""
+        seen = {int(self.a[edge]), int(self.b[edge])}
+        todo, edges = list(seen), {edge}
+        while todo and len(seen) < ISLAND_NODES:
+            for m, e in self._neighbours(todo.pop()):
+                edges.add(e)
+                if m not in seen:
+                    seen.add(m)
+                    todo.append(m)
+        return None if len(seen) >= ISLAND_NODES else edges
 
     def _edge_pts(self, e: int, reverse: bool = False) -> list[tuple[float, float]]:
         p = [(float(x), float(z)) for x, z in self.pts[self.off[e]:self.off[e + 1]]]
         return p[::-1] if reverse else p
 
     def route(self, ax: float, az: float, bx: float, bz: float, snap_m: float = 300.0,
-              max_factor: float = 3.0) -> Optional[list[tuple[float, float]]]:
+              max_factor: float = 3.0, main_roads: bool = False) -> Optional[list[tuple[float, float]]]:
         """Shortest way along DCS road edges from the road nearest A to the road nearest B,
-        [(x, z), ...], or None. Dijkstra over the node graph (A* with the straight line)."""
+        [(x, z), ...], or None. Dijkstra over the node graph (A* with the straight line).
+        main_roads: prefer motorways and main roads over lanes and tracks (MAIN_FACTOR)."""
         sa, sb = self.nearest(ax, az, snap_m), self.nearest(bx, bz, snap_m)
         if sa is None or sb is None:
             return None
+        own = self._island(sa["edge"])
+        if own is None or sb["edge"] not in own:  # a way inside one airfield stays there
+            sa, sb = self._anchor(ax, az, snap_m), self._anchor(bx, bz, snap_m)
         if sa["edge"] == sb["edge"]:
             e = sa["edge"]
             p = self._edge_pts(e)
@@ -224,7 +305,8 @@ class RoadNet:
             if (i0, sa["t"]) <= (i1, sb["t"]):
                 return [(sa["x"], sa["z"])] + p[i0 + 1:i1 + 1] + [(sb["x"], sb["z"])]
             return [(sa["x"], sa["z"])] + p[i1 + 1:i0 + 1][::-1] + [(sb["x"], sb["z"])]
-        adj = self._graph()
+        elen = self._edge_lengths()
+        factor = [MAIN_FACTOR.get(n, 1.0) if main_roads else 1.0 for n in TYPES] + [1.0] * 256
         ea, eb = sa["edge"], sb["edge"]
         pa, pb = self._edge_pts(ea), self._edge_pts(eb)
         ia, ib = sa["seg"] - self.off[ea], sb["seg"] - self.off[eb]
@@ -273,8 +355,8 @@ class RoadNet:
                 continue
             if n in ends and g + ends[n][0] < goal_cost:
                 goal, goal_cost = n, g + ends[n][0]
-            for m, e, L in adj.get(n, ()):
-                ng = g + L
+            for m, e in self._neighbours(n):
+                ng = g + float(elen[e]) * factor[int(self.t[e])]
                 if ng < best.get(m, 1e18):
                     best[m] = ng
                     came[m] = (n, e)
@@ -294,9 +376,37 @@ class RoadNet:
         chain.reverse()
         out = list(starts[n][1])
         for e, forward in chain:
-            out += self._edge_pts(e, reverse=not forward)[1:]
-        out += ends[goal][1][1:]
-        return out
+            out = _join(out, self._edge_pts(e, reverse=not forward))
+        return _join(out, ends[goal][1])
+
+
+def _join(p: list, q: list) -> list:
+    """Way p followed by q, both cut where they come closest near the junction (their ends
+    overshoot it: JOIN_M), so the way does not run back and forth there."""
+    def near(w, backwards):
+        idx, L = [], 0.0
+        order = range(len(w) - 1, -1, -1) if backwards else range(len(w))
+        last = None
+        for i in order:
+            if last is not None:
+                L += math.hypot(w[i][0] - w[last][0], w[i][1] - w[last][1])
+            idx.append(i)
+            last = i
+            if L > JOIN_M:
+                break
+        return idx
+
+    if not p or not q:
+        return p + q
+    best = (float("inf"), len(p) - 1, 0)
+    for i in near(p, True):
+        for j in near(q, False):
+            d = math.hypot(p[i][0] - q[j][0], p[i][1] - q[j][1])
+            # the least walking: the gap plus nothing gained by keeping an overshoot
+            if d < best[0] - 1.0:
+                best = (d, i, j)
+    _d, i, j = best
+    return p[:i + 1] + q[j:]
 
 
 def _resample(path: list, k: int) -> list:
@@ -447,7 +557,7 @@ def reroute_off(net: RoadNet, entry: dict[str, Any], terrain) -> list[dict[str, 
         (ex, ez), (tx, tz) = xy(entry[end_key]), xy(sp[-1])
         old_len = sum(math.hypot(*(a - b for a, b in zip(xy(q), xy(p)))) for p, q in zip(sp, sp[1:]))
         old_len += math.hypot(*(a - b for a, b in zip(xy(sp[0]), (ex, ez))))
-        tgt = net.nearest(tx, tz, 2000)
+        tgt = net._anchor(tx, tz, 5000)
         path = net.route(ex, ez, tgt["x"], tgt["z"]) if tgt else None
         if not path or len(path) < 2:
             changes.append({"where": key, "kind": "left", "n": len(sp), "why": "no DCS road toward the base"})

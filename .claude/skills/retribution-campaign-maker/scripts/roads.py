@@ -1,6 +1,11 @@
 """Puts every supply route of a spec on real roads.
 
-    python roads.py SPEC.yaml [--tolerance-m 600] [--refresh] [--only "Gori"] [--snap-charts]
+    python roads.py SPEC.yaml [--dcs] [--tolerance-m 600] [--refresh] [--only "Gori"] [--snap-charts]
+
+--dcs: route on DCS's OWN road graph only (rn4.py, the DCS install's roads\\<Map>.rn4), no
+network at all. The way is the one AI convoys can drive in DCS, with the roads and border
+crossings that map has (Germany CW: the inner German border as it was), so prefer it on a PC
+with DCS. Main roads are preferred over lanes and tracks.
 
 For each route (and its `via` hints, which the road must pass through) it asks OSRM for
 the driving route over OpenStreetMap roads, leg by leg, and shapes it the way the shipped
@@ -93,6 +98,24 @@ def geo_leg(a, b):
     return r
 
 
+def dcs_leg(a, b):
+    """Leg along DCS's own road graph (rn4.py): (geometry, km). None joins them: straight line."""
+    import dcs_charts
+    import rn4
+
+    net = rn4.for_theater(OFFLINE["theater"])
+    if net is None:
+        raise SystemExit("--dcs needs the DCS install's road file (rn4.py); leave --dcs out to use OSRM")
+    lite = OFFLINE.setdefault("lite", dcs_charts.LiteTerrain(OFFLINE["theater"]))
+    (ax, az), (bx, bz) = lite._ll_to_point_transformer.transform(*a), lite._ll_to_point_transformer.transform(*b)
+    way = net.route(ax, az, bx, bz, snap_m=2500, max_factor=4.0, main_roads=True)
+    if not way:
+        print(f"    no DCS road joins {a} and {b}: straight line")
+        return [a, b], km(a, b)
+    pts = [tuple(lite._point_to_ll_transformer.transform(x, z)) for x, z in way]
+    return pts, sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(way, way[1:])) / 1000
+
+
 def valhalla_leg(a, b):
     """Valhalla auto route ignoring access/closures (finds tracks and gated roads OSRM
     will not use, e.g. mountain gorges); (geometry, km) or None."""
@@ -155,8 +178,8 @@ def road_leg(s, t, log):
     farthest point each side still reachable by road without a detour."""
     straight = km(s, t)
     geom, dist = osrm_leg(s, t)
-    if not is_detour(dist, straight):
-        return [(p[0], p[1], True) for p in geom], dist, None
+    if OFFLINE.get("dcs") or not is_detour(dist, straight):
+        return [(p[0], p[1], len(geom) > 2) for p in geom], dist, None
     v = valhalla_leg(s, t)
     if v and not is_detour(v[1], straight):
         log(f"    leg {s}->{t}: closed for OSRM, Valhalla found {v[1]:.0f} km (tracks/gated road)")
@@ -203,6 +226,8 @@ def road_leg(s, t, log):
 
 def osrm_leg(a: tuple[float, float], b: tuple[float, float]) -> tuple[list[tuple[float, float]], float]:
     """Road geometry [(lat, lon)...] and length in km from a to b (both (lat, lon))."""
+    if OFFLINE.get("dcs"):
+        return dcs_leg(a, b)
     if OFFLINE["on"]:
         return geo_leg(a, b)
     url = f"{OSRM}{a[1]:.6f},{a[0]:.6f};{b[1]:.6f},{b[0]:.6f}?overview=full&geometries=geojson"
@@ -353,6 +378,18 @@ def r5(p) -> list[float]:
     return [round(p[0], 5), round(p[1], 5)]
 
 
+def past_gap(flags, cum, i: int, step: int, spawn_km: float) -> int:
+    """A route end reached from its base only by a straight gap (the airfield's own roads are cut
+    off from the network: King Hussein Air College on the Syria map) has no road behind it for the
+    convoys to form up on: move it one convoy spawn further along the road it starts on."""
+    if not 0 <= i - step < len(flags) or flags[i - step]:
+        return i
+    j = i
+    while 0 < j + step < len(flags) - 1 and flags[j + step] and abs(cum[j] - cum[i]) < spawn_km:
+        j += step
+    return j if abs(cum[j] - cum[i]) >= 0.9 * spawn_km and cum[-1] > 4 * spawn_km else i
+
+
 def shape(line, a, off0: float | None = None, off1: float | None = None) -> dict:
     """Route ends, waypoints and convoy spawns from a full base-to-base road line."""
     flags = [p[2] if len(p) > 2 else True for p in line]
@@ -371,6 +408,7 @@ def shape(line, a, off0: float | None = None, off1: float | None = None) -> dict
         i0 += 1
     while i1 > 0 and not flags[i1]:
         i1 -= 1
+    i0, i1 = past_gap(flags, cum, i0, 1, a.spawn_km), past_gap(flags, cum, i1, -1, a.spawn_km)
     if i1 <= i0:
         i0, i1 = 0, len(line) - 1
     core = line[i0:i1 + 1]
@@ -442,6 +480,8 @@ def main() -> None:
     p.add_argument("--end-offset-km", type=float, default=3.5, help="route ends this far out of each base")
     p.add_argument("--spawn-km", type=float, default=4.0, help="convoy spawn length along the road")
     p.add_argument("--spawn-step-km", type=float, default=0.15, help="convoy spawn point spacing")
+    p.add_argument("--dcs", action="store_true",
+                   help="route on DCS's own road graph (rn4.py) only: offline, the roads this map really has")
     p.add_argument("--refresh", action="store_true", help="ask OSRM again (default: reuse cached road lines)")
     p.add_argument("--only", default="", help="only routes whose from/to contains this text")
     p.add_argument("--snap-charts", action="store_true",
@@ -452,6 +492,7 @@ def main() -> None:
     spec = yaml.safe_load(spec_path.read_text(encoding="utf-8"))
     cid = spec["campaign"]["id"]
     OFFLINE["theater"] = spec["campaign"]["theater"]
+    OFFLINE["dcs"] = a.dcs
     cache_path = spec_path.parent / f"{cid}.roads.json"
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.is_file() else {}
     cps = cp_positions(spec)
@@ -485,10 +526,11 @@ def main() -> None:
                     gaps.append(gap)
                 total += dist
                 line += seg if not line else seg[1:]
-                time.sleep(0.4)  # be polite to the public demo servers
+                if not OFFLINE.get("dcs"):
+                    time.sleep(0.4)  # be polite to the public demo servers
             line = [(round(p[0], 6), round(p[1], 6), bool(p[2])) for p in line]
         e = {"from": r["from"], "to": r["to"], "hints": r.get("via", []), "road_km": round(total, 1),
-             "straight_km": round(km(stops[0], stops[-1]), 1), "gaps": gaps, "source": "OSRM / OpenStreetMap",
+             "straight_km": round(km(stops[0], stops[-1]), 1), "gaps": gaps, "source": "DCS road graph (rn4)" if OFFLINE.get("dcs") else "OSRM / OpenStreetMap",
              "params": {k: getattr(a, k) for k in ("tolerance_m", "max_spacing_km", "end_offset_km",
                                                     "spawn_km", "spawn_step_km")}}
         # Retribution joins each route end to the control point NEAREST it: shrink an

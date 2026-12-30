@@ -189,6 +189,21 @@ local function drawIcon(ids, icon, pos, size, color)
 	drawStrokes(ids, icon, pos, size, outline, body)
 end
 
+-- An owner's label colour in a look (draw.targetLook for strike targets, draw.baseLook
+-- for bases), else the coalition's own.
+local function labelColor(owner, l)
+	if owner == "blue" then
+		return l.labelBlue or RC.colors.blue
+	elseif owner == "red" then
+		return l.labelRed or RC.colors.red
+	end
+	return l.labelNeutral or RC.colors.neutral
+end
+
+local function baseLook()
+	return RC.config.draw.baseLook or {}
+end
+
 local function hasFobBuilding(cp)
 	for _, objective in ipairs(S.objectiveList) do
 		if objective.cp == cp.id and objective.kind == "building" and objective.category == "fob" then
@@ -236,7 +251,8 @@ local function drawBase(cp)
 		end
 		if cp.type ~= "airbase" or cfg.airfieldLabels then
 			local labelAt = { x = pos.x - radius * 1.2, y = pos.y }
-			add(ids, D.drawText(labelAt, cp.name, color, RC.colors.textBack, cfg.fontSize))
+			local l = baseLook()
+			add(ids, D.drawText(labelAt, cp.name, labelColor(cp.owner, l), l.labelBack or RC.colors.labelBack, l.labelFontSize or 16))
 		end
 		cp.drawnPos = pos
 	end)
@@ -281,6 +297,8 @@ local function isSite(objective)
 	-- (IADS power plants, comms sites and command posts are strike targets too: owner, map test 2026-11-28)
 	return (objective.kind == "building" or objective.kind == "iadsBuilding") and not NO_ICON[objective.category]
 end
+
+R.isSite, R.siteName = isSite, SITE_NAME -- (rc_direction)
 
 local function removeIds(ids)
 	for _, id in ipairs(ids) do
@@ -341,6 +359,8 @@ local function geometry(objective)
 	R.geo[objective.id] = geo
 	return geo
 end
+
+R.siteGeometry = geometry -- (rc_direction)
 
 -- Who sees the building boxes (the ring, label and plate are for everyone).
 local function detailCoalitions(owner)
@@ -436,21 +456,11 @@ local function drawRing(geo, status, owner)
 	return main, extra
 end
 
-local function labelColor(owner)
-	local l = look()
-	if owner == "blue" then
-		return l.labelBlue or RC.colors.blue
-	elseif owner == "red" then
-		return l.labelRed or RC.colors.red
-	end
-	return l.labelNeutral or RC.colors.neutral
-end
-
 -- Above the ring's north-west edge (x is north); the text runs east from there.
 local function drawLabel(objective, geo, text)
 	local l = look()
 	local where = { x = geo.c.x + geo.r + 60, y = geo.c.y - geo.r }
-	return D.drawText(where, text, labelColor(objective.owner), l.labelBack or RC.colors.labelBack,
+	return D.drawText(where, text, labelColor(objective.owner, l), l.labelBack or RC.colors.labelBack,
 		l.labelFontSize or RC.config.draw.siteFontSize)
 end
 
@@ -767,8 +777,8 @@ end
 R.texts = {} -- key -> { id, text, coalition, x, y }
 
 -- `minGap` (s): a text that only changed its words waits this long since its last
--- change (fewer network updates for busy bases).
-local function showText(key, pos, text, color, coalitionId, size, minGap)
+-- change (fewer network updates for busy bases). `back`: the background colour.
+local function showText(key, pos, text, color, coalitionId, size, minGap, back)
 	local t = R.texts[key]
 	local x, y = math.floor(pos.x), math.floor(pos.y)
 	if t and t.coalition == coalitionId and t.x == x and t.y == y then
@@ -780,7 +790,7 @@ local function showText(key, pos, text, color, coalitionId, size, minGap)
 			return
 		end
 	end
-	local id = D.drawText(pos, text, color, RC.colors.labelBack, size or RC.config.draw.statusFontSize, coalitionId)
+	local id = D.drawText(pos, text, color, back or RC.colors.labelBack, size or RC.config.draw.statusFontSize, coalitionId)
 	if id then
 		if t then
 			D.removeMark(t.id)
@@ -816,21 +826,11 @@ end
 R.capturedAt = {} -- cp id -> { at, owner } after a change of owner seen by the drawing
 R.lastOwner = {}
 
+-- An airfield's label, written like a strike target's. (No supply figures: owner
+-- 2026-12-28, too long; they are on the Supply page of the F10 menu.) FOBs and ships
+-- have their name label only.
 local function statusLine(cp)
-	local parts = { cp.name }
-	if RC.logistics.enabled() and RC.logistics.level then
-		local stock = RC.logistics.stockOf(cp)
-		-- In steps of 5 (% and t), so the line changes (one setMarkupText) only now and then.
-		local function step5(v)
-			return math.floor(v / 5 + 0.5) * 5
-		end
-		parts[#parts + 1] = string.format("supply %d%% (fuel %d t, ammo %d t)", step5(RC.logistics.level(cp) * 100),
-			step5(stock.fuel or 0), step5(stock.ammo or 0))
-	end
-	if cp.type == "airbase" then
-		parts[#parts + 1] = cp.runwayDamaged and "runway DAMAGED" or "runway OK"
-	end
-	return table.concat(parts, " - ")
+	return cp.name .. "  " .. (cp.runwayDamaged and "RUNWAY DAMAGED" or "RUNWAY OK")
 end
 
 local function flashTick(_, time)
@@ -859,10 +859,11 @@ local function baseExtras(cp)
 	local pos = cp.drawnPos or basePosition(cp)
 	local radius = cp.captureRadius or cfg.baseRadius
 	local color = RC.colors[cp.owner] or RC.colors.neutral
-	-- B1: the owner's own status line, under the base (x is north).
-	if cfg.baseStatus and (cp.owner == "blue" or cp.owner == "red") then
-		showText("bstat:" .. cp.id, { x = pos.x - radius * 1.2 - cfg.statusOffset, y = pos.y }, statusLine(cp), color,
-			D.sideId(cp.owner), nil, cfg.statusSeconds)
+	-- B1: the owner's own runway label, under an airfield (x is north).
+	if cfg.baseStatus and cp.type == "airbase" and (cp.owner == "blue" or cp.owner == "red") then
+		local l = baseLook()
+		showText("bstat:" .. cp.id, { x = pos.x - radius * 1.2 - cfg.statusOffset, y = pos.y }, statusLine(cp),
+			labelColor(cp.owner, l), D.sideId(cp.owner), l.labelFontSize or 16, cfg.statusSeconds, l.labelBack)
 	else
 		hideText("bstat:" .. cp.id)
 	end
@@ -1089,6 +1090,8 @@ local function intelRefresh()
 	end
 end
 
+R.intelRefresh = intelRefresh -- (rc_direction: a new main effort shows at once)
+
 ---------------------------------------------------------------------------
 -- U3: marks per part of the map, each with its own budget (logged once).
 ---------------------------------------------------------------------------
@@ -1170,8 +1173,10 @@ function R.refresh()
 				drawPlateAt(ids, e.pos, half, code, color, fill)
 			else -- a small owner ring and the code above its north-west edge, like a site label
 				add(ids, D.drawCircle(e.pos, half, color, { color[1], color[2], color[3], 0.15 }, 1))
-				add(ids, D.drawText({ x = e.pos.x + half + 60, y = e.pos.y - half }, code, color, RC.colors.labelBack,
-					cfg.siteFontSize))
+				-- (a FOB in the bases' look, a motorpool in the strike targets')
+				local l = (e.kind == "fob") and baseLook() or look()
+				add(ids, D.drawText({ x = e.pos.x + half + 60, y = e.pos.y - half }, code, labelColor(e.side, l),
+					l.labelBack or RC.colors.labelBack, l.labelFontSize or cfg.siteFontSize))
 			end
 			if e.kind == "fob" and cfg.farpPads and (e.side == "blue" or e.side == "red") then
 				add(ids, D.drawText({ x = e.pos.x - half * 1.6, y = e.pos.y - half }, "FARP pad", color, RC.colors.labelBack,

@@ -1132,8 +1132,12 @@ function W.cullTick(initial)
 	local rest = wantedUnits(c.range, anchors, pins)
 	local before = c.range
 	local beforeAd = c.adRange
-	local slow = RC.frontfocus and RC.frontfocus.load and RC.frontfocus.load() ~= "ok"
-	if firstN + rest > limit then
+	local behind = RC.frontfocus and RC.frontfocus.load and RC.frontfocus.load() ~= "ok"
+	local keep = cfg.keepSpawned and not initial
+	local slow = behind and not keep -- (then it may take things out sooner)
+	if keep and firstN + rest > limit then
+		-- (nothing more comes, and nothing goes for it)
+	elseif firstN + rest > limit then
 		if lod and not hold then
 			hold = true
 			firstN = firstUnits(ad, pins, hold)
@@ -1154,7 +1158,7 @@ function W.cullTick(initial)
 			end
 			steps = steps - 1
 		end
-	elseif slow then
+	elseif behind then
 		-- (nothing comes back while the server is behind)
 	elseif c.adRange < full then
 		local wider = math.min(full, c.adRange / cfg.step)

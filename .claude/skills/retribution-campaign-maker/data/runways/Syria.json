@@ -400,6 +400,13 @@
    "width_m": 30
   }
  },
+ "H4 Emergency": {
+  "manual": {
+   "length_m": 1600,
+   "note": "Baghdad highway strip near H4: DCS surface5 runway about 1,608 m",
+   "surface": "asphalt"
+  }
+ },
  "Haifa": {
   "osm": {
    "length_m": 1318,

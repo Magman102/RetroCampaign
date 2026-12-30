@@ -1,6 +1,7 @@
 """Repairs to a campaign's theater before Retribution generates the game.
 
-Two things some campaigns leave out, which the server campaign needs:
+Fronts too close together become one (`merge_close_fronts`), and two things some
+campaigns leave out, which the server campaign needs:
 
 * Supply routes. Air-only campaigns (WRL "Battle for Syria North") connect no bases
   at all, so Retribution creates no front line, no ground units and no convoys.
@@ -9,7 +10,7 @@ Two things some campaigns leave out, which the server campaign needs:
 * Helipads. A FOB without pads can base no helicopters and gets no airwing.
   `add_fob_pads` gives such a FOB a row of pads.
 
-Both run on the theater before GameGenerator, so everything Retribution derives
+All run on the theater before GameGenerator, so everything Retribution derives
 from them (front lines, starting ground units, stances, squadrons) is its own work.
 
 "Clear" is judged with Retribution's landmap, the only terrain knowledge available
@@ -34,6 +35,9 @@ MAX_SEA_M = 400.0  # a river or a harbour basin, not a bay
 MAX_EXCLUDED_SHARE = 0.45  # of the line inside exclusion zones
 MAX_EXCLUDED_RUN_M = 9000.0  # one unbroken stretch of exclusion zone (a ridge)
 ROUTE_STEP_M = 1.0e9  # two points: DCS finds the road between them itself
+
+MERGE_KM = 30.0  # two fronts closer than this are one battle (merge_close_fronts)
+MERGE_KEY = "retrocampaign_merge_fronts_km"  # campaign yaml: another distance, 0 = leave them
 
 PAD_COUNT = 4
 PAD_SPACING_M = 60.0
@@ -291,6 +295,93 @@ def add_missing_links(theater: Any) -> list[dict[str, Any]]:
     return made
 
 
+def _front_point(a: Any, b: Any) -> tuple[float, float]:
+    """Where the front between two bases starts: half-way along their supply route
+    (both start at full strength)."""
+    points = [(p.x, p.y) for p in a.convoy_routes.get(b, ())] or [
+        (a.position.x, a.position.y), (b.position.x, b.position.y)]
+    lengths = [math.dist(p, q) for p, q in zip(points, points[1:])]
+    left = sum(lengths) / 2
+    for (p, q), length in zip(zip(points, points[1:]), lengths):
+        if length > 0 and left <= length:
+            t = left / length
+            return p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
+        left -= length
+    return points[-1]
+
+
+def _reaches(start: Any, goal: Any, side: Any) -> bool:
+    """Is there a way from one base to the other over supply routes between bases of `side`?"""
+    seen, queue = {id(start)}, [start]
+    while queue:
+        cp = queue.pop()
+        if cp is goal:
+            return True
+        for other in cp.connected_points:
+            if id(other) not in seen and other.starting_coalition == side:
+                seen.add(id(other))
+                queue.append(other)
+    return False
+
+
+def merge_close_fronts(theater: Any, min_km: float = MERGE_KM) -> list[dict[str, Any]]:
+    """Fronts closer together than `min_km` become one. Returns the fronts taken out.
+
+    Owner, 2026-12-28: the lines look thin "partly because of the amount of fronts in
+    close proximity". Every front takes its own share of a base's vehicles and of the
+    units a server can carry, so two fronts 17 km apart are two thin lines side by side.
+
+    The front of the bigger bases stays (airfields before FOBs, then the one with more
+    room between its bases); of the other the supply route between the two sides goes,
+    before Retribution shares out the ground units. Its bases stay in the war: only a
+    front whose two bases have a way to the kept front's bases behind their own lines
+    is taken out, so they feed that front, and are next in line when it moves. A front
+    with no such way (Ratzeburg's, 17 km from Luebeck's) stays.
+    """
+    from game.theater.controlpoint import Airfield
+
+    if min_km <= 0:
+        return []
+    fronts = []
+    for a in theater.controlpoints:
+        for b in a.connected_points:
+            if _opposing(a, b) and a.starting_coalition.is_blue:
+                fields = sum(isinstance(cp, Airfield) for cp in (a, b))
+                fronts.append((fields, a.position.distance_to_point(b.position), a, b, _front_point(a, b)))
+    fronts.sort(key=lambda f: (-f[0], -f[1], f[2].name, f[3].name))
+    kept: list[tuple[Any, Any, tuple[float, float]]] = []
+    merged = []
+    for _, _, a, b, point in fronts:
+        near = sorted((math.dist(point, k[2]) / 1000, i) for i, k in enumerate(kept))
+        into = next(((km, kept[i]) for km, i in near if km < min_km
+                     and _reaches(a, kept[i][0], a.starting_coalition)
+                     and _reaches(b, kept[i][1], b.starting_coalition)), None)
+        if into is None:
+            kept.append((a, b, point))
+            continue
+        for x, y in ((a, b), (b, a)):
+            x.connected_points.remove(y)
+            x.convoy_routes.pop(y, None)
+            x.convoy_spawns.pop(y, None)
+            x.stances.pop(y.id, None)
+        km, (ka, kb, _) = into
+        merged.append({"a": a.name.strip(), "b": b.name.strip(), "km": round(km, 1),
+                       "into": f"{ka.name.strip()} - {kb.name.strip()}"})
+    if merged:
+        log.warning("%d of %d fronts merged into the one beside them (under %g km apart): %s", len(merged), len(fronts), min_km,
+                    ", ".join(f"{m['a']} - {m['b']} into {m['into']} ({m['km']} km)" for m in merged))
+    return merged
+
+
+def merge_distance(campaign_data: dict[str, Any]) -> float:
+    """The campaign's own distance (MERGE_KEY), or MERGE_KM."""
+    value = campaign_data.get(MERGE_KEY, MERGE_KM)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        log.warning("%s must be a number of km; using %g", MERGE_KEY, MERGE_KM)
+        return MERGE_KM
+    return float(value)
+
+
 def add_fob_pads(theater: Any) -> list[str]:
     """Gives every FOB without helipads a row of PAD_COUNT single pads."""
     from game.point_with_heading import PointWithHeading
@@ -401,21 +492,22 @@ def zell_spots(
     return spots
 
 
-def standard_fob_pads(theater: Any) -> list[str]:
+def standard_fob_pads(theater: Any, keep: Any = ()) -> list[str]:
     """Every FOB's pads become the owner's layout (owner 2026-11-30: the converter
     placed the campaign's Invisible FARPs, in a line inside a town, "they are not the
     correct farp type"): six single helipads as one FARP, centred where the campaign
     put its pads. The landmap is the only terrain known here: the layout moves up to
     300 m to stay out of its exclusion zones (towns, forests, mountains) and off water,
     else onto any dry ground; DCS buildings are checked by the runtime at mission start
-    (rc_dress Dr.fitCampaignPads), which moves the pads clear of them."""
+    (rc_dress Dr.fitCampaignPads), which moves the pads clear of them.
+    `keep`: FOBs left alone, by name (they stand on DCS's own heliport: ingame.py)."""
     from game.point_with_heading import PointWithHeading
     from game.theater.controlpoint import Fob
     from game.utils import Heading
 
     done = []
     for cp in theater.controlpoints:
-        if not isinstance(cp, Fob):
+        if not isinstance(cp, Fob) or " ".join(str(cp.name).split()) in keep:
             continue
         pads = list(cp.helipads) + list(cp.helipads_quad) + list(cp.helipads_invisible)
         if not pads:

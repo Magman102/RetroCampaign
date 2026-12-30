@@ -112,7 +112,8 @@ def campaign_defaults(campaign: str) -> dict[str, Any]:
 
     ace = acecombat.from_campaign(acecombat.campaign_yaml(ret, campaign))
     return {"blue": blue, "red": red, "personality": cli._campaign_personality(ret, campaign),
-            "style": ace["style"] if ace else None, "story": bool(ace and ace["story"])}
+            "style": ace["style"] if ace else None, "aiOnly": acecombat.ai_only(ace),
+            "story": bool(ace and ace["story"])}
 
 
 def factions() -> list[dict[str, str]]:

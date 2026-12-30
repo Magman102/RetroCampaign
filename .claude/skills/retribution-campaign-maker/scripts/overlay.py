@@ -303,9 +303,13 @@ const gPads=L.layerGroup().addTo(map);
 for (const s of D.pads||[]) {  // FARP sites written by build_campaign.py (<id>.pads.json)
   const bad = !s.osm_clear || !s.landmap_strict;
   L.polygon(s.footprint,{color:bad?'#ff0':'#fff',weight:1.5,dashArray:'4 3',fill:true,fillOpacity:.08})
-   .bindTooltip(`${s.fob} FARP footprint (6 pads + 25 m): ${s.how}<br>${s.osm_clear?'clear of towns, woods and water':'<b>town/wood/water in it, or unchecked</b>'} (${s.source||'OSM'}), ${Math.round((s.open_share||0)*100)}% open ground, landmap ${s.landmap_strict?'clear':'<b>exclusion zone</b>'}${s.warning?'<br>'+s.warning:''}`).addTo(gPads);
+   .bindTooltip(`${s.fob} ${s.heliport?'on '+s.heliport:'FARP footprint (6 pads + 25 m)'}: ${s.how}<br>${s.osm_clear?'clear of towns, woods and water':'<b>town/wood/water in it, or unchecked</b>'} (${s.source||'OSM'}), ${Math.round((s.open_share||0)*100)}% open ground, landmap ${s.landmap_strict?'clear':'<b>exclusion zone</b>'}${s.warning?'<br>'+s.warning:''}`).addTo(gPads);
   for (const p of s.converter_pads) L.circle(p,{radius:9,color:'#fff',weight:1,fillColor:col(s.side),fillOpacity:.25}).bindTooltip('converted mission pad').addTo(gPads);
   for (const p of s.campaign_pads) L.circle(p,{radius:4,color:'#000',weight:1,fillColor:'#fff',fillOpacity:1}).bindTooltip('campaign pad (Retribution)').addTo(gPads);
+  // a FOB on a DCS heliport (ingame.py): the map's buildings it uses, the ZELL launchers, the warehouse
+  for (const h of s.buildings||[]) L.circle([h[0],h[1]],{radius:14,color:col(s.side),weight:2,fillOpacity:.35}).bindTooltip(`${s.fob}: ${h[2]} (${h[3]}, the map's own)`).addTo(gPads);
+  for (const z of s.zell||[]) L.circle(z,{radius:14,color:'#ff00ff',weight:2,fillOpacity:.35}).bindTooltip('ZELL launcher (placed)').addTo(gPads);
+  if (s.supply) L.circle(s.supply,{radius:10,color:'#ff0',weight:2,fillOpacity:.35}).bindTooltip('airwing warehouse (placed)').addTo(gPads);
   const b = D.bases.find(x=>x.name===s.fob);
   if (b) L.polyline([[b.lat,b.lon],[s.lat,s.lon]],{color:'#fff',weight:1,dashArray:'2 4',opacity:.7}).addTo(gPads);
   index[(s.fob+' pads').toLowerCase()] = [s.lat,s.lon];
@@ -396,6 +400,19 @@ def main() -> None:
             print(f"PADS NOT DRAWN: {n} (no {spec['campaign']['id']}.pads.json entry: rebuild with build_campaign.py)")
         elif not s["osm_clear"] or not s["landmap_strict"]:
             print(f"PADS CHECK: {n} pads are not on clear ground ({s['warning'] or 'see the overlay'})")
+    # F10 map preview (ideas Doc 2026-12-29): the converter draws each strike site as a ring and a
+    # label; labels of sites too close together pile up at theatre zoom. Seen here, before DCS.
+    try:
+        import layers
+        import targets
+
+        S = layers.read_spec(spec_path)
+        clashes = targets.label_clashes(targets.positions(S, spec_path.parent / "build_report.txt"))
+        print(f"F10 LABELS: {len(clashes)} pairs of strike-site labels would overlap at theatre zoom"
+              + (": " + ", ".join(f"{a} / {b}" for a, b in clashes[:8]) + (" ..." if len(clashes) > 8 else "")
+                 if clashes else ""))
+    except Exception as ex:  # noqa: BLE001 - a preview, never a reason to fail the overlay
+        print(f"(F10 label preview skipped: {type(ex).__name__}: {ex})")
 
 
 if __name__ == "__main__":

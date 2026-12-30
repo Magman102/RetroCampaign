@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>/*TITLE*/</title>
+<meta name="claude:search" content="RetroCampaign simulator replay: the campaign script played against a simulated DCS, with fronts, unit cap and server speed at different player counts">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#eef0ec;--panel:#fff;--map:#e3e6dd;--ink:#191919;--dim:#5d625c;--line:#cfd3c9;--road:#b9beb0;
+ --blue:#257de0;--red:#ec4647;--mark:#191919;--accent:#4d5b35}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121411;--panel:#1b1e1a;--map:#171a16;--ink:#efefec;
+ --dim:#a0a69c;--line:#343932;--road:#3d443a;--blue:#4b9cf2;--red:#f07172;--mark:#efefec;--accent:#b4c58f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121411;--panel:#1b1e1a;--map:#171a16;--ink:#efefec;
+ --dim:#a0a69c;--line:#343932;--road:#3d443a;--blue:#4b9cf2;--red:#f07172;--mark:#efefec;--accent:#b4c58f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+main{max-width:1500px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:22px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+h2{font-size:16px;margin:0 0 8px}
+p{margin:0;max-width:75ch}.dim{color:var(--dim)}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:36px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.variants{margin:14px 0 10px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px}
+.mapbox{position:relative;background:var(--map);border:1px solid var(--line);border-radius:8px;overflow:hidden;height:min(66vh,680px);min-height:380px}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.zoom{position:absolute;right:8px;top:8px;display:grid;gap:4px}.zoom button{padding:0 10px}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 9px;font-size:13px;display:none;max-width:260px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.side{display:flex;flex-direction:column;gap:12px}
+dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:0}dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.play{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:12px}
+.time{position:relative}.time input{width:100%;margin:0;accent-color:var(--accent)}
+#clock{font-variant-numeric:tabular-nums;font-weight:600;min-width:7.5ch;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--dim);margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.charts canvas{width:100%;height:150px;display:block;cursor:pointer}
+.key{font-size:13px;color:var(--dim);display:flex;flex-wrap:wrap;gap:2px 14px}.key i{display:inline-block;width:14px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);font-weight:400;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:150px}thead th{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+ol{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+li button{display:grid;grid-template-columns:52px 1fr;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 2px;font-size:14px;overflow-wrap:anywhere}
+li b{font-weight:600}
+@media(max-width:1000px){.stage,.two,.charts{grid-template-columns:minmax(0,1fr)}.mapbox{height:56vh}}
+@media(max-width:520px){.play{grid-template-columns:auto 1fr}.time{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<p class="dim" id="sub"></p>
+<div class="row variants" id="variants" role="group" aria-label="Run"></div>
+<div class="stage">
+ <div>
+  <div class="mapbox"><canvas id="map" tabindex="0" aria-label="Map of the simulated mission"></canvas>
+   <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Front</button><button id="zall">All</button></div>
+   <div id="tip"></div></div>
+  <div class="play"><div class="row"><button id="play">Play</button><span class="row" id="speeds" role="group" aria-label="Speed"></span></div>
+   <div class="time"><input type="range" id="t" min="0" step="1" aria-label="Mission time"></div><div id="clock"></div></div>
+  <div class="legend" id="legend"></div>
+ </div>
+ <div class="side">
+  <div class="panel"><h2>Right now</h2><dl id="now"></dl></div>
+  <div class="panel scroll"><h2>Fronts, vehicles on the line</h2><table><thead><tr><th>Front</th><th>Blue</th><th>Red</th></tr></thead><tbody id="fronts"></tbody></table>
+   <p class="dim" style="font-size:13px;margin-top:6px">+n is on the way up. A hot front gets reinforcements.</p></div>
+ </div>
+</div>
+<div class="charts">
+ <div class="panel"><h2>Vehicles on the main front's line</h2><canvas data-c="line"></canvas><div class="key"><span><i style="color:var(--blue)"></i>Blue</span><span><i style="color:var(--red)"></i>Red</span></div></div>
+ <div class="panel"><h2>Ground units awake</h2><canvas data-c="units"></canvas><div class="key"><span><i style="color:var(--mark)"></i>Awake</span><span><i style="color:var(--dim);border-top-style:dashed"></i>The script's cap</span></div></div>
+ <div class="panel"><h2>Modelled server fps</h2><canvas data-c="fps"></canvas><div class="key"><span><i style="color:var(--mark)"></i>Fps</span><span><i style="color:var(--dim);border-top-style:dashed"></i>15 fps limit</span></div></div>
+</div>
+<div class="two">
+ <div class="panel scroll" id="cmp"><h2 id="cmph"></h2><table><thead></thead><tbody></tbody></table></div>
+ <div class="panel"><h2>What happened in this run</h2><ol id="events"></ol></div>
+</div>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent),$=id=>document.getElementById(id);
+const cv=$("map"),cx=cv.getContext("2d");
+let R=null,T=0,playing=false,speed=120,view={x:0,y:0,k:1},C={},cur=0;
+const css=()=>{const s=getComputedStyle(document.documentElement);for(const k of["blue","red","mark","dim","road","map","ink","panel","line"])C[k]=s.getPropertyValue("--"+k).trim()};
+const mmss=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+$("title").textContent=D.title;$("sub").textContent=D.sub;
+function el(t,x,p){const e=document.createElement(t);if(x!=null)e.textContent=x;if(p)p.append(e);return e}
+D.runs.forEach((r,i)=>{const b=el("button",r.name,$("variants"));b.onclick=()=>open(i)});
+[30,120,300,900].forEach(s=>{const b=el("button",s+"×",$("speeds"));b.setAttribute("aria-pressed",s===speed);
+ b.onclick=()=>{speed=s;for(const o of $("speeds").children)o.setAttribute("aria-pressed",o===b)}});
+async function open(i){cur=i;[...$("variants").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+ const m=D.runs[i];
+ if(!m.run){$("clock").textContent="Loading";try{const q=await fetch(m.file);if(!q.ok)throw 0;m.run=await q.json()}catch(e){$("clock").textContent="Could not load";return}}
+ if(cur!==i)return;const first=!R;R=m.run;prep();$("t").max=R.seconds;T=first?Math.min(600,R.seconds):Math.min(T,R.seconds);if(first)fit(true);list();draw()}
+function prep(){if(R.ready)return;R.ready=1;for(const t of R.tracks){t.i=0}
+ R.owners=R.events.filter(e=>e.kind==="capture");
+ const all=[...R.owners.map(e=>({t:e.t,h:e.text,x:e.x,y:e.y,w:"Capture"})),...R.issues.map(e=>({t:e.t,h:e.text,x:e.x,y:e.y,w:e.kind[0].toUpperCase()+e.kind.slice(1)})),
+  ...R.events.filter(e=>e.kind==="sent").map(e=>({t:e.t,h:e.text,x:e.x,y:e.y,w:"Reinforcement"})),...R.notes.map(e=>({t:e.t,h:e.text,w:"Script"}))];
+ R.all=all.sort((a,b)=>a.t-b.t)}
+function list(){const o=$("events");o.textContent="";for(const e of R.all){const b=el("button",null,el("li",null,o));el("span",mmss(e.t),b);const s=el("span",null,b);el("b",e.w+". ",s);s.append(e.h);
+  b.onclick=()=>{T=e.t;if(e.x!=null){view.x=e.y/10;view.y=-e.x/10}draw()}}}
+// where a track is at T: [x,y,n,state,heading]
+function at(t){const p=t.p,n=p.length/5;if(p[0]>T||(t.gone!=null&&t.gone<=T))return null;
+ let i=t.i;if(p[i*5]>T)i=0;while(i+1<n&&p[(i+1)*5]<=T)i++;t.i=i;const a=i*5;
+ if(p[a+3]<=0)return null;
+ if(i+1>=n)return[p[a+1],p[a+2],p[a+3],p[a+4],null];
+ const b=a+5,f=Math.min(1,(T-p[a])/Math.max(1,p[b]-p[a])),dx=p[b+1]-p[a+1],dy=p[b+2]-p[a+2];
+ return[p[a+1]+dx*f,p[a+2]+dy*f,p[a+3],p[a+4],dx||dy?Math.atan2(dy,dx):null]}
+const sx=y=>(y-view.x)*view.k+W/2,sy=x=>(-x-view.y)*view.k+H/2;let W=0,H=0;
+function size(c,g){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}g.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+function sampleAt(t){let s=R.samples[0];for(const q of R.samples){if(q.t>t)break;s=q}return s}
+function fit(front){const r=cv.getBoundingClientRect();let P;
+ if(front){const f=R.samples[Math.min(2,R.samples.length-1)].fronts,n=new Set(f.flatMap(q=>[q.blueBase,q.redBase]));P=R.bases.filter(b=>n.has(b.name))}else P=R.bases;
+ if(!P.length)P=R.bases;const X=P.map(b=>b.y/10),Y=P.map(b=>-b.x/10),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y);
+ view={x:(a+b)/2,y:(c+d)/2,k:Math.min((r.width-150)/Math.max(b-a,500),(r.height-150)/Math.max(d-c,500))}}
+let shown=[];
+function draw(){if(!R)return;[W,H]=size(cv,cx);cx.clearRect(0,0,W,H);cx.lineJoin="round";
+ const poly=q=>{cx.beginPath();for(let i=0;i<q.length;i+=2)i?cx.lineTo(sx(q[i+1]),sy(q[i])):cx.moveTo(sx(q[i+1]),sy(q[i]));cx.stroke()};
+ cx.strokeStyle=C.road;cx.lineWidth=2;for(const r of R.roads)poly(r);
+ let L=null;for(const l of R.lines){if(l.t>T)break;L=l}
+ if(L)for(const s of["blue","red"]){cx.strokeStyle=C[s];cx.lineWidth=3;cx.globalAlpha=.55;for(const q of L[s])poly(q);cx.globalAlpha=1}
+ const own={};for(const b of R.bases)own[b.name]=b.start;for(const e of R.owners)if(e.t<=T){const b=R.bases.find(b=>b.x===e.x&&b.y===e.y);if(b)own[b.name]=e.side}
+ shown=[];cx.font="600 12px system-ui,sans-serif";
+ for(const b of R.bases){const x=sx(b.y/10),y=sy(b.x/10),c=C[own[b.name]]||C.dim;cx.strokeStyle=c;cx.fillStyle=c;cx.lineWidth=2;cx.beginPath();cx.arc(x,y,Math.max(9,b.radius/10*view.k),0,7);cx.globalAlpha=.12;cx.fill();cx.globalAlpha=1;cx.stroke();
+  if(b.type==="airbase"){cx.fillRect(x-7,y-1.5,14,3)}else cx.fillRect(x-3,y-3,6,6)}
+ for(const k of R.kills){const a=T-k.t;if(a<0||a>90)continue;const x=sx(k.y/10),y=sy(k.x/10);cx.globalAlpha=1-a/90;
+  if(k.fx!=null&&a<30){cx.strokeStyle=C[k.side==="blue"?"red":"blue"];cx.lineWidth=1.2;cx.beginPath();cx.moveTo(sx(k.fy/10),sy(k.fx/10));cx.lineTo(x,y);cx.stroke()}
+  cx.strokeStyle=C.mark;cx.lineWidth=2;cx.beginPath();cx.moveTo(x-5,y-5);cx.lineTo(x+5,y+5);cx.moveTo(x+5,y-5);cx.lineTo(x-5,y+5);cx.stroke();cx.globalAlpha=1}
+ const big=Math.max(.75,Math.min(1.5,view.k*3.2));
+ for(const pass of[0,1])for(const t of R.tracks){if((t.air?1:0)!==pass)continue;const p=at(t);if(!p)continue;if(t.air&&!p[3]&&t.kind!=="PLAYER")continue;
+  const x=sx(p[1]),y=sy(p[0]);if(x<-20||y<-20||x>W+20||y>H+20)continue;const c=C[t.side]||C.dim;shown.push([x,y,t,p]);cx.fillStyle=c;cx.strokeStyle=c;
+  if(t.air){cx.save();cx.translate(x,y);cx.rotate(p[4]||0);cx.beginPath();cx.moveTo(0,-9);cx.lineTo(6,7);cx.lineTo(0,3);cx.lineTo(-6,7);cx.closePath();cx.fill();cx.restore();
+   if(t.kind==="PLAYER"){cx.strokeStyle=C.mark;cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,12,0,7);cx.stroke()}continue}
+  const site=t.kind==="site",s=(site?3:4.5)*big;cx.globalAlpha=p[3]===3?.4:site?.7:1;cx.beginPath();
+  if(t.side==="red"){cx.moveTo(x,y-s*1.25);cx.lineTo(x+s*1.25,y);cx.lineTo(x,y+s*1.25);cx.lineTo(x-s*1.25,y);cx.closePath()}else cx.rect(x-s*1.2,y-s*.85,s*2.4,s*1.7);
+  if(site){cx.lineWidth=1.5;cx.stroke()}else{cx.fill();cx.strokeStyle=C.map;cx.lineWidth=1;cx.stroke()}
+  if(p[3]===2){cx.globalAlpha=.9;cx.strokeStyle=C.mark;cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,s+5,0,7);cx.stroke()}
+  cx.globalAlpha=1}
+ cx.lineWidth=3;cx.strokeStyle=C.map;cx.fillStyle=C.ink;const used=[];
+ for(const b of R.bases){const x=sx(b.y/10),y=sy(b.x/10)+Math.max(9,b.radius/10*view.k)+14,w=cx.measureText(b.name).width/2;
+  if(used.some(u=>Math.abs(u[0]-x)<u[2]+w+4&&Math.abs(u[1]-y)<14))continue;used.push([x,y,w]);cx.textAlign="center";cx.strokeText(b.name,x,y);cx.fillText(b.name,x,y)}
+ const km=[1,2,5,10,20,50,100].find(k=>k*100*view.k>50)||100,len=km*100*view.k;cx.fillStyle=C.ink;cx.fillRect(14,H-16,len,2);cx.textAlign="left";cx.fillText(km+" km",14,H-22);
+ $("t").value=T;$("clock").textContent=mmss(T)+" min";panel();charts()}
+let last="";
+function panel(){const s=sampleAt(T),k=cur+"|"+s.t;if(k===last)return;last=k;const n=$("now");n.textContent="";
+ const row=(a,b)=>{el("dt",a,n);el("dd",b,n)};row("Players",s.players);row("Modelled server fps",Math.round(s.fps));row("Ground units awake / cap",s.counted+" / "+s.cap);
+ row("Ground units in the mission",s.ground);row("Blue AI aircraft up / allowed",s.blueUp+" / "+s.blueCap);row("Red AI aircraft up / allowed",s.redUp+" / "+s.redCap);
+ if(s.room!=null)row("Room the script sees for more",Math.max(0,Math.round(s.room)));row("Bases blue / red",s.held.blue+" / "+s.held.red);
+ const f=$("fronts");f.textContent="";for(const q of s.fronts){const r=el("tr",null,f);el("td",q.blueBase+" / "+q.redBase+(q.main?" (main"+(q.hot?", hot)":")"):q.hot?" (hot)":""),r);el("td",q.blue+(q.blueUp?" +"+q.blueUp:""),r);el("td",q.red+(q.redUp?" +"+q.redUp:""),r)}}
+function charts(){for(const c of document.querySelectorAll("[data-c]")){const g=c.getContext("2d"),[w,h]=size(c,g),S=R.samples,l=34,b=18;g.clearRect(0,0,w,h);
+ const main=s=>s.fronts.filter(f=>f.main),sum=(s,k)=>main(s).reduce((a,f)=>a+f[k],0);
+ const ser={line:[[s=>sum(s,"blue"),C.blue],[s=>sum(s,"red"),C.red]],units:[[s=>s.cap,C.dim,1],[s=>s.counted,C.mark]],fps:[[()=>15,C.dim,1],[s=>s.fps,C.mark]]}[c.dataset.c];
+ const top={line:20,units:400,fps:62}[c.dataset.c];let m=Math.max(top,...S.flatMap(s=>ser.map(q=>q[0](s))));const st=[5,10,20,25,50,100,200,250].find(v=>m/v<=4)||500;m=Math.ceil(m/st)*st;
+ const X=t=>l+(w-l-6)*t/R.seconds,Y=v=>6+(h-b-6)*(1-v/m);g.font="11px system-ui,sans-serif";g.lineWidth=1;
+ for(let v=0;v<=m;v+=st){g.strokeStyle=C.line;g.beginPath();g.moveTo(l,Y(v));g.lineTo(w-6,Y(v));g.stroke();g.fillStyle=C.dim;g.textAlign="right";g.fillText(v,l-6,Y(v)+4)}
+ g.textAlign="center";const step=R.seconds>5400?1800:R.seconds>1800?900:300;for(let t=0;t<=R.seconds;t+=step)g.fillText(t/60+(t?"":" min"),Math.min(X(t),w-14),h-4);
+ for(const q of ser){g.strokeStyle=q[1];g.lineWidth=2;g.setLineDash(q[2]?[5,4]:[]);g.beginPath();S.forEach((s,i)=>i?g.lineTo(X(s.t),Y(q[0](s))):g.moveTo(X(s.t),Y(q[0](s))));g.stroke()}
+ g.setLineDash([]);g.strokeStyle=C.mark;g.lineWidth=1;g.beginPath();g.moveTo(X(T),6);g.lineTo(X(T),h-b);g.stroke();
+ const s=sampleAt(T);for(const q of ser){if(q[2])continue;const v=q[0](s);g.fillStyle=q[1];g.beginPath();g.arc(X(T),Y(v),4,0,7);g.fill()}
+ const text=ser.filter(q=>!q[2]).map(q=>Math.round(q[0](s))).join(" / ");g.font="600 12px system-ui,sans-serif";g.fillStyle=C.ink;const right=X(T)<w-90;g.textAlign=right?"left":"right";g.fillText(text,X(T)+(right?8:-8),16);
+ c.onpointerdown=c.onpointermove=e=>{if(e.type==="pointermove"&&!e.buttons)return;const r=c.getBoundingClientRect();T=Math.max(0,Math.min(R.seconds,(e.clientX-r.left-l)/(w-l-6)*R.seconds));draw()}}}
+$("cmph").textContent=D.compare.title;{const h=el("tr",null,$("cmp").querySelector("thead"));el("th","",h);D.compare.names.forEach(n=>el("th",n,h));for(const r of D.compare.rows){const t=el("tr",null,$("cmp").querySelector("tbody"));r.forEach(v=>el("td",v,t))}}
+$("legend").innerHTML='<span><svg width="16" height="12"><rect x="1" y="2" width="14" height="8" fill="var(--blue)"/></svg>Blue front group</span><span><svg width="14" height="14"><path d="M7 0L14 7L7 14L0 7Z" fill="var(--red)"/></svg>Red front group</span><span><svg width="16" height="12"><rect x="1" y="2" width="14" height="8" fill="none" stroke="var(--dim)" stroke-width="1.5"/></svg>Outline: site or garrison</span><span>Faded: at rest, AI off</span><span><svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--mark)" stroke-width="1.5"/></svg>Ring: in contact, or a player\'s jet</span><span>✕ Loss</span>';
+$("play").onclick=()=>{playing=!playing;if(playing&&T>=R.seconds)T=0;$("play").textContent=playing?"Pause":"Play";then=0;if(playing)requestAnimationFrame(tick)};
+let then=0;function tick(n){if(!playing||!R)return;if(then)T+=Math.min(.1,(n-then)/1000)*speed;then=n;if(T>=R.seconds){T=R.seconds;playing=false;$("play").textContent="Play"}draw();requestAnimationFrame(tick)}
+$("t").oninput=e=>{T=+e.target.value;draw()};
+const zoom=(f,x=W/2,y=H/2)=>{const a=view.x+(x-W/2)/view.k,b=view.y+(y-H/2)/view.k;view.k=Math.max(.005,Math.min(3,view.k*f));view.x=a-(x-W/2)/view.k;view.y=b-(y-H/2)/view.k;draw()};
+$("zin").onclick=()=>zoom(1.5);$("zout").onclick=()=>zoom(1/1.5);$("zfit").onclick=()=>{fit(true);draw()};$("zall").onclick=()=>{fit(false);draw()};
+cv.addEventListener("wheel",e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const ptr=new Map();let gap=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);gap=0;hover(e)};
+cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);gap=0};
+cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o){hover(e);return}ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size===1){view.x-=(e.clientX-o[0])/view.k;view.y-=(e.clientY-o[1])/view.k;draw()}
+ else{const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=cv.getBoundingClientRect();if(gap)zoom(d/gap,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);gap=d}};
+cv.onpointerleave=()=>$("tip").style.display="none";
+cv.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();view.x+=m[0]*60/view.k;view.y+=m[1]*60/view.k;draw()}else if(e.key==="+"||e.key==="=")zoom(1.3);else if(e.key==="-")zoom(1/1.3)};
+function hover(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,d=14;for(const s of shown){const q=Math.hypot(s[0]-x,s[1]-y);if(q<d){d=q;b=s}}
+ const t=$("tip");if(!b){t.style.display="none";return}const[,,k,p]=b;t.textContent=k.name+(k.kind==="PLAYER"?"":", "+p[2]+" "+(k.air?"aircraft, "+k.kind:"alive, "+["standing","moving","in contact","at rest"][p[3]]));
+ t.style.display="block";t.style.left=Math.min(x+12,W-t.offsetWidth-6)+"px";t.style.top=Math.max(4,y-34)+"px"}
+addEventListener("resize",draw);matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{css();draw()});
+new MutationObserver(()=>{css();draw()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+css();open(D.start||0);
+</script>
+</body>
+</html>

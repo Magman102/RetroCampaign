@@ -199,3 +199,32 @@ def test_scenery_targets_get_dead_and_ruin_triggers():
     assert f"a_scenery_destruction_zone(100, {zid})" in rules
     scripts = [str(a.text) for t in m.triggerrules.triggers for a in t.actions if type(a).__name__ == "DoScript"]
     assert 'if RC and RC.sceneryZoneDead then RC.sceneryZoneDead("41") end' in scripts, scripts
+
+
+def test_easy_communication_is_off():
+    # Owner, 2026-12-29: "turn off easy comms"; the settings mission's options table had it on.
+    from dcs import terrain
+    from dcs.mission import Mission
+
+    from converter.miz import MizWriter
+    from tools.refresh_runtime import easy_comms_off
+
+    m = Mission(terrain.Caucasus())
+    m.options.difficulty.easyCommunication = True
+    writer = MizWriter.__new__(MizWriter)
+    writer.m, writer.game, writer.ace, writer.warnings = m, None, None, []
+    writer._settings = {"mission": {"forcedOptions": {"easyCommunication": True}}}
+    import game.missiongenerator.forcedoptionsgenerator as fog
+
+    original = fog.ForcedOptionsGenerator
+    fog.ForcedOptionsGenerator = lambda *_: type("G", (), {"generate": lambda self: None})()
+    try:
+        writer.setup_forced_options()
+    finally:
+        fog.ForcedOptionsGenerator = original
+    assert m.forced_options.dict()["easyCommunication"] is False
+    assert '["easyCommunication"]=false' in str(m.options).replace(" ", "")
+    # A mission converted before: the refresh turns it off in both places.
+    data, n = easy_comms_off(b'["easyCommunication"] = true,\n["easyRadar"] = true, ["easyCommunication"]=true')
+    assert n == 2 and data == b'["easyCommunication"] = false,\n["easyRadar"] = true, ["easyCommunication"]=false'
+    assert easy_comms_off(data) == (data, 0)

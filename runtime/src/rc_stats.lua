@@ -7,8 +7,10 @@
 -- ground, alive, at a base their side holds (airfield, FARP, FOB, carrier, LHA) a
 -- few seconds after landing; it is lost on death, crash, ejection, leaving the
 -- aircraft in the air, a landing at an enemy-held base, or the mission ending in
--- the air. A landing away from any base keeps it (owner: a helicopter that does
--- not die gets paid once it is at a friendly base). Score only: banked value never
+-- the air. After an ejection the downed pilot carries it (owner, 2026-12-29: "CSAR
+-- pilots should carry the amount of money they earned and player csar pilots should
+-- earn that for returning them"; rc_csar). A landing away from any base keeps it
+-- (owner: a helicopter that does not die gets paid once it is at a friendly base). Score only: banked value never
 -- reaches the coalition budget (owner decision).
 --
 -- Two stat sets per player: this campaign (inside the campaign save, S.players) and
@@ -45,6 +47,8 @@ St.impacts = {} -- { rec, x, z, t }
 St.sceneryObjective = {} -- Retribution unit id -> objective (map buildings)
 St.baseByName = {} -- airbase / helipad / carrier unit name -> control point
 St.warnedNames = {}
+St.held = {} -- DCS unit name -> what its player lost by ejecting or vanishing in the air (St.hold)
+St.aiEarned = {} -- DCS unit name of an AI aircraft -> dollars of the enemy it has killed
 St.stats = { banked = 0, lost = 0, kills = 0 }
 
 St.CATEGORIES = {
@@ -307,8 +311,47 @@ function St.bank(rec, cp)
 	end
 end
 
--- Loses the pending list. `death`: counts a death.
-function St.lose(rec, reason, death)
+-- What a player loses by ejecting, or by vanishing in the air (DCS drops a crippled
+-- aircraft's player some time before he ejects: the playtest of 2026-12-29 took $102.8M off
+-- a pilot 90 s before his ejection), waits here for his downed pilot (St.takeHeld).
+local HOLD_SECONDS = 300
+function St.hold(rec, total)
+	if RC.csar and RC.csar.addEarnings and RC.csar.addEarnings(rec.side, rec.name, rec.unitName, total) then
+		return -- (he is down already: a kill of his last weapon)
+	end
+	St.held[rec.unitName] = { name = rec.name, side = rec.side, pending = rec.pending, value = total, at = now() }
+end
+
+-- The money a pilot who just came down carries: a player's by name or aircraft, else
+-- what his AI aircraft had destroyed.
+function St.takeHeld(playerName, unitName)
+	if not St.enabled then
+		return 0
+	end
+	local player = playerName and playerName ~= "" and playerName or nil
+	for _, rec in pairs(St.players) do
+		if #rec.pending > 0 and ((player and rec.name == player and (rec.dying or rec.unitName == unitName))
+			or (not player and rec.unitName == unitName)) then
+			St.death(rec, "ejected") -- (the CSAR script heard of it first)
+			break
+		end
+	end
+	for name, held in pairs(St.held) do
+		if now() - held.at <= HOLD_SECONDS and ((player and held.name == player and (not unitName or name == unitName))
+			or (not player and name == unitName)) then
+			St.held[name] = nil
+			return held.value
+		end
+	end
+	local earned = not player and unitName and St.aiEarned[unitName] or 0
+	if earned > 0 then
+		St.aiEarned[unitName] = nil
+	end
+	return earned
+end
+
+-- Loses the pending list. `death`: counts a death. `carried`: he may come down with it.
+function St.lose(rec, reason, death, carried)
 	local camp, all = bothStats(rec)
 	if death then
 		camp.deaths, all.deaths = camp.deaths + 1, all.deaths + 1
@@ -319,6 +362,12 @@ function St.lose(rec, reason, death)
 		local parts = { string.format("Pending kills lost (%s):", reason) }
 		killLines(rec, parts)
 		parts[#parts + 1] = string.format("Lost %s.", money(total))
+		if carried then
+			St.hold(rec, total)
+			if reason == "ejected" and RC.config.csar and RC.config.csar.enabled then
+				parts[#parts + 1] = "Your pilot carries it: a CSAR player who brings the pilot back earns it."
+			end
+		end
 		tell(rec, table.concat(parts, "\n"))
 		D.log(string.format("stats: %s lost %d pending kills worth %s (%s)", rec.name, #rec.pending, money(total), reason))
 		St.stats.lost = St.stats.lost + 1
@@ -366,8 +415,17 @@ function St.register(unit)
 		St.byGroup[groupId] = rec
 		addMenu(groupId)
 	end
-	bothStats(rec)
+	local camp, all = bothStats(rec)
 	D.log(string.format("stats: %s (%s) in %s %s", playerName, rec.key, side, tostring(rec.typeName)))
+	local held = St.held[unitName]
+	if held and held.name == playerName and rec.airborne and now() - held.at <= HOLD_SECONDS then
+		-- Still flying the same aircraft: DCS had only lost sight of him.
+		St.held[unitName] = nil
+		rec.pending = held.pending
+		camp.lost, all.lost = math.max(0, camp.lost - held.value), math.max(0, all.lost - held.value)
+		D.log(string.format("stats: %s is still flying; %d pending kills worth %s given back", playerName, #rec.pending, money(held.value)))
+		changed()
+	end
 	return rec
 end
 
@@ -395,7 +453,7 @@ function St.leave(rec)
 		St.bank(rec, rec.landing.cp) -- on the ground at a friendly base, inside the delay
 	elseif rec.airborne then
 		addFlight(rec)
-		St.lose(rec, "left the aircraft in the air")
+		St.lose(rec, "left the aircraft in the air", false, true)
 	elseif #rec.pending > 0 then
 		St.lose(rec, "left the aircraft away from a friendly base")
 	end
@@ -409,7 +467,7 @@ function St.death(rec, reason)
 	rec.dying = nil
 	addFlight(rec)
 	rec.airborne = false
-	St.lose(rec, reason, true)
+	St.lose(rec, reason, true, reason == "ejected")
 	removeRecord(rec)
 end
 
@@ -709,6 +767,20 @@ function St.credit(rec, name, val, unit)
 	return true
 end
 
+-- An AI aircraft's kill: what its pilot carries if he ejects (rc_csar).
+function St.aiKill(killer, victim)
+	local desc = call(killer, "getDesc")
+	if type(desc) ~= "table" or not (desc.category == 0 or desc.category == 1) then
+		return
+	end
+	local name, val = call(killer, "getName"), St.valueOf(victim)
+	local side = D.sideName(call(killer, "getCoalition") or 0)
+	if name and val and val.side ~= side and (val.side == "blue" or val.side == "red") then
+		name = tostring(name)
+		St.aiEarned[name] = (St.aiEarned[name] or 0) + val.value
+	end
+end
+
 local function liveRecord(rec)
 	return rec and not rec.gone and St.players[rec.unitName] == rec
 end
@@ -817,6 +889,10 @@ function St.onEvent(event)
 	local id = event.id
 	local ev = world.event
 	if id == ev.S_EVENT_BIRTH or id == ev.S_EVENT_PLAYER_ENTER_UNIT then
+		local born = call(event.initiator, "getName")
+		if born then
+			St.aiEarned[tostring(born)] = nil -- (names are used again: a new sortie starts at nothing)
+		end
 		if call(event.initiator, "getPlayerName") then
 			St.register(event.initiator)
 		end
@@ -846,6 +922,8 @@ function St.onEvent(event)
 		local name = rec and call(event.target, "getName")
 		if name then
 			St.credit(rec, tostring(name), St.valueOf(event.target, name), event.initiator)
+		elseif not rec then
+			St.aiKill(event.initiator, event.target)
 		end
 	elseif id == ev.S_EVENT_DEAD or id == ev.S_EVENT_UNIT_LOST or id == ev.S_EVENT_CRASH
 		or id == ev.S_EVENT_PILOT_DEAD or id == ev.S_EVENT_EJECTION then
@@ -888,6 +966,11 @@ local function sweep()
 	for name, hit in pairs(St.lastHit) do
 		if t - hit.t > keep then
 			St.lastHit[name] = nil
+		end
+	end
+	for name, held in pairs(St.held) do
+		if t - held.at > HOLD_SECONDS then
+			St.held[name] = nil
 		end
 	end
 	for name, val in pairs(St.seen) do

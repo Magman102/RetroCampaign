@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import math
 import unittest
+from unittest import mock
 
 from dcs.mapping import LatLng, Point
 
@@ -78,6 +79,21 @@ class EmplacementsTest(unittest.TestCase):
             self.assertGreaterEqual(min(math.hypot(u.position.x - p.x, u.position.y - p.y) for p in self.parts),
                                     emplacements.PART_CLEAR_M - 0.01, "a support unit stands on a mound")
         self.assertLess(tgo.position.distance_to_point(self.centre), 1)
+
+    def test_a_site_with_a_drawn_layout_uses_it(self) -> None:
+        c = self.centre
+        spots = [{"role": "T", "type": "SNR_75V", "x": c.x, "y": c.y, "h": 30.0},
+                 {"role": "S", "type": "p-19 s-125 sr", "x": c.x + 12, "y": c.y, "h": 0.0}]
+        spots += [{"role": "L", "type": "S_75M_Volhov", "x": c.x + 80 * math.cos(a), "y": c.y + 80 * math.sin(a),
+                   "h": 0.0} for a in (0, 2, 4)]
+        site = {"centre": c, "pads": self.pads[:3], "parts": [], "drawn": {"x": c.x, "y": c.y, "spots": spots}}
+        tgo = self._sam(300, 0)
+        with mock.patch.object(emplacements, "_sites", return_value=[site]):
+            report = emplacements.fit_sam_sites(self._game([tgo]))
+        self.assertEqual((report[0]["launchers"], report[0]["radar_on_pad"]), (3, True))
+        for u, role in zip(tgo.groups[0].units, "LLLTS"):
+            self.assertLess(min(math.hypot(u.position.x - s["x"], u.position.y - s["y"]) for s in spots
+                                if s["role"] == role), 1, role)
 
     def test_a_far_site_and_a_shorad_stay(self) -> None:
         far = self._sam(emplacements.MAX_SNAP_M + 500, 0)

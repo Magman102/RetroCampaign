@@ -15,6 +15,7 @@ RC.procurement = {}
 local P = RC.procurement
 local S = RC.state
 local T = RC.theater
+local D = RC.dcs
 
 P.random = math.random -- replaceable in tests
 P.requests = { blue = {}, red = {} } -- AircraftProcurementRequest lists (from the commander)
@@ -422,9 +423,127 @@ function P.repairRunways(side, budget)
 	return budget, repairs
 end
 
+-- Line vehicles a front base has or gets.
+local function lineOf(cp)
+	local n = T.lineArmor(cp)
+	for variant, count in pairs(cp.pendingOrders) do
+		n = n + (T.LINE_CLASSES[unitClass(variant)] and count or 0)
+	end
+	return n
+end
+
+local function order(cp, variant, n, minutes)
+	local ready = RC.economy.now() + minutes * 60
+	cp.ordersReadyAt = next(cp.pendingOrders) and math.min(cp.ordersReadyAt or 0, ready) or ready
+	cp.pendingOrders[variant] = (cp.pendingOrders[variant] or 0) + n
+end
+
+-- Front bases of `side` with less than `below` of the line vehicles they can field, the neediest first.
+local function weakFronts(side, below)
+	local out = {}
+	for _, cp in ipairs(S.cpList) do
+		if cp.owner == side and cp.src.canDeployGroundUnits and T.hasActiveFront(cp) then
+			local share = lineOf(cp) / math.max(1, T.frontLineCapacity(cp))
+			if share < below then
+				local weight = RC.commander and RC.commander.supplyPriority and RC.commander.supplyPriority(cp) or 1
+				out[#out + 1] = { cp = cp, share = share, rank = share / weight }
+			end
+		end
+	end
+	table.sort(out, function(a, b)
+		if a.rank ~= b.rank then return a.rank < b.rank end
+		return a.cp.id < b.cp.id
+	end)
+	return out
+end
+
+-- Own bases behind `cp` that a road of own bases joins to it, the nearest first.
+local function behind(cp)
+	local seen, queue, out = { [cp.id] = true }, { cp }, {}
+	local head = 1
+	while queue[head] do
+		local at = queue[head]
+		head = head + 1
+		for _, id in ipairs(at.connected) do
+			local other = S.cps[id]
+			if other and other.owner == cp.owner and not seen[id] then
+				seen[id] = true
+				queue[#queue + 1] = other
+				if other.src.canDeployGroundUnits and not T.hasActiveFront(other) then
+					out[#out + 1] = other
+				end
+			end
+		end
+	end
+	return out
+end
+
+-- The bases behind a weak front send it their line vehicles, all but `keep`.
+function P.sendReserves(side)
+	local c, moved = RC.config.procurement.reserves or {}, 0
+	if not c.enabled then
+		return 0
+	end
+	for _, weak in ipairs(weakFronts(side, c.below or 0.6)) do
+		local cp = weak.cp
+		local want = math.min((c.perCheck or 8) - moved, math.ceil(T.frontLineCapacity(cp) * (c.below or 0.6)) - lineOf(cp))
+		for _, from in ipairs(behind(cp)) do
+			local out = RC.ground.fielded and RC.ground.fielded(from) or {}
+			local spare = T.lineArmor(from) - (c.keep or 4)
+			local variants = {}
+			for variant in pairs(from.armor) do
+				variants[#variants + 1] = variant
+			end
+			table.sort(variants)
+			for _, variant in ipairs(variants) do
+				local n = T.LINE_CLASSES[unitClass(variant)] and math.min(want, spare, from.armor[variant] - (out[variant] or 0)) or 0
+				if n > 0 then
+					from.armor[variant] = from.armor[variant] - n
+					order(cp, variant, n, c.minutes or 15)
+					want, spare, moved = want - n, spare - n, moved + n
+				end
+			end
+		end
+	end
+	if moved > 0 then
+		D.log(string.format("procurement %s: %d vehicles from the rear bases go to the weak fronts", side, moved))
+	end
+	return moved
+end
+
+-- What the fronts lost beyond the enemy's losses comes again (balance.answer): line vehicles
+-- of the types the side needs, for its weak fronts, by road from the base behind them.
+function P.answerLosses(side)
+	local a, sent = RC.balance.answers(side), 0
+	if not a or a.share <= 0 then
+		return 0
+	end
+	for _, weak in ipairs(weakFronts(side, a.below)) do
+		local cp = weak.cp
+		if RC.ground.convoySource(cp) then -- (cut off: nothing comes)
+			local want = math.ceil(T.frontLineCapacity(cp) * a.below) - lineOf(cp)
+			while want > 0 and sent < a.perCheck and RC.balance.behind[side] >= 1 / a.share do
+				local variant = P.affordableUnit(side, P.mostNeededClass(cp, side), math.huge)
+				if not variant then
+					break
+				end
+				order(cp, variant, 1, a.minutes)
+				RC.balance.behind[side] = RC.balance.behind[side] - 1 / a.share
+				want, sent = want - 1, sent + 1
+			end
+		end
+	end
+	if sent > 0 then
+		D.log(string.format("procurement %s: %d vehicles from the rear make up for what the fronts lost", side, sent))
+	end
+	return sent
+end
+
 -- procurement.py:98 spend_budget, as a check that runs every procurement.checkSeconds.
 -- Returns a summary for the log.
 function P.tick(side)
+	D.try("answer losses", P.answerLosses, side)
+	D.try("reserves", P.sendReserves, side)
 	local start = S.budget[side]
 	local budget, repairs = P.repairRunways(side, start)
 	local supplyTons

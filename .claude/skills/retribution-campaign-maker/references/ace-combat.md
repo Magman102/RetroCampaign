@@ -14,6 +14,7 @@ does not need a fiction story: the addon works with or without `story:`.
 ## What the converter does with it
 
 Converter code: `converter/acecombat.py` (yaml, briefing), `runtime/acecombat/rc_acecombat.lua`
+(players, AI ammo) and `rc_acecombat_ai.lua` (AI flights go home when out)
 (the mission script, loaded after RetroCampaign.lua as `RetroCampaign_AceCombat.lua`).
 
 - **Players:** DCS's "Unlimited weapons" mission option is forced on, so every player slot,
@@ -73,6 +74,25 @@ story:                              # top level (yaml: retrocampaign_story); opt
 
 The builder writes them into the yaml and warns on an unknown style. The converter warns
 (and ignores) unknown option keys.
+
+## Only the AI part (`ai_only: true`)
+
+```yaml
+campaign:
+  style: ace_combat
+  ace_combat: {ai_only: true}
+```
+
+For "the Ace Combat AI without the rest": an AI fighter goes home when its air-to-air missiles are
+gone, a striker when its bombs, rockets and air-to-ground missiles are gone
+(`runtime/acecombat/rc_acecombat_ai.lua`, the only script added). Weapons stay limited for everybody;
+no counter, loadouts, F10 menu, messages or mode text. The shot counting and the `Unit.getAmmo` wrapper
+stay out too: with limited weapons DCS's own count is right, and both together would count each shot
+twice. `story:` still goes into the briefing. Example: `campaigns/ace_black_tide_2021`. Checks: the
+converter log says `Ace Combat (AI part only...)`, the miz check `'unlimitedWeapons': False`.
+
+The other AI change of that time, more AI aircraft near players, is no part of the mode: every
+mission has it through `campaign.personality` (`air_offensive` x1.35, the most).
 
 ## Writing the story
 

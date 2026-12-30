@@ -390,7 +390,7 @@ def find_site(fob_pos, bearing: float, terrain, landmap: Landmap, cache: Optiona
     area, src_name = None, ""
     import dcs_surface
 
-    srf = dcs_surface.for_theater(site_check._theater_of(terrain))
+    srf = dcs_surface.area_source(site_check._theater_of(terrain))
     if srf is not None:
         sa = dcs_surface.SurfaceArea(srf, fob_pos.x, fob_pos.y, FAR_M + _REACH + 40)
         if sa.known_share >= 0.6:

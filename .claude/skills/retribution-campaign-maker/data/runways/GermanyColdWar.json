@@ -1,4 +1,11 @@
 {
+ "Adelsheim": {
+  "manual": {
+   "length_m": 2800,
+   "note": "Autobahn strip. DCS Germany CW surface5: distance between the strip's end parking loops (Runway layer), measured 2026-12-12",
+   "surface": "asphalt"
+  }
+ },
  "Ahlhorn": {
   "ourairports": {
    "airport": "Ahlhorn Airport",
@@ -13,6 +20,13 @@
    "width_m": 45
   }
  },
+ "Ahlhorn Highway Strip": {
+  "manual": {
+   "length_m": 2600,
+   "note": "Autobahn strip. DCS Germany CW surface5: distance between the strip's end parking loops (Runway layer), measured 2026-12-12",
+   "surface": "asphalt"
+  }
+ },
  "Allstedt": {
   "ourairports": {
    "airport": "Allstedt Airfield",
@@ -25,6 +39,11 @@
    "surface": "concrete",
    "surface_raw": "CON",
    "width_m": 30
+  },
+  "manual": {
+   "length_m": 2500,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
   }
  },
  "Altes Lager": {
@@ -130,6 +149,11 @@
    "surface": "asphalt",
    "surface_raw": "ASP",
    "width_m": 50
+  },
+  "manual": {
+   "length_m": 2000,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
   }
  },
  "Bitburg": {
@@ -237,6 +261,11 @@
    "surface": "concrete",
    "surface_raw": "CON",
    "width_m": 30
+  },
+  "manual": {
+   "length_m": 1540,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
   }
  },
  "Bruchsal": {
@@ -352,6 +381,11 @@
   }
  },
  "Damgarten": {
+  "manual": {
+   "length_m": 2500,
+   "note": "DCS surface5 Runway layer: 2,536 m unbroken at 34 m width; OSM's 1,613 m is what is left today",
+   "surface": "concrete"
+  },
   "osm": {
    "length_m": 1613,
    "osm_way": 367257503,
@@ -497,6 +531,11 @@
    "surface": "asphalt",
    "surface_raw": "ASP",
    "width_m": 60
+  },
+  "manual": {
+   "length_m": 4000,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
   }
  },
  "Fritzlar": {
@@ -525,6 +564,11 @@
    "surface": "grass",
    "surface_raw": "Grass",
    "width_m": 30
+  },
+  "manual": {
+   "length_m": 2100,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
   }
  },
  "Gardelegen": {
@@ -578,6 +622,11 @@
    "surface": "",
    "surface_raw": "Gras",
    "width_m": 25
+  },
+  "manual": {
+   "length_m": 2650,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
   }
  },
  "Giebelstadt": {
@@ -650,6 +699,11 @@
    "surface": "asphalt",
    "surface_raw": "ASP",
    "width_m": 45
+  },
+  "manual": {
+   "length_m": 3050,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
   }
  },
  "Haina": {
@@ -664,6 +718,11 @@
    "surface": "concrete",
    "surface_raw": "CON",
    "width_m": 55
+  },
+  "manual": {
+   "length_m": 2200,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
   }
  },
  "Hamburg": {
@@ -1100,6 +1159,11 @@
    "surface": "concrete",
    "surface_raw": "CON",
    "width_m": 30
+  },
+  "manual": {
+   "length_m": 2500,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
   }
  },
  "Neubrandenburg": {
@@ -1238,6 +1302,11 @@
    "ref": "01/19",
    "status": "disused",
    "surface": ""
+  },
+  "manual": {
+   "length_m": 3250,
+   "note": "Autobahn strip. DCS Germany CW surface5: distance between the strip's end parking loops (Runway layer), measured 2026-12-12",
+   "surface": "asphalt"
   }
  },
  "Phalsbourg": {
@@ -1301,6 +1370,11 @@
    "surface": "asphalt",
    "surface_raw": "ASP",
    "width_m": 45
+  },
+  "manual": {
+   "length_m": 2850,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
   }
  },
  "Rinteln": {
@@ -1352,6 +1426,13 @@
    "width_m": 60
   }
  },
+ "Sittensen": {
+  "manual": {
+   "length_m": 1600,
+   "note": "A1 highway strip: 1,600 m published; DCS surface5 centreline 1,657 m",
+   "surface": "concrete"
+  }
+ },
  "Sniatowo": {
   "osm": {
    "length_m": 1918,
@@ -1382,6 +1463,13 @@
    "ref": "09/27",
    "status": "abandoned",
    "surface": "concrete"
+  }
+ },
+ "Sprendlingen": {
+  "manual": {
+   "length_m": 2400,
+   "note": "Autobahn strip. DCS Germany CW surface5: distance between the strip's end parking loops (Runway layer), measured 2026-12-12",
+   "surface": "asphalt"
   }
  },
  "Stendal": {
@@ -1552,6 +1640,11 @@
    "ref": "01/19",
    "status": "abandoned",
    "surface": ""
+  },
+  "manual": {
+   "length_m": 2700,
+   "note": "Autobahn strip. DCS Germany CW surface5: distance between the strip's end parking loops (Runway layer), measured 2026-12-12",
+   "surface": "asphalt"
   }
  },
  "Tutow": {
@@ -1780,6 +1873,18 @@
    "ref": "07/25",
    "status": "disused",
    "surface": "paved"
+  },
+  "manual": {
+   "length_m": 2500,
+   "note": "DCS Germany CW surface5: longest straight paved run >= 30 m wide (Runway layer), measured 2026-12-12",
+   "surface": "concrete"
+  }
+ },
+ "Zollschen": {
+  "manual": {
+   "length_m": 2000,
+   "note": "Autobahn strip. DCS Germany CW surface5: distance between the strip's end parking loops (Runway layer), measured 2026-12-12",
+   "surface": "asphalt"
   }
  },
  "Zweibrucken": {

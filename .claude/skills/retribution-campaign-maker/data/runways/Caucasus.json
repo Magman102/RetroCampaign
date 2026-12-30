@@ -69,6 +69,15 @@
    "width_m": 50
   }
  },
+ "Krasnodar-Center": {
+  "osm": {
+   "length_m": 2512,
+   "osm_way": 45397560,
+   "ref": "08/26",
+   "status": "active",
+   "surface": "concrete"
+  }
+ },
  "Krasnodar-Pashkovsky": {
   "ourairports": {
    "airport": "Krasnodar Pashkovsky International Airport",

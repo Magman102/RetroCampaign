@@ -40,6 +40,17 @@ local function isScenery(object)
 	return category == Object.Category.SCENERY
 end
 
+-- A target map building is dead: the log says so, its box and label change now.
+local function sceneryTargetDead(unit, objective, how)
+	E.sceneryTargets = (E.sceneryTargets or 0) + 1
+	local alive, total = S.unitCounts(objective)
+	D.log(string.format("events: target map building %s of %s destroyed (%s); %d of %d left",
+		tostring(unit.src.name or unit.id), tostring(objective.name), tostring(how), alive, total))
+	if RC.draw and (objective.kind == "building" or objective.kind == "iadsBuilding") then
+		RC.draw.siteChanged(objective)
+	end
+end
+
 local function onDead(object)
 	local name = call(object, "getName")
 	if name and string.sub(tostring(name), 1, 5) == "RC|M|" and RC.mobileSam then
@@ -85,7 +96,11 @@ local function onDead(object)
 	-- (the side, before unitLost forgets the unit: the X is in the colour of the side that lost it)
 	local groundGroup = name and RC.ground.unitGroup and RC.ground.unitGroup[tostring(name)]
 	local groundSide = groundGroup and RC.ground.groups[groundGroup] and RC.ground.groups[groundGroup].side
+	local groundKind = groundSide and RC.ground.groups[groundGroup].kind
 	if name and RC.ground.unitLost(tostring(name)) then
+		if groundKind == "front" or groundKind == "reinforce" or groundKind == "second" then
+			RC.balance.noteLineLoss(groundSide)
+		end
 		E.deaths = E.deaths + 1
 		junkHere()
 		if RC.draw and RC.draw.noteFighting then
@@ -103,12 +118,23 @@ local function onDead(object)
 		if point then
 			E.scenery = E.scenery + 1
 			local typeName = tostring(call(object, "getTypeName"))
-			local _, objective = S.addSceneryDeath(tostring(name), typeName, point, object)
+			local unit, objective = S.addSceneryDeath(tostring(name), typeName, point, object)
 			RC.logistics.onSceneryDead(typeName, point)
-			if objective and RC.draw and (objective.kind == "building" or objective.kind == "iadsBuilding") then
-				RC.draw.siteChanged(objective) -- a target map building: its box goes now
+			if objective then
+				sceneryTargetDead(unit, objective, typeName)
 			end
 		end
+	end
+end
+
+-- A player destroyed `victim`: what kind of job that was, for the AI side's answer (rc_balance).
+local DEED = { sam = "sam", ewr = "sam", vehicleGroup = "armor", motorpool = "armor" }
+function E.playerDeed(player, victim)
+	local id = call(player, "getCoalition")
+	local entry = S.byName[victim]
+	local job = entry and (DEED[entry.objective.kind] or "strike") or RC.ground.unitGroup[victim] and "front"
+	if id and job then
+		RC.balance.noteDeed(D.sideName(id), job)
 	end
 end
 
@@ -122,6 +148,9 @@ local function onEvent(event)
 		if not ok then
 			D.err("stats event: " .. tostring(message))
 		end
+	end
+	if RC.direction and id ~= nil and (id == ev.S_EVENT_BIRTH or id == ev.S_EVENT_PLAYER_ENTER_UNIT) then
+		D.try("direction join", RC.direction.onPlayer, event.initiator)
 	end
 	if id == ev.S_EVENT_DEAD or id == ev.S_EVENT_UNIT_LOST or id == ev.S_EVENT_CRASH then
 		onDead(event.initiator)
@@ -157,6 +186,9 @@ local function onEvent(event)
 		end
 		if victim then
 			RC.air.noteKill(tostring(victim), call(event.initiator, "getTypeName"), byAir)
+		end
+		if victim and call(event.initiator, "getPlayerName") then
+			D.try("player deed", E.playerDeed, event.initiator, tostring(victim))
 		end
 		if victim and RC.ground.unitGroup[tostring(victim)] then
 			-- Kills at the front build momentum; kills from the air (CAS) most of all.
@@ -279,12 +311,7 @@ function E.sceneryZoneDead(id)
 	if not objective then
 		return
 	end
-	E.sceneryTargets = (E.sceneryTargets or 0) + 1
-	D.log(string.format("events: target map building %s of %s destroyed (mission trigger)",
-		tostring(unit.src.name or unit.id), tostring(objective.name)))
-	if RC.draw and (objective.kind == "building" or objective.kind == "iadsBuilding") then
-		RC.draw.siteChanged(objective)
-	end
+	sceneryTargetDead(unit, objective, "mission trigger")
 end
 
 -- Global, for the mission trigger's DO SCRIPT. Never raises into DCS.

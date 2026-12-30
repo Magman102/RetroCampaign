@@ -1,5 +1,5 @@
 {
-"theater": "Syria",
+"theater": "syria",
 "bases": [
 {
 "kind": "air base",
@@ -351,18 +351,18 @@
 },
 {
 "kind": "air base",
-"lat": 37.17748,
-"lon": 38.79215,
-"radius_m": 1046,
-"buildings": 81,
+"lat": 37.17729,
+"lon": 38.79238,
+"radius_m": 1070,
+"buildings": 78,
 "types": {
 "BARRACK_BIG": 1,
 "CG_BUILDING07": 1,
 "AIRBASE_ANTENNA_01": 2,
 "AIRFIELDS_BUILDING_21": 3,
 "AIRFIELDS_BUILDING_8_1": 2,
-"AIRFIELDS_BUILDING_7": 5,
-"AIRFIELDS_BUILDING_24": 37,
+"AIRFIELDS_BUILDING_7": 4,
+"AIRFIELDS_BUILDING_24": 35,
 "AIRFIELDS_BUILDING_27": 3,
 "AIRFIELDS_BUILDING_14": 4,
 "AIRFIELDS_BUILDING_20": 1,
@@ -763,33 +763,6 @@
 },
 {
 "kind": "air base",
-"lat": 33.73436,
-"lon": 36.51059,
-"radius_m": 1139,
-"buildings": 58,
-"types": {
-"BUNKERHILL": 12,
-"AIRFIELDS_BUILDING_24": 19,
-"AIRFIELDS_BUILDING_43": 8,
-"AIRFIELDS_BUILDING_7": 5,
-"AIRFIELDS_BUILDING_2": 1,
-"NDB_HIGH_TOWER": 1,
-"AIRFIELDS_BUILDING_27": 4,
-"AIRFIELDS_BUILDING_6": 3,
-"AIRFIELDS_BUILDING_19_2": 1,
-"HELIPORT": 1,
-"AIRFIELDS_BUILDING_21": 1,
-"AIRFIELDS_BUILDING_8_1": 2
-},
-"categories": {
-"ammo": 12,
-"comms": 1
-},
-"airfield": "HS31",
-"airfield_km": 0.2
-},
-{
-"kind": "air base",
 "lat": 36.18074,
 "lon": 37.56502,
 "radius_m": 1036,
@@ -844,6 +817,33 @@
 "comms": 8
 },
 "airfield": "HI22",
+"airfield_km": 0.2
+},
+{
+"kind": "air base",
+"lat": 33.73427,
+"lon": 36.51033,
+"radius_m": 1117,
+"buildings": 56,
+"types": {
+"BUNKERHILL": 10,
+"AIRFIELDS_BUILDING_24": 19,
+"AIRFIELDS_BUILDING_43": 8,
+"AIRFIELDS_BUILDING_7": 5,
+"AIRFIELDS_BUILDING_2": 1,
+"NDB_HIGH_TOWER": 1,
+"AIRFIELDS_BUILDING_27": 4,
+"AIRFIELDS_BUILDING_6": 3,
+"AIRFIELDS_BUILDING_19_2": 1,
+"HELIPORT": 1,
+"AIRFIELDS_BUILDING_21": 1,
+"AIRFIELDS_BUILDING_8_1": 2
+},
+"categories": {
+"ammo": 10,
+"comms": 1
+},
+"airfield": "HS31",
 "airfield_km": 0.2
 },
 {
@@ -1227,29 +1227,6 @@
 },
 {
 "kind": "army base",
-"lat": 34.60037,
-"lon": 36.75332,
-"radius_m": 1116,
-"buildings": 39,
-"types": {
-"BUNKERHILL": 30,
-"CG_BUILDING07": 2,
-"AIRFIELDS_BUILDING_6": 2,
-"AIRFIELDS_BUILDING_7": 1,
-"AIRFIELDS_BUILDING_24": 1,
-"AIRFIELDS_BUILDING_2": 1,
-"HELIPORT": 1,
-"AIRFIELDS_BUILDING_20": 1
-},
-"categories": {
-"ammo": 30,
-"commandcenter": 2
-},
-"airfield": "HS08",
-"airfield_km": 5.0
-},
-{
-"kind": "army base",
 "lat": 32.52099,
 "lon": 36.19498,
 "radius_m": 645,
@@ -1434,6 +1411,29 @@
 "categories": {},
 "airfield": "Damascus",
 "airfield_km": 1.9
+},
+{
+"kind": "army base",
+"lat": 34.59979,
+"lon": 36.75364,
+"radius_m": 1185,
+"buildings": 36,
+"types": {
+"BUNKERHILL": 27,
+"CG_BUILDING07": 2,
+"AIRFIELDS_BUILDING_6": 2,
+"AIRFIELDS_BUILDING_7": 1,
+"AIRFIELDS_BUILDING_24": 1,
+"AIRFIELDS_BUILDING_2": 1,
+"HELIPORT": 1,
+"AIRFIELDS_BUILDING_20": 1
+},
+"categories": {
+"ammo": 27,
+"commandcenter": 2
+},
+"airfield": "HS08",
+"airfield_km": 5.1
 },
 {
 "kind": "air base",
@@ -1779,35 +1779,6 @@
 },
 "airfield": "Shayrat",
 "airfield_km": 14.4
-},
-{
-"kind": "air base",
-"lat": 32.70652,
-"lon": 36.42513,
-"radius_m": 732,
-"buildings": 30,
-"types": {
-"AIRBASE_ANTENNA_01": 2,
-"AIRFIELDS_BUILDING_7": 2,
-"AIRFIELDS_BUILDING_8_1": 1,
-"AIRFIELDS_BUILDING_24": 10,
-"AIRFIELDS_BUILDING_20": 1,
-"AIRFIELDS_BUILDING_13": 1,
-"AIRFIELDS_BUILDING_2": 3,
-"AIRFIELDS_BUILDING_27": 2,
-"RSP-10MA_SR_MILITARY": 1,
-"AIRFIELDS_BUILDING_19_2": 1,
-"HANGARCOVERED": 2,
-"AIRFIELDS_BUILDING_43": 1,
-"AIRFIELDS_BUILDING_6": 1,
-"SOCK_MILITARY": 2
-},
-"categories": {
-"comms": 3,
-"ware": 2
-},
-"airfield": "Tha'lah",
-"airfield_km": 1.1
 },
 {
 "kind": "army base",
@@ -2194,6 +2165,33 @@
 },
 "airfield": "H_med_orig_09",
 "airfield_km": 0.2
+},
+{
+"kind": "air base",
+"lat": 32.70694,
+"lon": 36.42587,
+"radius_m": 719,
+"buildings": 26,
+"types": {
+"AIRBASE_ANTENNA_01": 2,
+"AIRFIELDS_BUILDING_7": 2,
+"AIRFIELDS_BUILDING_8_1": 1,
+"AIRFIELDS_BUILDING_2": 3,
+"AIRFIELDS_BUILDING_24": 8,
+"AIRFIELDS_BUILDING_27": 2,
+"RSP-10MA_SR_MILITARY": 1,
+"AIRFIELDS_BUILDING_19_2": 1,
+"HANGARCOVERED": 2,
+"AIRFIELDS_BUILDING_43": 1,
+"AIRFIELDS_BUILDING_6": 1,
+"SOCK_MILITARY": 2
+},
+"categories": {
+"comms": 3,
+"ware": 2
+},
+"airfield": "Tha'lah",
+"airfield_km": 1.2
 },
 {
 "kind": "army base",
@@ -3094,26 +3092,6 @@
 },
 {
 "kind": "air base",
-"lat": 33.61218,
-"lon": 36.76694,
-"radius_m": 599,
-"buildings": 19,
-"types": {
-"BUNKERHILL": 1,
-"RSP_ESD-20": 8,
-"HANGARCOVERED2": 4,
-"HANGARCOVERED": 6
-},
-"categories": {
-"ammo": 1,
-"comms": 8,
-"ware": 10
-},
-"airfield": "Al-Dumayr",
-"airfield_km": 1.7
-},
-{
-"kind": "air base",
 "lat": 32.67055,
 "lon": 35.18538,
 "radius_m": 906,
@@ -3794,6 +3772,24 @@
 },
 "airfield": "Diyarbakir",
 "airfield_km": 4.3
+},
+{
+"kind": "air base",
+"lat": 33.6119,
+"lon": 36.76631,
+"radius_m": 487,
+"buildings": 17,
+"types": {
+"RSP_ESD-20": 8,
+"HANGARCOVERED": 6,
+"HANGARCOVERED2": 3
+},
+"categories": {
+"comms": 8,
+"ware": 9
+},
+"airfield": "Al-Dumayr",
+"airfield_km": 1.6
 },
 {
 "kind": "air base",
@@ -4867,46 +4863,6 @@
 },
 {
 "kind": "air base",
-"lat": 33.44537,
-"lon": 36.3132,
-"radius_m": 338,
-"buildings": 12,
-"types": {
-"BUNKERHILL": 3,
-"AIRFIELDS_BUILDING_24": 4,
-"AIRFIELDS_BUILDING_6": 1,
-"AIRFIELDS_BUILDING_7": 1,
-"CG_BUILDING07": 1,
-"AIRBASE_ANTENNA_01": 1,
-"AIRFIELDS_BUILDING_20": 1
-},
-"categories": {
-"ammo": 3,
-"commandcenter": 1,
-"comms": 1
-},
-"airfield": "HS24",
-"airfield_km": 0.3
-},
-{
-"kind": "air base",
-"lat": 34.62832,
-"lon": 38.2503,
-"radius_m": 412,
-"buildings": 12,
-"types": {
-"BUNKERHILL": 9,
-"AIRFIELDS_BUILDING_24": 2,
-"AIRFIELDS_BUILDING_21": 1
-},
-"categories": {
-"ammo": 9
-},
-"airfield": "HS17",
-"airfield_km": 0.7
-},
-{
-"kind": "air base",
 "lat": 32.53644,
 "lon": 38.2064,
 "radius_m": 727,
@@ -5182,6 +5138,23 @@
 },
 "airfield": "HMed28",
 "airfield_km": 64.2
+},
+{
+"kind": "air base",
+"lat": 34.62849,
+"lon": 38.25041,
+"radius_m": 423,
+"buildings": 11,
+"types": {
+"BUNKERHILL": 8,
+"AIRFIELDS_BUILDING_24": 2,
+"AIRFIELDS_BUILDING_21": 1
+},
+"categories": {
+"ammo": 8
+},
+"airfield": "HS17",
+"airfield_km": 0.7
 },
 {
 "kind": "air base",
@@ -5488,24 +5461,6 @@
 },
 "airfield": "H3 Northwest",
 "airfield_km": 1.3
-},
-{
-"kind": "army base",
-"lat": 33.12032,
-"lon": 36.26429,
-"radius_m": 520,
-"buildings": 10,
-"types": {
-"BUNKERHILL": 1,
-"AIRFIELDS_BUILDING_24": 4,
-"AIRFIELDS_BUILDING_19_2": 1,
-"HELIPORT": 4
-},
-"categories": {
-"ammo": 1
-},
-"airfield": "HS29",
-"airfield_km": 14.5
 },
 {
 "kind": "air base",
@@ -6288,6 +6243,21 @@
 "airfield_km": 5.2
 },
 {
+"kind": "army base",
+"lat": 33.1206,
+"lon": 36.26481,
+"radius_m": 308,
+"buildings": 9,
+"types": {
+"AIRFIELDS_BUILDING_24": 4,
+"AIRFIELDS_BUILDING_19_2": 1,
+"HELIPORT": 4
+},
+"categories": {},
+"airfield": "HS29",
+"airfield_km": 14.5
+},
+{
 "kind": "air base",
 "lat": 33.18402,
 "lon": 35.23403,
@@ -6409,21 +6379,24 @@
 },
 {
 "kind": "air base",
-"lat": 35.53348,
-"lon": 35.82026,
-"radius_m": 303,
+"lat": 33.44537,
+"lon": 36.31243,
+"radius_m": 309,
 "buildings": 8,
 "types": {
-"BUNKERHILL": 6,
-"CG_BUILDING07": 1,
-"AIRFIELDS_BUILDING_24": 1
+"BUNKERHILL": 2,
+"AIRFIELDS_BUILDING_24": 2,
+"AIRFIELDS_BUILDING_6": 1,
+"AIRFIELDS_BUILDING_7": 1,
+"AIRBASE_ANTENNA_01": 1,
+"AIRFIELDS_BUILDING_20": 1
 },
 "categories": {
-"ammo": 6,
-"commandcenter": 1
+"ammo": 2,
+"comms": 1
 },
-"airfield": "HMed03",
-"airfield_km": 3.2
+"airfield": "HS24",
+"airfield_km": 0.2
 },
 {
 "kind": "air base",
@@ -7116,22 +7089,6 @@
 },
 {
 "kind": "air base",
-"lat": 31.22958,
-"lon": 34.62964,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Hatzerim",
-"airfield_km": 2.9
-},
-{
-"kind": "air base",
 "lat": 32.4434,
 "lon": 36.00826,
 "radius_m": 222,
@@ -7161,54 +7118,6 @@
 },
 "airfield": "HS39",
 "airfield_km": 1.2
-},
-{
-"kind": "army base",
-"lat": 32.62991,
-"lon": 36.35535,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Tha'lah",
-"airfield_km": 9.9
-},
-{
-"kind": "army base",
-"lat": 32.63651,
-"lon": 36.18215,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "HJ03",
-"airfield_km": 20.1
-},
-{
-"kind": "army base",
-"lat": 32.81418,
-"lon": 36.35217,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Tha'lah",
-"airfield_km": 13.5
 },
 {
 "kind": "air base",
@@ -7247,22 +7156,6 @@
 "airfield_km": 1.5
 },
 {
-"kind": "army base",
-"lat": 32.9921,
-"lon": 36.34591,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Khalkhalah",
-"airfield_km": 20.6
-},
-{
 "kind": "air base",
 "lat": 33.025,
 "lon": 35.13543,
@@ -7277,21 +7170,6 @@
 },
 "airfield": "HS33",
 "airfield_km": 1.2
-},
-{
-"kind": "air base",
-"lat": 33.17493,
-"lon": 36.57409,
-"radius_m": 492,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 7
-},
-"categories": {
-"ammo": 7
-},
-"airfield": "HS23",
-"airfield_km": 0.8
 },
 {
 "kind": "air base",
@@ -7311,22 +7189,6 @@
 },
 {
 "kind": "army base",
-"lat": 33.35237,
-"lon": 36.54822,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "HS20",
-"airfield_km": 5.9
-},
-{
-"kind": "army base",
 "lat": 33.55078,
 "lon": 36.25062,
 "radius_m": 640,
@@ -7343,22 +7205,6 @@
 "airfield_km": 5.1
 },
 {
-"kind": "army base",
-"lat": 33.54952,
-"lon": 36.68192,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Al-Dumayr",
-"airfield_km": 9.1
-},
-{
 "kind": "air base",
 "lat": 33.55892,
 "lon": 36.45697,
@@ -7373,38 +7219,6 @@
 },
 "airfield": "HS37",
 "airfield_km": 1.2
-},
-{
-"kind": "army base",
-"lat": 34.43841,
-"lon": 36.51943,
-"radius_m": 274,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "HL09",
-"airfield_km": 8.1
-},
-{
-"kind": "army base",
-"lat": 34.53117,
-"lon": 36.46503,
-"radius_m": 276,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Al Qusayr",
-"airfield_km": 10.6
 },
 {
 "kind": "air base",
@@ -7460,22 +7274,6 @@
 "airfield_km": 7.1
 },
 {
-"kind": "army base",
-"lat": 34.61426,
-"lon": 36.59657,
-"radius_m": 277,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Al Qusayr",
-"airfield_km": 5.5
-},
-{
 "kind": "air base",
 "lat": 34.6172,
 "lon": 36.75456,
@@ -7527,22 +7325,6 @@
 "airfield_km": 0.4
 },
 {
-"kind": "air base",
-"lat": 34.6723,
-"lon": 36.72187,
-"radius_m": 276,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "HS08",
-"airfield_km": 3.6
-},
-{
 "kind": "army base",
 "lat": 34.67305,
 "lon": 36.97013,
@@ -7558,102 +7340,6 @@
 "airfield_km": 21.0
 },
 {
-"kind": "army base",
-"lat": 34.74727,
-"lon": 36.05789,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Rene Mouawad",
-"airfield_km": 18.0
-},
-{
-"kind": "army base",
-"lat": 34.83295,
-"lon": 36.69748,
-"radius_m": 276,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "HMed16",
-"airfield_km": 12.8
-},
-{
-"kind": "army base",
-"lat": 34.96524,
-"lon": 35.92565,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "HS34",
-"airfield_km": 7.4
-},
-{
-"kind": "army base",
-"lat": 35.25325,
-"lon": 35.93822,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "HS02",
-"airfield_km": 15.6
-},
-{
-"kind": "air base",
-"lat": 35.41317,
-"lon": 35.92257,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Bassel Al-Assad",
-"airfield_km": 2.7
-},
-{
-"kind": "army base",
-"lat": 35.7537,
-"lon": 36.95691,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Abu al-Duhur",
-"airfield_km": 13.5
-},
-{
 "kind": "air base",
 "lat": 35.77932,
 "lon": 38.57333,
@@ -7667,86 +7353,6 @@
 },
 "airfield": "Tabqa",
 "airfield_km": 2.8
-},
-{
-"kind": "army base",
-"lat": 35.78218,
-"lon": 38.48926,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Tabqa",
-"airfield_km": 7.6
-},
-{
-"kind": "army base",
-"lat": 35.78938,
-"lon": 38.63522,
-"radius_m": 273,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Tabqa",
-"airfield_km": 7.3
-},
-{
-"kind": "army base",
-"lat": 36.0597,
-"lon": 37.17238,
-"radius_m": 272,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Aleppo",
-"airfield_km": 14.2
-},
-{
-"kind": "army base",
-"lat": 36.23878,
-"lon": 37.30629,
-"radius_m": 272,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Aleppo",
-"airfield_km": 9.8
-},
-{
-"kind": "army base",
-"lat": 36.2976,
-"lon": 37.15981,
-"radius_m": 272,
-"buildings": 7,
-"types": {
-"BUNKERHILL": 6,
-"AIRFIELDS_BUILDING_24": 1
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "HStad03",
-"airfield_km": 9.0
 },
 {
 "kind": "air base",
@@ -8381,21 +7987,6 @@
 },
 "airfield": "Abu al-Duhur",
 "airfield_km": 1.9
-},
-{
-"kind": "army base",
-"lat": 35.75976,
-"lon": 38.51015,
-"radius_m": 151,
-"buildings": 6,
-"types": {
-"BUNKERHILL": 6
-},
-"categories": {
-"ammo": 6
-},
-"airfield": "Tabqa",
-"airfield_km": 5.1
 },
 {
 "kind": "air base",

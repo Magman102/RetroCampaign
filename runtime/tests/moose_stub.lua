@@ -526,9 +526,11 @@ end
 FLIGHTGROUP = {}
 function FLIGHTGROUP:New(group)
 	assert(group and group.isGroup and group.GetName, "FLIGHTGROUP:New takes a GROUP")
-	local fg = { name = group:GetName(), missions = {} }
+	-- (MOOSE finds both bases by airbase id, which a FOB pad can share: the wrong one here)
+	local fg = { name = group:GetName(), missions = {}, home = "pad with the same id", dest = "pad with the same id" }
 	function fg:GetName() return self.name end
 	function fg:SetHomebase(a) assert(a and a.isAirbase) self.home = a.name return self end
+	function fg:SetDestinationbase(a) assert(a and a.isAirbase) self.dest = a.name return self end
 	function fg:SetDespawnAfterLanding() self.despawn = true return self end
 	function fg:AddMission(m)
 		assert(getmetatable(m) == AUFTRAG, "AddMission takes an AUFTRAG")

@@ -182,7 +182,7 @@ fobs:
   - {name: FOB Hagenow, side: red, at: [53.4399, 11.1441], pads: 6, ctld: true, military: true, invert: true,
      squadrons: [{primary: Air Assault, secondary: [CAS, Transport], aircraft: [Mi-8MTV2 Hip], size: 4}]}
   - {name: FOB Salzwedel, side: red, at: [52.8485, 11.1803], pads: 6, ctld: true, invert: true}
-  - {name: FOB Schwerin, side: red, at: [53.55506, 11.46954], pads: 6, ctld: true, military: true, invert: true}
+  - {name: FOB Schwerin, side: red, at: [53.55804, 11.45787], pads: 6, ctld: true, military: true, invert: true}
 
 routes:
   # the three fronts
@@ -220,7 +220,7 @@ objectives:
   - {type: comms, name: "NATO Comms Moorfleet", side: blue, at: [53.5, 10.13]}
   - {type: comms, name: "NATO Comms Wieren", side: blue, at: [52.885, 10.66]}
   - {type: scenery, name: "NATO Comms Visselhoevede", side: blue, at: [52.9944, 9.6378], category: comms, radius_m: 300, max_buildings: 3}
-  - {type: comms, name: "NATO Comms Steinhude", side: blue, at: {near: Wunstorf, bearing: 250, km: 9}}
+  - {type: scenery, name: "NATO Comms Steinhude", side: blue, at: [52.45103, 9.23316], category: comms, radius_m: 250, max_buildings: 3, fallback: comms}
   - {type: command, name: "NATO 3rd Panzer Division HQ Buxtehude", side: blue, at: [53.46, 9.72], iads: [NATO Comms Moorfleet, NATO Power Stade]}
   - {type: command, name: "NATO 11th Panzergrenadier HQ Uelzen", side: blue, at: [52.95, 10.5], iads: [NATO Comms Wieren, NATO Power Uelzen]}
   # ---- Hawk: forward belt 23-40 km behind the border, then the real peacetime belt (S3ntry sites)

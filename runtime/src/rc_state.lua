@@ -233,6 +233,38 @@ function S.init(data)
 	return true
 end
 
+-- The map's own airfields the campaign does not use (capture.neutralAirfields): neutral
+-- control points with no roads, objectives or squadrons. list: { name, x, y } (rc_main
+-- reads them from DCS, before the save is restored). One whose centre lies in another
+-- base's zone is left out. Returns how many were added.
+function S.addMapFields(list)
+	local radius = (S.data.rules or {}).captureRadius
+	for _, cp in ipairs(S.cpList) do
+		radius = radius or cp.captureRadius
+	end
+	radius = radius or 3000
+	table.sort(list, function(a, b) return a.name < b.name end)
+	local added = 0
+	for _, field in ipairs(list) do
+		local id = "AF|" .. field.name
+		local free = S.cps[id] == nil
+		for _, cp in ipairs(S.cpList) do
+			local dx, dy = cp.pos.x - field.x, cp.pos.y - field.y
+			free = free and cp.airbaseName ~= field.name and dx * dx + dy * dy > radius * radius
+		end
+		if free then
+			local cp = newControlPoint({ id = id, name = field.name, type = "airbase", owner = "neutral", startingOwner = "neutral",
+				pos = { x = field.x, y = field.y }, strength = 1, captureRadius = radius, capturable = true,
+				dcsAirbaseName = field.name, canDeployGroundUnits = false, incomePerTurn = 0 })
+			cp.mapField = true
+			S.cps[id] = cp
+			S.cpList[#S.cpList + 1] = cp
+			added = added + 1
+		end
+	end
+	return added
+end
+
 function S.touch()
 	S.dirty = true
 end
@@ -464,13 +496,15 @@ function S.sceneryReach(object)
 end
 
 -- The living target map building (state entry { unit, objective }) that a map object
--- dying at `point` (DCS vec3) is, or nil.
-function S.sceneryTargetAt(point, object)
-	local reach = S.sceneryReach(object)
+-- dying at `point` (DCS vec3) is, or nil. The nearest target within reach, dead or
+-- alive: tanks of a depot stand 14 m apart, and one already counted must not pass its
+-- death on to its neighbour. `reach` (m): instead of the object's own size.
+function S.sceneryTargetAt(point, object, reach)
+	reach = reach or S.sceneryReach(object)
 	local best, bestD = nil, reach * reach
 	for _, entry in ipairs(S.sceneryTargets) do
 		local unit = entry.unit
-		local p = unit.alive and targetPoint(unit)
+		local p = targetPoint(unit)
 		if p then
 			local dx, dy = p.x - point.x, p.y - point.z
 			local d = dx * dx + dy * dy
@@ -479,7 +513,7 @@ function S.sceneryTargetAt(point, object)
 			end
 		end
 	end
-	return best
+	return best and best.unit.alive and best or nil
 end
 
 local function sceneryKilled(entry)
@@ -527,13 +561,13 @@ function S.sceneryFlag(unit)
 	return "RC_SC_" .. tostring(unit.id)
 end
 
--- Returns the target map building that died with it and its objective, if any.
--- With the mission's triggers the state is marked by them (S.sceneryZoneDead).
+-- Returns the target map building that died with it and its objective, if any. This
+-- used to be left to the mission's MapObjectIsDead triggers when it has them, and in
+-- the owner's playtest (The Ramtha Line, 2026-12-29: 2106 map objects died, a struck
+-- fuel depot among them) not one of its triggers fired, so no struck building ever
+-- counted. Now the death itself counts, and the trigger is the second chance.
 function S.addSceneryDeath(id, typeName, point, object)
-	local unit, objective = nil, nil
-	if not S.sceneryTriggers() then
-		unit, objective = S.markSceneryDead(point, object)
-	end
+	local unit, objective = S.markSceneryDead(point, object)
 	for _, d in ipairs(S.sceneryDead) do
 		if d.id == id and id ~= "nil" then
 			return unit, objective -- known (the start trigger knocks a ruin down again)
@@ -562,7 +596,7 @@ function S.snapshot(elapsedNow)
 	table.sort(dead)
 	local cps = {}
 	for id, cp in pairs(S.cps) do
-		cps[id] = {
+		cps[id] = not (cp.mapField and cp.owner == "neutral") and {
 			owner = cp.owner, strength = cp.strength, armor = cp.armor, stances = cp.stances,
 			pendingOrders = cp.pendingOrders, runwayDamaged = cp.runwayDamaged, supply = cp.supply,
 			stock = cp.stock,
@@ -571,7 +605,7 @@ function S.snapshot(elapsedNow)
 			runwayRepairTurns = cp.runwayRepairTurns, -- (older runtimes; read once, then runwayRepairAt)
 			runwayRepairAt = cp.runwayRepairAt, -- campaign seconds
 			ordersReadyAt = cp.ordersReadyAt,
-		}
+		} or nil -- (a neutral airfield of the map: nothing to keep)
 	end
 	local squadrons = {}
 	for id, sq in pairs(S.squadrons) do
@@ -725,6 +759,17 @@ function S.restore(save)
 		S.kills[side] = n
 	end
 	S.sceneryDead = save.sceneryDead or {}
+	-- Targets struck under a runtime that did not count them: the save still lists the
+	-- map objects that died (by position, no size: within 5 m).
+	S.sceneryFound = 0
+	for _, d in ipairs(S.sceneryDead) do
+		local entry = d.x and d.y and S.sceneryTargetAt({ x = d.x, z = d.y }, nil, 5)
+		if entry then
+			entry.unit.alive = false
+			S.aliveChanged()
+			S.sceneryFound = S.sceneryFound + 1
+		end
+	end
 	S.players = type(save.players) == "table" and save.players or {} -- older saves: none
 	S.support = type(save.support) == "table" and save.support or { pins = {} }
 	S.support.pins = S.support.pins or {}

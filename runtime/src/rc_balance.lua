@@ -199,6 +199,117 @@ function B.reserveFactor(side)
 	return 1 + math.max(0, index - base) * (c.groundPerStage or 0)
 end
 
+---------------------------------------------------------------------------
+-- The AI side answers what the players do (balance.answer)
+---------------------------------------------------------------------------
+-- Owner, 2026-12-30: "players would also be doing strikes, clearing sams, and bombing armor
+-- groups away from the front, and the red ai commander should match that to makeup the
+-- balance".
+--   in the air      what the players destroyed lately (deeds, by kind of job) sets the share
+--                   of each kind of attack its commander plans and launches (rc_commander)
+--   on the ground   the vehicles its fronts lost beyond the enemy's losses come again from
+--                   its rear, by road (rc_procurement), and its line may be that much longer
+-- Mission time, not saved.
+B.JOBS = { "front", "armor", "sam", "strike" }
+B.TASK_JOB = { CAS = "front", BAI = "armor", ARMED_RECON = "armor", DEAD = "sam", SEAD = "sam",
+	STRIKE = "strike", OCA_AIRCRAFT = "strike", OCA_RUNWAY = "strike", ANTISHIP = "strike" }
+B.deeds = { blue = {}, red = {} } -- by the players of a side: job -> { n, at }, fading
+B.lineLosses = {} -- side -> { n, at }, fading
+B.behind = { blue = 0, red = 0 } -- front vehicles lost beyond the enemy's losses, not yet sent again
+
+local function answerCfg(side)
+	local a = cfg().answer
+	if not (B.enabled() and a and a.enabled) then
+		return nil
+	end
+	local blue, red = counts()
+	return (B.role(side) == "ai" or blue + red == 0) and a or nil
+end
+B.answers = answerCfg
+
+local OTHER = { blue = "red", red = "blue" }
+
+local function faded(row, now, half)
+	return row and row.n * 0.5 ^ ((now - row.at) / half) or 0
+end
+
+local function halfLife()
+	return ((cfg().answer or {}).halfLifeMinutes or 30) * 60
+end
+
+-- A player of `side` destroyed something: `job` is one of B.JOBS.
+function B.noteDeed(side, job)
+	local rows = B.deeds[side]
+	if rows and job then
+		local now = RC.dcs.now()
+		rows[job] = { n = faded(rows[job], now, halfLife()) + 1, at = now }
+	end
+end
+
+-- A front vehicle of `side` was lost.
+function B.noteLineLoss(side)
+	local other = OTHER[side]
+	if other then
+		local most = (cfg().answer or {}).maxBehind or 40
+		B.behind[side] = math.min(most, B.behind[side] + 1)
+		B.behind[other] = math.max(0, B.behind[other] - 1)
+		local now = RC.dcs.now()
+		B.lineLosses[side] = { n = faded(B.lineLosses[side], now, halfLife()) + 1, at = now }
+	end
+end
+
+-- How much of each job `side`'s AI should fly: job -> weight, nil while the enemy's players
+-- have done too little to answer.
+function B.answerWeights(side)
+	local a = answerCfg(side)
+	if not a then
+		return nil
+	end
+	local now, sum, n = RC.dcs.now(), 0, {}
+	for _, job in ipairs(B.JOBS) do
+		n[job] = faded(B.deeds[OTHER[side]][job], now, halfLife())
+		sum = sum + n[job]
+	end
+	if sum < (a.minDeeds or 3) then
+		return nil
+	end
+	local floor = a.floor or 0.1 -- (no kind of attack is given up altogether)
+	for _, job in ipairs(B.JOBS) do
+		n[job] = math.max(floor, n[job] / sum)
+	end
+	return n
+end
+
+-- The next of `jobs` to serve: the one furthest behind its weight. `have`: job -> packages.
+function B.nextJob(weights, have, open)
+	local best, bestKey = nil, math.huge
+	for _, job in ipairs(B.JOBS) do
+		local key = open[job] and ((have[job] or 0) + 1) / weights[job] or math.huge
+		if key < bestKey then
+			best, bestKey = job, key
+		end
+	end
+	return best
+end
+
+-- How the ground fight has gone for `side` lately: 1 or better to 0.4 (it lost far more line
+-- vehicles than the enemy). Its commander judges a front's force ratio by it.
+function B.exchange(side)
+	local a = answerCfg(side)
+	if not a then
+		return 1
+	end
+	local now = RC.dcs.now()
+	local own, theirs = faded(B.lineLosses[side], now, halfLife()), faded(B.lineLosses[OTHER[side]], now, halfLife())
+	return math.max(0.4, math.min(1, (theirs + 8) / (own + 8)))
+end
+
+-- Extra line groups on a hot front for a side that loses more than the enemy.
+function B.extraGroups(side)
+	local a = answerCfg(side)
+	return a and math.min(a.extraGroups or 0, math.floor(B.behind[side] / (a.behindPerGroup or 6))) or 0
+end
+
 -- Is this player unit active (counted)? Transports are not.
 function B.counts(typeName)
 	return not (cfg().ignoreTypes or {})[tostring(typeName)]

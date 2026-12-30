@@ -57,3 +57,6 @@ campaigns/_tiles/
 # DCS logs: never committed
 dcs.log
 dcs.log.*
+
+# Simulator output (runtime/sim/simulate.py)
+sim-out/

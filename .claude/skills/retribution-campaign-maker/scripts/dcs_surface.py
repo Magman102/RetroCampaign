@@ -54,8 +54,12 @@ LAYER_CLASS = {"land": OPEN, "field": OPEN, "beach": OPEN, "grass": OPEN, "town"
                "river": WATER, "lake": WATER, "sea": WATER, "water": WATER, "road": ROAD, "runway": ROAD,
                "rail": RAIL}
 #: (material, layer) pairs that paint another class than the layer name says: the house-ground
-#: meshes ("SurfaceVaryHouse...", layer "Land") are the built-up areas of towns and villages
-MAT_LAYER_CLASS = {("SurfaceVaryHouseLod5.1", "land"): TOWN, ("SurfaceVaryHouse5.1", "land"): TOWN}
+#: meshes ("SurfaceVaryHouse...", layer "Land") are the built-up areas of towns and villages. The
+#: "Runway" layer has two materials: Runway5.1 is the paving (runways, aprons, helicopter pads), and
+#: Splatmap5.1 (Germany) the grass of the whole base inside its fence. Read as paving, that hid the
+#: woods and open fields of every base (2026-12-28, checked against F10 screenshots of H FRG 04/07).
+MAT_LAYER_CLASS = {("SurfaceVaryHouseLod5.1", "land"): TOWN, ("SurfaceVaryHouse5.1", "land"): TOWN,
+                   ("Splatmap5.1", "runway"): OPEN}
 
 
 def layer_class(mat: str, layer: str) -> Optional[int]:
@@ -65,7 +69,7 @@ def layer_class(mat: str, layer: str) -> Optional[int]:
 #: draw order (later wins): open ground, forest, town, water, roads, rail
 DRAW_ORDER = (OPEN, FOREST, TOWN, WATER, ROAD, RAIL)
 #: bump when the layers read change, so the cached index is built again
-INDEX_VERSION = 4
+INDEX_VERSION = 5
 IDENT = struct.pack("<12f", 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
 MASK = (1 << 48) - 1
 MATERIALS = (b"Surface5.0", b"Splatmap5.1", b"Simple5.1", b"Lake5.1", b"Sea5.1", b"Blend5.1",
@@ -283,8 +287,11 @@ class Surface:
     CLIP_MARGIN_M = 16.0
 
     def triangles(self, x0: float, z0: float, x1: float, z1: float) -> list[tuple[int, float, Any]]:
-        """[(class, node area, triangles (n, 3, 2) world x/z)] of painted blocks touching the box
-        (only the triangles that reach into it)."""
+        """[(class, detail, triangles (n, 3, 2) world x/z)] of painted blocks touching the box
+        (only the triangles that reach into it). detail: the node's vertices per m2. The map holds
+        each tile at several levels of detail, and the finest (the one with the roads) must be
+        painted last. The tile's area does not tell them apart: at Hagenow the coarse copy is
+        0.1 % smaller, and painted over the roads (2026-12-28)."""
         import numpy as np
 
         m = self.CLIP_MARGIN_M
@@ -295,7 +302,7 @@ class Surface:
                 continue
             P = self._P(i)
             tx, tz = nd["t"]
-            area = (bx1 - bx0) * (bz1 - bz0)
+            detail = len(P) / max(1.0, (bx1 - bx0) * (bz1 - bz0))
             for _n, cls, _layer, boff, bnb, toff, tnb in self.by_node.get(i, []):
                 bi = np.frombuffer(self.mm, "<u4", count=bnb // 4, offset=self.H + boff)
                 tri = np.frombuffer(self.mm, "<u4", count=tnb // 4, offset=self.H + toff).reshape(-1, 3)
@@ -306,7 +313,7 @@ class Surface:
                 keep = ((xs.max(1) >= x0 - m) & (xs.min(1) <= x1 + m) &
                         (zs.max(1) >= z0 - m) & (zs.min(1) <= z1 + m))
                 if keep.any():
-                    out.append((cls, area, np.stack([xs[keep], zs[keep]], -1)))
+                    out.append((cls, detail, np.stack([xs[keep], zs[keep]], -1)))
         # the F10 map's own town fill (map/<Map>.sup5): drawn first, under every surface layer
         if self.map_mm is not None:
             for tx, tz, poff, pnb, toff, tnb, bx0, bz0, bx1, bz1 in self.map_town:
@@ -321,7 +328,7 @@ class Surface:
                 keep = ((xs.max(1) >= x0 - m) & (xs.min(1) <= x1 + m) &
                         (zs.max(1) >= z0 - m) & (zs.min(1) <= z1 + m))
                 if keep.any():
-                    out.append((TOWN, 1e18, np.stack([xs[keep], zs[keep]], -1)))
+                    out.append((TOWN, -1.0, np.stack([xs[keep], zs[keep]], -1)))
         return out
 
     def layer_triangles(self, layer: str, x0: float, z0: float, x1: float, z1: float):
@@ -373,7 +380,7 @@ class Surface:
     CELL_M = 2048.0
 
     #: bump when the rasterising changes, so cells cached on disk are drawn again
-    CELL_CACHE_VERSION = 5
+    CELL_CACHE_VERSION = 6
 
     def cell_dir(self) -> Path:
         """Disk cache of drawn cells, next to the index; keyed by the surface5 size so a DCS map
@@ -449,7 +456,7 @@ class Surface:
             img = Image.new("L", (n, n), NONE)
             d = ImageDraw.Draw(img)
             tris = self.triangles(x - half_m, z - half_m, x + half_m, z + half_m)
-            tris.sort(key=lambda t: (-t[1], DRAW_ORDER.index(t[0])))
+            tris.sort(key=lambda t: (t[1], DRAW_ORDER.index(t[0])))
             for cls, _a, tri in tris:
                 cols = (tri[..., 1] - z_left) / mpp - 0.5
                 rows = (x_top - tri[..., 0]) / mpp - 0.5
@@ -465,7 +472,7 @@ class Surface:
         d = ImageDraw.Draw(img)
         tris = self.triangles(x - half_m, z - half_m, x + half_m, z + half_m)
         # coarse levels of detail first, then finer; within a level by class draw order
-        tris.sort(key=lambda t: (-t[1], DRAW_ORDER.index(t[0])))
+        tris.sort(key=lambda t: (t[1], DRAW_ORDER.index(t[0])))
         for cls, _a, tri in tris:
             cols = (tri[..., 1] - z_left) / mpp
             rows = (x_top - tri[..., 0]) / mpp
@@ -483,6 +490,96 @@ def for_theater(theater: str) -> Optional[Surface]:
         return Surface(_ret.theater_key(theater))
     except (Exception, SystemExit):  # noqa: BLE001 - no DCS (dcs_root exits) / no surface5 / unknown format
         return None
+
+
+class SurfaceTiles:
+    """The DCS terrain layers as committed class cells (tiles_export.py, made on the PC with DCS):
+    the same raster() and height_at() as Surface, for a computer without DCS. Coarser (16 m
+    pixels by default, upsampled to what is asked) and only where the export reached."""
+
+    VERSION = 1
+
+    def __init__(self, theater: str):
+        import numpy as np
+
+        import tiles_export
+
+        f = tiles_export.surface_file(theater)
+        if not f.is_file():
+            raise FileNotFoundError(f)
+        z = np.load(f)
+        if int(z["version"]) != self.VERSION:
+            raise ValueError("old export")
+        self.theater = theater
+        self.mpp_src = float(z["mpp"])
+        self.cell_m = float(z["cell_m"])
+        self.cells = {(int(a), int(b)): k for k, (a, b) in enumerate(zip(z["cx"], z["cz"]))}
+        self._cells = z["cells"]
+        self.hx0, self.hz0, self.hstep = float(z["hx0"]), float(z["hz0"]), float(z["hstep"])
+        self.heights = z["heights"].astype(np.float32)
+        self.idx = {"size": 0}
+        self.source = f"DCS terrain layers exported on the PC ({self.mpp_src:g} m, tiles_export.py)"
+
+    def _cell(self, cx: int, cz: int, mpp: float):
+        import numpy as np
+
+        k = self.cells.get((cx, cz))
+        n = int(round(self.cell_m / mpp))
+        if k is None:
+            return np.full((n, n), NONE, np.uint8)
+        c = self._cells[k]
+        f = self.mpp_src / mpp
+        if f >= 1 and abs(f - round(f)) < 1e-6:
+            r = int(round(f))
+            return np.repeat(np.repeat(c, r, 0), r, 1)[:n, :n]
+        idx = np.minimum((np.arange(n) * mpp / self.mpp_src).astype(int), c.shape[0] - 1)
+        return c[np.ix_(idx, idx)]
+
+    def raster(self, x: float, z: float, half_m: float, mpp: float = 4.0):
+        import numpy as np
+
+        n = int(math.ceil(2 * half_m / mpp)) + 1
+        C = self.cell_m
+        npx = int(C / mpp)
+        out = np.full((n, n), NONE, np.uint8)
+        x_top, z_left = x + half_m, z - half_m
+        for cx in range(int(math.floor((x - half_m) / C)), int(math.floor((x + half_m) / C)) + 1):
+            for cz in range(int(math.floor((z - half_m) / C)), int(math.floor((z + half_m) / C)) + 1):
+                cell = self._cell(cx, cz, mpp)
+                r0 = int(round((x_top - (cx + 1) * C) / mpp))
+                c0 = int(round((cz * C - z_left) / mpp))
+                rs, cs = max(0, r0), max(0, c0)
+                re_, ce = min(n, r0 + npx), min(n, c0 + npx)
+                if rs < re_ and cs < ce:
+                    out[rs:re_, cs:ce] = cell[rs - r0:re_ - r0, cs - c0:ce - c0]
+        return out
+
+    def height_at(self, x: float, z: float, r: float = 200.0) -> Optional[float]:
+        import numpy as np
+
+        h = self.heights
+        i0 = int(math.floor((x - r - self.hx0) / self.hstep))
+        i1 = int(math.ceil((x + r - self.hx0) / self.hstep))
+        j0 = int(math.floor((z - r - self.hz0) / self.hstep))
+        j1 = int(math.ceil((z + r - self.hz0) / self.hstep))
+        sub = h[max(0, i0):max(0, min(h.shape[0], i1 + 1)), max(0, j0):max(0, min(h.shape[1], j1 + 1))]
+        if sub.size == 0 or np.isnan(sub).all():
+            return None
+        return float(np.nanmax(sub))
+
+
+@functools.lru_cache(maxsize=4)
+def tiles_for_theater(theater: str) -> Optional[SurfaceTiles]:
+    try:
+        return SurfaceTiles(_ret.theater_key(theater))
+    except Exception:  # noqa: BLE001 - not exported for this map
+        return None
+
+
+def area_source(theater: str):
+    """What a placement check reads the DCS terrain layers from: the map's own surface5 (a PC
+    with DCS), else the cells exported from it (tiles_export.py), else None (then geodata)."""
+    return for_theater(theater) or tiles_for_theater(theater)
 
 
 def tri_dist(px, pz, tris):

@@ -234,7 +234,8 @@ def _interactive_options(is_save: bool, retribution: Optional[Path] = None, camp
         ace = acecombat.from_campaign(acecombat.campaign_yaml(retribution, campaign)) if retribution else None
         print()
         print("Play style:")
-        print("  1  the campaign's own" + (" (Ace Combat)" if ace else " (normal)"))
+        print("  1  the campaign's own" + (" (Ace Combat, AI part only)" if acecombat.ai_only(ace)
+                                            else " (Ace Combat)" if ace else " (normal)"))
         print("  2  Ace Combat: unlimited player weapons, MSL / SP counter, loadouts, AI keep real ammo")
         print("  3  normal (Ace Combat off)")
         pick = _ask("Play style: number, or Enter = the campaign's own: ", "1").strip()
@@ -436,6 +437,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument("--no-links", action="store_true",
                    help="do not link bases when the campaign has no front line")
+    p.add_argument("--no-merge-fronts", action="store_true",
+                   help="keep every front of the campaign (default: fronts under 30 km apart become one; "
+                        "the campaign's retrocampaign_merge_fronts_km changes the distance)")
     p.add_argument("--no-default-secondary", action="store_true",
                    help="keep squadrons that have no secondary tasks on their primary task alone")
     p.add_argument("--no-fob-pads", action="store_true",
@@ -591,6 +595,7 @@ def main(argv: list[str] | None = None) -> int:
                 mods=tuple(args.mod),
                 seed=args.seed,
                 add_links=not args.no_links,
+                merge_fronts=not args.no_merge_fronts,
                 add_fob_pads=not args.no_fob_pads,
                 standard_fob_pads=not args.campaign_pads,
                 sam_emplacements=args.sam_emplacements,
@@ -636,7 +641,9 @@ def main(argv: list[str] | None = None) -> int:
         if ace is None and args.style == "ace_combat":
             ace = acecombat.forced("ace_combat")
         if ace is not None:
-            log.info("play style: Ace Combat (unlimited player weapons, ammo counter%s)",
+            log.info("play style: Ace Combat (%s%s)",
+                     "AI part only: limited weapons, nothing for players" if acecombat.ai_only(ace)
+                     else "unlimited player weapons, ammo counter",
                      ", story briefing" if ace["story"] else "")
     runtime_warnings: list[str] = []
     runtime_config = _campaign_runtime(args.retribution, campaign, runtime_warnings) if save_path is None else {}
@@ -740,6 +747,10 @@ def main(argv: list[str] | None = None) -> int:
     if source.get("standard_fob_pads"):
         print(f"Pads     : six-pad FARP at {len(source['standard_fob_pads'])} FOB(s); "
               "the mission moves any that sit on a building")
+    for base in data["meta"].get("ingameBases") or []:
+        parts = ([f"DCS heliport {base['heliport']} ({base['pads']} pads)"] if base["heliport"] else []) + (
+            [f"{base['buildings']} of the map's buildings as its compound"] if base["buildings"] else [])
+        print(f"In-game  : {base['fob']}: {' and '.join(parts) or 'nothing used'}")
     zell = sum(len(cp.get("zellLaunchers", [])) for cp in data["controlPoints"])
     if zell:
         print(f"ZELL     : {zell} F-104 / F-100D launchers beside FOB pads (dynamic spawn, players only)")
@@ -750,8 +761,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.splash != "off":
             print(f"Splash   : Splash Damage 3.4.7 ({args.splash})")
         if ace is not None:
-            print("Style    : ACE COMBAT - unlimited player weapons (dynamic slots too), MSL/SP counter "
-                  "every 5 min, loadouts, AMMO LOW; AI keep their real ammo"
+            print(("Style    : ACE COMBAT, AI part only - AI flights go home when out of weapons; "
+                   "limited weapons, no counter, loadouts or menu" if acecombat.ai_only(ace) else
+                   "Style    : ACE COMBAT - unlimited player weapons (dynamic slots too), MSL/SP counter "
+                   "every 5 min, loadouts, AMMO LOW; AI keep their real ammo")
                   + (", story briefing per side" if ace["story"] else ""))
         print(f"Mission  : {summary.get('installed') or result['path']}")
     if preview_path is not None:

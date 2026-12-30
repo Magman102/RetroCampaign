@@ -43,8 +43,11 @@ Retribution assigns objectives to the nearest base):
            until the interior share reaches the target.
   - coast: where a side's base is near the sea: a coastal missile site on the shore, a
            warship group and an oil platform offshore (when the faction can have them).
-The builder then moves each one to clear ground (site_check) and SAMs onto DCS prepared
-sites (sam_emplacements.py snap); give SAMs/EWRs `iads: [power/comms]` links.
+SAMs go on DCS's own prepared SAM sites where the side has a free one in reach
+(sam_emplacements.py: Syria, Sinai), else on a site of the owner's SAM template mission; nothing
+else ever stands on a prepared one, and `check` names every FOB or
+target on one and every SAM beside a free one (`sam_emplacements.py snap` moves those). The
+builder moves the rest to clear ground (site_check); give SAMs/EWRs `iads: [power/comms]` links.
 
 Era and scale (2026-12-04, from building and ranking Sinai Skyhawk 1973 against 81 campaigns):
   - SAM types follow the FACTION: no long-range SAM when its presets have none (a 1973 SA-2
@@ -77,6 +80,9 @@ from typing import Any, Optional
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _ret  # noqa: E402
 import airport_cache  # noqa: E402
+import targets  # noqa: E402
+from targets import (BASE_KEEP_KM, DEFENCE_TYPES, OWNER_MARGIN_KM, STRIKE_CLEAR_KM,  # noqa: E402
+                     STRIKE_SPACING_KM, STRIKE_TYPES)
 
 #: per performance level (0-3): what a campaign should reach. From the comparison: shipped
 #: median 8 objectives/base, Blackball 11, Falcon 22; Falcon 32 MR/LR SAMs, shipped median 11.
@@ -108,10 +114,34 @@ MISSILE_SPACING_KM = 20.0
 MISSILE_RANGE_KM = 280.0   # Scud-B ~300 km; keep enemy bases inside it
 MISSILE_ROAD_KM = 2.0
 #: no stacking: armour this far from any other armour group, anything this far from any other
-#: objective (km). Routes out of one base share their first km of road, and a second plan run
-#: would land on the first run's spots.
-ARMOUR_SPACING_KM = 0.6
+#: objective (km; the footprint clearance only). Routes out of one base share their first km of
+#: road, and a second plan run would land on the first run's spots. Armour was 0.6 km: the
+#: campaigns Magman102 likes have a median 1.1 km (Blackball) and 1.5 km (Falcon) between armour
+#: groups, Steel Crescent had 32 pairs under 1 km (ideas Doc 2026-12-29). Strike targets keep
+#: their own gameplay spacing (targets.py STRIKE_SPACING_KM / STRIKE_CLEAR_KM).
+ARMOUR_SPACING_KM = 1.2
 OBJECTIVE_SPACING_KM = 0.3
+#: armour of a base-exit cluster steps out along its road, this far from the route end (km)
+#: (it stood side by side, 0.8 km apart)
+EXIT_STEPS_KM = (1.0, 2.5, 4.0)
+#: the rear layer's infrastructure: real sites this far from the airfield (km), never the
+#: airfield's own tanks and tower (ideas Doc idea 1)
+REAR_SITE_KM = (8.0, 30.0)
+#: an army base's ammo depot stands apart from the barracks, by a road (field ammo dumps sat
+#: away from the garrison): this far from it (km) and this close to a supply road
+AMMO_APART_KM = (3.0, 8.0)
+AMMO_ROAD_KM = 1.0
+#: an airfield's own buildings: never a rear-layer HQ (KDP = the control tower)
+AIRFIELD_TYPES_RX = re.compile(r"^KDP|AIR_BASE_TOWER|AIRFIELDS_BUILDING|AIRBASE_|BATUMI_KDP|_KDP|FIRE_STATION|"
+                               r"US_AFB_|SAFSHUNGAR|^UKRYTIE|AVIASHTAB", re.I)
+#: a strategic or operational target gets this much air defence near it (targets.py defended)
+GUARD_KM = (1.5, 2.5)
+#: bridges per side on the supply roads in the tactical band, at most
+BRIDGES_SIDE = 4
+#: the interior layer's picks: at most this share more than 100 km behind the front, and this
+#: share strategic (power plants, industry)
+DEEP_SHARE = 0.15
+STRATEGIC_SHARE = 0.4
 #: the per-side targets grow with the base count, but not past these factors (a 42-base
 #: Sinai asked for 146 armour groups: too many units for the frame rate, mostly idle)
 MAX_SCALE = {"armor_side": 2.0, "missile_side": 1.5}
@@ -141,6 +171,10 @@ NAME_SUFFIXES = (" International Airport", " Intl Airport", " Air Base", " Airba
 #: range, and the ring reaches deep over the enemy's bases); only SHORAD and guns go closer.
 SAM_SPACING_KM = 12.0
 SAM_FRONT_KM = 10.0
+#: a SAM moves this far onto one of DCS's prepared SAM sites (sam_emplacements.py), and one this
+#: close to a site's middle already stands on it
+SAM_SITE_KM = 15.0
+SAM_ON_SITE_KM = 0.4
 
 
 def _xy(la: float, lo: float, la0: float) -> tuple[float, float]:
@@ -251,7 +285,8 @@ def read_spec(path: Path) -> dict[str, Any]:
         ll = at_ll(o.get("at"))
         if ll:
             objs.append({"type": str(o.get("type")).lower(), "name": o.get("name", ""), "side": str(o.get("side", "red")),
-                         "lat": ll[0], "lon": ll[1], "category": o.get("category"), "iads": o.get("iads")})
+                         "lat": ll[0], "lon": ll[1], "category": o.get("category"), "iads": o.get("iads"),
+                         "fixed": bool(o.get("fixed")), "system": o.get("system")})
     routes = []
     for r in spec.get("routes", []):
         a, b = (r[0], r[1]) if isinstance(r, (list, tuple)) else (r.get("from"), r.get("to"))
@@ -408,8 +443,147 @@ def check_lines(S: dict) -> list[tuple[str, str]]:
             out.append(("warn", f"{side}: only {s['iads_linked']} of {s['mrlr_sam'] + s['ewr']} SAM/EWR sites have "
                                 f"`iads:` links (power/comms nodes; scenery.py suggest lists them)"))
     out += placement_lines(S)
+    out += sam_site_lines(S)
     out += air_lines(S)
     out += iads_lines(S)
+    # strike target spacing, depth, defence, ownership margin, F10 labels (targets.py)
+    report = S["path"].parent / "build_report.txt"
+    out += targets.check_lines(S, report)
+    out.append(("info", targets.scorecard_text(targets.scorecard(S, report))))
+    return out
+
+
+def prepared_sites(S: dict, whole_battery: bool = True) -> list[dict]:
+    """DCS's prepared SAM sites on the map (sam_emplacements.py): those for a whole battery, or all.
+    Without the template mission's extra `drawn` sites (drawn_sites)."""
+    import sam_emplacements
+
+    return [s for s in sam_emplacements.reserved_sites(S["theater"])
+            if not whole_battery or sam_emplacements.is_proper(s)]
+
+
+#: a template site this close to a FOB is not free
+DRAWN_FOB_KM = 0.8
+
+
+def drawn_sites(S: dict) -> list[dict]:
+    """The SAM sites the owner's template mission draws where DCS has no pads (Syria: 170-odd),
+    without those a FOB or another objective already stands on."""
+    import sam_emplacements
+
+    out = []
+    for s in sam_emplacements.load_sites(S["theater"]):
+        if s.get("drawn") and not any(
+                b["kind"] == "fob" and km(s["lat"], s["lon"], b["lat"], b["lon"]) < DRAWN_FOB_KM
+                for b in S["bases"].values()) and not any(
+                o["type"] not in MRLR and km(s["lat"], s["lon"], o["lat"], o["lon"]) < OBJECTIVE_SPACING_KM
+                for o in S["objs"]):
+            out.append(s)
+    return out
+
+
+def site_rank(site: dict, system: object) -> int:
+    """Which site a SAM takes first: launcher pads of DCS's own (0), then the template mission's
+    site for the same system (1), then another it draws with room for a battery (2); 9: none."""
+    import sam_emplacements
+
+    if not site.get("drawn"):
+        return 0
+    if sam_emplacements.fields(system, site):
+        return 1
+    return 2 if len(site["launchers"]) >= sam_emplacements.MIN_SITE_RINGS else 9
+
+
+def site_squatters(S: dict) -> list[tuple[str, dict]]:
+    """(name, prepared SAM site) of every FOB, target and vehicle group that stands on one."""
+    import sam_emplacements
+
+    out = []
+    for name, b in S["bases"].items():
+        if b["kind"] == "fob":
+            got = sam_emplacements.pad_near(S["theater"], b["lat"], b["lon"], sam_emplacements.FOB_ON_SITE_M)
+            if got:
+                out.append((name, got[1]))
+    for o in S["objs"]:
+        if o["type"] not in SAMS + ("ewr", "aaa"):
+            got = sam_emplacements.pad_near(S["theater"], o["lat"], o["lon"])
+            if got:
+                out.append((o["name"], got[1]))
+    return out
+
+
+def snap_plan(S: dict, types: tuple[str, ...] = MRLR, max_km: float = SAM_SITE_KM) -> list[tuple[dict, dict, float]]:
+    """[(SAM objective, prepared site, km)]: the SAMs that should move onto one of DCS's prepared
+    sites or, failing that, one the template mission draws (site_rank), nearest pairs first, each
+    site once. The site must be on the SAM's own side (nearest
+    base), free of FOBs and targets, SAM_SPACING_KM from the side's other medium/long-range SAMs
+    and SAM_FRONT_KM behind the front; a SAM that already breaks one of the two rules may move to
+    a site that is no worse. `fixed: true` SAMs stay."""
+    sites = prepared_sites(S) + drawn_sites(S)
+    if not sites:
+        return []
+    taken = {id(s) for _, s in site_squatters(S)}
+    pos = {id(o): (o["lat"], o["lon"]) for o in S["objs"]}
+    todo = []
+    for o in S["objs"]:
+        near = min(sites, key=lambda s: km(o["lat"], o["lon"], s["lat"], s["lon"]))
+        if o["type"] in SAMS and km(o["lat"], o["lon"], near["lat"], near["lon"]) <= SAM_ON_SITE_KM:
+            taken.add(id(near))
+        elif o["type"] in types and not o.get("fixed"):
+            todo.append(o)
+
+    def front(la: float, lo: float) -> float:
+        return min((km(la, lo, a, b) for a, b in S["front_pts"]), default=1e9)
+
+    pairs = sorted(((site_rank(s, o.get("system")), km(o["lat"], o["lon"], s["lat"], s["lon"]), i, k)
+                    for i, o in enumerate(todo) for k, s in enumerate(sites)
+                    if km(o["lat"], o["lon"], s["lat"], s["lon"]) <= max_km and site_rank(s, o.get("system")) < 9))
+    out, done = [], set()
+    for _rank, d, i, k in pairs:
+        o, s = todo[i], sites[k]
+        if i in done or id(s) in taken or owner(S, s["lat"], s["lon"])[1] != o["side"]:
+            continue
+        if front(s["lat"], s["lon"]) < min(SAM_FRONT_KM, front(o["lat"], o["lon"])):
+            continue
+        if o["type"] in MRLR:
+            rest = [pos[id(q)] for q in S["objs"] if q is not o and q["type"] in MRLR and q["side"] == o["side"]]
+            if any(km(s["lat"], s["lon"], *q) < min(SAM_SPACING_KM, km(o["lat"], o["lon"], *q)) for q in rest):
+                continue
+        done.add(i)
+        taken.add(id(s))
+        pos[id(o)] = (s["lat"], s["lon"])
+        out.append((o, s, d))
+    return out
+
+
+def sam_site_lines(S: dict) -> list[tuple[str, str]]:
+    """DCS's prepared SAM sites: who stands on them, and which SAMs stand in the open beside a
+    free one (Magman102 2026-12-28: Ramtha Line used them as FOBs and strike targets)."""
+    sites = prepared_sites(S)
+    if not sites:
+        return []
+    out = []
+    bad = site_squatters(S)
+    if bad:
+        out.append(("warn", f"on DCS's prepared SAM sites (launcher pads, only for a SAM): "
+                            + ", ".join(n for n, _ in bad[:8]) + (" ..." if len(bad) > 8 else "")
+                            + ": move them off (ingame.py find for FOBs)"))
+    held = {sd: [s for s in sites if (w := owner(S, s["lat"], s["lon"])) and w[1] == sd and w[2] <= 40.0]
+            for sd in ("blue", "red")}
+    for sd, mine in held.items():
+        sams = [o for o in S["objs"] if o["type"] in MRLR and o["side"] == sd]
+        on = [o for o in sams if any(km(o["lat"], o["lon"], s["lat"], s["lon"]) <= SAM_ON_SITE_KM for s in sites)]
+        tpl = [o for o in sams if o not in on and any(km(o["lat"], o["lon"], s["lat"], s["lon"]) <= SAM_ON_SITE_KM
+                                                      for s in drawn_sites(S))]
+        if mine:
+            out.append(("info", f"{sd}: {len(on)} of {len(sams)} medium/long-range SAMs on DCS's prepared sites"
+                                + (f", {len(tpl)} more on the SAM template's sites" if tpl else "") + "; "
+                                f"{len(mine)} such sites within 40 km of its bases"))
+    move_ = snap_plan(S)
+    if move_:
+        out.append(("warn", f"{len(move_)} SAMs stand in the open with a free prepared or template SAM site near ("
+                            + ", ".join(f"{o['name']} {d:.0f} km" for o, _, d in move_[:6])
+                            + (" ..." if len(move_) > 6 else "") + "): `sam_emplacements.py snap SPEC --write`"))
     return out
 
 
@@ -570,10 +744,14 @@ class Planner:
             self.mil = [b for b in scenery.military_bases(S["theater"]) if b["kind"] == "army base"]
         except Exception:  # noqa: BLE001 - no building dump for this map
             self.mil = []
-        try:
-            self.sites = scenery.sites(S["theater"])
+        try:  # one compound, one target: tanks and sheds of one refinery are one site
+            self.sites = scenery.compounds(S["theater"])
         except Exception:  # noqa: BLE001
             self.sites = []
+        try:  # bridges: their pieces (spans, ends) within 150 m are one bridge
+            self.bridges = scenery.sites_of([b for b in scenery.load(S["theater"]) if b["category"] == "bridge"], 150.0)
+        except Exception:  # noqa: BLE001
+            self.bridges = []
         self._land = None
         self.placed: dict[tuple[str, str], list[tuple[float, float]]] = {}
         for o in S["objs"]:
@@ -659,7 +837,7 @@ class Planner:
         if self._srf is False:
             import dcs_surface
 
-            self._srf = dcs_surface.for_theater(self.S["theater"])
+            self._srf = dcs_surface.area_source(self.S["theater"])
             if self._srf is None:
                 import geodata
 
@@ -718,26 +896,62 @@ class Planner:
         a, b = move(la, lo, brg + 90 * first_side, 0.08)
         return a, b, brg, "no open ground beside this road within 2.5 km: check it"
 
-    def crowded(self, otype: str, la: float, lo: float) -> bool:
-        """Another objective (existing or proposed) too close: armour 0.6 km from armour, anything
-        0.3 km from anything (scenery targets are map buildings, they may sit among others)."""
-        if otype == "scenery":
-            return False
-        for (_sd, t), pts in self.placed.items():
-            lim = ARMOUR_SPACING_KM if (otype == "armor" and t == "armor") else OBJECTIVE_SPACING_KM
-            if t == "scenery" and otype != "armor":
-                continue
-            if any(km(la, lo, a, b) < lim for a, b in pts):
-                return True
+    def crowded(self, otype: str, la: float, lo: float, side: Optional[str] = None,
+                partner: Optional[tuple[float, float]] = None) -> bool:
+        """Another objective (existing or proposed) too close (ideas Doc 2026-12-29: scenery
+        targets used to skip this): armour ARMOUR_SPACING_KM from armour; strike targets of one
+        side STRIKE_SPACING_KM apart; a strike target STRIKE_CLEAR_KM from anything but air
+        defence (its own guns and SAMs stand beside it); anything OBJECTIVE_SPACING_KM (the
+        footprint) from anything. `partner`: the one spot this objective belongs with (an army
+        base's armour and its HQ buildings are one site)."""
+        strike = otype in STRIKE_TYPES
+        for (sd, t), pts in self.placed.items():
+            other_strike = t in STRIKE_TYPES
+            defence = t in DEFENCE_TYPES or t in SAMS
+            if otype == "armor" and t == "armor":
+                lim = ARMOUR_SPACING_KM
+            elif strike and other_strike:
+                lim = STRIKE_SPACING_KM if (side is None or sd == side) else STRIKE_CLEAR_KM
+            elif (strike and not defence) or (other_strike and otype not in DEFENCE_TYPES and otype not in SAMS):
+                lim = STRIKE_CLEAR_KM
+            else:
+                lim = OBJECTIVE_SPACING_KM
+            for a, b in pts:
+                if partner and abs(a - partner[0]) < 1e-6 and abs(b - partner[1]) < 1e-6:
+                    continue
+                if km(la, lo, a, b) < lim:
+                    return True
         return False
+
+    def near_base(self, la: float, lo: float) -> Optional[tuple[str, float]]:
+        """(name, km) of a land base within BASE_KEEP_KM, else None."""
+        for n, b in self.S["bases"].items():
+            if b["kind"] in ("airfield", "fob"):
+                d = km(la, lo, b["lat"], b["lon"])
+                if d <= BASE_KEEP_KM:
+                    return n, d
+        return None
+
+    def margin_ok(self, side: str, la: float, lo: float) -> bool:
+        """Ownership margin: OWNER_MARGIN_KM nearer an own base than any enemy base, so the
+        builder's clear-ground move (up to 1.5 km) cannot hand it to the enemy."""
+        _n, own = targets.nearest_base(self.S, la, lo, side=side)
+        _m, foe = targets.nearest_base(self.S, la, lo, foe_of=side)
+        return foe - own >= OWNER_MARGIN_KM
 
     def clear(self, la: float, lo: float, otype: str) -> Optional[tuple[float, float]]:
         """(lat, lon) of clear ground (no town/forest/water under the objective's footprint:
         site_check, as the builder checks it) within 1.5 km (0.8 km for EWRs on their high
         ground, 0.3 km for armour by its road), or None."""
+        import sam_emplacements
         import site_check
         from dcs.mapping import LatLng, Point
 
+        if otype in MRLR and any(km(la, lo, s["lat"], s["lon"]) < 0.05 for s in drawn_sites(self.S)):
+            return la, lo  # the template mission's own spot
+        on = sam_emplacements.pad_near(self.S["theater"], la, lo)
+        if on:  # DCS's prepared SAM site: painted as built-up ground, and clear for a SAM only
+            return (la, lo) if otype in SAMS + ("ewr", "aaa") else None
         self.land(la, lo)  # projection + landmap
         if not self._land.ok and self._surface() is None:
             return la, lo
@@ -760,6 +974,14 @@ class Planner:
         f = self.front_km(la, lo)
         return f is None or f >= SAM_FRONT_KM
 
+    def prepared(self, side: str, la: float, lo: float, system: str = "",
+                 within_km: float = SAM_SITE_KM) -> list[tuple[float, float]]:
+        """The SAM sites of this side round a point: DCS's own prepared ones, then the template
+        mission's (site_rank), nearest first. A SAM tries these before open ground."""
+        rows = sorted((site_rank(s, system), km(la, lo, s["lat"], s["lon"]), s["lat"], s["lon"])
+                      for s in prepared_sites(self.S) + drawn_sites(self.S))
+        return [(a, b) for r, d, a, b in rows if r < 9 and d <= within_km and owner(self.S, a, b)[1] == side]
+
     def front_km(self, la: float, lo: float) -> Optional[float]:
         return min((km(la, lo, a, b) for a, b in self.S["front_pts"]), default=None)
 
@@ -773,16 +995,23 @@ class Planner:
         self.names.add(base)
         return base
 
-    def add(self, layer: str, side: str, otype: str, label: str, la: float, lo: float, note: str, extra: str = ""):
+    def add(self, layer: str, side: str, otype: str, label: str, la: float, lo: float, note: str, extra: str = "",
+            partner: Optional[tuple[float, float]] = None):
         n, s, d = owner(self.S, la, lo, naval=otype in ("ship", "oil"))
         if s != side:
+            return False
+        # inside BASE_KEEP_KM of a base only its air defence (and the builder's airfield target):
+        # Retribution already targets the runway and the parked aircraft there
+        if otype not in DEFENCE_TYPES and otype not in SAMS and otype not in ("ship", "oil") and self.near_base(la, lo):
+            return False
+        if otype in STRIKE_TYPES and not self.margin_ok(side, la, lo):
             return False
         caps = self.caps[side]
         if otype in caps and len(self.placed.get((side, otype), [])) >= caps[otype]:
             return False
         if otype in MRLR and sum(len(self.placed.get((side, t), [])) for t in MRLR) >= caps["mrlr"]:
             return False
-        if self.crowded(otype, la, lo):
+        if self.crowded(otype, la, lo, side, partner):
             return False
         if otype in MRLR and not self.sam_fits(side, la, lo):
             return False
@@ -795,7 +1024,10 @@ class Planner:
             if got != (la, lo):
                 la, lo = got
                 n, s, d = owner(self.S, la, lo)
-                if s != side or self.crowded(otype, la, lo):
+                if s != side or self.crowded(otype, la, lo, side, partner) or (
+                        otype not in DEFENCE_TYPES and otype not in SAMS and self.near_base(la, lo)):
+                    return False
+                if otype in STRIKE_TYPES and not self.margin_ok(side, la, lo):
                     return False
                 if otype in MRLR and not self.sam_fits(side, la, lo):
                     return False
@@ -820,7 +1052,15 @@ class Planner:
                 return True
         return False
 
-    def real_site(self, side: str, la: float, lo: float, kinds: str, within_km: float) -> Optional[dict]:
+    def real_site(self, side: str, la: float, lo: float, kinds: str, within_km: float,
+                  min_km: float = 0.0) -> Optional[dict]:
+        """The nearest real site of `kinds` owned by `side` between min_km and within_km of the
+        point. Never one inside BASE_KEEP_KM of a base (an airfield's own tanks and tower: the
+        selective airfield-target pass handles those), never an HQ that is only airfield
+        buildings (the KDP control tower), and a strike site needs scenery.CAT_MIN buildings
+        unless it is an IADS power / comms node."""
+        import scenery
+
         pool = self.mil if kinds == "army" else [x for x in self.sites if x["category"] in kinds.split(",")]
         best = None
         for b in pool:
@@ -828,12 +1068,62 @@ class Planner:
             if key in self.used_sites:
                 continue
             d = km(la, lo, b["lat"], b["lon"])
-            if d <= within_km and owner(self.S, b["lat"], b["lon"])[1] == side and (best is None or d < best[0]):
+            if not (min_km <= d <= within_km) or self.near_base(b["lat"], b["lon"]):
+                continue
+            if kinds != "army":
+                bs = b["buildings"]
+                own = [q for q in bs if not AIRFIELD_TYPES_RX.search(q["type"])]
+                if not own:
+                    continue  # the airfield's own buildings (KDP, hangars, airbase tanks)
+                if b["category"] not in scenery.SINGLE_OK and len(bs) < max(2, scenery.CAT_MIN.get(b["category"], 2)):
+                    continue  # one bomb would end it
+            if owner(self.S, b["lat"], b["lon"])[1] == side and (best is None or d < best[0]):
                 best = (d, b, key)
         if best:
             self.used_sites.add(best[2])
             return best[1]
         return None
+
+    def site_extra(self, st: dict, cat: Optional[str] = None) -> str:
+        """`, category: ..., [categories: [...],] radius_m: ..., max_buildings: ...` for a real site."""
+        cat = cat or st["category"]
+        r = max(150, min(800, int(max(km(st["lat"], st["lon"], q["lat"], q["lon"]) for q in st["buildings"]) * 1000)
+                         + 80))
+        cats = [c for c in st.get("categories") or [] if c]
+        many = f", categories: [{', '.join(cats)}]" if len(cats) > 1 else ""
+        return f", category: {cat}{many}, radius_m: {r}, max_buildings: {min(8, len(st['buildings']))}"
+
+    def defended(self, side: str, la: float, lo: float) -> bool:
+        """Own AAA / SHORAD within targets.GUNS_KM, or an own MR/LR SAM within targets.COVER_KM."""
+        for (sd, t), pts in self.placed.items():
+            if sd != side:
+                continue
+            lim = targets.GUNS_KM if t in DEFENCE_TYPES else targets.COVER_KM if t in MRLR else None
+            if lim and any(km(la, lo, a, b) <= lim for a, b in pts):
+                return True
+        return False
+
+    def guard(self, layer: str, side: str, label: str, la: float, lo: float) -> None:
+        """Defend what matters (ideas Doc: 38 of Mole Cricket's 113 targets had no air defence near):
+        AAA or SHORAD (era: aaa when the faction has no SHORAD) GUARD_KM from a strategic or
+        operational target that no own gun or SAM ring covers yet. It counts against the plan's
+        budget like any objective, so the total stays the same."""
+        if self.defended(side, la, lo):
+            return
+        sh = self.sam(side, "shorad")
+        if not sh:
+            return
+        tries = [move(la, lo, brg, dk) for dk in GUARD_KM for brg in range(0, 360, 45)]
+        self.try_add(layer, side, sh[0], f"{sh[1]} {label}", "", tries, f"air defence for {label}", sh[2])
+
+    def add_site(self, layer: str, side: str, st: dict, label: str, note: str, cat: Optional[str] = None) -> bool:
+        """A real site as a scenery strike target, guarded when it is operational or strategic."""
+        cat = cat or st["category"]
+        if not self.add(layer, side, "scenery", label, st["lat"], st["lon"], note, self.site_extra(st, cat)):
+            return False
+        if targets.BAND_OF.get(cat, "operational") != "tactical":
+            self.guard(layer, side, short_name(label), st["lat"], st["lon"])
+        return True
 
     def front_dir(self, side: str) -> Optional[float]:
         """Mean bearing from this side's bases toward the enemy's (the front direction)."""
@@ -861,7 +1151,9 @@ class Planner:
                     return move(p[0], p[1], brg + 90, off)
                 lab = f"{own}-{foe}"
                 mr = self.sam(side, "merad")
-                if mr:
+                if mr and not any(self.add("front belt", side, mr[0], f"{mr[1]} {lab}", a_, o_,
+                                           "medium-range SAM on a prepared or template SAM site", mr[2])
+                                  for a_, o_ in self.prepared(side, *at(0.1, 0), mr[2])):
                     # 20-35 % toward the enemy, or behind the own base on a short front (sam_fits
                     # keeps it SAM_FRONT_KM back from the front and SAM_SPACING_KM from other SAMs)
                     for frac in (0.35, 0.28, 0.2, 0.1, 0.0, -0.2, -0.4):
@@ -894,13 +1186,16 @@ class Planner:
                     continue
                 cum = line_km(ln)
                 L = cum[-1]
-                spots = [(0 if front else 1, min(5.0, 0.4 * L), "base exit")]
+                # a base-exit cluster steps out along the road (EXIT_STEPS_KM from the route end,
+                # which roads.py puts ~3.5 km out of the base), not side by side
+                e1, e2, e3 = (min(x, 0.4 * L) for x in EXIT_STEPS_KM)
+                spots = [(0 if front else 1, e1, "base exit")]
                 if front:
-                    spots += [(3, min(5.8, 0.4 * L), "base exit"), (5, min(6.6, 0.4 * L), "base exit")]
+                    spots += [(3, e2, "base exit"), (5, e3, "base exit")]
                     if 0.3 * L > 12:
-                        spots += [(2, 0.3 * L, "forward"), (4, 0.3 * L + 0.8, "forward")]
+                        spots += [(2, 0.3 * L, "forward"), (4, 0.3 * L + ARMOUR_SPACING_KM + 0.3, "forward")]
                 elif L > 40:
-                    spots += [(6, min(5.8, 0.4 * L), "base exit")]
+                    spots += [(6, e2, "base exit")]
                 for k, (rank, at_km, where) in enumerate(spots):
                     cands.append((rank, L, own, foe, ln, cum, at_km, where, k, side))
         cands.sort(key=lambda c: (c[0], -c[1]))
@@ -909,11 +1204,11 @@ class Planner:
                 continue
             # a spot another route's armour already holds (routes out of one base share their
             # first km of road) slides further along this road, 0.8 km at a time
-            for slide in (0.0, 0.8, 1.6, 2.4, 3.2, 4.0):
+            for slide in (0.0, 1.2, 2.4, 3.6, 4.8):
                 if at_km + slide > 0.45 * L:
                     break
                 la, lo, brg, how = self.road_spot(ln, cum, at_km + slide, 1 if k % 2 else -1)
-                if how.startswith("no open ground") or self.crowded("armor", la, lo):
+                if how.startswith("no open ground") or self.crowded("armor", la, lo, side):
                     continue  # woods/town here, or armour already there: further along
                 if self.add("roads", side, "armor", f"Armour {own}-{foe}", la, lo,
                             f"armour beside the {own}-{foe} road, {at_km + slide:.0f} of {L:.0f} km ({where}; "
@@ -981,7 +1276,9 @@ class Planner:
                 la, lo = b["lat"], b["lon"]
                 # long-range SAM and EWR behind the base
                 lr = self.sam(side, "lorad")
-                if lr:
+                if lr and not any(self.add("rear", side, lr[0], f"{lr[1]} {n}", a_, o_,
+                                           "on a prepared or template SAM site", lr[2])
+                                  for a_, o_ in self.prepared(side, *move(la, lo, back, 8), lr[2])):
                     self.try_add("rear", side, lr[0], f"{lr[1]} {n}", n,
                                  [move(la, lo, back + o, dk) for dk in (18, 12, 8) for o in (0, 40, -40)],
                                  "long-range SAM covering the base from behind" if lr[0].startswith("lorad")
@@ -992,21 +1289,59 @@ class Planner:
                 mb = self.real_site(side, la, lo, "army", 35)
                 if mb:
                     top = ", ".join(t for t, _ in sorted(mb["types"].items(), key=lambda x: -x[1])[:2])
-                    self.add("rear", side, "armor", f"Armour Garrison {n}", mb["lat"], mb["lon"],
-                             f"real DCS army base ({mb['buildings']} bldgs: {top})")
-                    self.add("rear", side, "ammo", f"Ammo Depot Garrison {n}", *move(mb["lat"], mb["lon"], 90, 0.6),
-                             "ammo depot beside the army base")
+                    if self.add("rear", side, "armor", f"Armour Garrison {n}", mb["lat"], mb["lon"],
+                                f"real DCS army base ({mb['buildings']} bldgs: {top})"):
+                        self.ammo_apart(side, n, mb["lat"], mb["lon"], back)
                 if caps["missiles"]:
                     self.missile_site(side, n, la, lo, back, fd)
-                # infrastructure from real DCS buildings
+                # infrastructure from real DCS buildings, REAR_SITE_KM out (never the airfield's own
+                # tank farm and control tower: they were three targets within 1.5 km of the runway)
                 for cat, label in (("power", "Power"), ("fuel", "Fuel"), ("commandcenter", "HQ")):
-                    st = self.real_site(side, la, lo, cat, 30)
+                    st = self.real_site(side, la, lo, cat, REAR_SITE_KM[1], REAR_SITE_KM[0])
                     if st:
-                        r = max(150, min(800, int(max(km(st["lat"], st["lon"], q["lat"], q["lon"])
-                                                      for q in st["buildings"]) * 1000) + 80))
-                        self.add("rear", side, "scenery", f"{label} {n}", st["lat"], st["lon"],
-                                 f"real DCS {cat} site ({len(st['buildings'])} bldgs)",
-                                 f", category: {cat}, radius_m: {r}, max_buildings: {min(8, len(st['buildings']))}")
+                        self.add_site("rear", side, st, f"{label} {n}",
+                                      f"real DCS {cat} site ({len(st['buildings'])} bldgs"
+                                      + (f": {', '.join(st['categories'])}" if len(st.get("categories") or []) > 1
+                                         else "") + f"), {km(la, lo, st['lat'], st['lon']):.0f} km from the airfield")
+
+    def ammo_apart(self, side: str, n: str, la: float, lo: float, back: float) -> bool:
+        """An army base's ammo depot AMMO_APART_KM away from the barracks, by a supply road when
+        the spec has roads (it stood 0.6 km east of the armour: three objectives on one compound)."""
+        tries = [move(la, lo, back + o, dk) for dk in (4.0, 5.5, 3.0, 7.0, 8.0) for o in (0, 45, -45, 90, -90)]
+        if self.S["roads"]:
+            near = [(a, b) for a, b in tries if (dist_to_roads(self.S, a, b) or 99) <= AMMO_ROAD_KM]
+            tries = near or tries
+        return self.try_add("rear", side, "ammo", f"Ammo Depot Garrison {n}", n, tries,
+                            f"field ammo depot {AMMO_APART_KM[0]:g}-{AMMO_APART_KM[1]:g} km from the army base, "
+                            f"by a road")
+
+    def bridges_layer(self, sides) -> None:
+        """Real bridges on the supply roads as strike targets in the tactical band (10-40 km
+        behind the front), BRIDGES_SIDE per side at most: interdiction is a real choice, since
+        the converter cuts every road over a fallen bridge until it is repaired (rc_logistics)."""
+        if not self.bridges or not self.S["roads"]:
+            return
+        lo_km, hi_km = targets.BANDS[0][1], targets.BANDS[0][2]
+        for side in sides:
+            got = 0
+            cands = []
+            for br in self.bridges:
+                rd = dist_to_roads(self.S, br["lat"], br["lon"])
+                f = self.front_km(br["lat"], br["lon"])
+                if rd is None or rd > 0.3 or f is None or not (lo_km <= f <= hi_km):
+                    continue
+                if owner(self.S, br["lat"], br["lon"])[1] != side:
+                    continue
+                cands.append((len(br["buildings"]), f, br))
+            for _n, f, br in sorted(cands, key=lambda c: (-c[0], c[1])):
+                if got >= BRIDGES_SIDE:
+                    break
+                n, _s, _d = owner(self.S, br["lat"], br["lon"])
+                st = dict(br, category="bridge", categories=["bridge"])
+                top = ", ".join(sorted(br["types"]))[:60]
+                if self.add_site("tactical band", side, st, f"Bridge near {n}",
+                                 f"real DCS bridge on a supply road ({top}), {f:.0f} km behind the front"):
+                    got += 1
 
     def interior(self, sides, want: int):
         """Real DCS sites more than INTERIOR_KM from every base (and within 60 km of one), the
@@ -1045,12 +1380,37 @@ class Planner:
         quota = {sd: max(1, round(want * n_land[sd] / tot)) if want else 0 for sd in sides}
         picked: list[tuple[float, float]] = []
 
+        def in_band(cat, la, lo) -> bool:
+            """Depth bands by target set (targets.BANDS): tactical sites 10-40 km behind the
+            front, operational 30-100 km, strategic where the real ones stand."""
+            band = targets.BAND_OF.get("command" if cat == "army" else cat, "operational")
+            if cat == "army":
+                band = "operational"
+            f = self.front_km(la, lo)
+            if f is None or band == "strategic":
+                return True
+            lo_km, hi_km = next((b[1], b[2]) for b in targets.BANDS if b[0] == band)
+            return lo_km <= f <= hi_km
+
+        deep = {sd: 0 for sd in sides}  # picks more than 100 km behind the front, per side
+        strat = {sd: 0 for sd in sides}
+
         def take(side, cat):
             q = queues[cat]
+            strategic = targets.BAND_OF.get(cat) == "strategic"
+            # depth: a real air campaign hits the strategic sets too, but most strike missions
+            # should be short (41 % of Mole Cricket's targets were 100+ km back): at most
+            # DEEP_SHARE of the picks that deep, STRATEGIC_SHARE strategic
+            if strategic and strat[side] >= max(1, STRATEGIC_SHARE * quota[side]):
+                return 0
             for k, (kind, size, st) in enumerate(q):
                 la, lo = st["lat"], st["lon"]
                 n, b, d = nearest(la, lo)
-                if d <= INTERIOR_KM or d > 60 or b["side"] != side:
+                far = 100 if strategic else 60
+                if d <= INTERIOR_KM or d > far or b["side"] != side or not in_band(cat, la, lo):
+                    continue
+                f = self.front_km(la, lo)
+                if f is not None and f > 100 and deep[side] >= max(1, DEEP_SHARE * quota[side]):
                     continue
                 if any(km(la, lo, a, c) < 2.0 for a, c in taken) or any(km(la, lo, a, c) < 10.0 for a, c in picked):
                     continue
@@ -1063,20 +1423,27 @@ class Planner:
                                 f"real DCS army base ({size} bldgs: {top}), {d:.0f} km from any base"):
                         got += 1
                         r = max(200, min(700, int(st.get("radius_m", 300))))
+                        # the armour and its HQ buildings are one site (partner); the ammo depot
+                        # stands apart, by a road
                         got += self.add("interior", side, "scenery", f"Garrison HQ {where}", *move(la, lo, 0, 0.05),
                                         "its barracks and HQ buildings",
                                         f", category: commandcenter, radius_m: {r}, max_buildings: 8, "
-                                        f"types: [KASERNE, MILITARY_BUILDING, BARRACK]")
+                                        f"types: [KASERNE, MILITARY_BUILDING, BARRACK, KAZARMA, AVIASHTAB]",
+                                        partner=(la, lo))
                 else:
-                    r = max(150, min(800, int(max(km(la, lo, q2["lat"], q2["lon"]) for q2 in st["buildings"]) * 1000)
-                                     + 80))
                     label = scenery.CAT_LABEL.get(cat, cat.title())
-                    got += self.add("interior", side, "scenery", f"{label} {where}", la, lo,
-                                    f"real DCS {cat} site ({size} bldgs), {d:.0f} km from any base",
-                                    f", category: {cat}, radius_m: {r}, max_buildings: {min(8, size)}")
+                    cats = st.get("categories") or [cat]
+                    got += self.add_site("interior", side, st, f"{label} {where}",
+                                         f"real DCS {cat} site ({size} bldgs{': ' + ', '.join(cats) if len(cats) > 1 else ''})"
+                                         f", {d:.0f} km from any base, {self.front_km(la, lo) or 0:.0f} km behind the "
+                                         f"front")
                 if got:
                     picked.append((la, lo))
                     taken.append((la, lo))
+                    if f is not None and f > 100:
+                        deep[side] += 1
+                    if strategic:
+                        strat[side] += 1
                     return got
             return 0
 
@@ -1136,7 +1503,7 @@ def main() -> None:
     s = sub.add_parser("plan")
     s.add_argument("spec", type=Path)
     s.add_argument("--side", default="both", choices=("blue", "red", "both"))
-    s.add_argument("--only", default="roads,belt,rear,interior,coast")
+    s.add_argument("--only", default="roads,belt,rear,bridges,interior,coast")
     s.add_argument("--max", type=int, default=-1, help="objectives to add at most (default: up to the targets + 20%%)")
     a = p.parse_args()
     S = read_spec(a.spec.resolve())
@@ -1155,6 +1522,8 @@ def main() -> None:
         P.belt(sides)
     if "rear" in only:
         P.rear(sides)
+    if "bridges" in only:
+        P.bridges_layer(sides)
     if "interior" in only:
         # what the interior share still lacks (with the objectives proposed so far), + 20 %
         m0 = metrics(S)

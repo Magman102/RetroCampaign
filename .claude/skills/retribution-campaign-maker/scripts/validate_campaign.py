@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import math
 import re
 import subprocess
 import sys
@@ -29,7 +30,8 @@ import yaml  # noqa: E402
 
 #: Converter ERROR lines that come from the PC, not the campaign: a broken faction file in
 #: Retribution's own folders, or a payload file of an installed aircraft pydcs cannot parse.
-ENVIRONMENT_NOISE = [r"Unable to load faction : resources", r"pydcs: Failed to parse Lua"]
+ENVIRONMENT_NOISE = [r"Unable to load faction : resources", r"pydcs: Failed to parse Lua",
+                     r"Cannot read registry keys on non-Windows OS"]  # the cloud computer (Linux): no DCS registry
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -237,7 +239,9 @@ def main() -> int:
     for side, fac in factions.items():
         game_fac = in_game[side] = _in_game(fac, base_ms)
         full_fac = _in_game(fac, all_on)
-        lost = sorted(_units(full_fac) - _units(game_fac))
+        # Only what the faction lists: a switch can also ADD a type (f_15_idf puts the F-15I beside
+        # every F-15E Suite 4+), and leaving that one out loses nothing.
+        lost = sorted((_units(full_fac) & _units(fac)) - _units(game_fac))
         if lost:
             need = _switches(fac, lost, _units)
             err(f"{side} faction '{fac.name}': Retribution removes {lost} unless the campaign turns on its mod "
@@ -309,6 +313,21 @@ def main() -> int:
               if owner.get(cp.name) == "blue" and owner.get(o.name) == "red"]
     print(f"\nFronts at start (blue-red routes): "
           f"{fronts or 'none: a neutral base or a missing route sits between the sides'}")
+    # Fronts close together (SKILL.md "Few fronts, far apart"); the converter's own measure.
+    from converter import links as conv_links
+
+    apart = conv_links.merge_distance(data)
+    pairs = [(cp, o) for cp in cps for o in cp.connected_points if (cp.name, o.name) in fronts]
+    spots = [conv_links._front_point(*pair) for pair in pairs]
+    for i, (cp, o) in enumerate(pairs):
+        for j in range(i):
+            km = math.dist(spots[i], spots[j]) / 1000
+            if km < apart:
+                near = pairs[j]
+                warn(f"FRONTS {cp.name} - {o.name} and {near[0].name} - {near[1].name} are {km:.0f} km apart (under {apart:g}): "
+                     "each is thin; make them one (the converter does where their bases are linked behind the lines)")
+    if len(pairs) > 4:
+        warn(f"FRONTS {len(pairs)} fronts share each side's vehicles; 2 or 3 fight better")
     for side in ("blue", "red"):
         mine = [cp for cp in cps if owner[cp.name] == side]
         if not any(cp.preset_locations.factories
@@ -316,6 +335,20 @@ def main() -> int:
             warn(f"{side} has no factory: it can never buy ground units")
         if not mine:
             err(f"{side} owns no control point")
+
+    # ---- DCS's own bases first (ingame.py): a FOB beside a DCS heliport should use its pads
+    import ingame
+
+    real = data.get(ingame.YAML_KEY) or {}
+    for cp in cps:
+        if cp.cptype != ControlPointType.FOB or (real.get(cp.name) or {}).get("heliport"):
+            continue
+        near = ingame.heliports_near(data["theater"], cp.position.x, cp.position.y, ingame.HELIPORT_M,
+                                     {o.name for o in cps} | {e.get("heliport") for e in real.values()})
+        if near:
+            d, h = near[0]
+            warn(f"FOB {cp.name} places its own pads {d:.0f} m from the DCS heliport {h['name']} "
+                 f"({len(h['pads'])} pads): rebuild with build_campaign.py, which uses the heliport")
 
     # ---- objectives vs faction
     def has_task(fac, task: str) -> bool:
@@ -536,11 +569,16 @@ def main() -> int:
             import layers
 
             print()
-            for lvl, text in layers.check_lines(layers.read_spec(spec_file)):
+            S = layers.read_spec(spec_file)
+            for lvl, text in layers.check_lines(S):
                 if lvl == "warn":
                     warn(text)
-                else:
+                elif not text.startswith("== Strike targets"):
                     print(text)
+            # the strike target scorecard goes at the very end of validate.log (targets.py)
+            import targets
+
+            SCORECARD.append(targets.scorecard_text(targets.scorecard(S, path.parent / "build_report.txt")))
         except Exception as ex:  # noqa: BLE001 - the density check must never stop validation
             print(f"(density check skipped: {type(ex).__name__}: {ex})")
 
@@ -554,6 +592,8 @@ def main() -> int:
     py = _ret.CONVERTER / ".venv" / "Scripts" / "python.exe"
     if not py.exists():  # Linux / macOS venv layout
         py = _ret.CONVERTER / ".venv" / "bin" / "python"
+    if not py.exists():  # a git worktree without its own venv: the Python running this
+        py = Path(sys.executable)
     cmd = [str(py), "-m", "converter",
            "--campaign", str(path), "--seed", "1"]
     if a.blue:
@@ -593,5 +633,11 @@ def main() -> int:
     return 0
 
 
+#: printed after everything else (main): the crowding and depth scorecard of the campaign
+SCORECARD: list[str] = []
+
 if __name__ == "__main__":
-    sys.exit(main())
+    code = main()
+    if SCORECARD:
+        print("\n" + "\n".join(SCORECARD))
+    sys.exit(code)

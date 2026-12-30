@@ -240,7 +240,10 @@ def bases_line(data: dict[str, Any], side: str) -> str:
     faction = data["meta"]["factions"][side]
     if not mine:
         return f"{faction} ({side}) holds no base."
-    return f"{faction} ({side}) holds {', '.join(counts)}: {_names([cp['name'] for cp in mine])}."
+    # (a FOB on DCS's own heliport has its slots under the heliport's name)
+    names = [cp["name"] + (f" (slots at {cp['ingameHeliport']['name']})" if cp.get("ingameHeliport") else "")
+             for cp in mine]
+    return f"{faction} ({side}) holds {', '.join(counts)}: {_names(names)}."
 
 
 def fronts_lines(data: dict[str, Any]) -> list[str]:

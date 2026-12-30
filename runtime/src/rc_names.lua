@@ -137,12 +137,15 @@ end
 -- jobs is described as it is now (N.describe).
 function N.groundRole(record)
 	local kind = record.kind
-	if kind == "front" or kind == "reinforce" or kind == "infantry" then
+	if kind == "front" or kind == "reinforce" or kind == "second" or kind == "infantry" then
 		return classWord(record.class), frontOf(record)
 	elseif kind == "arty" then
 		return "Artillery", frontOf(record)
 	elseif kind == "intercept" then
 		return classWord(record.class) .. " intercept", frontOf(record)
+	elseif kind == "hold" then -- (rc_ground G.carryOn: no front to go to after a capture)
+		local own = cpName(record.cp)
+		return classWord(record.class), own and (own .. " garrison")
 	elseif kind == "roadblock" then
 		local own = cpName(record.cp)
 		return "Roadblock", own and (own .. " road")

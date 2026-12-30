@@ -21,6 +21,10 @@
 --     pilot's own side (Foothold's CSAR markers): see "F10 map" below.
 --   * Not taken from Foothold: hostile infantry at the pick-up, enemy pilots captured
 --     for intel, rank credits.
+-- Carried money (owner, 2026-12-29): a pilot who ejects carries what he had earned and
+-- not banked (a player's pending kills; the value an AI crew had destroyed; rc_stats
+-- St.takeHeld). The player who brings him back banks it on top of the reward below. It
+-- is score, like every banked kill: no budget. Saved with the pilot.
 -- Rewards (our own): the pilot is worth what the US Air Force spends to train a
 -- basic qualified pilot of that type (rc_training, docs/REAL_WORLD_COSTS.md):
 --   rescued  -> the rescuing player's stats (score), the side's budget (that value at
@@ -180,6 +184,33 @@ local function describe(rec)
 	return string.format("%s (%s)", who, tostring(rec.type))
 end
 
+local function carries(rec, text)
+	return (rec.money or 0) > 0 and string.format(text, money(rec.money)) or ""
+end
+
+-- More money for a pilot who is down or on board already (his last weapon hit after he
+-- ejected). Returns whether there is such a pilot.
+function C.addEarnings(side, player, unitName, usd)
+	local function his(rec)
+		return rec.side == side and not rec.settled and ((rec.player and rec.player == player)
+			or (not rec.player and unitName and rec.unit == unitName))
+	end
+	local lists = { C.pilots }
+	for _, list in pairs(C.carried) do
+		lists[#lists + 1] = list
+	end
+	for _, list in ipairs(lists) do
+		for _, rec in pairs(list) do
+			if his(rec) then
+				rec.money = (rec.money or 0) + usd
+				S.touch()
+				return true
+			end
+		end
+	end
+	return false
+end
+
 ---------------------------------------------------------------------------
 -- Settling a pilot: rescued, home, or lost
 ---------------------------------------------------------------------------
@@ -225,8 +256,8 @@ function C.settle(rec, outcome, rescuer)
 	S.touch()
 	local text
 	if outcome == "rescued" then
-		text = string.format("CSAR: %s rescued%s. Worth %s; budget +%.1f%s.", describe(rec),
-			rescuer and (" by " .. rescuer) or "", money(rec.value), change, back and ", pilot back in the squadron" or "")
+		text = string.format("CSAR: %s rescued%s. Worth %s%s; budget +%.1f%s.", describe(rec),
+			rescuer and (" by " .. rescuer) or "", money(rec.value), carries(rec, " and carrying %s"), change, back and ", pilot back in the squadron" or "")
 	elseif outcome == "home" then
 		text = string.format("CSAR: %s came down near %s and walked home%s.", describe(rec), rec.homeBase or "an own base",
 			back and "; back in the squadron" or "")
@@ -235,8 +266,8 @@ function C.settle(rec, outcome, rescuer)
 			change ~= 0 and string.format(" lost; budget %.1f", change) or " of training lost")
 	end
 	tellSide(rec.side, text)
-	D.log(string.format("csar: %s %s %s (%s, %s, budget %+.1f)", rec.side, outcome, describe(rec), tostring(rec.class),
-		money(rec.value), change))
+	D.log(string.format("csar: %s %s %s (%s, %s%s, budget %+.1f)", rec.side, outcome, describe(rec), tostring(rec.class),
+		money(rec.value), carries(rec, ", carrying %s"), change))
 	return change
 end
 
@@ -312,6 +343,10 @@ function C.pilotDown(side, group, frequency)
 		removePilot(rec) -- an unmanned type: nobody to rescue
 		return rec
 	end
+	if RC.stats and RC.stats.takeHeld then
+		local okM, carried = pcall(RC.stats.takeHeld, rec.player, rec.unit)
+		rec.money = okM and tonumber(carried) or 0
+	end
 	C.pilots[name] = rec
 	local c = cfg()
 	local enemyCp, enemyD = nearestBase(enemyOf(side), pos)
@@ -329,9 +364,9 @@ function C.pilotDown(side, group, frequency)
 		return rec
 	end
 	S.touch()
-	tellSide(side, string.format("CSAR: %s down%s, worth %s (budget +%.1f if rescued). Helicopters: F10 > CSAR. %d min to pick up.",
+	tellSide(side, string.format("CSAR: %s down%s, worth %s%s (budget +%.1f if rescued). Helicopters: F10 > CSAR. %d min to pick up.",
 		describe(rec), ownCp and string.format(", %.0f km from %s", ownD / 1000, ownCp.name) or "", money(rec.value),
-		C.budgetAmount(rec.value), c.timeoutMinutes))
+		carries(rec, " and carrying %s for the player who brings them back"), C.budgetAmount(rec.value), c.timeoutMinutes))
 	return rec
 end
 
@@ -361,8 +396,8 @@ function C.rescued(side, heliUnit, heliName)
 	local n, value, lines = 0, 0, {}
 	for _, rec in pairs(list) do
 		C.settle(rec, "rescued", player)
-		n, value = n + 1, value + rec.value
-		lines[#lines + 1] = string.format("  %s  %s", describe(rec), money(rec.value))
+		n, value = n + 1, value + rec.value + (rec.money or 0)
+		lines[#lines + 1] = string.format("  %s  %s%s", describe(rec), money(rec.value), carries(rec, " + %s carried"))
 	end
 	if n > 0 and player and RC.stats and RC.stats.rescue then
 		pcall(RC.stats.rescue, dcsUnit, value, n, "Pilots rescued:\n" .. table.concat(lines, "\n"))
@@ -443,7 +478,7 @@ function C.snapshot()
 	local out = {}
 	local function add(rec)
 		out[#out + 1] = { side = rec.side, type = rec.type, unit = rec.unit, player = rec.player, squadron = rec.squadron,
-			x = rec.x, y = rec.y, downAt = rec.downAt }
+			x = rec.x, y = rec.y, downAt = rec.downAt, money = rec.money }
 	end
 	for _, rec in pairs(C.pilots) do
 		add(rec)
@@ -482,6 +517,7 @@ function C.putBack(p)
 	local rec = newRecord(p.side, name, p.type, p.unit, p.player, { x = p.x, y = p.y })
 	rec.squadron = (p.squadron and S.squadrons[p.squadron]) and p.squadron or rec.squadron
 	rec.downAt = p.downAt or now()
+	rec.money = tonumber(p.money) or 0
 	C.pilots[name] = rec
 	return rec
 end
@@ -533,7 +569,7 @@ function C.describe(side)
 	for _, rec in ipairs(list) do
 		local cp, d = nearestBase(side, rec)
 		local left = limit > 0 and math.max(0, (limit - (t - rec.downAt)) / 60) or nil
-		parts[#parts + 1] = string.format("%s: %s%s%s", describe(rec), money(rec.value),
+		parts[#parts + 1] = string.format("%s: %s%s%s%s", describe(rec), money(rec.value), carries(rec, " + %s carried"),
 			cp and string.format(", %.0f km from %s", d / 1000, cp.name) or "",
 			left and string.format(", %.0f min left", left) or "")
 	end
@@ -605,6 +641,9 @@ function C.markText(rec)
 		lines[#lines + 1] = string.format("ADF: %.0f kHz", f)
 	end
 	lines[#lines + 1] = string.format("Rescue: +%.1f budget", C.budgetAmount(rec.value))
+	if (rec.money or 0) > 0 then
+		lines[#lines + 1] = "Carries " .. money(rec.money)
+	end
 	if rec.aiFlight and C.aiFlights[rec.aiFlight] then
 		lines[#lines + 1] = "AI helicopter on the way"
 	end
@@ -952,7 +991,7 @@ local function stepFlight(flight, t)
 		C.stats.aiGaveUp = C.stats.aiGaveUp + 1
 		for _, rec in ipairs(flight.carried) do
 			C.putBack({ side = rec.side, type = rec.type, unit = rec.unit, player = rec.player, squadron = rec.squadron,
-				x = pos.x, y = pos.y, downAt = rec.downAt })
+				x = pos.x, y = pos.y, downAt = rec.downAt, money = rec.money })
 		end
 		D.log("csar: " .. flight.group .. " gave up after " .. a.flightMinutes .. " min")
 		return
