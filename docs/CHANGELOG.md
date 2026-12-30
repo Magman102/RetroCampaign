@@ -2,6 +2,10 @@
 
 Newest first for 0.3; the older sections below are in the order they were written. "Not run in DCS" in an old section was true when it was written; the status table in the README is current.
 
+### 0.6.0: the download converts Ace Combat style campaigns (2026-12-30)
+
+- **`release/make_release.py`** left `runtime/acecombat` out of the zip, so Shattered Coast (and `--style ace_combat`) stopped with a missing file when converted from a download. The scripts are in it now. A checkout of the repository was never affected.
+
 ### 0.6.0: more aircraft with more players, fronts that keep going, a red commander that answers (2026-12-30)
 
 Owner: "fix the aircraft scaling and the fronts running out trying a few different methods in the simulation to find the most performant method", and "players would also be doing strikes, clearing sams, and bombing armor groups away from the front, and the red ai commander should match that to makeup the balance". About 40 variants were compared in the simulator (The Ramtha Line). Runtime only: a refresh (`tools/refresh_runtime.py`) brings it and the save carries on. **Not run in DCS yet.**

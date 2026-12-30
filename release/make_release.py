@@ -7,7 +7,7 @@
 Writes release/RetroCampaign-Converter/ and release/RetroCampaign-Converter-<version>.zip.
 The folder holds only what a conversion needs:
 
-* converter/ (no tests), runtime/src and the freshly built runtime/build/RetroCampaign.lua,
+* converter/ (no tests), runtime/src, runtime/acecombat and the freshly built runtime/build/RetroCampaign.lua,
   tools/build_runtime.py (every conversion rebuilds the runtime), runtime/preview and
   runtime/tests/dcs_stub.lua (the map preview runs the runtime on them), Moose_.lua, syria.miz
   (the mission options every conversion uses), the docs players need;
@@ -89,6 +89,8 @@ def build(ver: str) -> None:
     t = TARGET
     copy_tree(ROOT / "converter", t / "converter")
     copy_tree(ROOT / "runtime" / "src", t / "runtime" / "src")
+    # The Ace Combat style's scripts (converter/acecombat.py).
+    copy_tree(ROOT / "runtime" / "acecombat", t / "runtime" / "acecombat")
     copy_file(runtime, t / "runtime" / "build" / "RetroCampaign.lua")
     # The map preview runs the runtime against the test stub (converter/preview.py).
     copy_tree(ROOT / "runtime" / "preview", t / "runtime" / "preview")
