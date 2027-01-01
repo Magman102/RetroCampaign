@@ -36,6 +36,8 @@ PYTHON = ROOT / ".venv" / "Scripts" / "python.exe"
 #: Retribution's own place for its commit (game/version.py reads it); its builds fill it, a
 #: source checkout has none, so this tool writes it.
 GITSHA = Path("resources") / "gitsha"
+#: Its build channel, beside it. Without "release" the version reads "1.6.0-preview (...)".
+CHANNEL = Path("resources") / "channel"
 #: What a player adds to the folder: kept over an update.
 OWN_FILES = (("campaigns", (".yaml", ".miz")), ("factions", (".json",)))
 
@@ -115,6 +117,7 @@ def update_retribution() -> None:
     print(f"Downloading Retribution {RETRIBUTION_PINNED_COMMIT[:10]} (about 140 MB)...", flush=True)
     fetch(RETRIBUTION_URL, RETRIBUTION_PINNED_COMMIT, new)
     (new / GITSHA).write_text(RETRIBUTION_PINNED_COMMIT + "\n", encoding="utf-8")
+    (new / CHANNEL).write_text("release\n", encoding="utf-8")
     if RETRIBUTION.exists():
         copied = carry_over(RETRIBUTION, new)
         old = backup_name(RETRIBUTION)

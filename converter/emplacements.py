@@ -22,6 +22,8 @@ The emplacements come from DCS itself (the campaign-maker skill's sam_emplacemen
 a mission script lists the scenery, `import` groups it into sites) and are kept here as
 data/emplacements/<pydcs terrain name>.json. Maps without a file are left as they are.
 
+A site the campaign drew unit by unit (the FIXED prefix, sam_templates.is_drawn) stays as drawn.
+
 An option: GenerateOptions.sam_emplacements, `--sam-emplacements` / `--no-sam-emplacements`
 (owner, 2026-12-02: "another option that can be turned on and off in the converter").
 """
@@ -33,6 +35,8 @@ import logging
 import math
 from pathlib import Path
 from typing import Any
+
+from .sam_templates import is_drawn
 
 log = logging.getLogger(__name__)
 
@@ -192,7 +196,7 @@ def fit_sam_sites(game: Any) -> list[dict[str, Any]]:
     tgos = []
     for cp in game.theater.controlpoints:
         for tgo in cp.ground_objects:
-            if not _is_sam(tgo) or getattr(tgo, "sea_object", False):
+            if not _is_sam(tgo) or getattr(tgo, "sea_object", False) or is_drawn(tgo):
                 continue
             units = [u for g in tgo.groups for u in g.units]
             if sum(1 for u in units if _unit_class(u) in LAUNCHER_CLASSES) >= MIN_LAUNCHERS:

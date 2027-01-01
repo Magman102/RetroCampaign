@@ -2,6 +2,14 @@
 
 Newest first for 0.3; the older sections below are in the order they were written. "Not run in DCS" in an old section was true when it was written; the status table in the README is current.
 
+### 0.6.1: Retribution 1.6.0, drawn SAM sites stay as drawn (2027-01-01)
+
+Owner: "take a look at the new 1.6 retribution release and see if anything can be updated in retrocampaign with it", then all three changes. Converter only: **needs a new conversion**; existing missions and saves are not affected. **Not run in DCS yet**: checked by the tests and by converting campaigns.
+
+- **Retribution v1.6.0** (`c3a3bda5`), from the dev build of 2026-12-11. New for a conversion: High Digit SAMs 2.1 and its Ultimate Compilation (`--mod`), and that mod's MANPADS and command post no longer slip in when the mod is off. pydcs and Python 3.11 stay. Run `tools/update_retribution.py`; it also writes `resources/channel`, so the version reads 1.6.0 and not "preview".
+- **FIXED sites stay** (`sam_templates.is_drawn`): a campaign air-defence group named `FIXED ...` is drawn unit by unit (Retribution 1.6), and the SAM templates and revetments moved it anyway: 24 of 36 in Fulda Gap 1985, one SA-2 by 11 km, and 19 of 28 in Northern Shield 1988. Nothing else moves onto a template site within 500 m of one either.
+- **F-14 chaff**: the AI's F-14A-95, F-14A-135, F-14B and F-14B(U) carry 30 flares and 30 chaff, as Retribution 1.6.0 sets them, in place of 60 flares and no chaff.
+
 ### 0.6.0: the download converts Ace Combat style campaigns (2026-12-30)
 
 - **`release/make_release.py`** left `runtime/acecombat` out of the zip, so Shattered Coast (and `--style ace_combat`) stopped with a missing file when converted from a download. The scripts are in it now. A checkout of the repository was never affected.

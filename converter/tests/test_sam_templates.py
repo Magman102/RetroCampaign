@@ -216,6 +216,22 @@ class FitTest(unittest.TestCase):
         tgo = _sa("on a revetment", 0, 0)
         self.assertEqual(self.fit([site], [CP(0, 0, "red", [tgo])], skip_names={"on a revetment"}), [])
 
+    def test_a_site_the_campaign_drew_stays_and_keeps_its_ground(self) -> None:
+        drawn = _sa("OTTER", 1000, 0)
+        drawn.original_name = "FIXED SA-2 Merseburg"
+        before = [(u.position.x, u.position.y) for g in drawn.groups for u in g.units]
+        radar = EwrGroundObject("EWR", 3000, 0, [Unit("EARLY_WARNING_RADAR", "1L13 EWR", 3000, 0)])
+        sites = [_site("own", "SA-2", 1000, 300), _site("taken", "1L13", 1100, 0, family="ewr", n=0),
+                 _site("free", "1L13", 8000, 0, family="ewr", n=0)]
+        report = self.fit(sites, [CP(0, 0, "red", [drawn, radar]), CP(90000, 0, "blue", [])])
+        self.assertEqual([(u.position.x, u.position.y) for g in drawn.groups for u in g.units], before)
+        self.assertEqual([(r["name"], r["site"]) for r in report], [("EWR", "free")])
+
+    def test_drawn_names_follow_retributions_rule(self) -> None:
+        for name, drawn in (("FIXED SA-6", True), ("fixed-1", True), ("FIXED", True),
+                            ("FIXEDWING", False), ("SA-6", False), (None, False)):
+            self.assertEqual(st.is_drawn(type("T", (), {"original_name": name})()), drawn, name)
+
     def test_maps_without_templates_are_left_alone(self) -> None:
         tgo = _sa("SA-2 site", 0, 0)
         self.assertEqual(st.fit_template_sites(_game([CP(0, 0, "red", [tgo])], name="Caucasus")), [])

@@ -14,6 +14,8 @@ best placement"), with these defaults (offered to the owner the same day):
     PR #983 fits a faction's own system into a drawn site);
   - at most MAX_MOVE_M from where the campaign put it, and never onto a site closer to
     an enemy base than to the ground object's own base;
+  - a site the campaign drew unit by unit (Retribution's FIXED prefix, `is_drawn`) stays as
+    drawn, and nothing else moves onto the template site it stands on;
   - each site holds one ground object; a ground object with no site in reach stays;
   - a medium/long-range SAM keeps its layer (owner, 2026-12-18: SAM spacing and layers to
     real doctrine): it never moves more than MAX_FORWARD_M nearer the enemy's bases, and
@@ -45,6 +47,8 @@ MAX_FORWARD_M = 5000.0
 #: ... and not onto a site this close to another SAM of its side (m), the campaign maker's
 #: doctrine spacing (layers.py SAM_SPACING_KM).
 MIN_SAM_GAP_M = 12000.0
+#: A template site this close to a site the campaign drew itself (FIXED) is taken (m).
+DRAWN_SITE_M = 500.0
 #: Units with no spot left stand this far outside the site's drawn spots (m) ...
 OUTSIDE_GAP_M = 40.0
 #: ... and this far from every drawn spot and from each other (m).
@@ -287,6 +291,13 @@ def _crowds(i: int, site: dict[str, Any], tgos: list[tuple], pos: list[tuple[flo
     return new < MIN_SAM_GAP_M and new < now
 
 
+def is_drawn(tgo: Any) -> bool:
+    """A site the campaign .miz draws unit by unit: its group name starts with FIXED
+    ("FIXED SA-2 Merseburg"). The rule of Retribution's MizCampaignLoader.is_exact_site."""
+    name = str(getattr(tgo, "original_name", None) or "").upper()
+    return name.startswith("FIXED") and not name[5:6].isalnum()
+
+
 def fit_template_sites(game: Any, skip_names: Iterable[str] = ()) -> list[dict[str, Any]]:
     """Moves every air-defence ground object onto its best template site in reach.
     `skip_names`: ground objects already placed (on the map's own revetments) or that the
@@ -302,7 +313,10 @@ def fit_template_sites(game: Any, skip_names: Iterable[str] = ()) -> list[dict[s
     for cp in cps:
         enemies = _enemy_bases(cps, cp)
         for tgo in cp.ground_objects:
-            if tgo.name in skipped or getattr(tgo, "original_name", None) in skipped:
+            if is_drawn(tgo):
+                sites = [s for s in sites
+                         if _dist(s["x"], s["y"], tgo.position.x, tgo.position.y) > DRAWN_SITE_M]
+            if is_drawn(tgo) or tgo.name in skipped or getattr(tgo, "original_name", None) in skipped:
                 if _family(tgo) == "sam":
                     fixed.append((getattr(cp, "captured", None), tgo.position.x, tgo.position.y))
                 continue
